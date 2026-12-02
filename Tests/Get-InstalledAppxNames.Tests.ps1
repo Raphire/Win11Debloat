@@ -5,15 +5,18 @@ BeforeAll {
 
     function Get-AppxPackage {
         [CmdletBinding()]
-        param (
-            [string]$Name,
-            [switch]$AllUsers
-        )
+        param ()
 
         $script:AppxEnumerationCount++
 
         if ($script:AppxEnumerationThrows) {
             throw 'enumeration failed'
+        }
+        if ($script:AppxEnumerationEmpty) { return @() }
+        if ($script:AppxEnumerationPartialFailure) {
+            [PSCustomObject]@{ Name = 'Contoso.Example.One' }
+            Write-Error 'partial enumeration failed'
+            return
         }
 
         return @(
@@ -37,6 +40,8 @@ Describe 'Get-InstalledAppxNameSet' {
         Reset-InstalledAppxNameCache
         $script:AppxEnumerationCount = 0
         $script:AppxEnumerationThrows = $false
+        $script:AppxEnumerationEmpty = $false
+        $script:AppxEnumerationPartialFailure = $false
     }
 
     It 'enumerates the packages once and caches the result' {
@@ -47,16 +52,36 @@ Describe 'Get-InstalledAppxNameSet' {
 
         $countAfterFirst | Should -Be 1 -Because 'the first call enumerates'
         $script:AppxEnumerationCount | Should -Be 1 -Because 'the second call reuses the cache'
-        $second | Should -Contain 'Contoso.Example.One' -Because 'the cache hands back the same names'
-        $second.Count | Should -Be $first.Count
+        [object]::ReferenceEquals($first, $second) | Should -BeTrue
     }
 
     It 'returns the package names and skips entries without a usable name' {
         $names = Get-InstalledAppxNameSet
 
-        $names | Should -Contain 'Contoso.Example.One'
-        $names | Should -Contain 'Contoso.Example.Two'
+        $names.ContainsKey('Contoso.Example.One') | Should -BeTrue
+        $names.ContainsKey('Contoso.Example.Two') | Should -BeTrue
         $names.Count | Should -Be 2 -Because 'null and empty names are not package names'
+    }
+
+    It 'caches a successfully empty enumeration' {
+        $script:AppxEnumerationEmpty = $true
+        $first = Get-InstalledAppxNameSet
+        $second = Get-InstalledAppxNameSet
+        $first | Should -BeOfType 'hashtable'
+        $first.Count | Should -Be 0
+        [object]::ReferenceEquals($first, $second) | Should -BeTrue
+        $script:AppxEnumerationCount | Should -Be 1
+    }
+
+    It 'discards partial output after a non-terminating error and retries' {
+        $script:AppxEnumerationPartialFailure = $true
+        $failed = Get-InstalledAppxNameSet -WarningAction SilentlyContinue
+        ($null -eq $failed) | Should -BeTrue
+        ($null -eq $script:InstalledAppxNameCache) | Should -BeTrue
+
+        $script:AppxEnumerationPartialFailure = $false
+        (Get-InstalledAppxNameSet).Count | Should -Be 2
+        $script:AppxEnumerationCount | Should -Be 2
     }
 
     It 're-enumerates after the cache is reset' {
@@ -69,12 +94,12 @@ Describe 'Get-InstalledAppxNameSet' {
         $script:AppxEnumerationCount | Should -Be 2 -Because 'a reset discards the cached enumeration'
     }
 
-    It 'returns an empty set when the enumeration fails' {
+    It 'returns null when the enumeration fails' {
         $script:AppxEnumerationThrows = $true
 
         $names = Get-InstalledAppxNameSet -WarningAction SilentlyContinue
 
-        @($names).Count | Should -Be 0 -Because 'a failed enumeration yields no names'
+        ($null -eq $names) | Should -BeTrue
     }
 
     It 'does not cache a failed enumeration, so the next call retries' {
@@ -87,12 +112,14 @@ Describe 'Get-InstalledAppxNameSet' {
         $names = Get-InstalledAppxNameSet
 
         $script:AppxEnumerationCount | Should -Be 2 -Because 'a failure is retried rather than cached'
-        $names | Should -Contain 'Contoso.Example.One'
+        $names.ContainsKey('Contoso.Example.One') | Should -BeTrue
     }
 }
 
-Describe 'Import-AppDetailsFromJson with a pre-fetched Appx name set' {
+Describe 'Invoke-AppDetailsFromJsonAsync inline CLI path' {
     BeforeEach {
+        $script:PreviousGuiWindow = $script:GuiWindow
+        $script:GuiWindow = $null
         Reset-InstalledAppxNameCache
         $script:AppxEnumerationCount = 0
         $script:AppxEnumerationThrows = $false
@@ -101,45 +128,20 @@ Describe 'Import-AppDetailsFromJson with a pre-fetched Appx name set' {
             Set-Content -LiteralPath $script:AppsListFilePath -Encoding UTF8
     }
 
-    It 'does not enumerate when the caller supplies the names' {
-        $supplied = [string[]]@('Contoso.Example.One')
-
-        $null = Import-AppDetailsFromJson -OnlyInstalled -InstalledAppxNames $supplied
-
-        $script:AppxEnumerationCount | Should -Be 0 -Because 'the caller already did the enumeration'
-    }
-
-    It 'filters against the supplied names' {
-        $supplied = [string[]]@('Contoso.Example.One')
-
-        $apps = @(Import-AppDetailsFromJson -OnlyInstalled -InstalledAppxNames $supplied)
-
-        @($apps | Where-Object { $_.AppIdDisplay -eq 'Contoso.Example.One' }).Count |
-            Should -Be 1 -Because 'the supplied name marks the app as installed'
-        @($apps | Where-Object { $_.AppIdDisplay -eq 'Contoso.Example.Two' }).Count |
-            Should -Be 0 -Because 'a name absent from the supplied set is not installed'
-    }
-
-    It 'enumerates itself when no set is supplied' {
-        $apps = @(Import-AppDetailsFromJson -OnlyInstalled)
-
-        $script:AppxEnumerationCount | Should -Be 1 -Because 'the function falls back to its own enumeration'
-        @($apps | Where-Object { $_.AppIdDisplay -eq 'Contoso.Example.One' }).Count |
-            Should -Be 1 -Because 'the enumerated name marks the app as installed'
+    AfterEach {
+        $script:GuiWindow = $script:PreviousGuiWindow
     }
 
     It 'filters correctly on the inline CLI path' {
         . (Join-Path $PSScriptRoot '..\Scripts\Threading\Invoke-NonBlocking.ps1')
 
-        $script:AppsListFilePath = Join-Path $TestDrive 'Apps.json'
         $script:LoaderPath = Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-AppDetailsFromJson.ps1'
         $script:WingetHelperPath = Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Test-AppInWingetList.ps1'
         $script:LanguagePath = Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-LanguageFile.ps1'
-        $script:Lang = Import-LanguageFile -LanguageCode 'en-US'
 
         # Without a GUI window, Invoke-NonBlocking runs the scriptblock in-process, so
         # the session's Get-AppxPackage mock is visible to the worker here. The real
-        # out-of-process runscape is covered by the GUI-path Describe below.
+        # background runspace is covered by the GUI-path Describe below.
         $apps = @(Invoke-AppDetailsFromJsonAsync -OnlyInstalled -LoaderScriptPath $script:LoaderPath `
             -HelperScriptPath $script:WingetHelperPath -LanguageFileScriptPath $script:LanguagePath `
             -AppsFilePath $script:AppsListFilePath -Lang $script:Lang)
@@ -152,25 +154,23 @@ Describe 'Import-AppDetailsFromJson with a pre-fetched Appx name set' {
     }
 }
 
-Describe 'Invoke-AppDetailsFromJsonAsync GUI-path runscape' {
+Describe 'Invoke-AppDetailsFromJsonAsync GUI-path runspace' {
     BeforeAll {
-        # Force Invoke-NonBlocking down its real background-runscape branch. That branch
+        # Force Invoke-NonBlocking down its real background-runspace branch. That branch
         # only pumps the UI through Invoke-DoEvents while waiting for the runspace, so the
         # test mocks the pump (same pattern as Invoke-NonBlocking.Tests.ps1) and needs no
-        # real WPF dispatcher. The runspace itself still hands the cache hashtable to the
-        # worker by reference across [powershell]::Create(), which is what this Describe
-        # actually verifies.
+        # real WPF dispatcher. Verify worker enumeration and publication of the
+        # returned inventory in the caller, including reuse on a later refresh.
         . (Join-Path $PSScriptRoot '..\Scripts\Threading\Invoke-NonBlocking.ps1')
         . (Join-Path $PSScriptRoot '..\Scripts\Threading\Invoke-DoEvents.ps1')
+        $script:PreviousGuiWindow = $script:GuiWindow
         $script:GuiWindow = [pscustomobject]@{ Title = 'test window' }
 
         $script:AppsListFilePath = Join-Path $TestDrive 'Apps.json'
         '{"Apps":[{"AppId":"Contoso.Example.One"},{"AppId":"Contoso.Example.Two"}]}' |
             Set-Content -LiteralPath $script:AppsListFilePath -Encoding UTF8
         $script:LoaderPath = Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-AppDetailsFromJson.ps1'
-        $script:RealHelperPath = Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Test-AppInWingetList.ps1'
         $script:LanguagePath = Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-LanguageFile.ps1'
-        $script:Lang = Import-LanguageFile -LanguageCode 'en-US'
     }
 
     BeforeEach {
@@ -179,23 +179,24 @@ Describe 'Invoke-AppDetailsFromJsonAsync GUI-path runscape' {
 
     AfterAll {
         # Don't leak the fake window into other Describes, which rely on the inline path.
-        $script:GuiWindow = $null
+        $script:GuiWindow = $script:PreviousGuiWindow
     }
 
-    It 'enumerates inside the runscape and backfills the shared cache by reference' {
+    It 'enumerates off the caller thread and reuses the session cache on the next refresh' {
         Mock Invoke-DoEvents {}
 
         # A mock Get-AppxPackage defined in this session cannot cross into the worker's
-        # fresh runscape, so inject one through the helper script the worker dot-sources.
+        # fresh runspace, so inject one through the helper script the worker dot-sources.
         $helper = Join-Path $TestDrive 'MockAppxHelper.ps1'
+        $counterPath = Join-Path $TestDrive 'EnumerationThreads.txt'
         $lines = @(
             'function Get-AppxPackage {'
+            ('    Add-Content -LiteralPath ''{0}'' -Value ([System.Threading.Thread]::CurrentThread.ManagedThreadId)' -f $counterPath.Replace("'", "''"))
             '    return @('
             '        [PSCustomObject]@{ Name = ''Contoso.Example.One'' }'
             '        [PSCustomObject]@{ Name = ''Contoso.Example.Two'' }'
             '    )'
             '}'
-            ". '$script:RealHelperPath'"
         )
         Set-Content -LiteralPath $helper -Value $lines -Encoding UTF8
 
@@ -204,24 +205,38 @@ Describe 'Invoke-AppDetailsFromJsonAsync GUI-path runscape' {
             -LanguageFileScriptPath $script:LanguagePath -AppsFilePath $script:AppsListFilePath `
             -Lang $script:Lang)
 
-        @($apps).Count | Should -Be 2 -Because 'both enumerated names reach the UI through the real runscape'
-        # The caller-side cache is the same hashtable the worker filled by reference.
+        @($apps).Count | Should -Be 2 -Because 'both enumerated names are returned from the real runspace'
+        # The caller publishes the inventory returned by the worker.
         $script:InstalledAppxNameCache['Contoso.Example.One'] | Should -Be $true
         $script:InstalledAppxNameCache['Contoso.Example.Two'] | Should -Be $true
+
+        $second = @(Invoke-AppDetailsFromJsonAsync -OnlyInstalled `
+            -LoaderScriptPath $script:LoaderPath -HelperScriptPath $helper `
+            -LanguageFileScriptPath $script:LanguagePath -AppsFilePath $script:AppsListFilePath `
+            -Lang $script:Lang)
+        $second.Count | Should -Be 2
+        $threads = @(Get-Content -LiteralPath $counterPath)
+        $threads.Count | Should -Be 1
+        [int]$threads[0] | Should -Not -Be ([System.Threading.Thread]::CurrentThread.ManagedThreadId)
     }
 
-    It 'leaves the shared cache empty when the runscape enumeration fails' {
+    It 'retries after a worker enumeration failure and caches the recovered inventory' {
         Mock Invoke-DoEvents {}
 
         $helper = Join-Path $TestDrive 'FailingAppxHelper.ps1'
+        $attemptPath = Join-Path $TestDrive 'EnumerationAttempts.txt'
         $lines = @(
-            'function Get-AppxPackage { throw ''enumeration failed'' }'
-            ". '$script:RealHelperPath'"
+            'function Get-AppxPackage {'
+            ('    $attemptPath = ''{0}''' -f $attemptPath.Replace("'", "''"))
+            '    $firstAttempt = -not (Test-Path -LiteralPath $attemptPath)'
+            '    Add-Content -LiteralPath $attemptPath -Value attempt'
+            '    if ($firstAttempt) { throw ''enumeration failed'' }'
+            '    [PSCustomObject]@{ Name = ''Contoso.Example.One'' }'
+            '}'
         )
         Set-Content -LiteralPath $helper -Value $lines -Encoding UTF8
 
-        # Invoke-NonBlocking returns $null when the worker emits no apps, the same empty
-        # result the GUI handles by filtering falsy entries before display
+        # Mirror the GUI's filtering of empty results before display
         # (MainWindow-AppSelection.ps1); mirror that consumption here.
         $apps = @(Invoke-AppDetailsFromJsonAsync -OnlyInstalled `
             -LoaderScriptPath $script:LoaderPath -HelperScriptPath $helper `
@@ -229,6 +244,15 @@ Describe 'Invoke-AppDetailsFromJsonAsync GUI-path runscape' {
             -Lang $script:Lang | Where-Object { $_ -and $_.AppId })
 
         $apps.Count | Should -Be 0 -Because 'a failed enumeration matches no installed apps'
-        $script:InstalledAppxNameCache.Count | Should -Be 0 -Because 'a failure is not cached, so the next refresh retries'
+        ($null -eq $script:InstalledAppxNameCache) | Should -BeTrue
+
+        $recovered = @(Invoke-AppDetailsFromJsonAsync -OnlyInstalled `
+            -LoaderScriptPath $script:LoaderPath -HelperScriptPath $helper `
+            -LanguageFileScriptPath $script:LanguagePath -AppsFilePath $script:AppsListFilePath `
+            -Lang $script:Lang)
+        $recovered.Count | Should -Be 1
+        $recovered[0].AppIdDisplay | Should -Be 'Contoso.Example.One'
+        $script:InstalledAppxNameCache['Contoso.Example.One'] | Should -BeTrue
+        @(Get-Content -LiteralPath $attemptPath).Count | Should -Be 2
     }
 }

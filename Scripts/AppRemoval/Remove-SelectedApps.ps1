@@ -73,47 +73,47 @@ function Remove-SelectedApps {
             return $false
         }
 
-    # Check whether any winget-removed apps are still present, and report errors for each one.
-    if ($wingetRemovedApps.Count -gt 0) {
-        $wingetRemovedApps = @($wingetRemovedApps | Where-Object { -not $script:WingetDeferredRemovals.ContainsKey($_) })
-    }
-
-    if ($wingetRemovedApps.Count -gt 0) {
-        $postRemovalList = if ($script:WingetInstalled) { Get-WingetInstalledApps -TimeOut 10 -NonBlocking } else { $null }
-        $edgeForceRemoveRequested = $false
-        $edgeForceRemoveSucceeded = $false
-
-        if ($null -eq $postRemovalList) {
-            $script:AppRemovalVerificationUnavailable = $true
-            foreach ($app in $wingetRemovedApps) {
-                $wingetRemovalFailures[$app] = $true
-            }
+        # Check whether any winget-removed apps are still present, and report errors for each one.
+        if ($wingetRemovedApps.Count -gt 0) {
+            $wingetRemovedApps = @($wingetRemovedApps | Where-Object { -not $script:WingetDeferredRemovals.ContainsKey($_) })
         }
-        else {
-            foreach ($app in $wingetRemovedApps) {
-                if (-not (Test-AppInWingetList -appId $app -InstalledList $postRemovalList)) {
-                    continue
-                }
 
-                if ($edgeIds -contains $app) {
-                    Write-Host "Unable to uninstall Microsoft Edge via WinGet" -ForegroundColor Red
-                    if (-not $edgeForceRemoveRequested) {
-                        $edgeForceRemoveRequested = $true
-                        $edgeForceRemoveSucceeded = Request-EdgeForceRemove
-                    }
-                    if ($edgeForceRemoveSucceeded) {
+        if ($wingetRemovedApps.Count -gt 0) {
+            $postRemovalList = if ($script:WingetInstalled) { Get-WingetInstalledApps -TimeOut 10 -NonBlocking } else { $null }
+            $edgeForceRemoveRequested = $false
+            $edgeForceRemoveSucceeded = $false
+
+            if ($null -eq $postRemovalList) {
+                $script:AppRemovalVerificationUnavailable = $true
+                foreach ($app in $wingetRemovedApps) {
+                    $wingetRemovalFailures[$app] = $true
+                }
+            }
+            else {
+                foreach ($app in $wingetRemovedApps) {
+                    if (-not (Test-AppInWingetList -appId $app -InstalledList $postRemovalList)) {
                         continue
                     }
+
+                    if ($edgeIds -contains $app) {
+                        Write-Host "Unable to uninstall Microsoft Edge via WinGet" -ForegroundColor Red
+                        if (-not $edgeForceRemoveRequested) {
+                            $edgeForceRemoveRequested = $true
+                            $edgeForceRemoveSucceeded = Request-EdgeForceRemove
+                        }
+                        if ($edgeForceRemoveSucceeded) {
+                            continue
+                        }
+                    }
+                    else {
+                        Write-Host "Unable to uninstall $app via WinGet" -ForegroundColor Red
+                    }
+                    $wingetRemovalFailures[$app] = $true
                 }
-                else {
-                    Write-Host "Unable to uninstall $app via WinGet" -ForegroundColor Red
-                }
-                $wingetRemovalFailures[$app] = $true
             }
         }
-    }
 
-    $script:AppRemovalFailures += $wingetRemovalFailures.Count
+        $script:AppRemovalFailures += $wingetRemovalFailures.Count
 
         return ($script:AppRemovalFailures -eq $failuresBefore)
     }
@@ -122,9 +122,7 @@ function Remove-SelectedApps {
         # just removed is no longer installed. This runs for every exit path,
         # including a cancellation that happens after some apps were removed, so the
         # next apps-tab refresh enumerates again instead of listing the removed app.
-        if (Get-Command -Name 'Reset-InstalledAppxNameCache' -ErrorAction SilentlyContinue) {
-            Reset-InstalledAppxNameCache
-        }
+        Reset-InstalledAppxNameCache
     }
 }
 

@@ -11,6 +11,7 @@ BeforeAll {
     function Invoke-RegistryOperation { param($Operation, $RegFilePath) }
     function Resolve-UserProfileContext { param($UserName) $null }
 
+    . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-AppDetailsFromJson.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Remove-SelectedApps.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Invoke-ForceRemoveEdge.ps1')
 }
@@ -112,26 +113,18 @@ Describe 'Remove-SelectedApps' {
     }
 
     It 'drops the installed-Appx cache even when cancellation follows a removal' {
-        # Stand in for the loader that owns the cache, so this file stays independent.
-        $script:CacheResets = 0
-        function Reset-InstalledAppxNameCache { $script:CacheResets++ }
-
-        try {
-            # Remove the first app, then cancel before the second one.
-            Mock Remove-AppxApp {
-                $script:CancelRequested = $true
-                return $true
-            }
-
-            $null = Remove-SelectedApps -appsList @('One.App', 'Two.App')
-
-            $script:CacheResets | Should -BeGreaterThan 0 -Because (
-                'a cancelled run that already removed an app must still invalidate the cache')
-            Should -Invoke Remove-AppxApp -Times 1 -Exactly
+        $script:InstalledAppxNameCache = @{ 'One.App' = $true }
+        Mock Remove-AppxApp {
+            # Invalidation must happen after removal, not just before the loop.
+            $script:InstalledAppxNameCache.ContainsKey('One.App') | Should -BeTrue
+            $script:CancelRequested = $true
+            return $true
         }
-        finally {
-            Remove-Item -Path Function:\Reset-InstalledAppxNameCache -ErrorAction SilentlyContinue
-        }
+
+        Remove-SelectedApps -appsList @('One.App', 'Two.App') | Should -BeFalse
+
+        ($null -eq $script:InstalledAppxNameCache) | Should -BeTrue
+        Should -Invoke Remove-AppxApp -Times 1 -Exactly
     }
 
     It 'counts a failed WinGet removal' {

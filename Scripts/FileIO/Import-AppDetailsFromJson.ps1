@@ -1,5 +1,64 @@
 <#
     .SYNOPSIS
+        Returns the installed Appx package names, cached for the current session.
+
+    .DESCRIPTION
+        Get-AppxPackage is slow enough that calling it on every apps-tab refresh is
+        noticeable. This helper keeps the result in a script-scoped cache so repeated
+        refreshes (toggling the "only installed" filter) reuse one enumeration.
+
+        The cache holds a single enumeration for the process lifetime. Call
+        Reset-InstalledAppxNameCache to force a fresh enumeration, for example after
+        the user removes an app and wants the list to reflect it.
+
+        A null cache means enumeration has not succeeded yet; an empty hashtable is
+        a successfully empty inventory. The async loader returns the worker's cache
+        to the caller after enumeration finishes off the UI thread.
+
+    .OUTPUTS
+        System.Collections.Hashtable. The installed package names as keys. Returns
+        null on failure so the next call retries.
+#>
+function Get-InstalledAppxNameSet {
+    [CmdletBinding()]
+    param ()
+
+    if ($null -ne $script:InstalledAppxNameCache) {
+        return $script:InstalledAppxNameCache
+    }
+
+    $nameSet = @{}
+    try {
+        foreach ($installedApp in @(Get-AppxPackage -ErrorAction Stop)) {
+            if ($installedApp.Name -is [string] -and $installedApp.Name) {
+                $nameSet[$installedApp.Name] = $true
+            }
+        }
+    }
+    catch {
+        Write-Warning "Unable to enumerate installed Appx packages: $($_.Exception.Message)"
+        return $null
+    }
+
+    # Publish only a complete enumeration, including a successfully empty result.
+    $script:InstalledAppxNameCache = $nameSet
+    return $nameSet
+}
+
+<#
+    .SYNOPSIS
+        Discards the cached Appx package name enumeration.
+
+    .DESCRIPTION
+        Forces the next Get-InstalledAppxNameSet call to enumerate again, so a freshly
+        installed or removed app is picked up.
+#>
+function Reset-InstalledAppxNameCache {
+    $script:InstalledAppxNameCache = $null
+}
+
+<#
+    .SYNOPSIS
         Loads application details from Apps.json.
 
     .DESCRIPTION
@@ -37,14 +96,9 @@ function Import-AppDetailsFromJson {
         return $apps
     }
 
-    $installedAppNames = @{}
+    $installedAppNames = $null
     if ($OnlyInstalled) {
-        # Get-AppxPackage is expensive; query it once and use its package names for the catalog lookup.
-        foreach ($installedApp in @(Get-AppxPackage -ErrorAction SilentlyContinue)) {
-            if ($installedApp.Name -is [string]) {
-                $installedAppNames[$installedApp.Name] = $true
-            }
-        }
+        $installedAppNames = Get-InstalledAppxNameSet
     }
 
     foreach ($appData in $jsonContent.Apps) {
@@ -61,7 +115,7 @@ function Import-AppDetailsFromJson {
         if ($OnlyInstalled) {
             $isInstalled = $false
             foreach ($appId in $appIdArray) {
-                if ($installedAppNames.ContainsKey($appId)) {
+                if ($null -ne $installedAppNames -and $installedAppNames.ContainsKey($appId)) {
                     $isInstalled = $true
                     break
                 }
@@ -115,9 +169,6 @@ function Import-AppDetailsFromJson {
     .PARAMETER InstalledList
         A pre-fetched winget installation list used when filtering installed apps.
 
-    .PARAMETER InitialCheckedFromJson
-        Sets each returned app's IsChecked value from its SelectedByDefault setting.
-
     .PARAMETER Lang
         The loaded language object ($script:Lang) to make available inside the runspace.
 #>
@@ -129,20 +180,30 @@ function Invoke-AppDetailsFromJsonAsync {
         [string]$AppsFilePath = $script:AppsListFilePath,
         [object[]]$InstalledList = $null,
         [switch]$OnlyInstalled,
-        [switch]$InitialCheckedFromJson,
         [object]$Lang = $script:Lang
     )
 
     $onlyInstalledValue = [bool]$OnlyInstalled
-    $initialCheckedFromJsonValue = [bool]$InitialCheckedFromJson
 
-    return Invoke-NonBlocking -ScriptBlock {
-        param($loaderScript, $helperScript, $languageFileScript, $appsListFilePath, $installedList, $onlyInstalled, $initialCheckedFromJson, $Lang)
+    # Enumerate cache misses in the worker, then publish its inventory in the caller.
+    $result = Invoke-NonBlocking -ScriptBlock {
+        param($loaderScript, $helperScript, $languageFileScript, $appsListFilePath, $installedList, $onlyInstalled, $Lang, $appxCache)
         $script:AppsListFilePath = $appsListFilePath
         $script:Lang = $Lang
         . $helperScript
         . $languageFileScript
         . $loaderScript
-        Import-AppDetailsFromJson -OnlyInstalled:$onlyInstalled -InstalledList $installedList -InitialCheckedFromJson:$initialCheckedFromJson
-    } -ArgumentList $LoaderScriptPath, $HelperScriptPath, $LanguageFileScriptPath, $AppsFilePath, $InstalledList, $onlyInstalledValue, $initialCheckedFromJsonValue, $Lang
+        $script:InstalledAppxNameCache = $appxCache
+
+        $apps = @(Import-AppDetailsFromJson -OnlyInstalled:$onlyInstalled -InstalledList $installedList)
+        [PSCustomObject]@{
+            Apps = $apps
+            InstalledAppxNameCache = $script:InstalledAppxNameCache
+        }
+    } -ArgumentList $LoaderScriptPath, $HelperScriptPath, $LanguageFileScriptPath, $AppsFilePath, $InstalledList, $onlyInstalledValue, $Lang, $script:InstalledAppxNameCache
+
+    if ($result) {
+        $script:InstalledAppxNameCache = $result.InstalledAppxNameCache
+        return $result.Apps
+    }
 }

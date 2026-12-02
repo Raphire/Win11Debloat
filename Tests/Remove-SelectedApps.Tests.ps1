@@ -11,6 +11,7 @@ BeforeAll {
     function Invoke-RegistryOperation { param($Operation, $RegFilePath) }
     function Resolve-UserProfileContext { param($UserName) $null }
 
+    . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-AppDetailsFromJson.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Remove-SelectedApps.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Invoke-ForceRemoveEdge.ps1')
 }
@@ -109,6 +110,21 @@ Describe 'Remove-SelectedApps' {
         Remove-SelectedApps -appsList @('One.App')
 
         $script:AppRemovalFailures | Should -Be 1
+    }
+
+    It 'drops the installed-Appx cache even when cancellation follows a removal' {
+        $script:InstalledAppxNameCache = @{ 'One.App' = $true }
+        Mock Remove-AppxApp {
+            # Invalidation must happen after removal, not just before the loop.
+            $script:InstalledAppxNameCache.ContainsKey('One.App') | Should -BeTrue
+            $script:CancelRequested = $true
+            return $true
+        }
+
+        Remove-SelectedApps -appsList @('One.App', 'Two.App') | Should -BeFalse
+
+        ($null -eq $script:InstalledAppxNameCache) | Should -BeTrue
+        Should -Invoke Remove-AppxApp -Times 1 -Exactly
     }
 
     It 'counts a failed WinGet removal' {

@@ -40,8 +40,6 @@ function Show-MainWindow {
     $contentGrid = $window.FindName('ContentGrid')
     $maxContentWidth = 1600.0
 
-    $windowStateNormal = [System.Windows.WindowState]::Normal
-    $windowStateMaximized = [System.Windows.WindowState]::Maximized
     $normalWindowShadow = $mainBorder.Effect
     $initialNormalMaxWidth = 1400.0
 

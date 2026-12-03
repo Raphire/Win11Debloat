@@ -200,6 +200,46 @@ Describe 'Update-AppRemovalScopeDescription' {
     }
 }
 
+Describe 'Update-MainWindowAppSelectionStatus' {
+    It 'counts the checked apps in the window''s app list, and shows zero for an empty list' {
+        $window = New-TestWindow
+        $panel = New-Object System.Windows.Controls.StackPanel
+        $status = New-Object System.Windows.Controls.TextBlock
+        $section = New-Object System.Windows.Controls.Border
+        $section.Visibility = 'Visible'
+        $controls = @{
+            AppSelectionPanel          = $panel
+            AppSelectionStatus         = $status
+            AppRemovalScopeCombo       = New-Object System.Windows.Controls.ComboBox
+            AppRemovalScopeSection     = $section
+            AppRemovalScopeDescription = New-Object System.Windows.Controls.TextBlock
+            UserSelectionCombo         = New-Object System.Windows.Controls.ComboBox
+        }
+        foreach ($name in $controls.Keys) { $window.RegisterName($name, $controls[$name]) }
+        foreach ($checked in $true, $true, $false) {
+            $checkBox = New-Object System.Windows.Controls.CheckBox
+            $checkBox.IsChecked = $checked
+            $panel.Children.Add($checkBox) | Out-Null
+        }
+
+        Update-MainWindowAppSelectionStatus -Window $window
+        $status.Text | Should -Be '2 apps selected for removal'
+
+        $panel.Children.Clear()
+        Update-MainWindowAppSelectionStatus -Window $window
+        $status.Text | Should -Be '0 apps selected for removal'
+        $section.Visibility | Should -Be 'Collapsed'
+
+        # A panel passed in is counted instead of the window's own
+        $otherPanel = New-Object System.Windows.Controls.StackPanel
+        $otherCheckBox = New-Object System.Windows.Controls.CheckBox
+        $otherCheckBox.IsChecked = $true
+        $otherPanel.Children.Add($otherCheckBox) | Out-Null
+        Update-MainWindowAppSelectionStatus -Window $window -AppsPanel $otherPanel
+        $status.Text | Should -Be '1 app selected for removal'
+    }
+}
+
 Describe 'Get-AppRemovalScopeTarget' {
     It 'matches on the ComboBoxItem Name rather than its (translatable) Content for <Name>' -ForEach @(
         @{ Name = 'AppRemovalScopeAllUsers'; ExpectedTarget = 'AllUsers' }

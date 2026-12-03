@@ -1,10 +1,37 @@
 <#
     .SYNOPSIS
         Creates and displays the main Win11Debloat window.
+
+    .DESCRIPTION
+        Starts the slow tweak-state queries (DISM, all-user Appx) first so they run while the
+        window is built; the window's Load handler collects them through
+        Update-CurrentTweakSystemState. However the window ends, including a failure while it
+        is built, the queries are stopped so they do not outlive it.
 #>
 function Show-MainWindow {
     if (-not $script:Lang) { throw 'Unable to load UI language.' }
+
+    Stop-TweakStateProbe -Probe $script:PendingTweakStateProbe
+    $script:PendingTweakStateProbe = Start-TweakStateProbe
+
+    try {
+        return (Invoke-MainWindowSession)
+    }
+    finally {
+        Stop-TweakStateWait
+        Stop-TweakStateProbe -Probe $script:PendingTweakStateProbe
+        $script:PendingTweakStateProbe = $null
+    }
+}
+
+<#
+    .SYNOPSIS
+        Builds the main window and runs its message loop until it closes.
+        Called by Show-MainWindow, which owns the tweak-state probe.
+#>
+function Invoke-MainWindowSession {
     $script:CancelRequested = $false
+
     Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase,System.Windows.Forms | Out-Null
 
     $WinVersion = Get-ItemPropertyValue 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' CurrentBuild
@@ -308,7 +335,6 @@ function Show-MainWindow {
     $headerAppIdBtn.Add_MouseLeftButtonUp({ & $setSortColumn 'AppId' })
 
     # ---- Load apps ----
-    $appLoadStatusCallback = { Update-AppSelectionStatus -AppsPanel $appsPanel -AppSelectionStatus $appSelectionStatus -AppRemovalScopeCombo $appRemovalScopeCombo -AppRemovalScopeSection $appRemovalScopeSection -AppRemovalScopeDescription $appRemovalScopeDescription -UserSelectionCombo $userSelectionCombo }
     $onlyInstalledAppsBox.Add_Checked({ Initialize-MainWindowApps -Window $window -AppsPanel $appsPanel -OnlyInstalledAppsBox $onlyInstalledAppsBox -LoadingAppsIndicator $loadingAppsIndicator -ImportConfigBtn $importConfigBtn })
     $onlyInstalledAppsBox.Add_Unchecked({ Initialize-MainWindowApps -Window $window -AppsPanel $appsPanel -OnlyInstalledAppsBox $onlyInstalledAppsBox -LoadingAppsIndicator $loadingAppsIndicator -ImportConfigBtn $importConfigBtn })
 
@@ -748,12 +774,21 @@ function Show-MainWindow {
     })
 
     # ---- Window Load event ----
-    $window.Add_Loaded({
+    $showInitializationError = {
+        param($errorRecord)
+        Write-Warning "Error during GUI initialization: $($errorRecord.Exception.Message)"
+        Write-Warning "Stack trace: $($errorRecord.Exception.StackTrace)"
+        Show-MessageBox -Message (Get-Translation -Key 'InitializationErrorMessage' -FormatArgs @($errorRecord.Exception.Message)) -Title (Get-Translation -Key 'InitializationErrorTitle') -Button 'OK' -Icon 'Error' | Out-Null
+    }
+
+    # Runs once the slow tweak-state queries have finished (see Invoke-AfterTweakStateProbe).
+    $completeWindowLoad = {
         try {
-            & $updateHomeContentPosition
-            New-DynamicTweakControls -Window $window -WinVersion $WinVersion
-            Set-CurrentTweakStateInUi -Window $window
-            Update-TweaksResponsiveColumns -Window $window
+            # Record the detected state, then show it unless the user selection made at load
+            # (another user, Sysprep, SYSTEM) has already turned "show applied tweaks" off.
+            Update-CurrentTweakSystemState -Window $window -ApplyToUi:$false
+            $showAppliedTweaks = -not $ShowCurrentlyAppliedTweaksCheckBox -or $ShowCurrentlyAppliedTweaksCheckBox.IsChecked -eq $true
+            Reset-TweaksToSystemState -Window $window -LoadSystemState $showAppliedTweaks
 
             $lastUsedSettingsJson = Import-JsonFile -filePath $script:SavedSettingsFilePath -expectedVersion "1.0" -optionalFile
             $defaultsJson = Import-JsonFile -filePath $script:DefaultSettingsFilePath -expectedVersion "1.0"
@@ -764,59 +799,78 @@ function Show-MainWindow {
             Register-TweakPresetControlStateHandlers -Window $window
             Update-TweakPresetStates -Window $window
 
-            Initialize-MainWindowApps -Window $window -AppsPanel $appsPanel -OnlyInstalledAppsBox $onlyInstalledAppsBox -LoadingAppsIndicator $loadingAppsIndicator -ImportConfigBtn $importConfigBtn
-
-            # Update Current User label
-            if ($userSelectionCombo -and $userSelectionCombo.Items.Count -gt 0) {
-                $currentUserItem = $userSelectionCombo.Items[0]
-                if ($currentUserItem -is [System.Windows.Controls.ComboBoxItem]) {
-                    $currentUserItem.Content = Get-Translation -Key 'HomeCurrentUserWithName' -FormatArgs @(Get-UserName)
-                }
-            }
-
-            # When running as SYSTEM, the "Current User" option is not meaningful.
-            # Hide it from the dropdown and default to "Other User".
-            $isSystem = ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value -eq 'S-1-5-18')
-            if ($isSystem -and $userSelectionCombo.Items.Count -gt 0) {
-                $currentUserItem = $userSelectionCombo.Items[0]
-                if ($currentUserItem -is [System.Windows.Controls.ComboBoxItem]) {
-                    $currentUserItem.Visibility = 'Collapsed'
-                    $currentUserItem.IsEnabled = $false
-                }
-                $userSelectionCombo.SelectedIndex = 1
-            }
-
-            $restartExplorerCheckBox = $window.FindName('RestartExplorerCheckBox')
-            if ($restartExplorerCheckBox -and $script:Params.ContainsKey('SkipExplorerRestart')) {
-                $restartExplorerCheckBox.IsChecked = $false
-                $restartExplorerCheckBox.IsEnabled = $false
-            }
-
-            $registryBackupCheckBox = $window.FindName('RegistryBackupCheckBox')
-            if ($registryBackupCheckBox -and $script:Params.ContainsKey('SkipRegistryBackup')) {
-                $registryBackupCheckBox.IsChecked = $false
-                $registryBackupCheckBox.IsEnabled = $false
-            }
-
-            if ($script:Params.ContainsKey("Sysprep")) {
-                $userSelectionCombo.SelectedIndex = 2
-                $userSelectionCombo.IsEnabled = $false
-            }
-            elseif ($script:Params.ContainsKey("User")) {
-                $userSelectionCombo.SelectedIndex = 1
-                $userSelectionCombo.IsEnabled = $false
-                $otherUsernameTextBox.Text = $script:Params.Item("User")
-                $otherUsernameTextBox.IsEnabled = $false
-            }
-
-            Update-UserSelectionDescription -Window $window -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UserSelectionDescription $userSelectionDescription
-            Update-AppliedTweaksUserModeState -ShowCurrentlyAppliedTweaksCheckBox $ShowCurrentlyAppliedTweaksCheckBox -UserSelectionCombo $userSelectionCombo
             Invoke-NavigationUpdate
         }
         catch {
-            Write-Warning "Error during GUI initialization: $($_.Exception.Message)"
-            Write-Warning "Stack trace: $($_.Exception.StackTrace)"
-            Show-MessageBox -Message (Get-Translation -Key 'InitializationErrorMessage' -FormatArgs @($_.Exception.Message)) -Title (Get-Translation -Key 'InitializationErrorTitle') -Button 'OK' -Icon 'Error' | Out-Null
+            & $showInitializationError $_
+        }
+    }
+
+    # Settles the user selection and other labels before the first render, so they do not change once shown.
+    $initializeUserSelection = {
+        # Update Current User label
+        if ($userSelectionCombo -and $userSelectionCombo.Items.Count -gt 0) {
+            $currentUserItem = $userSelectionCombo.Items[0]
+            if ($currentUserItem -is [System.Windows.Controls.ComboBoxItem]) {
+                $currentUserItem.Content = Get-Translation -Key 'HomeCurrentUserWithName' -FormatArgs @(Get-UserName)
+            }
+        }
+
+        # When running as SYSTEM, the "Current User" option is not meaningful.
+        # Hide it from the dropdown and default to "Other User".
+        $isSystem = ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value -eq 'S-1-5-18')
+        if ($isSystem -and $userSelectionCombo.Items.Count -gt 0) {
+            $currentUserItem = $userSelectionCombo.Items[0]
+            if ($currentUserItem -is [System.Windows.Controls.ComboBoxItem]) {
+                $currentUserItem.Visibility = 'Collapsed'
+                $currentUserItem.IsEnabled = $false
+            }
+            $userSelectionCombo.SelectedIndex = 1
+        }
+
+        $restartExplorerCheckBox = $window.FindName('RestartExplorerCheckBox')
+        if ($restartExplorerCheckBox -and $script:Params.ContainsKey('SkipExplorerRestart')) {
+            $restartExplorerCheckBox.IsChecked = $false
+            $restartExplorerCheckBox.IsEnabled = $false
+        }
+
+        $registryBackupCheckBox = $window.FindName('RegistryBackupCheckBox')
+        if ($registryBackupCheckBox -and $script:Params.ContainsKey('SkipRegistryBackup')) {
+            $registryBackupCheckBox.IsChecked = $false
+            $registryBackupCheckBox.IsEnabled = $false
+        }
+
+        if ($script:Params.ContainsKey("Sysprep")) {
+            $userSelectionCombo.SelectedIndex = 2
+            $userSelectionCombo.IsEnabled = $false
+        }
+        elseif ($script:Params.ContainsKey("User")) {
+            $userSelectionCombo.SelectedIndex = 1
+            $userSelectionCombo.IsEnabled = $false
+            $otherUsernameTextBox.Text = $script:Params.Item("User")
+            $otherUsernameTextBox.IsEnabled = $false
+        }
+
+        Update-UserSelectionDescription -Window $window -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UserSelectionDescription $userSelectionDescription
+        Update-AppliedTweaksUserModeState -ShowCurrentlyAppliedTweaksCheckBox $ShowCurrentlyAppliedTweaksCheckBox -UserSelectionCombo $userSelectionCombo
+    }
+
+    $window.Add_Loaded({
+        try {
+            & $updateHomeContentPosition
+            New-DynamicTweakControls -Window $window -WinVersion $WinVersion
+            Update-TweaksResponsiveColumns -Window $window
+            & $initializeUserSelection
+
+            # The app list does not depend on tweak state, so load it alongside the tweak-state queries.
+            Initialize-MainWindowApps -Window $window -AppsPanel $appsPanel -OnlyInstalledAppsBox $onlyInstalledAppsBox -LoadingAppsIndicator $loadingAppsIndicator -ImportConfigBtn $importConfigBtn
+
+            # Let the window render while the tweak-state queries finish; input that could read
+            # or change tweak controls stays blocked until their state has been applied.
+            Invoke-AfterTweakStateProbe -Window $window -BlockedElements @($contentGrid, $window.FindName('SettingsBtn'), $menuBtn) -Action $completeWindowLoad
+        }
+        catch {
+            & $showInitializationError $_
         }
     })
 

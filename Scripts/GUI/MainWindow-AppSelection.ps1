@@ -144,6 +144,32 @@ function Update-AppsPanelSort {
 
 <#
     .SYNOPSIS
+        Runs Update-AppSelectionStatus with the main window's own app list and status controls.
+
+    .PARAMETER Window
+        The main window.
+
+    .PARAMETER AppsPanel
+        The panel holding the app checkboxes. Defaults to the window's AppSelectionPanel.
+#>
+function Update-MainWindowAppSelectionStatus {
+    param(
+        [System.Windows.Window]$Window,
+        [System.Windows.Controls.Panel]$AppsPanel
+    )
+
+    if (-not $AppsPanel) { $AppsPanel = $Window.FindName('AppSelectionPanel') }
+
+    Update-AppSelectionStatus -AppsPanel $AppsPanel `
+        -AppSelectionStatus $Window.FindName('AppSelectionStatus') `
+        -AppRemovalScopeCombo $Window.FindName('AppRemovalScopeCombo') `
+        -AppRemovalScopeSection $Window.FindName('AppRemovalScopeSection') `
+        -AppRemovalScopeDescription $Window.FindName('AppRemovalScopeDescription') `
+        -UserSelectionCombo $Window.FindName('UserSelectionCombo')
+}
+
+<#
+    .SYNOPSIS
         Updates the "N apps selected" status text and shows or hides the app-removal scope section.
 
     .DESCRIPTION
@@ -544,14 +570,7 @@ function Add-AppsToMainWindow {
         Invoke-AppPreset -AppsPanel $AppsPanel -MatchFilter { param($c) $c.SelectedByDefault -eq $true } -Exclusive
     }
 
-    $appSelectionStatusText = $Window.FindName('AppSelectionStatus')
-    $appRemovalScopeCombo = $Window.FindName('AppRemovalScopeCombo')
-    $appRemovalScopeSection = $Window.FindName('AppRemovalScopeSection')
-    $appRemovalScopeDescription = $Window.FindName('AppRemovalScopeDescription')
-    $userSelectionCombo = $Window.FindName('UserSelectionCombo')
-    Update-AppSelectionStatus -AppsPanel $AppsPanel -AppSelectionStatus $appSelectionStatusText `
-        -AppRemovalScopeCombo $appRemovalScopeCombo -AppRemovalScopeSection $appRemovalScopeSection `
-        -AppRemovalScopeDescription $appRemovalScopeDescription -UserSelectionCombo $userSelectionCombo
+    Update-MainWindowAppSelectionStatus -Window $Window -AppsPanel $AppsPanel
 
     # Re-enable controls now that the full, correctly-checked app list is ready
     $OnlyInstalledAppsBox.IsHitTestVisible = $true
@@ -602,6 +621,9 @@ function Initialize-MainWindowApps {
     # Show loading indicator and clear existing apps
     $LoadingAppsIndicator.Visibility = 'Visible'
     $AppsPanel.Children.Clear()
+
+    # The list is empty until the load finishes, so show "0 apps selected" now rather than the old count
+    Update-MainWindowAppSelectionStatus -Window $Window -AppsPanel $AppsPanel
 
     # Disable controls while apps are loading so they can't be interacted with mid-load
     $Window.FindName('DeploymentApplyBtn').IsEnabled = $false

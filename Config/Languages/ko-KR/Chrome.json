@@ -314,7 +314,6 @@
   "BackupSnapshotMissingPath": "백업 유효성 검사 실패: 레지스트리 키 스냅샷에 Path가 없습니다.",
   "BackupFeatureCatalogNotLoaded": "기능 정의가 로드되지 않아 레지스트리 백업 허용 목록의 유효성을 검사할 수 없습니다.",
   "BackupNoAllowedRegistryPaths": "백업에 레지스트리 스냅샷이 있지만 선택한 기능에서 허용된 레지스트리 경로를 가져오지 못했습니다.",
-  "BackupFeatureNotInCatalog": "현재 기능 카탈로그에서 선택한 기능을 찾을 수 없습니다: '{0}'",
   "BackupUnsupportedRegistryPath": "백업에 지원되지 않는 레지스트리 경로가 있습니다: '{0}'",
   "BackupUnexpectedRegistryPath": "백업에 SelectedFeatures에서 허용하지 않는 예기치 않은 레지스트리 경로가 있습니다: '{0}'",
   "BackupUnexpectedValue": "백업의 '{1}' 아래에 예기치 않은 값이 있습니다: '{0}'",

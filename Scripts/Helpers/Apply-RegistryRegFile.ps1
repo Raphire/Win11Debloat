@@ -1,16 +1,3 @@
-function Get-NormalizedRegistryValueName {
-    param(
-        [AllowNull()]
-        $ValueName
-    )
-
-    if ([string]::IsNullOrEmpty([string]$ValueName)) {
-        return ''
-    }
-
-    return [string]$ValueName
-}
-
 <#
     .SYNOPSIS
         Converts a parsed .reg operation into a Name/Kind/Value set for RegistryKey.SetValue.
@@ -21,7 +8,7 @@ function Convert-RegOperationToValueKind {
         $Operation
     )
 
-    $valueName = Get-NormalizedRegistryValueName -ValueName $Operation.ValueName
+    $valueName = [string]$Operation.ValueName
     $valueType = [string]$Operation.ValueType
     $operationKeyPath = [string]$Operation.KeyPath
 
@@ -102,14 +89,14 @@ function Invoke-RegistryDeleteValueOperation {
     )
 
     if ($null -eq $KeyInfo.Key) {
-        $valueName = Get-NormalizedRegistryValueName -ValueName $Operation.ValueName
+        $valueName = [string]$Operation.ValueName
         $displayValueName = if ([string]::IsNullOrEmpty($valueName)) { '(Default)' } else { $valueName }
         Write-Verbose "Unable to find or open key '$($Operation.KeyPath)' and value '$displayValueName'"
         return
     }
 
     try {
-        $valueName = Get-NormalizedRegistryValueName -ValueName $Operation.ValueName
+        $valueName = [string]$Operation.ValueName
         $KeyInfo.Key.DeleteValue($valueName, $false)
     }
     finally {
@@ -150,7 +137,7 @@ function Write-RegistryOperationAccessDeniedWarning {
     $operationType = [string]$Operation.OperationType
 
     if ($operationType -eq 'SetValue' -or $operationType -eq 'DeleteValue') {
-        $valueName = Get-NormalizedRegistryValueName -ValueName $Operation.ValueName
+        $valueName = [string]$Operation.ValueName
         $displayValueName = if ([string]::IsNullOrEmpty($valueName)) { '(Default)' } else { $valueName }
         Write-Warning "Skipping operation '$operationType' on key '$keyPath' value '$displayValueName' due to access restrictions: $ExceptionMessage"
         return

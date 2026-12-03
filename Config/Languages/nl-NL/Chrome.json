@@ -320,7 +320,6 @@
   "BackupSnapshotMissingPath": "De back-up is ongeldig: de eigenschap Path ontbreekt in een opgeslagen registersleutel.",
   "BackupFeatureCatalogNotLoaded": "De registerpaden in de back-up kunnen niet worden gecontroleerd, omdat de functiedefinities niet zijn geladen.",
   "BackupNoAllowedRegistryPaths": "De back-up bevat opgeslagen registergegevens, maar er zijn geen toegestane registerpaden gevonden voor de geselecteerde functies.",
-  "BackupFeatureNotInCatalog": "De geselecteerde functie '{0}' is niet gevonden in de huidige functiecatalogus.",
   "BackupUnsupportedRegistryPath": "De back-up bevat het niet-ondersteunde registerpad '{0}'.",
   "BackupUnexpectedRegistryPath": "De back-up bevat het registerpad '{0}', dat niet is toegestaan voor de functies in SelectedFeatures.",
   "BackupUnexpectedValue": "De back-up bevat een onverwachte registerwaarde '{0}' onder '{1}'.",

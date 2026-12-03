@@ -24,7 +24,7 @@ Describe 'CLI language routing' {
         $script:LanguageStartup = [scriptblock]::Create(($initialization.Extent.Text -join "`n"))
         $routing = $ast.EndBlock.Statements | Where-Object {
             $_ -is [System.Management.Automation.Language.IfStatementAst] -and
-            $_.Extent.Text -match '\$result = Show-MainWindow'
+            $_.Extent.Text -match '\$null = Show-MainWindow'
         }
         $script:LanguageRouting = [scriptblock]::Create($routing.Extent.Text)
     }

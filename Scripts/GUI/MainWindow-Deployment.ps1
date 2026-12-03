@@ -446,7 +446,6 @@ function Update-AppliedTweaksUserModeState {
 #>
 function Update-UserSelectionDescription {
     param(
-        [System.Windows.Window]$Window,
         [System.Windows.Controls.ComboBox]$UserSelectionCombo,
         [System.Windows.Controls.TextBox]$OtherUsernameTextBox,
         [System.Windows.Controls.TextBlock]$UserSelectionDescription

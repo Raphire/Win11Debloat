@@ -320,7 +320,6 @@
   "BackupSnapshotMissingPath": "Convalida del backup non riuscita: nello snapshot della chiave del Registro manca Path.",
   "BackupFeatureCatalogNotLoaded": "Impossibile convalidare l'allowlist del backup del Registro perché le definizioni delle funzionalità non sono state caricate.",
   "BackupNoAllowedRegistryPaths": "Il backup contiene snapshot del Registro, ma non sono stati ricavati percorsi del Registro consentiti dalle funzionalità selezionate.",
-  "BackupFeatureNotInCatalog": "La funzionalità selezionata '{0}' non è stata trovata nel catalogo delle funzionalità corrente.",
   "BackupUnsupportedRegistryPath": "Il backup contiene il percorso del Registro non supportato '{0}'.",
   "BackupUnexpectedRegistryPath": "Il backup contiene il percorso del Registro imprevisto '{0}', non consentito da SelectedFeatures.",
   "BackupUnexpectedValue": "Il backup contiene il valore imprevisto '{0}' in '{1}'.",

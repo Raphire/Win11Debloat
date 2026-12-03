@@ -202,23 +202,6 @@
         <Setter Property="CornerRadius" Value="0,0,8,8"/>
     </Style>
 
-    <Style x:Key="ModalFooterButtonsRightStyle" TargetType="StackPanel">
-        <Setter Property="Orientation" Value="Horizontal"/>
-        <Setter Property="HorizontalAlignment" Value="Right"/>
-    </Style>
-
-    <Style x:Key="ModalPrimaryActionButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
-        <Setter Property="Height" Value="32"/>
-        <Setter Property="MinWidth" Value="80"/>
-        <Setter Property="Margin" Value="4,0"/>
-    </Style>
-
-    <Style x:Key="ModalSecondaryActionButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
-        <Setter Property="Height" Value="32"/>
-        <Setter Property="MinWidth" Value="80"/>
-        <Setter Property="Margin" Value="4,0"/>
-    </Style>
-
     <Style x:Key="ModalPrimaryStretchedButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
         <Setter Property="Height" Value="32"/>
         <Setter Property="HorizontalAlignment" Value="Stretch"/>

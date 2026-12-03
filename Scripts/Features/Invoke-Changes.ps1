@@ -264,7 +264,6 @@ function Invoke-ApplyFeatures {
         if ($script:CancelRequested) { return }
 
         # Resolve display name for the progress indicator
-        $f = $script:Features[$featureId]
         $displayName = Get-Translation -Key $featureId -Field 'ApplyText' -Section 'Features'
 
         if ($script:ApplyProgressCallback) {

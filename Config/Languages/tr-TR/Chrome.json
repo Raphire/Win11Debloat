@@ -345,7 +345,6 @@
   "BackupSnapshotInvalidExists": "Yedek doğrulanamadı: '{0}' kayıt defteri anahtarının anlık görüntüsünde Exists alanı true veya false olmalıdır.",
   "BackupFeatureCatalogNotLoaded": "Özellik tanımları yüklenmediği için kayıt defteri yedeği izin listesi doğrulanamıyor.",
   "BackupNoAllowedRegistryPaths": "Yedekte kayıt defteri anlık görüntüleri var ancak seçilen özelliklerden izin verilen kayıt defteri yolu çıkarılamadı.",
-  "BackupFeatureNotInCatalog": "Seçilen özellik '{0}' geçerli özellik kataloğunda bulunamadı.",
   "BackupUnsupportedRegistryPath": "Yedek, desteklenmeyen kayıt defteri yolu '{0}' içeriyor.",
   "BackupUnexpectedRegistryPath": "Yedek, SelectedFeatures tarafından izin verilmeyen beklenmeyen kayıt defteri yolu '{0}' içeriyor.",
   "BackupUnexpectedValue": "Yedek, '{1}' altında beklenmeyen değer '{0}' içeriyor.",

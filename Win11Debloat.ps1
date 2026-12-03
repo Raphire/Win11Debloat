@@ -218,7 +218,6 @@ $script:GuiWindow = $null
 $script:CancelRequested = $false
 $script:ApplyProgressCallback = $null
 $script:ApplySubStepCallback = $null
-$script:RegistryImportFailures = 0
 $script:AppRemovalFailures = 0
 $script:AppRemovalVerificationUnavailable = $false
 
@@ -578,7 +577,7 @@ if ((-not $script:Params.Count) -or $RunDefaults -or $RunDefaultsLite -or $RunSa
             try {
                 # Explicit -Language takes precedence over saved UI preferences and the system culture.
                 Initialize-UiPreferences -Language $Language
-                $result = Show-MainWindow
+                $null = Show-MainWindow
             
                 try {
                     Stop-Transcript

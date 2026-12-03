@@ -314,7 +314,6 @@
   "BackupSnapshotMissingPath": "備份驗證失敗：登錄檔快照缺少 Path。",
   "BackupFeatureCatalogNotLoaded": "因為功能定義尚未載入，所以無法驗證登錄檔備份允許清單。",
   "BackupNoAllowedRegistryPaths": "備份包含登錄檔快照，但無法從選取的功能推導出任何允許的登錄檔路徑。",
-  "BackupFeatureNotInCatalog": "在目前的功能目錄中找不到選取的功能「{0}」。",
   "BackupUnsupportedRegistryPath": "備份包含不支援的登錄檔路徑「{0}」。",
   "BackupUnexpectedRegistryPath": "備份包含未預期的登錄檔路徑「{0}」，SelectedFeatures 不允許該路徑。",
   "BackupUnexpectedValue": "備份在「{1}」下包含未預期的值「{0}」。",

@@ -648,6 +648,7 @@ function Invoke-MainWindowSession {
 
     # ---- Home Default Mode button ----
     $homeDefaultModeBtn.Add_Click({
+        if ($script:TweakStateWait) { return }
         if (-not (& $ensureValidTargetUserOrWarn)) { return }
 
         if ($ShowCurrentlyAppliedTweaksCheckBox) {

@@ -241,6 +241,25 @@ Describe 'Get-WindowsOptionalFeatureEnabledStates' {
         Should -Invoke Get-WindowsOptionalFeature -Times 0 -Exactly -ParameterFilter { $FeatureName -eq 'Feature.Three' }
     }
 
+    It 'discards the WMI answers when a servicing reboot becomes pending during the query' {
+        $script:PendingChecks = 0
+        Mock Test-Path { $script:PendingChecks++; $script:PendingChecks -gt 1 } -ParameterFilter { $LiteralPath -like '*\RebootPending' }
+        Mock Get-CimInstance {
+            @(
+                [PSCustomObject]@{ Name = 'Feature.One'; InstallState = 1 }
+                [PSCustomObject]@{ Name = 'Feature.Two'; InstallState = 1 }
+            )
+        }
+
+        $states = Get-WindowsOptionalFeatureEnabledStates -FeatureNames 'Feature.One', 'Feature.Two'
+
+        # WMI reported Feature.Two as enabled, but DISM sees it as EnablePending.
+        $states['Feature.One'] | Should -BeTrue
+        $states['Feature.Two'] | Should -BeFalse
+        Should -Invoke Get-CimInstance -Times 1 -Exactly
+        Should -Invoke Get-WindowsOptionalFeature -Times 2 -Exactly
+    }
+
     It 'queries DISM by name when <Case>' -ForEach @(
         @{ Case = 'a servicing reboot is pending'; PendingKey = 'RebootPending'; CimThrows = $false }
         @{ Case = 'servicing packages are pending'; PendingKey = 'PackagesPending'; CimThrows = $false }

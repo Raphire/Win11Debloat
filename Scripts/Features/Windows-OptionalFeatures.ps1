@@ -131,9 +131,9 @@ function Test-WindowsOptionalFeatureEnabled {
     pending states: a feature awaiting a reboot to finish enabling (DISM 'EnablePending')
     reports as enabled there. Such states only exist while component servicing has a reboot
     pending, so WMI is used only when neither the RebootPending nor the PackagesPending key
-    exists. Any feature WMI cannot answer for, or every feature when a reboot is pending, is
-    queried through DISM by name. Named DISM queries are far faster than enumerating every
-    feature of the online image.
+    exists, both before and after the WMI query. Any feature WMI cannot answer for, or every
+    feature when a reboot is pending, is queried through DISM by name. Named DISM queries are
+    far faster than enumerating every feature of the online image.
 
     Start-TweakStateProbe runs this function's body in a fresh runspace, so it must stay
     self-contained: call only built-in cmdlets, never other Win11Debloat functions.
@@ -153,9 +153,11 @@ function Get-WindowsOptionalFeatureEnabledStates {
     $states = @{}
 
     $servicingKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing'
-    $rebootPending = (Test-Path -LiteralPath "$servicingKey\RebootPending") -or (Test-Path -LiteralPath "$servicingKey\PackagesPending")
+    $testRebootPending = {
+        (Test-Path -LiteralPath "$servicingKey\RebootPending") -or (Test-Path -LiteralPath "$servicingKey\PackagesPending")
+    }
 
-    if (-not $rebootPending) {
+    if (-not (& $testRebootPending)) {
         try {
             $filter = ($FeatureNames | ForEach-Object { "Name='$($_ -replace "'", "''")'" }) -join ' OR '
             foreach ($feature in @(Get-CimInstance -ClassName Win32_OptionalFeature -Filter $filter -ErrorAction Stop)) {
@@ -169,6 +171,10 @@ function Get-WindowsOptionalFeatureEnabledStates {
         catch {
             $states = @{}
         }
+
+        # A servicing operation that finished during the WMI query may have left a pending
+        # state WMI reports as enabled, so trust WMI only if no reboot became pending meanwhile.
+        if (& $testRebootPending) { $states = @{} }
     }
 
     foreach ($name in $FeatureNames) {

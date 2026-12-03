@@ -150,15 +150,15 @@ function Update-AppsPanelSort {
         The main window.
 
     .PARAMETER AppsPanel
-        The panel holding the app checkboxes. Defaults to the window's AppSelectionPanel.
+        The panel holding the app checkboxes.
 #>
 function Update-MainWindowAppSelectionStatus {
     param(
+        [Parameter(Mandatory)]
         [System.Windows.Window]$Window,
+        [Parameter(Mandatory)]
         [System.Windows.Controls.Panel]$AppsPanel
     )
-
-    if (-not $AppsPanel) { $AppsPanel = $Window.FindName('AppSelectionPanel') }
 
     Update-AppSelectionStatus -AppsPanel $AppsPanel `
         -AppSelectionStatus $Window.FindName('AppSelectionStatus') `

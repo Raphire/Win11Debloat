@@ -227,7 +227,7 @@ function Invoke-MainWindowSession {
             try {
                 $restoreResult = Show-RestoreBackupWindow -Owner $window
                 if ($restoreResult -and $restoreResult.RestoredRegistry -eq $true) {
-                    Update-CurrentTweakSystemState -Window $window -ApplyToUi:$false
+                    Update-CurrentTweakSystemState -Window $window
 
                     if ($ShowCurrentlyAppliedTweaksCheckBox -and $ShowCurrentlyAppliedTweaksCheckBox.IsChecked -eq $true) {
                         Reset-TweaksToSystemState -Window $window -LoadSystemState $true
@@ -786,7 +786,7 @@ function Invoke-MainWindowSession {
         try {
             # Record the detected state, then show it unless the user selection made at load
             # (another user, Sysprep, SYSTEM) has already turned "show applied tweaks" off.
-            Update-CurrentTweakSystemState -Window $window -ApplyToUi:$false
+            Update-CurrentTweakSystemState -Window $window
             $showAppliedTweaks = -not $ShowCurrentlyAppliedTweaksCheckBox -or $ShowCurrentlyAppliedTweaksCheckBox.IsChecked -eq $true
             Reset-TweaksToSystemState -Window $window -LoadSystemState $showAppliedTweaks
 
@@ -884,7 +884,6 @@ function Invoke-MainWindowSession {
 
     # ---- Tweak presets wiring ----
     $lastUsedSettingsJson = Import-JsonFile -filePath $script:SavedSettingsFilePath -expectedVersion "1.0" -optionalFile
-    $defaultsJson = Import-JsonFile -filePath $script:DefaultSettingsFilePath -expectedVersion "1.0"
     $script:DefaultTweakPresetMap = @{}
     $script:LastUsedTweakPresetMap = @{}
     $script:PrivacyTweakPresetMap = @{}

@@ -473,10 +473,21 @@ function New-DynamicTweakControls {
     Update-FeatureLabelLookup -Features $featuresJson.Features
 }
 
+<#
+    .SYNOPSIS
+        Detects the current system state of every generated tweak control and records it
+        on the control (SystemState / SystemIndex), without changing what the user sees.
+
+    .DESCRIPTION
+        Uses the tweak-state probe Show-MainWindow started at launch the first time, and a
+        fresh probe on later calls. Call Reset-TweaksToSystemState to show the recorded state.
+
+    .PARAMETER Window
+        The window that owns the generated tweak controls.
+#>
 function Update-CurrentTweakSystemState {
     param(
-        [System.Windows.Window]$Window,
-        [bool]$ApplyToUi
+        [System.Windows.Window]$Window
     )
 
     if (-not $script:UiControlMappings) { return }
@@ -498,7 +509,7 @@ function Update-CurrentTweakSystemState {
     if (-not $probe) { $probe = Start-TweakStateProbe }
     $probeResults = Receive-TweakStateProbe -Probe $probe
 
-    Update-TweakControlSystemStates -Window $Window -ApplyToUi $ApplyToUi -GroupMap $groupMap -ProbeResults $probeResults
+    Update-TweakControlSystemStates -Window $Window -GroupMap $groupMap -ProbeResults $probeResults
 }
 
 <#
@@ -604,9 +615,6 @@ function Stop-TweakStateWait {
     .PARAMETER Window
         The window that owns the generated tweak controls.
 
-    .PARAMETER ApplyToUi
-        Also sets each control's selection and initial state to the detected state.
-
     .PARAMETER GroupMap
         The UiGroups from Features.json keyed by GroupId.
 
@@ -616,7 +624,6 @@ function Stop-TweakStateWait {
 function Update-TweakControlSystemStates {
     param(
         [System.Windows.Window]$Window,
-        [bool]$ApplyToUi,
         [hashtable]$GroupMap,
         [object]$ProbeResults
     )
@@ -633,12 +640,6 @@ function Update-TweakControlSystemStates {
             $disableWhenApplied = $featureObj -and $featureObj.DisableWhenApplied -eq $true
             Add-Member -InputObject $control -MemberType NoteProperty -Name 'SystemState' -Value $applied -Force
             Add-Member -InputObject $control -MemberType NoteProperty -Name 'DisableWhenApplied' -Value $disableWhenApplied -Force
-
-            if ($ApplyToUi) {
-                $control.IsChecked = $applied
-                $control.IsEnabled = -not ($applied -and $disableWhenApplied)
-                Add-Member -InputObject $control -MemberType NoteProperty -Name 'InitialState' -Value $applied -Force
-            }
         }
         elseif ($control -is [System.Windows.Controls.ComboBox] -and $mapping.Type -eq 'group') {
             $groupId = $null
@@ -648,11 +649,6 @@ function Update-TweakControlSystemStates {
                 try { $activeIndex = Get-CurrentGroupActiveIndex -Group $groupMap[$groupId] -ProbeResults $ProbeResults } catch {}
             }
             Add-Member -InputObject $control -MemberType NoteProperty -Name 'SystemIndex' -Value $activeIndex -Force
-
-            if ($ApplyToUi) {
-                $control.SelectedIndex = $activeIndex
-                Add-Member -InputObject $control -MemberType NoteProperty -Name 'InitialIndex' -Value $activeIndex -Force
-            }
         }
     }
 }

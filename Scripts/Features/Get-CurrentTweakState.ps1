@@ -52,9 +52,10 @@ function Get-TweakStateOptionalFeatureNames {
 
     .DESCRIPTION
         Stops at the first installed package. A failed query (for example access denied
-        without elevation) counts as not absent: the error is not suppressed by
-        SilentlyContinue, so it is caught here rather than left to the caller, which
-        would not catch it when this runs as the script of a background runspace.
+        without elevation) counts as not absent: every query error is made terminating
+        and caught here rather than left to the caller, which would not catch it when
+        this runs as the script of a background runspace. A name that matches no package
+        is not an error.
 
         Start-TweakStateProbe runs this function's body in a fresh runspace, so it must
         stay self-contained: call only built-in cmdlets, never other Win11Debloat functions.
@@ -70,7 +71,7 @@ function Test-AppxPackagesAbsentForAllUsers {
 
     try {
         foreach ($appId in $AppIds) {
-            if (Get-AppxPackage -Name $appId -AllUsers -ErrorAction SilentlyContinue) {
+            if (Get-AppxPackage -Name $appId -AllUsers -ErrorAction Stop) {
                 return $false
             }
         }

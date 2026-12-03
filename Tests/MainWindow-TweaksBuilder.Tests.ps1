@@ -26,15 +26,15 @@ Describe 'Update-CurrentTweakSystemState' {
     It 'uses the probe started at launch once, then starts fresh probes' {
         $script:PendingTweakStateProbe = @{ Source = 'launch' }
 
-        Update-CurrentTweakSystemState -Window $null -ApplyToUi $true
+        Update-CurrentTweakSystemState -Window $null
         $script:ResultsSeenDuringUpdate.Source | Should -Be 'launch'
         $script:PendingTweakStateProbe | Should -BeNullOrEmpty
         Should -Invoke Start-TweakStateProbe -Times 0 -Exactly
 
-        Update-CurrentTweakSystemState -Window $null -ApplyToUi $false
+        Update-CurrentTweakSystemState -Window $null
         $script:ResultsSeenDuringUpdate.Source | Should -Be 'fresh'
         Should -Invoke Start-TweakStateProbe -Times 1 -Exactly
-        Should -Invoke Update-TweakControlSystemStates -Times 1 -Exactly -ParameterFilter { $ApplyToUi -eq $false -and $GroupMap.ContainsKey('GroupOne') }
+        Should -Invoke Update-TweakControlSystemStates -Times 2 -Exactly -ParameterFilter { $GroupMap.ContainsKey('GroupOne') }
     }
 }
 
@@ -55,7 +55,7 @@ Describe 'Update-TweakControlSystemStates' {
         Mock Test-FeatureApplied { $true }
         Mock Get-CurrentGroupActiveIndex { 2 }
 
-        Update-TweakControlSystemStates -Window $window -ApplyToUi $false -GroupMap @{ GroupOne = [PSCustomObject]@{ GroupId = 'GroupOne' } } -ProbeResults $script:ExpectedProbeResults
+        Update-TweakControlSystemStates -Window $window -GroupMap @{ GroupOne = [PSCustomObject]@{ GroupId = 'GroupOne' } } -ProbeResults $script:ExpectedProbeResults
 
         $checkBox.SystemState | Should -BeTrue
         $combo.SystemIndex | Should -Be 2
@@ -97,6 +97,52 @@ Describe 'Invoke-AfterTweakStateProbe' {
         $script:TestElement.IsHitTestVisible | Should -BeFalse
         $script:TestWindow.Cursor | Should -Be ([System.Windows.Input.Cursors]::AppStarting)
         $script:TweakStateWait.Timer.IsEnabled | Should -BeTrue
+    }
+
+    It 'runs the action once, with input restored, when the dispatcher sees the probe finish' {
+        $script:ProbeDone = $false
+        Mock Test-TweakStateProbeComplete { $script:ProbeDone }
+        $script:TestWindow.Width = 1; $script:TestWindow.Height = 1
+        $script:TestWindow.Left = -10000; $script:TestWindow.Top = -10000
+        $script:TestWindow.WindowStyle = 'None'; $script:TestWindow.ShowInTaskbar = $false; $script:TestWindow.ShowActivated = $false
+        $script:TestWindow.Show()
+        try {
+            $script:InputSeenByAction = $null
+            Invoke-AfterTweakStateProbe -Window $script:TestWindow -BlockedElements @($script:TestElement) -Action {
+                $script:ActionRuns++
+                $script:InputSeenByAction = $script:TestElement.IsHitTestVisible
+            }
+            $script:ActionRuns | Should -Be 0
+
+            # Pump the dispatcher until the action has run (or a generous deadline passes, so a
+            # slow runner does not fail the test), then a little longer: the 30 ms poll gets
+            # several more chances to run the action again if it were going to.
+            $script:ProbeDone = $true
+            $pump = {
+                param([TimeSpan]$Duration, [scriptblock]$Until)
+                $frame = [System.Windows.Threading.DispatcherFrame]::new()
+                $deadline = [DateTime]::UtcNow + $Duration
+                $poll = [System.Windows.Threading.DispatcherTimer]::new()
+                $poll.Interval = [TimeSpan]::FromMilliseconds(10)
+                $poll.Add_Tick({
+                    if ([DateTime]::UtcNow -ge $deadline -or ($Until -and (& $Until))) {
+                        $poll.Stop()
+                        $frame.Continue = $false
+                    }
+                }.GetNewClosure())
+                $poll.Start()
+                [System.Windows.Threading.Dispatcher]::PushFrame($frame)
+            }
+            & $pump ([TimeSpan]::FromSeconds(5)) { $script:ActionRuns -gt 0 }
+            & $pump ([TimeSpan]::FromMilliseconds(150)) $null
+
+            $script:ActionRuns | Should -Be 1
+            $script:InputSeenByAction | Should -BeTrue
+            $script:TweakStateWait | Should -BeNullOrEmpty
+        }
+        finally {
+            $script:TestWindow.Close()
+        }
     }
 
     It 'restores input without running the action when the wait is stopped' {

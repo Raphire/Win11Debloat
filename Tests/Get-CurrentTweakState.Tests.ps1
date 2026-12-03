@@ -236,6 +236,19 @@ Describe 'Test-AppxPackagesAbsentForAllUsers' {
 
         Test-AppxPackagesAbsentForAllUsers -AppIds 'Package.One' | Should -BeFalse
     }
+
+    It 'reports packages as present when the all-user query writes a non-terminating error' {
+        Mock Get-AppxPackage { Write-Error 'Access denied' }
+
+        Test-AppxPackagesAbsentForAllUsers -AppIds 'Package.One' | Should -BeFalse
+    }
+
+    It 'reports packages as absent when the query succeeds and finds none' {
+        Mock Get-AppxPackage { }
+
+        Test-AppxPackagesAbsentForAllUsers -AppIds 'Package.One', 'Package.Two' | Should -BeTrue
+        Should -Invoke Get-AppxPackage -Times 2 -Exactly
+    }
 }
 
 Describe 'Test-FeatureApplied - probe results' {

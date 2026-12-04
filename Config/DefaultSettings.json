@@ -38,10 +38,6 @@
             "Value": true
         },
         {
-            "Name": "DisableClickToDo",
-            "Value": true
-        },
-        {
             "Name": "DisableAISvcAutoStart",
             "Value": true
         },

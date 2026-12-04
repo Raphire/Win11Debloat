@@ -102,13 +102,6 @@
       "UndoLabel": "Windows Recall inschakelen",
       "ApplyUndoText": "Windows Recall inschakelen"
     },
-    "DisableClickToDo": {
-      "Label": "Click To Do en AI-analyse van tekst en afbeeldingen uitschakelen",
-      "ToolTip": "Schakelt Click To Do uit, waarmee tekst en afbeeldingen in Windows met AI kunnen worden geanalyseerd. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
-      "ApplyText": "Click To Do uitschakelen",
-      "UndoLabel": "Click To Do en AI-analyse van tekst en afbeeldingen inschakelen",
-      "ApplyUndoText": "Click To Do inschakelen"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Automatisch starten van de AI-service uitschakelen",
       "ToolTip": "Stelt de service WSAIFabricSvc in op handmatig starten, zodat deze niet automatisch met Windows start.",

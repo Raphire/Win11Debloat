@@ -148,9 +148,11 @@ Describe 'FeatureId parameter contracts' {
             $assignment.Right.FindAll({ param($node) $node -is [System.Management.Automation.Language.StringConstantExpressionAst] }, $true) |
                 ForEach-Object { $_.Value }
         )
+        # Deprecated parameters that Win11Debloat.ps1 maps onto the feature that replaced them
+        $deprecatedParameters = @('DisableClickToDo')
         $unaccounted = @(
             Get-ScriptParameterNames -Path $script:Win11DebloatPath |
-                Where-Object { $script:Features.FeatureId -notcontains $_ -and $controlParameters -notcontains $_ }
+                Where-Object { $script:Features.FeatureId -notcontains $_ -and $controlParameters -notcontains $_ -and $deprecatedParameters -notcontains $_ }
         )
 
         $unaccounted | Should -HaveCount 0 -Because ($unaccounted -join ', ')

@@ -102,13 +102,6 @@
       "UndoLabel": "Hatırlama (Recall) özelliğini aç",
       "ApplyUndoText": "Hatırlama (Recall) açılıyor"
     },
-    "DisableClickToDo": {
-      "Label": "Click to Do'yu (yapay zeka destekli metin ve görüntü analizi) kapat",
-      "ToolTip": "Windows'ta yapay zeka destekli metin ve görüntü analizi sunan Click to Do'yu kapatır. Bu ayar ilke aracılığıyla uygulanır ve Windows Ayarları'ndaki bazı seçenekleri kilitler.",
-      "ApplyText": "Click to Do kapatılıyor",
-      "UndoLabel": "Click to Do'yu (yapay zeka destekli metin ve görüntü analizi) aç",
-      "ApplyUndoText": "Click to Do açılıyor"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Yapay zeka hizmetinin otomatik başlatılmasını engelle",
       "ToolTip": "WSAIFabricSvc hizmetinin başlangıç türünü El ile olarak ayarlar. Hizmet, Windows ile birlikte otomatik olarak başlatılmaz.",

@@ -442,14 +442,6 @@
       "MaxVersion": null
     },
     {
-      "FeatureId": "DisableClickToDo",
-      "Category": "AI",
-      "RegistryKey": "Disable_Click_to_Do.reg",
-      "RegistryUndoKey": "Enable_Click_to_Do.reg",
-      "MinVersion": 22621,
-      "MaxVersion": null
-    },
-    {
       "FeatureId": "DisableAISvcAutoStart",
       "Category": "AI",
       "RegistryKey": "Disable_AI_Service_Auto_Start.reg",

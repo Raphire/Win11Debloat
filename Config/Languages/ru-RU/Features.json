@@ -102,13 +102,6 @@
       "UndoLabel": "Включить Windows Recall",
       "ApplyUndoText": "Включение Windows Recall"
     },
-    "DisableClickToDo": {
-      "Label": "Отключить Click to Do, анализ текста и изображений с помощью ИИ",
-      "ToolTip": "Отключает Click to Do, функцию Windows, которая анализирует текст и изображения с помощью ИИ. Эта настройка использует политики, поэтому некоторые параметры будут заблокированы.",
-      "ApplyText": "Отключение Click to Do",
-      "UndoLabel": "Включить Click to Do, анализ текста и изображений с помощью ИИ",
-      "ApplyUndoText": "Включение Click to Do"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Запретить автоматический запуск службы ИИ",
       "ToolTip": "Устанавливает для службы WSAIFabricSvc тип запуска «Вручную», чтобы она не запускалась автоматически вместе с Windows.",

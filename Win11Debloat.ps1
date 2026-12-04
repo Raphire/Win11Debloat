@@ -67,7 +67,7 @@ param (
     [switch]$DisableStartWebView2,
     [switch]$DisableCopilot,
     [switch]$DisableRecall,
-    [switch]$DisableClickToDo,
+    [switch]$DisableClickToDo, # Deprecated: now part of DisableRecall
     [switch]$DisableAISvcAutoStart,
     [switch]$DisablePaintAI,
     [switch]$DisableNotepadAI,
@@ -483,6 +483,15 @@ $script:Lang = Import-LanguageFile -LanguageCode 'en-US'
 
 $script:Params = $PSBoundParameters
 $script:UndoParams = @{}
+
+# DisableClickToDo is deprecated, Click to Do is now disabled as part of DisableRecall
+if ($script:Params.ContainsKey('DisableClickToDo')) {
+    Write-Warning "The -DisableClickToDo parameter is deprecated and will be removed in a future version, use -DisableRecall instead"
+    $null = $script:Params.Remove('DisableClickToDo')
+    if (-not $script:Params.ContainsKey('DisableRecall')) {
+        $script:Params.Add('DisableRecall', $true)
+    }
+}
 
 # Add default Apps parameter when RemoveApps is requested and Apps was not explicitly provided
 if ((-not $script:Params.ContainsKey("Apps")) -and $script:Params.ContainsKey("RemoveApps")) {

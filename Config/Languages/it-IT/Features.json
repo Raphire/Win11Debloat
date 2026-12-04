@@ -102,13 +102,6 @@
       "UndoLabel": "Abilita Windows Recall",
       "ApplyUndoText": "Abilitazione di Windows Recall"
     },
-    "DisableClickToDo": {
-      "Label": "Disabilita Click To Do, analisi IA di testo e immagini",
-      "ToolTip": "Disabilita Click To Do, che fornisce funzionalità di analisi IA di testo e immagini in Windows. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
-      "ApplyText": "Disabilitazione di Click To Do",
-      "UndoLabel": "Abilita Click To Do, analisi IA di testo e immagini",
-      "ApplyUndoText": "Abilitazione di Click To Do"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Impedisci l'avvio automatico del servizio IA",
       "ToolTip": "Imposta il servizio WSAIFabricSvc sull'avvio manuale, impedendone l'avvio automatico con Windows.",

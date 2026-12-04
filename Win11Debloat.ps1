@@ -486,11 +486,7 @@ $script:UndoParams = @{}
 
 # DisableClickToDo is deprecated, Click to Do is now disabled as part of DisableRecall
 if ($script:Params.ContainsKey('DisableClickToDo')) {
-    Write-Warning "The -DisableClickToDo parameter is deprecated and will be removed in a future version, use -DisableRecall instead"
-    $null = $script:Params.Remove('DisableClickToDo')
-    if (-not $script:Params.ContainsKey('DisableRecall')) {
-        $script:Params.Add('DisableRecall', $true)
-    }
+    Write-Warning "-DisableClickToDo is no longer supported and will be ignored. Use -DisableRecall to disable Click to Do."
 }
 
 # Add default Apps parameter when RemoveApps is requested and Apps was not explicitly provided

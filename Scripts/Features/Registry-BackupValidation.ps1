@@ -649,6 +649,10 @@ function Test-RegistryValueDataMatchesKind {
     }
 }
 
+<#
+    .SYNOPSIS
+        Checks whether a matched backup plan permits a specific registry value.
+#>
 function Test-RegistryValueAllowedByPlan {
     param(
         [Parameter(Mandatory)]
@@ -666,6 +670,10 @@ function Test-RegistryValueAllowedByPlan {
     return $PlanMatch.ValueNames.Contains($ValueName)
 }
 
+<#
+    .SYNOPSIS
+        Builds a key-and-value reference for error messages, showing a blank value name as '(Default)'.
+#>
 function Get-RegistryValueReferenceForError {
     param(
         [Parameter(Mandatory)]

@@ -80,6 +80,10 @@ function Get-RegistryKeyForOperation {
     return [PSCustomObject]@{ RootKey = $rootKey; SubKeyPath = $subKeyPath; Key = $key }
 }
 
+<#
+    .SYNOPSIS
+        Deletes the value named by a DeleteValue operation from an opened registry key.
+#>
 function Invoke-RegistryDeleteValueOperation {
     param(
         [Parameter(Mandatory)]
@@ -125,6 +129,10 @@ function Invoke-RegistrySetValueOperation {
     }
 }
 
+<#
+    .SYNOPSIS
+        Writes a warning that a registry operation was skipped due to access restrictions.
+#>
 function Write-RegistryOperationAccessDeniedWarning {
     param(
         [Parameter(Mandatory)]

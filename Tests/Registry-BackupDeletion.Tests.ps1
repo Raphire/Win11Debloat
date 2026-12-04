@@ -8,6 +8,7 @@ BeforeAll {
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Invoke-Changes.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Backup-RegistrySnapshotCapture.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Registry-BackupValidation.ps1')
+    . (Join-Path $PSScriptRoot 'TestSupport\Registry-BackupValidation.TestHelpers.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Restore-RegistryApplyState.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Restore-RegistryBackup.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-FriendlyRegistryBackupTarget.ps1')

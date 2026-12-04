@@ -279,25 +279,10 @@ function Invoke-MainWindowSession {
     }
 
     # ---- App sort helpers ----
-    $updateSortArrows = {
-        Update-SortArrows `
-            -SortArrowName $sortArrowName -SortArrowDescription $sortArrowDescription -SortArrowAppId $sortArrowAppId
-    }
-
-    $rebuildAppSearchIndex = {
-        param($activeMatch = $null)
-        Update-AppsPanelRebuildSearchIndex -AppsPanel $appsPanel -ActiveMatch $activeMatch
-    }
-
+    # Update-AppsPanelSort also rebuilds the search match list in the new order.
     $sortApps = {
         Update-AppsPanelSort -AppsPanel $appsPanel `
             -SortArrowName $sortArrowName -SortArrowDescription $sortArrowDescription -SortArrowAppId $sortArrowAppId
-        if ($script:AppSearchMatches.Count -gt 0) {
-            $activeMatch = if ($script:AppSearchMatchIndex -ge 0 -and $script:AppSearchMatchIndex -lt $script:AppSearchMatches.Count) {
-                $script:AppSearchMatches[$script:AppSearchMatchIndex]
-            } else { $null }
-            & $rebuildAppSearchIndex -activeMatch $activeMatch
-        }
     }
 
     $setSortColumn = {
@@ -567,7 +552,7 @@ function Invoke-MainWindowSession {
 
     # ---- User selection combo ----
     $userSelectionCombo.Add_SelectionChanged({
-        Update-UserSelectionDescription -Window $window -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UserSelectionDescription $userSelectionDescription
+        Update-UserSelectionDescription -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UserSelectionDescription $userSelectionDescription
 
         switch ($userSelectionCombo.SelectedIndex) {
             0 {
@@ -620,7 +605,7 @@ function Invoke-MainWindowSession {
         else {
             $usernameTextBoxPlaceholder.Visibility = 'Collapsed'
         }
-        Update-UserSelectionDescription -Window $window -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UserSelectionDescription $userSelectionDescription
+        Update-UserSelectionDescription -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UserSelectionDescription $userSelectionDescription
         Test-OtherUsername -Window $window -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UsernameValidationMessage $usernameValidationMessage -AppRemovalScopeCombo $appRemovalScopeCombo | Out-Null
     })
 
@@ -852,7 +837,7 @@ function Invoke-MainWindowSession {
             $otherUsernameTextBox.IsEnabled = $false
         }
 
-        Update-UserSelectionDescription -Window $window -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UserSelectionDescription $userSelectionDescription
+        Update-UserSelectionDescription -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox -UserSelectionDescription $userSelectionDescription
         Update-AppliedTweaksUserModeState -ShowCurrentlyAppliedTweaksCheckBox $ShowCurrentlyAppliedTweaksCheckBox -UserSelectionCombo $userSelectionCombo
     }
 
@@ -877,9 +862,6 @@ function Invoke-MainWindowSession {
 
     # ---- Tab change event ----
     $tabControl.Add_SelectionChanged({
-        if ($tabControl.SelectedIndex -eq ($tabControl.Items.Count - 2)) {
-            New-Overview -Window $window -AppsPanel $appsPanel -ShowCurrentlyAppliedTweaksCheckBox $ShowCurrentlyAppliedTweaksCheckBox | Out-Null
-        }
         Invoke-NavigationUpdate
     })
 

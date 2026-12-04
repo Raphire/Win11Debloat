@@ -320,7 +320,6 @@
   "BackupSnapshotMissingPath": "Error de validación de la copia de seguridad: falta Path en la instantánea de la clave del registro.",
   "BackupFeatureCatalogNotLoaded": "No se puede validar la lista de permitidos de la copia de seguridad del registro porque las definiciones de funciones no están cargadas.",
   "BackupNoAllowedRegistryPaths": "La copia de seguridad contiene instantáneas del registro, pero no se ha derivado ninguna ruta de registro permitida de las funciones seleccionadas.",
-  "BackupFeatureNotInCatalog": "La función seleccionada «{0}» no se encontró en el catálogo de funciones actual.",
   "BackupUnsupportedRegistryPath": "La copia de seguridad contiene la ruta de registro no admitida «{0}».",
   "BackupUnexpectedRegistryPath": "La copia de seguridad contiene la ruta de registro inesperada «{0}», que no está permitida por SelectedFeatures.",
   "BackupUnexpectedValue": "La copia de seguridad contiene el valor inesperado «{0}» en «{1}».",

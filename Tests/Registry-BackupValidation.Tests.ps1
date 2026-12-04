@@ -122,9 +122,8 @@ Describe 'Test-RegistryValueDataMatchesKind' {
     }
 }
 
-Describe 'Get-NormalizedRegistryValueName' {
-    It 'normalizes a null value name to the default registry value' {
-        Get-NormalizedRegistryValueName -ValueName $null | Should -Be ''
+Describe 'Get-RegistryValueReferenceForError' {
+    It 'formats an empty value name as the default registry value' {
         Get-RegistryValueReferenceForError -SnapshotPath 'HKEY_CURRENT_USER\Software\Example' -ValueName '' |
             Should -Be 'HKEY_CURRENT_USER\Software\Example\\(Default)'
     }

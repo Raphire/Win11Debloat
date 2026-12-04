@@ -118,21 +118,6 @@
             </Setter>
         </Style>
 
-        <!-- Overview changes text style -->
-        <Style x:Key="OverviewNoChangesTextStyle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource AppFgColor}"/>
-            <Setter Property="Margin" Value="0,0,0,8"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontStyle" Value="Italic"/>
-        </Style>
-
-        <Style x:Key="OverviewChangeBulletStyle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource AppFgColor}"/>
-            <Setter Property="Margin" Value="0,0,0,8"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="TextWrapping" Value="Wrap"/>
-        </Style>
-
         <!-- TextBox Style for search -->
         <Style TargetType="TextBox">
             <Setter Property="CaretBrush" Value="{DynamicResource AppFgColor}"/>

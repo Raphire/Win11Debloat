@@ -320,7 +320,6 @@
   "BackupSnapshotMissingPath": "Sicherungsvalidierung fehlgeschlagen: Im Registrierungsschlüssel-Snapshot fehlt Path.",
   "BackupFeatureCatalogNotLoaded": "Die Zulassungsliste der Registrierungssicherung kann nicht validiert werden, da keine Funktionsdefinitionen geladen sind.",
   "BackupNoAllowedRegistryPaths": "Die Sicherung enthält Registrierungssnapshots, aber aus den ausgewählten Funktionen wurden keine zulässigen Registrierungspfade abgeleitet.",
-  "BackupFeatureNotInCatalog": "Die ausgewählte Funktion „{0}“ wurde im aktuellen Funktionskatalog nicht gefunden.",
   "BackupUnsupportedRegistryPath": "Die Sicherung enthält den nicht unterstützten Registrierungspfad „{0}“.",
   "BackupUnexpectedRegistryPath": "Die Sicherung enthält den unerwarteten Registrierungspfad „{0}“, der von SelectedFeatures nicht zugelassen ist.",
   "BackupUnexpectedValue": "Die Sicherung enthält den unerwarteten Wert „{0}“ unter „{1}“.",

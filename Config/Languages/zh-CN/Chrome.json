@@ -314,7 +314,6 @@
   "BackupSnapshotMissingPath": "备份验证失败：注册表项快照缺少 Path。",
   "BackupFeatureCatalogNotLoaded": "功能定义尚未加载，无法验证注册表备份的允许列表。",
   "BackupNoAllowedRegistryPaths": "备份包含注册表快照，但无法从所选功能中确定任何允许的注册表路径。",
-  "BackupFeatureNotInCatalog": "当前功能列表中未找到所选功能“{0}”。",
   "BackupUnsupportedRegistryPath": "备份包含不支持的注册表路径“{0}”。",
   "BackupUnexpectedRegistryPath": "备份包含 SelectedFeatures 未允许的注册表路径“{0}”。",
   "BackupUnexpectedValue": "备份中“{1}”下包含非预期的值“{0}”。",

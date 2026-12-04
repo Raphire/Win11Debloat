@@ -338,7 +338,6 @@
   "BackupSnapshotMissingPath": "バックアップの検証に失敗しました: レジストリ キーのスナップショットに Path がありません。",
   "BackupFeatureCatalogNotLoaded": "機能定義が読み込まれていないため、レジストリ バックアップの許可リストを検証できません。",
   "BackupNoAllowedRegistryPaths": "バックアップにレジストリ スナップショットが含まれていますが、選択された機能から許可されたレジストリ パスが取得されませんでした。",
-  "BackupFeatureNotInCatalog": "選択された機能「{0}」は現在の機能カタログに見つかりませんでした。",
   "BackupUnsupportedRegistryPath": "バックアップにサポートされていないレジストリ パス「{0}」が含まれています。",
   "BackupUnexpectedRegistryPath": "バックアップに SelectedFeatures で許可されていない予期しないレジストリ パス「{0}」が含まれています。",
   "BackupUnexpectedValue": "バックアップの「{1}」の下に予期しない値「{0}」が含まれています。",

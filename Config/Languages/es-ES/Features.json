@@ -102,13 +102,6 @@
       "UndoLabel": "Habilitar Recuerdos (Recall)",
       "ApplyUndoText": "Habilitando Recuerdos (Recall)"
     },
-    "DisableClickToDo": {
-      "Label": "Deshabilitar Hacer clic para hacer (Click to Do), el análisis de texto e imágenes con IA",
-      "ToolTip": "Deshabilitará Hacer clic para hacer (Click to Do), que ofrece funciones de análisis de texto e imágenes basadas en IA en Windows. Esta función usa directivas, que bloquearán determinados ajustes.",
-      "ApplyText": "Deshabilitando Hacer clic para hacer (Click to Do)",
-      "UndoLabel": "Habilitar Hacer clic para hacer (Click to Do), el análisis de texto e imágenes con IA",
-      "ApplyUndoText": "Habilitando Hacer clic para hacer (Click to Do)"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Impedir que el servicio de IA se inicie automáticamente",
       "ToolTip": "Establecerá el servicio WSAIFabricSvc en inicio manual, lo que impedirá que se inicie automáticamente junto con Windows.",

@@ -102,13 +102,6 @@
       "UndoLabel": "启用 Windows 回顾（Recall）",
       "ApplyUndoText": "正在启用 Windows 回顾（Recall）"
     },
-    "DisableClickToDo": {
-      "Label": "禁用“单击以执行”的AI文本与图像分析",
-      "ToolTip": "禁用“单击以执行”（Click to Do）。该功能在 Windows 中提供AI文本与图像分析。此功能通过策略实现，会锁定部分设置。",
-      "ApplyText": "正在禁用“单击以执行”",
-      "UndoLabel": "启用“单击以执行”的AI文本与图像分析",
-      "ApplyUndoText": "正在启用“单击以执行”"
-    },
     "DisableAISvcAutoStart": {
       "Label": "阻止AI服务自动启动",
       "ToolTip": "将 WSAIFabricSvc 服务设为手动启动，阻止它随 Windows 自动启动。",

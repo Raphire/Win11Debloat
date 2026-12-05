@@ -102,13 +102,6 @@
       "UndoLabel": "Activer Retrouver (Recall)",
       "ApplyUndoText": "Activation de Retrouver (Recall)"
     },
-    "DisableClickToDo": {
-      "Label": "Désactiver Actions par clic (analyse de texte et d'images par IA)",
-      "ToolTip": "Cela désactive la fonctionnalité Actions par clic, qui permet d'analyser du texte et des images à l'aide de l'IA dans Windows. Cette fonctionnalité utilise des stratégies qui verrouillent certains paramètres.",
-      "ApplyText": "Désactivation d'Actions par clic",
-      "UndoLabel": "Activer Actions par clic (analyse de texte et d'images par IA)",
-      "ApplyUndoText": "Activation d'Actions par clic"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Empêcher le démarrage automatique du service d'IA",
       "ToolTip": "Cela configure le service WSAIFabricSvc en démarrage manuel, ce qui l'empêche de démarrer automatiquement avec Windows.",

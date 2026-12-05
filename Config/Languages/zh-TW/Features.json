@@ -102,13 +102,6 @@
       "UndoLabel": "啟用 Windows 回顧",
       "ApplyUndoText": "正在啟用 Windows 回顧"
     },
-    "DisableClickToDo": {
-      "Label": "停用「按一下執行」(Click to Do) 的 AI 文字與影像分析",
-      "ToolTip": "這會停用「按一下執行」(Click to Do)，該功能會在 Windows 中提供 AI 文字與影像分析。此功能會透過原則鎖定某些設定。",
-      "ApplyText": "正在停用 Click to Do",
-      "UndoLabel": "啟用 Click to Do 的 AI 文字與影像分析",
-      "ApplyUndoText": "正在啟用 Click to Do"
-    },
     "DisableAISvcAutoStart": {
       "Label": "防止 AI 服務自動啟動",
       "ToolTip": "這會將 WSAIFabricSvc 服務設為手動啟動，避免該服務隨 Windows 自動啟動。",

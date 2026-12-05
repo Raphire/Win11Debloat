@@ -102,13 +102,6 @@
       "UndoLabel": "Windows Recall 사용",
       "ApplyUndoText": "Windows Recall 사용 설정 중"
     },
-    "DisableClickToDo": {
-      "Label": "Click To Do(AI 텍스트 및 이미지 분석) 사용 안 함",
-      "ToolTip": "Windows에서 AI 기반 텍스트 및 이미지 분석 기능을 제공하는 Click To Do를 사용하지 않도록 설정합니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
-      "ApplyText": "Click To Do 사용 안 함 설정 중",
-      "UndoLabel": "Click To Do(AI 텍스트 및 이미지 분석) 사용",
-      "ApplyUndoText": "Click To Do 사용 설정 중"
-    },
     "DisableAISvcAutoStart": {
       "Label": "AI 서비스 자동 시작 방지",
       "ToolTip": "WSAIFabricSvc 서비스를 수동 시작으로 설정하여 Windows와 함께 서비스가 자동으로 시작되지 않도록 합니다.",

@@ -102,13 +102,6 @@
       "UndoLabel": "Windows Recall aktivieren",
       "ApplyUndoText": "Windows Recall wird aktiviert"
     },
-    "DisableClickToDo": {
-      "Label": "Aktion per Mausklick sowie KI-Text- und -Bildanalyse deaktivieren",
-      "ToolTip": "Hiermit wird Aktion per Mausklick deaktiviert, eine Funktion, die KI-gestützte Text- und Bildanalyse in Windows bereitstellt. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
-      "ApplyText": "Aktion per Mausklick wird deaktiviert",
-      "UndoLabel": "Aktion per Mausklick sowie KI-Text- und -Bildanalyse aktivieren",
-      "ApplyUndoText": "Aktion per Mausklick wird aktiviert"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Automatischen Start des KI-Diensts verhindern",
       "ToolTip": "Hiermit wird der Dienst WSAIFabricSvc auf manuellen Start gesetzt, sodass er nicht automatisch mit Windows gestartet wird.",

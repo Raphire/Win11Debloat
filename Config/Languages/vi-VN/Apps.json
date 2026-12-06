@@ -1,0 +1,650 @@
+{
+  "Clipchamp.Clipchamp": {
+    "FriendlyName": "Microsoft Clipchamp",
+    "Description": "Tạo và chỉnh sửa video với công cụ cắt ghép, phụ đề và âm thanh"
+  },
+  "Microsoft.3DBuilder": {
+    "FriendlyName": "3D Builder",
+    "Description": "Phần mềm tạo mô hình 3D cơ bản (đã ngừng phát triển)"
+  },
+  "Microsoft.549981C3F5F10": {
+    "FriendlyName": "Cortana",
+    "Description": "Trợ lý giọng nói Microsoft Cortana (đã ngừng phát triển)"
+  },
+  "Microsoft.BingFinance": {
+    "FriendlyName": "Money",
+    "Description": "Ứng dụng tin tức và theo dõi tài chính từ Microsoft"
+  },
+  "Microsoft.BingFoodAndDrink": {
+    "FriendlyName": "MSN Food & Drink",
+    "Description": "Công thức nấu ăn và tin tức ẩm thực (đã ngừng phát triển)"
+  },
+  "Microsoft.BingHealthAndFitness": {
+    "FriendlyName": "MSN Health & Fitness",
+    "Description": "Theo dõi và tin tức sức khỏe, thể hình (đã ngừng phát triển)"
+  },
+  "Microsoft.BingNews": {
+    "FriendlyName": "Tin tức (News)",
+    "Description": "Nguồn cấp tin tức cá nhân hóa và thông báo tin nóng"
+  },
+  "Microsoft.BingSports": {
+    "FriendlyName": "MSN Sports",
+    "Description": "Tin tức và tỉ số thể thao (đã ngừng phát triển)"
+  },
+  "Microsoft.BingTranslator": {
+    "FriendlyName": "Microsoft Translator",
+    "Description": "Ứng dụng dịch thuật từ Microsoft (đã ngừng phát triển)"
+  },
+  "Microsoft.BingTravel": {
+    "FriendlyName": "MSN Travel",
+    "Description": "Lập kế hoạch và tin tức du lịch (đã ngừng phát triển)"
+  },
+  "Microsoft.BingWeather": {
+    "FriendlyName": "Thời tiết (Weather)",
+    "Description": "Ứng dụng dự báo thời tiết từ Microsoft"
+  },
+  "XP9CXNGPPJ97XX": {
+    "FriendlyName": "Microsoft Copilot",
+    "Description": "Trợ lý AI giúp trả lời câu hỏi, soạn thảo văn bản và tạo hình ảnh"
+  },
+  "Microsoft.Windows.AIHub": {
+    "FriendlyName": "Copilot+ AI Hub",
+    "Description": "Khám phá các tính năng và ứng dụng AI dành cho máy tính Copilot+ PC"
+  },
+  "Microsoft.PCManager": {
+    "FriendlyName": "PC Manager",
+    "Description": "Công cụ dọn dẹp và tối ưu hệ thống Microsoft PC Manager (thường được cài sẵn)"
+  },
+  "Microsoft.Getstarted": {
+    "FriendlyName": "Mẹo (Tips)",
+    "Description": "Mẹo và hướng dẫn sử dụng các tính năng Windows (đã ngừng hỗ trợ)"
+  },
+  "Microsoft.Messaging": {
+    "FriendlyName": "Tin nhắn nhà mạng (Operator messages)",
+    "Description": "Nhận tin nhắn SMS về gói dữ liệu và hóa đơn trên máy tính có kết nối di động; không hỗ trợ gửi tin nhắn"
+  },
+  "Microsoft.Microsoft3DViewer": {
+    "FriendlyName": "3D Viewer",
+    "Description": "Trình xem mô hình 3D (đã ngừng phát triển)"
+  },
+  "Microsoft.MicrosoftJournal": {
+    "FriendlyName": "Journal",
+    "Description": "Ghi chú viết tay và phác thảo bằng bút kỹ thuật số"
+  },
+  "Microsoft.MicrosoftOfficeHub": {
+    "FriendlyName": "Microsoft 365 Copilot",
+    "Description": "Trò chuyện AI, tạo nội dung, tìm kiếm tệp và truy cập các ứng dụng Microsoft 365"
+  },
+  "Microsoft.MicrosoftPowerBIForWindows": {
+    "FriendlyName": "Power BI",
+    "Description": "Ứng dụng khách dịch vụ phân tích dữ liệu doanh nghiệp (đã ngừng phát triển)"
+  },
+  "Microsoft.MicrosoftSolitaireCollection": {
+    "FriendlyName": "Solitaire & Casual Games",
+    "Description": "Bộ sưu tập trò chơi bài solitaire"
+  },
+  "Microsoft.MicrosoftStickyNotes": {
+    "FriendlyName": "Sticky Notes",
+    "Description": "Tạo ghi chú trên màn hình nền và đồng bộ giữa các thiết bị"
+  },
+  "Microsoft.MixedReality.Portal": {
+    "FriendlyName": "Mixed Reality Portal",
+    "Description": "Cổng kết nối cho kính thực tế ảo Windows Mixed Reality (đã ngừng hỗ trợ)"
+  },
+  "Microsoft.NetworkSpeedTest": {
+    "FriendlyName": "Network Speed Test",
+    "Description": "Đo tốc độ tải xuống, tải lên và độ trễ mạng"
+  },
+  "Microsoft.Office.OneNote": {
+    "FriendlyName": "OneNote for Windows 10",
+    "Description": "Ứng dụng ghi chú kỹ thuật số (phiên bản UWP; đã ngừng phát triển)"
+  },
+  "Microsoft.Office.Sway": {
+    "FriendlyName": "Sway",
+    "Description": "Tạo và chia sẻ bài thuyết trình, báo cáo và câu chuyện tương tác"
+  },
+  "Microsoft.OneConnect": {
+    "FriendlyName": "Gói di động (Mobile Plans)",
+    "Description": "Chọn gói dữ liệu di động cho máy tính tương thích có SIM được hỗ trợ"
+  },
+  "Microsoft.Print3D": {
+    "FriendlyName": "Print 3D",
+    "Description": "Chuẩn bị mô hình 3D để in (đã ngừng hỗ trợ)"
+  },
+  "Microsoft.PowerAutomateDesktop": {
+    "FriendlyName": "Power Automate",
+    "Description": "Tự động hóa các tác vụ lặp lại trên máy tính bằng quy trình desktop"
+  },
+  "Microsoft.SkypeApp": {
+    "FriendlyName": "Skype",
+    "Description": "Ứng dụng liên lạc Skype phiên bản UWP (đã ngừng phát triển)"
+  },
+  "Microsoft.Todos": {
+    "FriendlyName": "Microsoft To Do",
+    "Description": "Ứng dụng danh sách việc cần làm và quản lý công việc"
+  },
+  "Microsoft.Windows.DevHome": {
+    "FriendlyName": "Dev Home",
+    "Description": "Bảng điều khiển cho lập trình viên và tiện ích cấu hình công cụ (đã ngừng phát triển)"
+  },
+  "Microsoft.WindowsAlarms": {
+    "FriendlyName": "Đồng hồ (Clock)",
+    "Description": "Ứng dụng báo thức, hẹn giờ, đồng hồ bấm giờ và phiên tập trung"
+  },
+  "Microsoft.WindowsFeedbackHub": {
+    "FriendlyName": "Feedback Hub",
+    "Description": "Ứng dụng gửi phản hồi về Windows cho Microsoft"
+  },
+  "Microsoft.WindowsMaps": {
+    "FriendlyName": "Bản đồ (Maps)",
+    "Description": "Ứng dụng bản đồ và dẫn đường (đã ngừng phát triển)"
+  },
+  "Microsoft.WindowsSoundRecorder": {
+    "FriendlyName": "Ghi âm (Sound Recorder)",
+    "Description": "Ghi âm và phát lại âm thanh từ micro"
+  },
+  "Microsoft.XboxApp": {
+    "FriendlyName": "Xbox Console Companion",
+    "Description": "Ứng dụng Xbox Console Companion cũ (đã ngừng phát triển)"
+  },
+  "Microsoft.ZuneVideo": {
+    "FriendlyName": "Phim & TV (Movies & TV)",
+    "Description": "Ứng dụng phát nội dung video đã mua (tính năng thuê và mua mới đã ngừng hoạt động)"
+  },
+  "MicrosoftCorporationII.MicrosoftFamily": {
+    "FriendlyName": "Family",
+    "Description": "Ứng dụng quản lý thời gian sử dụng thiết bị, bộ lọc nội dung và báo cáo hoạt động gia đình"
+  },
+  "MicrosoftCorporationII.QuickAssist": {
+    "FriendlyName": "Quick Assist",
+    "Description": "Chia sẻ màn hình và điều khiển từ xa để hỗ trợ xử lý sự cố máy tính"
+  },
+  "MicrosoftTeams": {
+    "FriendlyName": "Microsoft Teams (Bản cũ)",
+    "Description": "Ứng dụng Teams cũ dành cho trò chuyện và gọi điện cá nhân"
+  },
+  "MSTeams": {
+    "FriendlyName": "Microsoft Teams (Bản mới)",
+    "Description": "Trò chuyện, gọi điện và họp trực tuyến cho tài khoản công việc, trường học và cá nhân"
+  },
+  "ACGMediaPlayer": {
+    "FriendlyName": "ACG Player",
+    "Description": "Phát âm thanh và video cục bộ có phụ đề và truyền phát DLNA"
+  },
+  "ActiproSoftwareLLC": {
+    "FriendlyName": "Ứng dụng Actipro (Code Writer)",
+    "Description": "Các ứng dụng của Actipro, bao gồm trình soạn thảo văn bản và mã nguồn Code Writer"
+  },
+  "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
+    "FriendlyName": "Adobe Express Photos",
+    "Description": "Chỉnh sửa ảnh, xóa vật thể/nền và chú thích ảnh chụp màn hình"
+  },
+  "Amazon.com.Amazon": {
+    "FriendlyName": "Amazon",
+    "Description": "Ứng dụng mua sắm Amazon"
+  },
+  "AmazonVideo.PrimeVideo": {
+    "FriendlyName": "Prime Video",
+    "Description": "Ứng dụng xem video trực tuyến Amazon Prime Video"
+  },
+  "Asphalt8Airborne": {
+    "FriendlyName": "Asphalt 8: Airborne",
+    "Description": "Trò chơi đua xe arcade với ô tô, mô tô và chế độ nhiều người chơi"
+  },
+  "AutodeskSketchBook": {
+    "FriendlyName": "Autodesk SketchBook",
+    "Description": "Ứng dụng vẽ và phác thảo cũ của Autodesk (đã ngừng phát triển)"
+  },
+  "CaesarsSlotsFreeCasino": {
+    "FriendlyName": "Caesars Casino - Casino Slots Game",
+    "Description": "Trò chơi máy đánh bạc casino"
+  },
+  "COOKINGFEVER": {
+    "FriendlyName": "Cooking Fever",
+    "Description": "Trò chơi quản lý thời gian nấu ăn và nhà hàng"
+  },
+  "CyberLinkMediaSuiteEssentials": {
+    "FriendlyName": "CyberLink Media Suite",
+    "Description": "Bộ phần mềm đa phương tiện (thường được hãng sản xuất cài sẵn)"
+  },
+  "DisneyMagicKingdoms": {
+    "FriendlyName": "Disney Magic Kingdoms",
+    "Description": "Trò chơi xây dựng công viên chủ đề Disney"
+  },
+  "Disney.37853FC22B2CE": {
+    "FriendlyName": "Disney+",
+    "Description": "Ứng dụng xem phim trực tuyến Disney+"
+  },
+  "DrawboardPDF": {
+    "FriendlyName": "Drawboard PDF",
+    "Description": "Xem, chỉnh sửa và chú thích tài liệu PDF bằng bút, cảm ứng hoặc chuột"
+  },
+  "Duolingo-LearnLanguagesforFree": {
+    "FriendlyName": "Duolingo",
+    "Description": "Ứng dụng học ngoại ngữ"
+  },
+  "FACEBOOK.FACEBOOK": {
+    "FriendlyName": "Facebook",
+    "Description": "Ứng dụng mạng xã hội Facebook"
+  },
+  "FarmVille2CountryEscape": {
+    "FriendlyName": "FarmVille 2: Country Escape",
+    "Description": "Trò chơi mô phỏng nông trại"
+  },
+  "Flipboard": {
+    "FriendlyName": "Flipboard",
+    "Description": "Ứng dụng tổng hợp tin tức và mạng xã hội theo giao diện tạp chí"
+  },
+  "HiddenCity": {
+    "FriendlyName": "Hidden City: Hidden Object Adventure",
+    "Description": "Trò chơi phiêu lưu giải đố tìm đồ vật ẩn"
+  },
+  "HULULLC.HULUPLUS": {
+    "FriendlyName": "Hulu",
+    "Description": "Ứng dụng xem phim trực tuyến Hulu"
+  },
+  "iHeartRadio": {
+    "FriendlyName": "iHeart: Radio, Music, Podcasts",
+    "Description": "Nghe radio trực tiếp, âm nhạc và podcast trực tuyến"
+  },
+  "Facebook.Instagram": {
+    "FriendlyName": "Instagram",
+    "Description": "Ứng dụng mạng xã hội Instagram"
+  },
+  "king.com.BubbleWitch3Saga": {
+    "FriendlyName": "Bubble Witch 3 Saga",
+    "Description": "Trò chơi giải đố bắn bong bóng với các thử thách phép thuật"
+  },
+  "king.com.CandyCrushSaga": {
+    "FriendlyName": "Candy Crush Saga",
+    "Description": "Trò chơi giải đố xếp kẹo 3 viên"
+  },
+  "king.com.CandyCrushSodaSaga": {
+    "FriendlyName": "Candy Crush Soda Saga",
+    "Description": "Trò chơi giải đố xếp kẹo với các màn chơi và chế độ chủ đề soda"
+  },
+  "LinkedInforWindows": {
+    "FriendlyName": "LinkedIn",
+    "Description": "Ứng dụng mạng lưới nghề nghiệp LinkedIn"
+  },
+  "MarchofEmpires": {
+    "FriendlyName": "March of Empires",
+    "Description": "Trò chơi chiến thuật"
+  },
+  "4DF9E0F8.Netflix": {
+    "FriendlyName": "Netflix",
+    "Description": "Ứng dụng xem phim trực tuyến Netflix"
+  },
+  "NYTCrossword": {
+    "FriendlyName": "NYT Crossword",
+    "Description": "Ứng dụng giải ô chữ của New York Times"
+  },
+  "OneCalendar": {
+    "FriendlyName": "One Calendar",
+    "Description": "Xem và quản lý lịch từ nhiều tài khoản tại một nơi"
+  },
+  "PandoraMediaInc": {
+    "FriendlyName": "Pandora",
+    "Description": "Ứng dụng nghe nhạc trực tuyến Pandora"
+  },
+  "PhototasticCollage": {
+    "FriendlyName": "Phototastic Collage",
+    "Description": "Ứng dụng ghép ảnh nghệ thuật"
+  },
+  "PicsArt-PhotoStudio": {
+    "FriendlyName": "Picsart - Photo Studio",
+    "Description": "Ứng dụng chỉnh sửa ảnh và sáng tạo"
+  },
+  "PolarrPhotoEditorAcademicEdition": {
+    "FriendlyName": "Polarr Pro Photo Editor",
+    "Description": "Chỉnh sửa ảnh với bộ lọc, điều chỉnh màu sắc và mặt nạ vùng chọn"
+  },
+  "flaregamesGmbH.RoyalRevolt": {
+    "FriendlyName": "Royal Revolt! / Royal Revolt 2",
+    "Description": "Chỉ huy quân đội và tung phép thuật để chinh phục lâu đài trong các trận chiến chiến thuật hành động"
+  },
+  "Sidia.LiveWallpaper": {
+    "FriendlyName": "Samsung Live Wallpaper",
+    "Description": "Hình nền tĩnh và động dành cho Samsung Galaxy Book"
+  },
+  "SlingTV": {
+    "FriendlyName": "Sling TV",
+    "Description": "Ứng dụng xem truyền hình trực tuyến"
+  },
+  "SpotifyAB.SpotifyMusic": {
+    "FriendlyName": "Spotify",
+    "Description": "Nghe nhạc, podcast trực tuyến và quản lý danh sách phát"
+  },
+  "BytedancePte.Ltd.TikTok": {
+    "FriendlyName": "TikTok",
+    "Description": "Ứng dụng video ngắn TikTok"
+  },
+  "TuneInRadio": {
+    "FriendlyName": "TuneIn Radio",
+    "Description": "Nghe radio trực tiếp, thể thao, tin tức và podcast"
+  },
+  "WinZipUniversal": {
+    "FriendlyName": "WinZip Universal",
+    "Description": "Tiện ích nén và giải nén tệp (phiên bản UWP)"
+  },
+  "Microsoft.BingSearch": {
+    "FriendlyName": "Microsoft Bing",
+    "Description": "Tích hợp tìm kiếm web từ Microsoft Bing vào Tìm kiếm Windows"
+  },
+  "Microsoft.Edge": {
+    "FriendlyName": "Microsoft Edge",
+    "Description": "Trình duyệt mặc định của Windows. CẢNH BÁO: Gỡ ứng dụng này cũng sẽ gỡ trình duyệt duy nhất trong Windows Sandbox và có thể ảnh hưởng đến các ứng dụng khác"
+  },
+  "Microsoft.GamingApp": {
+    "FriendlyName": "XBOX",
+    "Description": "Ứng dụng chơi game Xbox cho Windows, cần thiết để cài đặt một số trò chơi PC"
+  },
+  "Microsoft.GetHelp": {
+    "FriendlyName": "Get Help",
+    "Description": "Cần thiết cho một số trình khắc phục sự cố (Troubleshooter) và hỗ trợ của Windows 11"
+  },
+  "Microsoft.M365Companions": {
+    "FriendlyName": "Microsoft 365 Companions",
+    "Description": "Tiện ích đồng hành trên Taskbar cho lịch, danh bạ và tệp Microsoft 365 (đang ngừng hỗ trợ)"
+  },
+  "Microsoft.MSPaint": {
+    "FriendlyName": "Paint 3D",
+    "Description": "Ứng dụng vẽ 3D (đã ngừng phát triển)"
+  },
+  "Microsoft.OneDrive": {
+    "FriendlyName": "OneDrive",
+    "Description": "Đồng bộ và sao lưu tệp với bộ nhớ đám mây OneDrive"
+  },
+  "Microsoft.OutlookForWindows": {
+    "FriendlyName": "Outlook",
+    "Description": "Ứng dụng email và lịch cho tài khoản Microsoft và các tài khoản được hỗ trợ khác"
+  },
+  "Microsoft.Paint": {
+    "FriendlyName": "Paint",
+    "Description": "Vẽ, cắt, đổi kích thước và chỉnh sửa hình ảnh"
+  },
+  "Microsoft.People": {
+    "FriendlyName": "People",
+    "Description": "Lưu trữ và sắp xếp danh bạ cho Mail và Calendar (đã ngừng phát triển)"
+  },
+  "MicrosoftCorporationII.Windows365": {
+    "FriendlyName": "Windows App",
+    "Description": "Ứng dụng kết nối máy tính từ xa và Cloud PC (thay thế ứng dụng Remote Desktop)"
+  },
+  "Microsoft.RemoteDesktop": {
+    "FriendlyName": "Remote Desktop",
+    "Description": "Ứng dụng kết nối máy tính từ xa (phiên bản Microsoft Store; đã ngừng phát triển)"
+  },
+  "Microsoft.ScreenSketch": {
+    "FriendlyName": "Snipping Tool",
+    "Description": "Chụp, chú thích, lưu và chia sẻ ảnh chụp màn hình"
+  },
+  "Microsoft.StartExperiencesApp": {
+    "FriendlyName": "Start Experiences App",
+    "Description": "Ứng dụng vận hành Windows Widgets (My Feed)"
+  },
+  "Microsoft.SurfaceHub": {
+    "FriendlyName": "Surface",
+    "Description": "Cài đặt và hỗ trợ thiết bị Surface, bao gồm điều khiển sạc thông minh trên các mẫu hỗ trợ"
+  },
+  "Microsoft.Whiteboard": {
+    "FriendlyName": "Microsoft Whiteboard",
+    "Description": "Ứng dụng bảng trắng cộng tác kỹ thuật số"
+  },
+  "Microsoft.Windows.Photos": {
+    "FriendlyName": "Ảnh (Photos)",
+    "Description": "Xem, sắp xếp ảnh và video, đồng thời chỉnh sửa hình ảnh"
+  },
+  "Microsoft.WindowsCalculator": {
+    "FriendlyName": "Máy tính (Calculator)",
+    "Description": "Tính toán cơ bản, khoa học, vẽ đồ thị và chuyển đổi đơn vị"
+  },
+  "Microsoft.WindowsCamera": {
+    "FriendlyName": "Camera",
+    "Description": "Chụp ảnh và quay video bằng camera tích hợp hoặc gắn ngoài"
+  },
+  "Microsoft.windowscommunicationsapps": {
+    "FriendlyName": "Mail and Calendar",
+    "Description": "Bộ ứng dụng Mail và Calendar (đã ngừng phát triển)"
+  },
+  "Microsoft.WindowsNotepad": {
+    "FriendlyName": "Notepad",
+    "Description": "Tạo và chỉnh sửa tệp văn bản thuần túy, ghi chú và script"
+  },
+  "Microsoft.WindowsStore": {
+    "FriendlyName": "Microsoft Store",
+    "Description": "Cài đặt và cập nhật ứng dụng, trò chơi Windows. Cảnh báo: Gỡ Microsoft Store có thể khiến việc cài đặt và khôi phục ứng dụng trở nên khó khăn hơn"
+  },
+  "Microsoft.WindowsTerminal": {
+    "FriendlyName": "Terminal",
+    "Description": "Ứng dụng dòng lệnh mặc định trong Windows 11 (Command Prompt, PowerShell, WSL). CẢNH BÁO: Không gỡ nếu bạn đang chạy Win11Debloat từ Windows Terminal, vì điều này sẽ làm script bị lỗi."
+  },
+  "Microsoft.Xbox.TCUI": {
+    "FriendlyName": "Xbox Live (TCUI)",
+    "Description": "Cung cấp thẻ hồ sơ Xbox, lời mời và các giao diện Xbox khác trong trò chơi"
+  },
+  "Microsoft.XboxGameOverlay": {
+    "FriendlyName": "Xbox Game Overlay",
+    "Description": "Lớp phủ trò chơi thuộc Xbox Game Bar, cần thiết cho một số trò chơi. Cảnh báo: Gỡ ứng dụng này có thể làm giảm hiệu năng chơi game trên một số máy tính dùng bộ xử lý đời mới."
+  },
+  "Microsoft.XboxGamingOverlay": {
+    "FriendlyName": "Game Bar",
+    "Description": "Cung cấp lớp phủ trong trò chơi và tích hợp với các dịch vụ Xbox, cần thiết cho một số trò chơi. Cảnh báo: Gỡ ứng dụng này có thể làm giảm hiệu năng chơi game trên một số máy tính dùng bộ xử lý đời mới."
+  },
+  "Microsoft.XboxIdentityProvider": {
+    "FriendlyName": "Xbox Identity Provider",
+    "Description": "Thành phần đăng nhập Xbox, cần thiết cho một số trò chơi và dịch vụ Xbox"
+  },
+  "Microsoft.XboxSpeechToTextOverlay": {
+    "FriendlyName": "Game Speech Window",
+    "Description": "Chuyển giọng nói thành văn bản và văn bản thành giọng nói cho trò chuyện trong các trò chơi được hỗ trợ. Cảnh báo: Thành phần Windows này có thể khó cài đặt lại sau khi gỡ"
+  },
+  "Microsoft.YourPhone": {
+    "FriendlyName": "Phone Link",
+    "Description": "Kết nối điện thoại Android hoặc iPhone để nhận thông báo, xem tin nhắn và gọi điện trên máy tính"
+  },
+  "Microsoft.ZuneMusic": {
+    "FriendlyName": "Media Player",
+    "Description": "Phát tệp âm thanh, video cục bộ và sắp xếp thư viện nhạc"
+  },
+  "MicrosoftWindows.CrossDevice": {
+    "FriendlyName": "Thiết bị di động (Mobile devices)",
+    "Description": "Tích hợp thiết bị di động với File Explorer và các tính năng camera"
+  },
+  "MicrosoftWindows.Client.WebExperience": {
+    "FriendlyName": "Windows Widgets",
+    "Description": "Hỗ trợ phân phối và cập nhật một số tính năng như Widgets thông qua Microsoft Store"
+  },
+  "Microsoft.WidgetsPlatformRuntime": {
+    "FriendlyName": "Widgets Platform Runtime",
+    "Description": "Môi trường chạy (runtime) cần thiết để Windows Widgets hoạt động"
+  },
+  "AD2F1837.OMENCommandCenter": {
+    "FriendlyName": "HP OMEN Gaming Hub",
+    "Description": "Trung tâm chơi game của HP để theo dõi hiệu năng và thiết lập thiết bị"
+  },
+  "AcerIncorporated.AcerCareCenterS": {
+    "FriendlyName": "Acer Care Center",
+    "Description": "Công cụ xem thông tin thiết bị, chẩn đoán và bảo trì của Acer"
+  },
+  "B9ECED6F.ASUSPCAssistant": {
+    "FriendlyName": "MyASUS",
+    "Description": "Cài đặt, chẩn đoán và hỗ trợ thiết bị ASUS, bao gồm điều khiển pin và quạt trên các mẫu hỗ trợ"
+  },
+  "B9ECED6F.Glidex": {
+    "FriendlyName": "ASUS GlideX",
+    "Description": "Ứng dụng ASUS giúp chia sẻ màn hình và truyền tệp giữa các thiết bị"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare": {
+    "FriendlyName": "Samsung Quick Share",
+    "Description": "Ứng dụng Samsung chia sẻ tệp giữa các thiết bị ở gần"
+  },
+  "9426MICRO-STARINTERNATION.MSICenter": {
+    "FriendlyName": "MSI Center",
+    "Description": "Cài đặt thiết bị và theo dõi hiệu năng của MSI"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.PCGallery": {
+    "FriendlyName": "Samsung Gallery",
+    "Description": "Thư viện ảnh và video của Samsung"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungFlux": {
+    "FriendlyName": "Samsung Flow",
+    "Description": "Kết nối điện thoại Samsung với máy tính, chia sẻ tệp và đồng bộ thông báo"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungNotes": {
+    "FriendlyName": "Samsung Notes",
+    "Description": "Ghi chú, viết tay và chú thích PDF trên các máy Galaxy Book được hỗ trợ"
+  },
+  "B9ECED6F.ScreenPadMaster": {
+    "FriendlyName": "ASUS ScreenXpert",
+    "Description": "Quản lý cửa sổ và điều khiển ScreenPad của ASUS trên các mẫu hỗ trợ"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungStudio": {
+    "FriendlyName": "Samsung Studio",
+    "Description": "Ứng dụng chỉnh sửa video của Samsung"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungScreenRecording": {
+    "FriendlyName": "Samsung Screen recorder",
+    "Description": "Quay màn hình và webcam trên các máy Galaxy Book được hỗ trợ"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.Bixby": {
+    "FriendlyName": "Samsung Bixby",
+    "Description": "Lệnh thoại cho ứng dụng, tệp và cài đặt trên các máy Galaxy Book được hỗ trợ"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome": {
+    "FriendlyName": "Samsung Galaxy Book Experience",
+    "Description": "Trình khởi chạy ứng dụng và hướng dẫn tính năng của Samsung cho Galaxy Book"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows": {
+    "FriendlyName": "Samsung SmartThings",
+    "Description": "Ứng dụng Samsung để kết nối, theo dõi và điều khiển thiết bị nhà thông minh"
+  },
+  "SAMSUNGELECTRONICSCoLtd.MultiControl": {
+    "FriendlyName": "Samsung Multi control",
+    "Description": "Chia sẻ bàn phím và chuột Samsung giữa các thiết bị Galaxy tương thích"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SecondScreen": {
+    "FriendlyName": "Samsung Second screen",
+    "Description": "Ứng dụng Samsung dùng máy tính bảng Galaxy tương thích làm màn hình phụ cho máy tính"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.PENUP": {
+    "FriendlyName": "Samsung PENUP",
+    "Description": "Ứng dụng vẽ và tô màu của Samsung"
+  },
+  "9426MICRO-STARINTERNATION.BusinessCenter": {
+    "FriendlyName": "MSI Center Pro",
+    "Description": "Cài đặt thiết bị, chẩn đoán và tối ưu hiệu năng của MSI"
+  },
+  "AcerIncorporated.AcerRegistration": {
+    "FriendlyName": "Acer Product Registration",
+    "Description": "Ứng dụng đăng ký sản phẩm Acer"
+  },
+  "E0469640.SmartAppearance": {
+    "FriendlyName": "Lenovo Smart Appearance",
+    "Description": "Hiệu ứng camera và cải thiện cuộc gọi video của Lenovo"
+  },
+  "LGElectronics.LGMonitorApp": {
+    "FriendlyName": "LG Monitor App Installer",
+    "Description": "Cài đặt các tiện ích màn hình LG tương thích. Windows Update có thể tự cài lại khi kết nối màn hình LG"
+  },
+  "AD2F1837.HPAIExperienceCenter": {
+    "FriendlyName": "HP AI Experience Center",
+    "Description": "Ứng dụng HP được cài sẵn trên một số mẫu máy tính HP AI PC"
+  },
+  "AD2F1837.HPConnectedMusic": {
+    "FriendlyName": "HP Connected Music",
+    "Description": "Ứng dụng HP cũ để nghe nhạc cục bộ, thư viện iTunes và dịch vụ phát trực tuyến"
+  },
+  "AD2F1837.HPConnectedPhotopoweredbySnapfish": {
+    "FriendlyName": "HP Connected Photo",
+    "Description": "Ứng dụng HP cũ để đồng bộ ảnh, chia sẻ qua Snapfish và đặt in ảnh"
+  },
+  "AD2F1837.HPDesktopSupportUtilities": {
+    "FriendlyName": "HP Desktop Support Utilities",
+    "Description": "Hiển thị mẫu máy tính HP, số sê-ri và thông tin BIOS"
+  },
+  "AD2F1837.HPEasyClean": {
+    "FriendlyName": "HP Easy Clean",
+    "Description": "Tạm thời vô hiệu hóa các thiết bị nhập liệu để vệ sinh máy"
+  },
+  "AD2F1837.HPFileViewer": {
+    "FriendlyName": "HP File Viewer",
+    "Description": "Trình xem tệp của HP; các định dạng hỗ trợ chưa được xác minh"
+  },
+  "AD2F1837.HPJumpStarts": {
+    "FriendlyName": "HP JumpStarts",
+    "Description": "Thiết lập máy tính HP, đăng ký sản phẩm và đề xuất ứng dụng"
+  },
+  "AD2F1837.HPPCHardwareDiagnosticsWindows": {
+    "FriendlyName": "HP PC Hardware Diagnostics Windows",
+    "Description": "Kiểm tra phần cứng máy tính như bộ nhớ và ổ lưu trữ để hỗ trợ chẩn đoán lỗi"
+  },
+  "AD2F1837.HPPowerManager": {
+    "FriendlyName": "HP Power Manager",
+    "Description": "Theo dõi tình trạng pin và quản lý cài đặt sạc trên các laptop HP được hỗ trợ"
+  },
+  "AD2F1837.HPPrinterControl": {
+    "FriendlyName": "HP Smart",
+    "Description": "In, quét và quản lý các máy in HP được hỗ trợ"
+  },
+  "AD2F1837.HPPrivacySettings": {
+    "FriendlyName": "HP PC Privacy Settings",
+    "Description": "Quản lý tùy chọn quyền riêng tư và chia sẻ dữ liệu cho các ứng dụng HP"
+  },
+  "AD2F1837.HPQuickDrop": {
+    "FriendlyName": "HP QuickDrop",
+    "Description": "Phần mềm OEM của HP để truyền tệp nhanh giữa các thiết bị (đã ngừng phát triển)"
+  },
+  "AD2F1837.HPQuickTouch": {
+    "FriendlyName": "HP QuickTouch",
+    "Description": "Thành phần HP QuickTouch; chức năng chính xác chưa được xác minh"
+  },
+  "AD2F1837.HPRegistration": {
+    "FriendlyName": "HP Registration",
+    "Description": "Phần mềm OEM của HP để đăng ký sản phẩm"
+  },
+  "AD2F1837.HPSupportAssistant": {
+    "FriendlyName": "HP Support Assistant",
+    "Description": "Phần mềm OEM của HP để hỗ trợ, cập nhật và khắc phục sự cố"
+  },
+  "AD2F1837.HPSureShieldAI": {
+    "FriendlyName": "HP Sure Shield AI",
+    "Description": "Tiện ích của HP; chức năng chính xác chưa được xác minh"
+  },
+  "AD2F1837.HPSystemInformation": {
+    "FriendlyName": "HP System Information",
+    "Description": "Hiển thị mẫu máy tính HP, số sê-ri và thông tin BIOS"
+  },
+  "AD2F1837.HPWelcome": {
+    "FriendlyName": "HP Welcome",
+    "Description": "Ứng dụng chào mừng và hỗ trợ của HP"
+  },
+  "AD2F1837.HPWorkWell": {
+    "FriendlyName": "HP WorkWell",
+    "Description": "Nhắc nghỉ giải lao, bài tập giãn cơ và mẹo sử dụng máy tính lành mạnh hơn (đã ngừng phát triển)"
+  },
+  "AD2F1837.myHP": {
+    "FriendlyName": "HP",
+    "Description": "Cài đặt thiết bị, hỗ trợ và tính năng máy in của HP trên các thiết bị được hỗ trợ"
+  },
+  "E046963F.LenovoCompanion": {
+    "FriendlyName": "Lenovo Vantage",
+    "Description": "Ứng dụng trung tâm OEM của Lenovo cho cài đặt thiết bị, cập nhật và hỗ trợ"
+  },
+  "LenovoCompanyLimited.LenovoVantageService": {
+    "FriendlyName": "Lenovo Vantage Service",
+    "Description": "Thành phần dịch vụ chạy nền cho Lenovo Vantage"
+  },
+  "DellInc.DellSupportAssistforPCs": {
+    "FriendlyName": "Dell SupportAssist",
+    "Description": "Công cụ hỗ trợ, chẩn đoán và cập nhật OEM của Dell"
+  },
+  "DellInc.DellDigitalDelivery": {
+    "FriendlyName": "Dell Digital Delivery",
+    "Description": "Phần mềm OEM của Dell để phân phối phần mềm đã mua sẵn (đã ngừng phát triển)"
+  },
+  "DellInc.DellMobileConnect": {
+    "FriendlyName": "Dell Mobile Connect",
+    "Description": "Kết nối điện thoại Android và iPhone với máy tính Dell (đã ngừng phát triển)"
+  }
+}

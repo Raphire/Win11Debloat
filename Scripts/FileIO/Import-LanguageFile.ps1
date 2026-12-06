@@ -181,8 +181,11 @@ function Get-PluralCategory {
 
             return 'many'
         }
-        # Korean has no grammatical plural, like Japanese, so every count is 'other'.
+        # Korean and Vietnamese have no grammatical plural, like Japanese, so every count is 'other'.
         'ko' {
+            return 'other'
+        }
+        'vi' {
             return 'other'
         }
         # English CLDR rule: singular only for exactly 1, plural otherwise. Also correct for Dutch/German.

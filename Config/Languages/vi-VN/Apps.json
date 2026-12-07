@@ -24,7 +24,7 @@
     "Description": "Theo dõi và tin tức sức khỏe, thể hình (đã ngừng phát triển)"
   },
   "Microsoft.BingNews": {
-    "FriendlyName": "Tin tức (News)",
+    "FriendlyName": "Tin tức",
     "Description": "Nguồn cấp tin tức cá nhân hóa và thông báo tin nóng"
   },
   "Microsoft.BingSports": {
@@ -40,7 +40,7 @@
     "Description": "Lập kế hoạch và tin tức du lịch (đã ngừng phát triển)"
   },
   "Microsoft.BingWeather": {
-    "FriendlyName": "Thời tiết (Weather)",
+    "FriendlyName": "Thời tiết",
     "Description": "Ứng dụng dự báo thời tiết từ Microsoft"
   },
   "XP9CXNGPPJ97XX": {
@@ -56,15 +56,15 @@
     "Description": "Công cụ dọn dẹp và tối ưu hệ thống Microsoft PC Manager (thường được cài sẵn)"
   },
   "Microsoft.Getstarted": {
-    "FriendlyName": "Mẹo (Tips)",
+    "FriendlyName": "Mẹo",
     "Description": "Mẹo và hướng dẫn sử dụng các tính năng Windows (đã ngừng hỗ trợ)"
   },
   "Microsoft.Messaging": {
-    "FriendlyName": "Tin nhắn nhà mạng (Operator messages)",
+    "FriendlyName": "Tin nhắn nhà mạng",
     "Description": "Nhận tin nhắn SMS về gói dữ liệu và hóa đơn trên máy tính có kết nối di động; không hỗ trợ gửi tin nhắn"
   },
   "Microsoft.Microsoft3DViewer": {
-    "FriendlyName": "3D Viewer",
+    "FriendlyName": "Trình xem 3D",
     "Description": "Trình xem mô hình 3D (đã ngừng phát triển)"
   },
   "Microsoft.MicrosoftJournal": {
@@ -88,7 +88,7 @@
     "Description": "Tạo ghi chú trên màn hình nền và đồng bộ giữa các thiết bị"
   },
   "Microsoft.MixedReality.Portal": {
-    "FriendlyName": "Mixed Reality Portal",
+    "FriendlyName": "Cổng Thực tế Hỗn hợp",
     "Description": "Cổng kết nối cho kính thực tế ảo Windows Mixed Reality (đã ngừng hỗ trợ)"
   },
   "Microsoft.NetworkSpeedTest": {
@@ -104,11 +104,11 @@
     "Description": "Tạo và chia sẻ bài thuyết trình, báo cáo và câu chuyện tương tác"
   },
   "Microsoft.OneConnect": {
-    "FriendlyName": "Gói di động (Mobile Plans)",
+    "FriendlyName": "Gói di động",
     "Description": "Chọn gói dữ liệu di động cho máy tính tương thích có SIM được hỗ trợ"
   },
   "Microsoft.Print3D": {
-    "FriendlyName": "Print 3D",
+    "FriendlyName": "In 3D",
     "Description": "Chuẩn bị mô hình 3D để in (đã ngừng hỗ trợ)"
   },
   "Microsoft.PowerAutomateDesktop": {
@@ -128,19 +128,19 @@
     "Description": "Bảng điều khiển cho lập trình viên và tiện ích cấu hình công cụ (đã ngừng phát triển)"
   },
   "Microsoft.WindowsAlarms": {
-    "FriendlyName": "Đồng hồ (Clock)",
+    "FriendlyName": "Đồng hồ",
     "Description": "Ứng dụng báo thức, hẹn giờ, đồng hồ bấm giờ và phiên tập trung"
   },
   "Microsoft.WindowsFeedbackHub": {
-    "FriendlyName": "Feedback Hub",
+    "FriendlyName": "Hub Phản hồi",
     "Description": "Ứng dụng gửi phản hồi về Windows cho Microsoft"
   },
   "Microsoft.WindowsMaps": {
-    "FriendlyName": "Bản đồ (Maps)",
+    "FriendlyName": "Bản đồ",
     "Description": "Ứng dụng bản đồ và dẫn đường (đã ngừng phát triển)"
   },
   "Microsoft.WindowsSoundRecorder": {
-    "FriendlyName": "Ghi âm (Sound Recorder)",
+    "FriendlyName": "Máy ghi âm",
     "Description": "Ghi âm và phát lại âm thanh từ micro"
   },
   "Microsoft.XboxApp": {
@@ -148,7 +148,7 @@
     "Description": "Ứng dụng Xbox Console Companion cũ (đã ngừng phát triển)"
   },
   "Microsoft.ZuneVideo": {
-    "FriendlyName": "Phim & TV (Movies & TV)",
+    "FriendlyName": "Phim & TV",
     "Description": "Ứng dụng phát nội dung video đã mua (tính năng thuê và mua mới đã ngừng hoạt động)"
   },
   "MicrosoftCorporationII.MicrosoftFamily": {
@@ -156,7 +156,7 @@
     "Description": "Ứng dụng quản lý thời gian sử dụng thiết bị, bộ lọc nội dung và báo cáo hoạt động gia đình"
   },
   "MicrosoftCorporationII.QuickAssist": {
-    "FriendlyName": "Quick Assist",
+    "FriendlyName": "Hỗ trợ Nhanh",
     "Description": "Chia sẻ màn hình và điều khiển từ xa để hỗ trợ xử lý sự cố máy tính"
   },
   "MicrosoftTeams": {
@@ -340,15 +340,15 @@
     "Description": "Ứng dụng chơi game Xbox cho Windows, cần thiết để cài đặt một số trò chơi PC"
   },
   "Microsoft.GetHelp": {
-    "FriendlyName": "Get Help",
-    "Description": "Cần thiết cho một số trình khắc phục sự cố (Troubleshooter) và hỗ trợ của Windows 11"
+    "FriendlyName": "Nhận Trợ giúp",
+    "Description": "Cần thiết cho một số trình khắc phục sự cố và hỗ trợ của Windows 11"
   },
   "Microsoft.M365Companions": {
     "FriendlyName": "Microsoft 365 Companions",
-    "Description": "Tiện ích đồng hành trên Taskbar cho lịch, danh bạ và tệp Microsoft 365 (đang ngừng hỗ trợ)"
+    "Description": "Tiện ích đồng hành trên thanh tác vụ cho lịch, danh bạ và tệp Microsoft 365 (đang ngừng hỗ trợ)"
   },
   "Microsoft.MSPaint": {
-    "FriendlyName": "Paint 3D",
+    "FriendlyName": "Vẽ 3D",
     "Description": "Ứng dụng vẽ 3D (đã ngừng phát triển)"
   },
   "Microsoft.OneDrive": {
@@ -364,24 +364,24 @@
     "Description": "Vẽ, cắt, đổi kích thước và chỉnh sửa hình ảnh"
   },
   "Microsoft.People": {
-    "FriendlyName": "People",
-    "Description": "Lưu trữ và sắp xếp danh bạ cho Mail và Calendar (đã ngừng phát triển)"
+    "FriendlyName": "Mọi người",
+    "Description": "Lưu trữ và sắp xếp danh bạ cho Thư và Lịch (đã ngừng phát triển)"
   },
   "MicrosoftCorporationII.Windows365": {
     "FriendlyName": "Windows App",
-    "Description": "Ứng dụng kết nối máy tính từ xa và Cloud PC (thay thế ứng dụng Remote Desktop)"
+    "Description": "Ứng dụng kết nối máy tính từ xa và Cloud PC (thay thế ứng dụng Máy tính Từ xa)"
   },
   "Microsoft.RemoteDesktop": {
-    "FriendlyName": "Remote Desktop",
+    "FriendlyName": "Máy tính Từ xa",
     "Description": "Ứng dụng kết nối máy tính từ xa (phiên bản Microsoft Store; đã ngừng phát triển)"
   },
   "Microsoft.ScreenSketch": {
-    "FriendlyName": "Snipping Tool",
+    "FriendlyName": "Công cụ Cắt",
     "Description": "Chụp, chú thích, lưu và chia sẻ ảnh chụp màn hình"
   },
   "Microsoft.StartExperiencesApp": {
     "FriendlyName": "Start Experiences App",
-    "Description": "Ứng dụng vận hành Windows Widgets (My Feed)"
+    "Description": "Ứng dụng vận hành Tiện ích Windows"
   },
   "Microsoft.SurfaceHub": {
     "FriendlyName": "Surface",
@@ -392,11 +392,11 @@
     "Description": "Ứng dụng bảng trắng cộng tác kỹ thuật số"
   },
   "Microsoft.Windows.Photos": {
-    "FriendlyName": "Ảnh (Photos)",
+    "FriendlyName": "Ảnh",
     "Description": "Xem, sắp xếp ảnh và video, đồng thời chỉnh sửa hình ảnh"
   },
   "Microsoft.WindowsCalculator": {
-    "FriendlyName": "Máy tính (Calculator)",
+    "FriendlyName": "Máy tính",
     "Description": "Tính toán cơ bản, khoa học, vẽ đồ thị và chuyển đổi đơn vị"
   },
   "Microsoft.WindowsCamera": {
@@ -404,8 +404,8 @@
     "Description": "Chụp ảnh và quay video bằng camera tích hợp hoặc gắn ngoài"
   },
   "Microsoft.windowscommunicationsapps": {
-    "FriendlyName": "Mail and Calendar",
-    "Description": "Bộ ứng dụng Mail và Calendar (đã ngừng phát triển)"
+    "FriendlyName": "Thư và Lịch",
+    "Description": "Bộ ứng dụng Thư và Lịch (đã ngừng phát triển)"
   },
   "Microsoft.WindowsNotepad": {
     "FriendlyName": "Notepad",
@@ -440,24 +440,24 @@
     "Description": "Chuyển giọng nói thành văn bản và văn bản thành giọng nói cho trò chuyện trong các trò chơi được hỗ trợ. Cảnh báo: Thành phần Windows này có thể khó cài đặt lại sau khi gỡ"
   },
   "Microsoft.YourPhone": {
-    "FriendlyName": "Phone Link",
+    "FriendlyName": "Liên kết Điện thoại",
     "Description": "Kết nối điện thoại Android hoặc iPhone để nhận thông báo, xem tin nhắn và gọi điện trên máy tính"
   },
   "Microsoft.ZuneMusic": {
-    "FriendlyName": "Media Player",
+    "FriendlyName": "Trình phát Phương tiện",
     "Description": "Phát tệp âm thanh, video cục bộ và sắp xếp thư viện nhạc"
   },
   "MicrosoftWindows.CrossDevice": {
-    "FriendlyName": "Thiết bị di động (Mobile devices)",
-    "Description": "Tích hợp thiết bị di động với File Explorer và các tính năng camera"
+    "FriendlyName": "Thiết bị di động",
+    "Description": "Tích hợp thiết bị di động với Trình khám phá Tệp và các tính năng camera"
   },
   "MicrosoftWindows.Client.WebExperience": {
-    "FriendlyName": "Windows Widgets",
-    "Description": "Hỗ trợ phân phối và cập nhật một số tính năng như Widgets thông qua Microsoft Store"
+    "FriendlyName": "Tiện ích Windows",
+    "Description": "Hỗ trợ phân phối và cập nhật một số tính năng như Tiện ích thông qua Microsoft Store"
   },
   "Microsoft.WidgetsPlatformRuntime": {
     "FriendlyName": "Widgets Platform Runtime",
-    "Description": "Môi trường chạy (runtime) cần thiết để Windows Widgets hoạt động"
+    "Description": "Môi trường chạy cần thiết để Tiện ích Windows hoạt động"
   },
   "AD2F1837.OMENCommandCenter": {
     "FriendlyName": "HP OMEN Gaming Hub",
@@ -524,7 +524,7 @@
     "Description": "Chia sẻ bàn phím và chuột Samsung giữa các thiết bị Galaxy tương thích"
   },
   "SAMSUNGELECTRONICSCoLtd.SecondScreen": {
-    "FriendlyName": "Samsung Second screen",
+    "FriendlyName": "Samsung Màn hình thứ hai",
     "Description": "Ứng dụng Samsung dùng máy tính bảng Galaxy tương thích làm màn hình phụ cho máy tính"
   },
   "SAMSUNGELECTRONICSCO.LTD.PENUP": {

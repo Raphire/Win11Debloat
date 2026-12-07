@@ -6,7 +6,7 @@
     "Label": "Hệ thống"
   },
   "StartMenuSearch": {
-    "Label": "Menu Start & Tìm kiếm"
+    "Label": "Menu Bắt đầu & Tìm kiếm"
   },
   "AI": {
     "Label": "AI"
@@ -15,16 +15,16 @@
     "Label": "Windows Update"
   },
   "Taskbar": {
-    "Label": "Taskbar"
+    "Label": "Thanh tác vụ"
   },
   "Appearance": {
     "Label": "Giao diện"
   },
   "FileExplorer": {
-    "Label": "File Explorer"
+    "Label": "Trình khám phá Tệp"
   },
   "Gaming": {
-    "Label": "Chơi game"
+    "Label": "Chơi trò chơi"
   },
   "MultiTasking": {
     "Label": "Đa nhiệm"

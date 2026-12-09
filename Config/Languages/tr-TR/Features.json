@@ -533,11 +533,11 @@
       "ApplyUndoText": "Teslim İyileştirme ile diğer cihazlardan indirme ve paylaşma açılıyor"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Windows'un cihaz yardımcı uygulamalarını kendiliğinden yüklemesini engelle",
-      "ToolTip": "LG veya Alienware monitör gibi bazı cihazları bağladığınızda Windows Update'in cihaz yardımcı uygulamalarını sessizce yüklemesini durdurur. Cihazlar çalışmaya devam eder; yalnızca izniniz olmadan ek uygulama yüklenmesi engellenir.",
-      "ApplyText": "Cihaz yardımcı uygulamalarının kendiliğinden yüklenmesi engelleniyor",
-      "UndoLabel": "Cihaz yardımcı uygulamalarının kendiliğinden yüklenmesine izin ver",
-      "ApplyUndoText": "Cihaz yardımcı uygulamalarının kendiliğinden yüklenmesine izin veriliyor"
+      "Label": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesini engelle",
+      "ToolTip": "Monitör veya fare gibi bazı cihazları bağladığınızda Windows'un yardımcı uygulamaları sessizce yüklemesini durdurur ve bilgisayar üreticilerinin Armoury Crate veya Lenovo Vantage gibi kendi yazılımlarını otomatik olarak yüklemesini engeller. Cihazlarınız çalışmaya devam eder ve zaten yüklü olan uygulamalar kaldırılmaz. Bazı eski cihazların yazılımını elle yüklemeniz gerekebilir ve bazı dizüstü bilgisayarlara yerleşik hırsızlık önleme yazılımları artık çalışmaz.",
+      "ApplyText": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesi engelleniyor",
+      "UndoLabel": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesine izin ver",
+      "ApplyUndoText": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesine izin veriliyor"
     },
     "ForceRemoveEdge": {
       "Label": "Microsoft Edge'i zorla kaldır. ÖNERİLMEZ.",

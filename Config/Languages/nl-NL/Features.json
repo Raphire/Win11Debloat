@@ -533,11 +533,11 @@
       "ApplyUndoText": "Update downloads van andere pc's toestaan"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Automatische app-installatie voor aangesloten apparaten voorkomen",
-      "ToolTip": "Voorkomt dat Windows Update automatisch extra apps installeert voor aangesloten apparaten, zoals beeldschermen van LG en Alienware. De apparaten blijven gewoon werken.",
-      "ApplyText": "Automatische installatie van apps voor aangesloten apparaten voorkomen",
-      "UndoLabel": "Automatische installatie van apps voor aangesloten apparaten toestaan",
-      "ApplyUndoText": "Automatische installatie van apps voor aangesloten apparaten toestaan"
+      "Label": "Automatische installatie van apps van apparaten en fabrikanten voorkomen",
+      "ToolTip": "Voorkomt dat Windows stilletjes extra apps installeert wanneer je bepaalde apparaten aansluit, zoals beeldschermen of muizen, en voorkomt dat pc-fabrikanten automatisch hun eigen software installeren, zoals Armoury Crate of Lenovo Vantage. Je apparaten blijven gewoon werken en apps die al geïnstalleerd zijn, worden niet verwijderd. Voor sommige oudere apparaten moet je de software mogelijk handmatig installeren, en antidiefstalsoftware die in sommige laptops is ingebouwd, werkt niet meer.",
+      "ApplyText": "Automatische installatie van apps van apparaten en fabrikanten voorkomen",
+      "UndoLabel": "Automatische installatie van apps van apparaten en fabrikanten toestaan",
+      "ApplyUndoText": "Automatische installatie van apps van apparaten en fabrikanten toestaan"
     },
     "ForceRemoveEdge": {
       "Label": "Microsoft Edge geforceerd verwijderen. NIET AANBEVOLEN!",

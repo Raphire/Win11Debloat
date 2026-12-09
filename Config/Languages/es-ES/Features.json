@@ -533,11 +533,11 @@
       "ApplyUndoText": "Habilitando el uso compartido de las actualizaciones descargadas con otros equipos"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Impedir que Windows instale automáticamente aplicaciones complementarias de dispositivos",
-      "ToolTip": "Impide que Windows instale silenciosamente aplicaciones complementarias de dispositivos mediante Windows Update al conectar determinados dispositivos, como monitores de LG y Alienware. Estos dispositivos seguirán funcionando con normalidad; esto solo impide que Windows Update instale aplicaciones adicionales sin consentimiento.",
-      "ApplyText": "Impidiendo la instalación automática de aplicaciones complementarias de dispositivos",
-      "UndoLabel": "Permitir la instalación automática de aplicaciones complementarias de dispositivos",
-      "ApplyUndoText": "Permitiendo la instalación automática de aplicaciones complementarias de dispositivos"
+      "Label": "Impedir la instalación automática de aplicaciones de dispositivos y fabricantes",
+      "ToolTip": "Impide que Windows instale silenciosamente aplicaciones complementarias al conectar determinados dispositivos, como monitores o ratones, e impide que los fabricantes de PC instalen automáticamente su propio software, como Armoury Crate o Lenovo Vantage. Los dispositivos seguirán funcionando con normalidad y las aplicaciones ya instaladas no se eliminan. Puede que sea necesario instalar manualmente el software de algunos dispositivos antiguos, y el software antirrobo integrado en algunos portátiles dejará de funcionar.",
+      "ApplyText": "Impidiendo la instalación automática de aplicaciones de dispositivos y fabricantes",
+      "UndoLabel": "Permitir la instalación automática de aplicaciones de dispositivos y fabricantes",
+      "ApplyUndoText": "Permitiendo la instalación automática de aplicaciones de dispositivos y fabricantes"
     },
     "ForceRemoveEdge": {
       "Label": "Forzar la desinstalación de Microsoft Edge. ¡NO SE RECOMIENDA!",

@@ -533,11 +533,11 @@
       "ApplyUndoText": "正在啟用與其他 PC 共用已下載的更新"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "防止 Windows 自動安裝裝置配套應用程式",
-      "ToolTip": "當您連接特定裝置 (例如 LG 和 Alienware 的螢幕) 時，這會阻止 Windows 透過 Windows Update 無聲安裝裝置配套應用程式。這些裝置仍可正常運作，此設定只會阻止 Windows Update 在未經同意的情況下自動安裝額外應用程式。",
-      "ApplyText": "正在防止自動安裝裝置配套應用程式",
-      "UndoLabel": "允許自動安裝裝置配套應用程式",
-      "ApplyUndoText": "正在允許自動安裝裝置配套應用程式"
+      "Label": "防止自動安裝裝置與製造商應用程式",
+      "ToolTip": "當您連接特定裝置 (例如螢幕或滑鼠) 時，阻止 Windows 無聲安裝配套應用程式，並阻止電腦製造商自動安裝其自家軟體，例如 Armoury Crate 或 Lenovo Vantage。您的裝置仍可正常運作，已安裝的應用程式不會被移除。部分較舊的裝置可能需要手動安裝其軟體，且部分筆記型電腦內建的防盜軟體將無法再運作。",
+      "ApplyText": "正在防止自動安裝裝置與製造商應用程式",
+      "UndoLabel": "允許自動安裝裝置與製造商應用程式",
+      "ApplyUndoText": "正在允許自動安裝裝置與製造商應用程式"
     },
     "ForceRemoveEdge": {
       "Label": "強制解除安裝 Microsoft Edge。不建議！",

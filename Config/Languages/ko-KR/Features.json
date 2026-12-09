@@ -533,11 +533,11 @@
       "ApplyUndoText": "다운로드한 업데이트를 다른 PC와 공유 설정 중"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "장치 컴패니언 앱 자동 설치 방지",
-      "ToolTip": "LG 및 Alienware 모니터 같은 특정 장치를 연결할 때 Windows Update를 통해 장치 컴패니언 앱이 자동으로 설치되지 않도록 합니다. 이러한 장치는 정상적으로 작동하며, 동의 없이 추가 앱이 자동으로 설치되는 것만 중지합니다.",
-      "ApplyText": "장치 컴패니언 앱 자동 설치 방지 설정 중",
-      "UndoLabel": "장치 컴패니언 앱 자동 설치 허용",
-      "ApplyUndoText": "장치 컴패니언 앱 자동 설치 허용 설정 중"
+      "Label": "장치 및 제조업체 앱 자동 설치 방지",
+      "ToolTip": "모니터나 마우스 같은 특정 장치를 연결할 때 컴패니언 앱이 자동으로 설치되지 않도록 하고, Armoury Crate나 Lenovo Vantage 같은 PC 제조업체 소프트웨어가 자동으로 설치되는 것도 막습니다. 장치는 정상적으로 작동하며 이미 설치된 앱은 제거되지 않습니다. 일부 오래된 장치는 소프트웨어를 수동으로 설치해야 할 수 있으며, 일부 노트북에 내장된 도난 방지 소프트웨어는 더 이상 작동하지 않습니다.",
+      "ApplyText": "장치 및 제조업체 앱 자동 설치 방지 설정 중",
+      "UndoLabel": "장치 및 제조업체 앱 자동 설치 허용",
+      "ApplyUndoText": "장치 및 제조업체 앱 자동 설치 허용 설정 중"
     },
     "ForceRemoveEdge": {
       "Label": "Microsoft Edge 강제 제거(권장하지 않음)",

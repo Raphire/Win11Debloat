@@ -533,11 +533,11 @@
       "ApplyUndoText": "Activation du partage des mises à jour téléchargées avec d'autres PC"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Empêcher Windows d'installer automatiquement les applications associées aux appareils",
-      "ToolTip": "Empêche Windows d'installer silencieusement des applications associées à des appareils via Windows Update lorsque vous connectez certains appareils, tels que des écrans LG ou Alienware. Ces appareils continueront de fonctionner normalement ; seule l'installation automatique d'applications supplémentaires par Windows Update sans votre accord est bloquée.",
-      "ApplyText": "Blocage de l'installation automatique des applications associées aux appareils",
-      "UndoLabel": "Autoriser l'installation automatique des applications associées aux appareils",
-      "ApplyUndoText": "Autorisation de l'installation automatique des applications associées aux appareils"
+      "Label": "Empêcher l'installation automatique des applications d'appareils et de fabricants",
+      "ToolTip": "Empêche Windows d'installer silencieusement des applications associées lorsque vous connectez certains appareils, comme des écrans ou des souris, et empêche les fabricants de PC d'installer automatiquement leurs propres logiciels, comme Armoury Crate ou Lenovo Vantage. Vos appareils continueront de fonctionner normalement et les applications déjà installées ne sont pas supprimées. Certains appareils plus anciens peuvent nécessiter une installation manuelle de leur logiciel, et les logiciels antivol intégrés à certains ordinateurs portables ne fonctionneront plus.",
+      "ApplyText": "Blocage de l'installation automatique des applications d'appareils et de fabricants",
+      "UndoLabel": "Autoriser l'installation automatique des applications d'appareils et de fabricants",
+      "ApplyUndoText": "Autorisation de l'installation automatique des applications d'appareils et de fabricants"
     },
     "ForceRemoveEdge": {
       "Label": "Désinstaller Microsoft Edge de force. NON RECOMMANDÉ !",

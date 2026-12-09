@@ -533,11 +533,11 @@
       "ApplyUndoText": "Enabling sharing of downloaded updates with other PCs"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Prevent Windows from auto-installing device companion apps",
-      "ToolTip": "Stops Windows from silently installing device companion apps via Windows Update when you connect certain devices, like monitors from LG and Alienware. These devices will still work as expected, this only stops Windows Update from automatically installing additional apps without consent.",
-      "ApplyText": "Preventing automatic installation of device companion apps",
-      "UndoLabel": "Allow automatic installation of device companion apps",
-      "ApplyUndoText": "Allowing automatic installation of device companion apps"
+      "Label": "Prevent automatic installation of device & manufacturer apps",
+      "ToolTip": "Stops Windows from silently installing companion apps when you connect certain devices, like monitors or mice, and stops PC manufacturers from automatically installing their own software, like Armoury Crate or Lenovo Vantage. Your devices will still work as expected, and apps that are already installed are not removed. Some older devices may need their software installed manually, and anti-theft software built into some laptops will no longer work.",
+      "ApplyText": "Preventing automatic installation of device & manufacturer apps",
+      "UndoLabel": "Allow automatic installation of device & manufacturer apps",
+      "ApplyUndoText": "Allowing automatic installation of device & manufacturer apps"
     },
     "ForceRemoveEdge": {
       "Label": "Forcefully uninstall Microsoft Edge. NOT RECOMMENDED!",

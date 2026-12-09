@@ -533,11 +533,11 @@
       "ApplyUndoText": "Freigabe heruntergeladener Updates für andere PCs wird aktiviert"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Automatische Installation von Gerätebegleit-Apps durch Windows verhindern",
-      "ToolTip": "Verhindert, dass Windows beim Anschließen bestimmter Geräte, etwa Monitore von LG und Alienware, über Windows Update stillschweigend Gerätebegleit-Apps installiert. Diese Geräte funktionieren weiterhin wie erwartet; es wird lediglich verhindert, dass Windows Update ohne Zustimmung zusätzliche Apps installiert.",
-      "ApplyText": "Automatische Installation von Gerätebegleit-Apps wird verhindert",
-      "UndoLabel": "Automatische Installation von Gerätebegleit-Apps zulassen",
-      "ApplyUndoText": "Automatische Installation von Gerätebegleit-Apps wird zugelassen"
+      "Label": "Automatische Installation von Geräte- und Hersteller-Apps verhindern",
+      "ToolTip": "Verhindert, dass Windows beim Anschließen bestimmter Geräte, etwa Monitore oder Mäuse, stillschweigend Begleit-Apps installiert, und verhindert, dass PC-Hersteller automatisch eigene Software wie Armoury Crate oder Lenovo Vantage installieren. Ihre Geräte funktionieren weiterhin wie erwartet, und bereits installierte Apps werden nicht entfernt. Bei einigen älteren Geräten muss die zugehörige Software möglicherweise manuell installiert werden, und in manche Laptops integrierte Diebstahlschutz-Software funktioniert nicht mehr.",
+      "ApplyText": "Automatische Installation von Geräte- und Hersteller-Apps wird verhindert",
+      "UndoLabel": "Automatische Installation von Geräte- und Hersteller-Apps zulassen",
+      "ApplyUndoText": "Automatische Installation von Geräte- und Hersteller-Apps wird zugelassen"
     },
     "ForceRemoveEdge": {
       "Label": "Microsoft Edge gewaltsam deinstallieren. NICHT EMPFOHLEN!",

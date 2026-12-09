@@ -113,7 +113,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 - Prevent automatic restarts after updates while signed in.
 - Disable driver updates through Windows Update.
 - Disable sharing of downloaded updates with other PCs, also known as Delivery Optimization.
-- Prevent Windows from auto-installing device companion apps, like LG Monitor App, Alienware Command Center and more.
+- Prevent automatic installation of device companion apps and PC manufacturer software, like LG Monitor App, Alienware Command Center, Armoury Crate, Lenovo Vantage and more.
 
 #### Appearance
 

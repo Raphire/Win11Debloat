@@ -533,11 +533,11 @@
       "ApplyUndoText": "正在启用与其他电脑共享已下载的更新"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "阻止 Windows 自动安装设备配套应用",
-      "ToolTip": "连接 LG、Alienware 等品牌的显示器或某些设备时，阻止 Windows 通过 Windows 更新静默安装设备配套应用。设备仍可正常工作；此设置仅阻止未经同意自动安装附加应用。",
-      "ApplyText": "正在阻止自动安装设备配套应用",
-      "UndoLabel": "允许自动安装设备配套应用",
-      "ApplyUndoText": "正在允许自动安装设备配套应用"
+      "Label": "阻止自动安装设备和制造商应用",
+      "ToolTip": "连接显示器或鼠标等某些设备时，阻止 Windows 静默安装配套应用，并阻止电脑制造商自动安装其自有软件，例如 Armoury Crate 或 Lenovo Vantage。设备仍可正常工作，已安装的应用不会被删除。部分较旧的设备可能需要手动安装其软件，并且某些笔记本电脑内置的防盗软件将无法再使用。",
+      "ApplyText": "正在阻止自动安装设备和制造商应用",
+      "UndoLabel": "允许自动安装设备和制造商应用",
+      "ApplyUndoText": "正在允许自动安装设备和制造商应用"
     },
     "ForceRemoveEdge": {
       "Label": "强制卸载 Microsoft Edge。不推荐！",

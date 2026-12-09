@@ -135,7 +135,6 @@ Win11Debloat/
 │   ├── Apps.json                # List of supported apps for removal
 │   ├── DefaultSettings.json     # Default configuration preset
 │   ├── Features.json            # All features with metadata
-│   ├── LastUsedSettings.json    # Last used configuration (generated during use)
 │   └── Languages/               # GUI translation files, one folder per culture code (e.g. en-US/)
 ├── Regfiles/                    # Registry files for all features
 │   ├── Undo/                    # Registry files for reverting features
@@ -147,9 +146,17 @@ Win11Debloat/
 │   ├── Get-LanguageKeyReport.ps1 # Compares language catalogs with en-US (plural-aware)
 │   ├── Report-LanguageKeys.ps1  # Prints the missing/extra language key report
 │   └── Run-Tests.ps1            # Pester test runner (optionally bootstraps Pester)
-├── Tests/                       # Pester tests for script and XAML contracts
-├── Backups/                     # Registry backups (generated during use)
-└── Logs/                        # Script logs (generated during use)
+└── Tests/                       # Pester tests for script and XAML contracts
+```
+
+Files generated during use are written to `%LOCALAPPDATA%\Win11Debloat\`, not to the script folder. If `LOCALAPPDATA` is not defined, the script falls back to its own folder:
+
+```text
+%LOCALAPPDATA%\Win11Debloat\
+├── LastUsedSettings.json        # Last used configuration
+├── Preferences.json             # GUI preferences
+├── Backups/                     # Registry backups
+└── Logs/                        # Script logs
 ```
 
 ## Implementation Guidelines

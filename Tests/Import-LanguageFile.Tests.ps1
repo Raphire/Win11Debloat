@@ -126,7 +126,7 @@ Describe 'Get-PluralCategory' {
     }
 
     It 'returns other for <LanguageCode> with a count of <Count>' -ForEach @(
-        foreach ($languageCode in @('ja-JP', 'zh-CN')) {
+        foreach ($languageCode in @('ja-JP', 'zh-CN', 'vi-VN')) {
             foreach ($count in @(0, 1, 2, 5, 100)) {
                 @{ LanguageCode = $languageCode; Count = $count }
             }

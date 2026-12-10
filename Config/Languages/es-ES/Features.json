@@ -29,7 +29,7 @@
     },
     "DisableSuggestions": {
       "Label": "Deshabilitar los consejos, los trucos y el contenido sugerido en todo Windows",
-      "ToolTip": "Este ajuste elimina muchas distracciones molestas de Windows, como notificaciones, recordatorios y anuncios de proveedores de sincronización. También impide la instalación automática de las aplicaciones sugeridas.",
+      "ToolTip": "Este ajuste elimina muchas distracciones molestas de Windows, como notificaciones, recordatorios, anuncios y otras interrupciones. También impide la instalación automática de las aplicaciones sugeridas.",
       "ApplyText": "Deshabilitando consejos, trucos, sugerencias y anuncios en todo Windows",
       "UndoLabel": "Habilitar los consejos, los trucos y el contenido sugerido en todo Windows",
       "ApplyUndoText": "Habilitando consejos, trucos, sugerencias y anuncios en todo Windows"
@@ -102,13 +102,6 @@
       "UndoLabel": "Habilitar Recuerdos (Recall)",
       "ApplyUndoText": "Habilitando Recuerdos (Recall)"
     },
-    "DisableClickToDo": {
-      "Label": "Deshabilitar Hacer clic para hacer (Click to Do), el análisis de texto e imágenes con IA",
-      "ToolTip": "Deshabilitará Hacer clic para hacer (Click to Do), que ofrece funciones de análisis de texto e imágenes basadas en IA en Windows. Esta función usa directivas, que bloquearán determinados ajustes.",
-      "ApplyText": "Deshabilitando Hacer clic para hacer (Click to Do)",
-      "UndoLabel": "Habilitar Hacer clic para hacer (Click to Do), el análisis de texto e imágenes con IA",
-      "ApplyUndoText": "Habilitando Hacer clic para hacer (Click to Do)"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Impedir que el servicio de IA se inicie automáticamente",
       "ToolTip": "Establecerá el servicio WSAIFabricSvc en inicio manual, lo que impedirá que se inicie automáticamente junto con Windows.",
@@ -159,6 +152,13 @@
       "ApplyText": "Deshabilitando la sección «Todas las aplicaciones» del menú Inicio",
       "UndoLabel": "Mostrar la sección «Todas las aplicaciones» del menú Inicio",
       "ApplyUndoText": "Habilitando la sección «Todas las aplicaciones» del menú Inicio"
+    },
+    "DisableStartWebView2": {
+      "Label": "Optimizar el uso de memoria de la búsqueda de Windows deshabilitando WebView2",
+      "ToolTip": "Reduce el uso de memoria al impedir que la búsqueda de Windows use WebView2. Esta configuración se aplica a todos los usuarios.",
+      "ApplyText": "Deshabilitando WebView2 en la búsqueda de Windows",
+      "UndoLabel": "Restaurar el comportamiento predeterminado de la búsqueda de Windows",
+      "ApplyUndoText": "Restaurando el comportamiento predeterminado de la búsqueda de Windows"
     },
     "DisableStartPhoneLink": {
       "Label": "Deshabilitar la integración de Enlace Móvil en el menú Inicio",
@@ -343,6 +343,13 @@
       "UndoLabel": "Habilitar la limpieza automática de disco de Sensor de almacenamiento",
       "ApplyUndoText": "Habilitando la limpieza automática de disco de Sensor de almacenamiento"
     },
+    "DisableStartupDelay": {
+      "Label": "Deshabilitar el retraso de las aplicaciones de inicio",
+      "ToolTip": "Deshabilita el tiempo de espera de las aplicaciones que se inician automáticamente con Windows, para que se abran antes. Esto puede hacer que Windows responda más lentamente después de iniciar sesión en dispositivos más antiguos o menos potentes.",
+      "ApplyText": "Deshabilitando el retraso de las aplicaciones de inicio",
+      "UndoLabel": "Restaurar el retraso predeterminado de las aplicaciones de inicio",
+      "ApplyUndoText": "Restaurando el retraso predeterminado de las aplicaciones de inicio"
+    },
     "DisableFastStartup": {
       "Label": "Deshabilitar el inicio rápido",
       "ToolTip": "El inicio rápido ayuda a que el equipo se inicie más rápido después de apagarlo, ya que guarda una imagen del sistema en el disco. Deshabilitarlo puede ayudar con determinados problemas, aunque puede alargar ligeramente el tiempo de arranque.",
@@ -526,11 +533,11 @@
       "ApplyUndoText": "Habilitando el uso compartido de las actualizaciones descargadas con otros equipos"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Impedir que Windows instale automáticamente aplicaciones complementarias de dispositivos",
-      "ToolTip": "Impide que Windows instale silenciosamente aplicaciones complementarias de dispositivos mediante Windows Update al conectar determinados dispositivos, como monitores de LG y Alienware. Estos dispositivos seguirán funcionando con normalidad; esto solo impide que Windows Update instale aplicaciones adicionales sin consentimiento.",
-      "ApplyText": "Impidiendo la instalación automática de aplicaciones complementarias de dispositivos",
-      "UndoLabel": "Permitir la instalación automática de aplicaciones complementarias de dispositivos",
-      "ApplyUndoText": "Permitiendo la instalación automática de aplicaciones complementarias de dispositivos"
+      "Label": "Impedir la instalación automática de aplicaciones de dispositivos y fabricantes",
+      "ToolTip": "Impide que Windows instale silenciosamente aplicaciones complementarias al conectar determinados dispositivos, como monitores o ratones, e impide que los fabricantes de PC instalen automáticamente su propio software, como Armoury Crate o Lenovo Vantage. Los dispositivos seguirán funcionando con normalidad y las aplicaciones ya instaladas no se eliminan. Puede que sea necesario instalar manualmente el software de algunos dispositivos antiguos, y el software antirrobo integrado en algunos portátiles dejará de funcionar.",
+      "ApplyText": "Impidiendo la instalación automática de aplicaciones de dispositivos y fabricantes",
+      "UndoLabel": "Permitir la instalación automática de aplicaciones de dispositivos y fabricantes",
+      "ApplyUndoText": "Permitiendo la instalación automática de aplicaciones de dispositivos y fabricantes"
     },
     "ForceRemoveEdge": {
       "Label": "Forzar la desinstalación de Microsoft Edge. ¡NO SE RECOMIENDA!",

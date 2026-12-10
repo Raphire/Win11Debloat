@@ -181,8 +181,11 @@ function Get-PluralCategory {
 
             return 'many'
         }
-        # Korean has no grammatical plural, like Japanese, so every count is 'other'.
+        # Korean and Vietnamese have no grammatical plural, like Japanese, so every count is 'other'.
         'ko' {
+            return 'other'
+        }
+        'vi' {
             return 'other'
         }
         # English CLDR rule: singular only for exactly 1, plural otherwise. Also correct for Dutch/German.
@@ -323,7 +326,7 @@ function Get-Translation {
 
 <#
     .SYNOPSIS
-        Looks up a translated label for one value of a UiGroup, falling back to en-US, then to the raw label.
+        Looks up a translated label for one value of a UiGroup, falling back to en-US, then to the feature ID.
 
     .DESCRIPTION
         UiGroups[GroupId].Values in the language files is a FeatureId -> Label map, one level deeper
@@ -336,13 +339,11 @@ function Get-GroupValueTranslation {
         [string]$GroupId,
         [Parameter(Mandatory)]
         [string]$FeatureId,
-        [Parameter(Mandatory)]
-        [string]$FallbackLabel,
         [object]$Lang = $script:Lang
     )
 
     if (-not $Lang) {
-        return $FallbackLabel
+        return $FeatureId
     }
 
     foreach ($candidateLang in (Get-LanguageFallbackChain -Lang $Lang)) {
@@ -357,7 +358,7 @@ function Get-GroupValueTranslation {
         }
     }
 
-    return $FallbackLabel
+    return $FeatureId
 }
 
 <#
@@ -503,7 +504,9 @@ function ConvertTo-LocalizedXaml {
         if (-not $resolvesSomewhere) { $missingKeys.Add($key) }
         if ($DynamicResources) { return "{DynamicResource Language_$key}" }
         $value = if ($resolvesSomewhere) { Get-Translation -Key $key -Lang $Lang } else { $key }
-        return [System.Security.SecurityElement]::Escape($value)
+        # Literal line breaks in XML attributes are normalized to spaces by the reader.
+        # Character references preserve translated paragraphs in Text/ToolTip attributes.
+        return [System.Security.SecurityElement]::Escape($value).Replace("`r", '&#xD;').Replace("`n", '&#xA;')
     }
 
     $result = [System.Text.RegularExpressions.Regex]::Replace($Xaml, '%LANG:([A-Za-z0-9_]+)%', $evaluator)

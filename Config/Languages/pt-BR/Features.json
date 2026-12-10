@@ -29,7 +29,7 @@
     },
     "DisableSuggestions": {
       "Label": "Desabilitar dicas, truques e conteúdo sugerido em todo o Windows",
-      "ToolTip": "Esta configuração remove muitas distrações irritantes do Windows. Isso inclui coisas como notificações, lembretes e anúncios de provedor de sincronização. Também impede a instalação automática de apps sugeridos.",
+      "ToolTip": "Esta configuração remove muitas distrações irritantes do Windows, como notificações, lembretes, anúncios e outras interrupções. Também impede a instalação automática de apps sugeridos.",
       "ApplyText": "Desabilitando dicas, truques, sugestões e anúncios em todo o Windows",
       "UndoLabel": "Habilitar dicas, truques e conteúdo sugerido em todo o Windows",
       "ApplyUndoText": "Habilitando dicas, truques, sugestões e anúncios em todo o Windows"
@@ -102,13 +102,6 @@
       "UndoLabel": "Habilitar Windows Recall",
       "ApplyUndoText": "Habilitando Windows Recall"
     },
-    "DisableClickToDo": {
-      "Label": "Desabilitar Click To Do, análise de IA de texto e imagem",
-      "ToolTip": "Isto desabilitará o Click To Do, que fornece funcionalidades de análise de IA de texto e imagem no Windows. Esta funcionalidade usa políticas, que bloqueiam certas configurações.",
-      "ApplyText": "Desabilitando Click to Do",
-      "UndoLabel": "Habilitar Click To Do, análise de IA de texto e imagem",
-      "ApplyUndoText": "Habilitando Click to Do"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Impedir que o serviço de IA inicie automaticamente",
       "ToolTip": "Isto definirá o serviço WSAIFabricSvc para inicialização manual, impedindo que o serviço inicie automaticamente com o Windows.",
@@ -159,6 +152,13 @@
       "ApplyText": "Desabilitando a seção 'Todos os Apps' no Menu Iniciar",
       "UndoLabel": "Mostrar seção 'Todos os Apps' no Menu Iniciar",
       "ApplyUndoText": "Habilitando a seção 'Todos os Apps' no Menu Iniciar"
+    },
+    "DisableStartWebView2": {
+      "Label": "Otimizar o uso de memória da pesquisa do Windows desabilitando o WebView2",
+      "ToolTip": "Reduz o uso de memória impedindo que a pesquisa do Windows use o WebView2. Esta configuração se aplica a todos os usuários.",
+      "ApplyText": "Desabilitando o WebView2 na pesquisa do Windows",
+      "UndoLabel": "Restaurar o funcionamento padrão da pesquisa do Windows",
+      "ApplyUndoText": "Restaurando o funcionamento padrão da pesquisa do Windows"
     },
     "DisableStartPhoneLink": {
       "Label": "Desabilitar integração do Vincular ao Celular no Menu Iniciar",
@@ -343,6 +343,13 @@
       "UndoLabel": "Habilitar limpeza automática de disco do Sensor de Armazenamento",
       "ApplyUndoText": "Habilitando limpeza automática de disco do Sensor de Armazenamento"
     },
+    "DisableStartupDelay": {
+      "Label": "Desabilitar o atraso dos aplicativos de inicialização",
+      "ToolTip": "Desabilita o tempo de espera dos aplicativos que iniciam automaticamente com o Windows, permitindo que iniciem mais cedo. Em dispositivos mais antigos ou menos potentes, isso pode deixar o Windows menos responsivo após o login.",
+      "ApplyText": "Desabilitando o atraso dos aplicativos de inicialização",
+      "UndoLabel": "Restaurar o atraso padrão dos aplicativos de inicialização",
+      "ApplyUndoText": "Restaurando o atraso padrão dos aplicativos de inicialização"
+    },
     "DisableFastStartup": {
       "Label": "Desabilitar inicialização rápida",
       "ToolTip": "A inicialização rápida ajuda seu PC a iniciar mais rapidamente após o desligamento, salvando uma imagem do sistema em disco. Desabilitar a inicialização rápida pode ajudar com certos problemas, mas pode resultar em tempos de inicialização um pouco mais longos.",
@@ -526,11 +533,11 @@
       "ApplyUndoText": "Habilitando compartilhamento de atualizações baixadas com outros PCs"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Impedir que o Windows instale automaticamente apps complementares de dispositivos",
-      "ToolTip": "Impede que o Windows instale silenciosamente apps complementares de dispositivos via Windows Update quando você conectar certos dispositivos, como monitores da LG e Alienware. Esses dispositivos ainda funcionarão normalmente, isso apenas impede que o Windows Update instale automaticamente apps adicionais sem consentimento.",
-      "ApplyText": "Impedindo instalação automática de apps complementares de dispositivos",
-      "UndoLabel": "Permitir instalação automática de apps complementares de dispositivos",
-      "ApplyUndoText": "Permitindo instalação automática de apps complementares de dispositivos"
+      "Label": "Impedir a instalação automática de apps de dispositivos e fabricantes",
+      "ToolTip": "Impede que o Windows instale silenciosamente apps complementares quando você conectar certos dispositivos, como monitores ou mouses, e impede que fabricantes de PC instalem automaticamente seus próprios softwares, como Armoury Crate ou Lenovo Vantage. Seus dispositivos continuarão funcionando normalmente, e apps já instalados não serão removidos. Alguns dispositivos mais antigos podem precisar que o software seja instalado manualmente, e softwares antirroubo integrados em alguns notebooks deixarão de funcionar.",
+      "ApplyText": "Impedindo a instalação automática de apps de dispositivos e fabricantes",
+      "UndoLabel": "Permitir a instalação automática de apps de dispositivos e fabricantes",
+      "ApplyUndoText": "Permitindo a instalação automática de apps de dispositivos e fabricantes"
     },
     "ForceRemoveEdge": {
       "Label": "Desinstalar Microsoft Edge forçadamente. NÃO RECOMENDADO!",

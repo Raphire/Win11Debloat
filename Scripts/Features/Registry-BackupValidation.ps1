@@ -154,47 +154,10 @@ function Normalize-RegistryKeySnapshot {
 
 <#
     .SYNOPSIS
-        Validates that a backup's registry snapshots only contain paths and values the
-        selected (and undo) features are actually allowed to touch.
-
-    .DESCRIPTION
-        Builds an allow-list from the capture plans of the selected features, then checks
-        every snapshot against it. Returns an array of translated error strings; an empty
-        array means the backup is valid.
-
-#>
-function Test-RegistryBackupMatchesSelectedFeatures {
-    param(
-        [Parameter(Mandatory)]
-        [AllowEmptyCollection()]
-        [string[]]$SelectedFeatureIds,
-        [Parameter(Mandatory)]
-        [AllowEmptyCollection()]
-        [string[]]$SelectedUndoFeatureIds,
-        [Parameter(Mandatory)]
-        [string]$Target,
-        [Parameter(Mandatory)]
-        [AllowEmptyCollection()]
-        [object[]]$RegistryKeys
-    )
-
-    $errors = New-Object System.Collections.Generic.List[string]
-
-    $planMap = Get-RegistryBackupValidationPlanMap -SelectedFeatureIds $SelectedFeatureIds -SelectedUndoFeatureIds $SelectedUndoFeatureIds -Target $Target -Errors $errors
-
-    if ($errors.Count -gt 0) {
-        return $errors.ToArray()
-    }
-
-    return Test-RegistryBackupAgainstAllowList -RegistryKeys $RegistryKeys -PlanMap $planMap
-}
-
-<#
-    .SYNOPSIS
         Validates registry snapshots against an already derived trusted allow-list.
 
     .DESCRIPTION
-        Internal helper shared by feature-based validation and the import workflow.
+        Internal helper used by the restore import workflow.
         The plan map must come from Get-RegistryBackupValidationPlanMap, never backup data.
         When ExecutableValueWarnings is supplied, executable content mismatches are collected
         for confirmation instead of blocking import. All other validation errors remain blocking.
@@ -371,7 +334,7 @@ function ConvertTo-CompatibleRegistryKeySnapshots {
         $planMatch = Find-RegistryAllowListPlanMatch -NormalizedPath $normalizedPath -PlanMap $PlanMap
         $values = @(
             foreach ($value in @($snapshot.Values)) {
-                $valueName = Get-NormalizedRegistryValueName -ValueName $value.Name
+                $valueName = [string]$value.Name
                 if ($null -ne $planMatch -and
                     ($valueName.IndexOf([char]0) -ge 0 -or
                     (Test-RegistryValueAllowedByPlan -PlanMatch $planMatch -ValueName $valueName))) {
@@ -588,7 +551,7 @@ function Test-RegistrySnapshotAgainstAllowList {
     }
 
     foreach ($valueSnapshot in @($Snapshot.Values)) {
-        $valueName = Get-NormalizedRegistryValueName -ValueName $valueSnapshot.Name
+        $valueName = [string]$valueSnapshot.Name
         $valueExists = [bool]$valueSnapshot.Exists
 
         if ($valueName.IndexOf([char]0) -ge 0 -or -not (Test-RegistryValueAllowedByPlan -PlanMatch $planMatch -ValueName $valueName)) {
@@ -686,6 +649,10 @@ function Test-RegistryValueDataMatchesKind {
     }
 }
 
+<#
+    .SYNOPSIS
+        Checks whether a matched backup plan permits a specific registry value.
+#>
 function Test-RegistryValueAllowedByPlan {
     param(
         [Parameter(Mandatory)]
@@ -696,8 +663,6 @@ function Test-RegistryValueAllowedByPlan {
         [string]$ValueName
     )
 
-    $ValueName = Get-NormalizedRegistryValueName -ValueName $ValueName
-
     if ($PlanMatch.CaptureAllValues -or $PlanMatch.IsDescendant) {
         return $true
     }
@@ -705,6 +670,10 @@ function Test-RegistryValueAllowedByPlan {
     return $PlanMatch.ValueNames.Contains($ValueName)
 }
 
+<#
+    .SYNOPSIS
+        Builds a key-and-value reference for error messages, showing a blank value name as '(Default)'.
+#>
 function Get-RegistryValueReferenceForError {
     param(
         [Parameter(Mandatory)]
@@ -715,27 +684,11 @@ function Get-RegistryValueReferenceForError {
         [string]$ValueName
     )
 
-    $ValueName = Get-NormalizedRegistryValueName -ValueName $ValueName
-
     if ([string]::IsNullOrWhiteSpace($ValueName)) {
         return "$SnapshotPath\\(Default)"
     }
 
     return "$SnapshotPath\\$ValueName"
-}
-
-function Get-NormalizedRegistryValueName {
-    param(
-        [AllowNull()]
-        [AllowEmptyString()]
-        [object]$ValueName
-    )
-
-    if ($null -eq $ValueName) {
-        return ''
-    }
-
-    return [string]$ValueName
 }
 
 <#

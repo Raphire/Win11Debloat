@@ -29,7 +29,7 @@
     },
     "DisableSuggestions": {
       "Label": "Désactiver les conseils, astuces et contenus suggérés dans Windows",
-      "ToolTip": "Ce paramètre supprime de nombreuses distractions gênantes dans Windows, notamment les notifications, les rappels et les publicités des fournisseurs de synchronisation. Il empêche également l'installation automatique des applications suggérées.",
+      "ToolTip": "Ce paramètre supprime de nombreuses distractions gênantes dans Windows, notamment les notifications, les rappels, les publicités et autres interruptions. Il empêche également l'installation automatique des applications suggérées.",
       "ApplyText": "Désactivation des conseils, astuces, suggestions et publicités dans Windows",
       "UndoLabel": "Activer les conseils, astuces et contenus suggérés dans Windows",
       "ApplyUndoText": "Activation des conseils, astuces, suggestions et publicités dans Windows"
@@ -102,13 +102,6 @@
       "UndoLabel": "Activer Retrouver (Recall)",
       "ApplyUndoText": "Activation de Retrouver (Recall)"
     },
-    "DisableClickToDo": {
-      "Label": "Désactiver Actions par clic (analyse de texte et d'images par IA)",
-      "ToolTip": "Cela désactive la fonctionnalité Actions par clic, qui permet d'analyser du texte et des images à l'aide de l'IA dans Windows. Cette fonctionnalité utilise des stratégies qui verrouillent certains paramètres.",
-      "ApplyText": "Désactivation d'Actions par clic",
-      "UndoLabel": "Activer Actions par clic (analyse de texte et d'images par IA)",
-      "ApplyUndoText": "Activation d'Actions par clic"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Empêcher le démarrage automatique du service d'IA",
       "ToolTip": "Cela configure le service WSAIFabricSvc en démarrage manuel, ce qui l'empêche de démarrer automatiquement avec Windows.",
@@ -159,6 +152,13 @@
       "ApplyText": "Désactivation de la section « Toutes les applications » du menu Démarrer",
       "UndoLabel": "Afficher la section « Toutes les applications » du menu Démarrer",
       "ApplyUndoText": "Activation de la section « Toutes les applications » du menu Démarrer"
+    },
+    "DisableStartWebView2": {
+      "Label": "Optimiser l’utilisation de la mémoire de la recherche Windows en désactivant WebView2",
+      "ToolTip": "Réduit l’utilisation de la mémoire en empêchant la recherche Windows d’utiliser WebView2. Ce paramètre s’applique à tous les utilisateurs.",
+      "ApplyText": "Désactivation de WebView2 dans la recherche Windows",
+      "UndoLabel": "Restaurer le fonctionnement par défaut de la recherche Windows",
+      "ApplyUndoText": "Restauration du fonctionnement par défaut de la recherche Windows"
     },
     "DisableStartPhoneLink": {
       "Label": "Désactiver l'intégration de Mobile connecté dans le menu Démarrer",
@@ -343,6 +343,13 @@
       "UndoLabel": "Activer le nettoyage automatique du disque (Assistant Stockage)",
       "ApplyUndoText": "Activation du nettoyage automatique du disque (Assistant Stockage)"
     },
+    "DisableStartupDelay": {
+      "Label": "Désactiver le lancement différé des applications au démarrage",
+      "ToolTip": "Supprime le délai de lancement des applications qui démarrent automatiquement avec Windows, pour leur permettre de démarrer plus tôt. Sur les appareils plus anciens ou moins puissants, Windows peut alors être moins réactif après la connexion.",
+      "ApplyText": "Désactivation du délai de lancement des applications au démarrage",
+      "UndoLabel": "Rétablir le délai de lancement par défaut des applications au démarrage",
+      "ApplyUndoText": "Rétablissement du délai de lancement par défaut des applications au démarrage"
+    },
     "DisableFastStartup": {
       "Label": "Désactiver le démarrage rapide",
       "ToolTip": "Le démarrage rapide permet à votre PC de démarrer plus vite après un arrêt en enregistrant une image système sur le disque. Le désactiver peut résoudre certains problèmes, mais les temps de démarrage peuvent être légèrement plus longs.",
@@ -526,11 +533,11 @@
       "ApplyUndoText": "Activation du partage des mises à jour téléchargées avec d'autres PC"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Empêcher Windows d'installer automatiquement les applications associées aux appareils",
-      "ToolTip": "Empêche Windows d'installer silencieusement des applications associées à des appareils via Windows Update lorsque vous connectez certains appareils, tels que des écrans LG ou Alienware. Ces appareils continueront de fonctionner normalement ; seule l'installation automatique d'applications supplémentaires par Windows Update sans votre accord est bloquée.",
-      "ApplyText": "Blocage de l'installation automatique des applications associées aux appareils",
-      "UndoLabel": "Autoriser l'installation automatique des applications associées aux appareils",
-      "ApplyUndoText": "Autorisation de l'installation automatique des applications associées aux appareils"
+      "Label": "Empêcher l'installation automatique des applications d'appareils et de fabricants",
+      "ToolTip": "Empêche Windows d'installer silencieusement des applications associées lorsque vous connectez certains appareils, comme des écrans ou des souris, et empêche les fabricants de PC d'installer automatiquement leurs propres logiciels, comme Armoury Crate ou Lenovo Vantage. Vos appareils continueront de fonctionner normalement et les applications déjà installées ne sont pas supprimées. Certains appareils plus anciens peuvent nécessiter une installation manuelle de leur logiciel, et les logiciels antivol intégrés à certains ordinateurs portables ne fonctionneront plus.",
+      "ApplyText": "Blocage de l'installation automatique des applications d'appareils et de fabricants",
+      "UndoLabel": "Autoriser l'installation automatique des applications d'appareils et de fabricants",
+      "ApplyUndoText": "Autorisation de l'installation automatique des applications d'appareils et de fabricants"
     },
     "ForceRemoveEdge": {
       "Label": "Désinstaller Microsoft Edge de force. NON RECOMMANDÉ !",

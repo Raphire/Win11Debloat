@@ -1,0 +1,758 @@
+{
+  "Features": {
+    "RemoveApps": {
+      "Label": "Gỡ các ứng dụng được chỉ định qua tham số 'Apps'",
+      "ApplyText": "Đang gỡ các ứng dụng đã chọn"
+    },
+    "Apps": {
+      "Label": "Danh sách ứng dụng cần gỡ, phân tách bằng dấu phẩy. Dùng 'Default' (hoặc bỏ trống) để dùng danh sách ứng dụng mặc định",
+      "ApplyText": "Đang gỡ các ứng dụng đã chọn"
+    },
+    "RemoveGamingApps": {
+      "Label": "Gỡ ứng dụng Xbox và Xbox Game Bar",
+      "ApplyText": "Đang gỡ các ứng dụng liên quan đến chơi game"
+    },
+    "RemoveHPApps": {
+      "Label": "Gỡ các ứng dụng OEM của HP",
+      "ApplyText": "Đang gỡ các ứng dụng HP"
+    },
+    "CreateRestorePoint": {
+      "Label": "Tạo điểm khôi phục hệ thống",
+      "ApplyText": "Đang tạo điểm khôi phục hệ thống"
+    },
+    "DisableTelemetry": {
+      "Label": "Tắt dữ liệu chẩn đoán, theo dõi & quảng cáo mục tiêu",
+      "ToolTip": "Thiết lập này tắt việc thu thập dữ liệu chẩn đoán, lịch sử hoạt động, theo dõi mở ứng dụng, quảng cáo mục tiêu và nhiều thành phần khác, giúp hạn chế dữ liệu gửi về Microsoft về thiết bị và mức sử dụng của bạn. Nếu bạn đang dùng Windows Insider, các bản cập nhật có thể bị chặn cho đến khi bật lại thu thập dữ liệu chẩn đoán tùy chọn.",
+      "ApplyText": "Đang tắt thu thập dữ liệu chẩn đoán",
+      "UndoLabel": "Bật dữ liệu chẩn đoán, theo dõi & quảng cáo mục tiêu",
+      "ApplyUndoText": "Đang bật thu thập dữ liệu chẩn đoán"
+    },
+    "DisableSuggestions": {
+      "Label": "Tắt mẹo, thủ thuật & nội dung đề xuất trên toàn Windows",
+      "ToolTip": "Thiết lập này loại bỏ nhiều nội dung gây phiền nhiễu trên Windows như thông báo, lời nhắc, quảng cáo và các gián đoạn khác, đồng thời ngăn tự động cài đặt các ứng dụng được đề xuất.",
+      "ApplyText": "Đang tắt mẹo, thủ thuật, đề xuất và quảng cáo trên toàn Windows",
+      "UndoLabel": "Bật mẹo, thủ thuật & nội dung đề xuất trên toàn Windows",
+      "ApplyUndoText": "Đang bật mẹo, thủ thuật, đề xuất và quảng cáo trên toàn Windows"
+    },
+    "DisableNotifications": {
+      "Label": "Tắt thông báo hệ thống và ứng dụng Windows",
+      "ToolTip": "Tắt thông báo tích hợp của hệ thống và ứng dụng Windows, bao gồm thông báo từ các ứng dụng như Discord, WhatsApp, Teams và Slack.",
+      "ApplyText": "Đang tắt thông báo và lời nhắc của Windows",
+      "UndoLabel": "Bật thông báo và lời nhắc của Windows",
+      "ApplyUndoText": "Đang bật thông báo và lời nhắc của Windows"
+    },
+    "DisableLocationServices": {
+      "Label": "Tắt dịch vụ vị trí Windows & quyền truy cập vị trí của ứng dụng",
+      "ToolTip": "Tắt dịch vụ vị trí của Windows và chặn ứng dụng truy cập vị trí của bạn. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt dịch vụ vị trí Windows và quyền truy cập vị trí của ứng dụng",
+      "UndoLabel": "Bật dịch vụ vị trí Windows & quyền truy cập vị trí của ứng dụng",
+      "ApplyUndoText": "Đang bật dịch vụ vị trí Windows và quyền truy cập vị trí của ứng dụng"
+    },
+    "DisableFindMyDevice": {
+      "Label": "Tắt theo dõi vị trí Tìm thiết bị của tôi",
+      "ToolTip": "Tắt tính năng 'Tìm thiết bị của tôi', vốn định kỳ gửi vị trí thiết bị của bạn về Microsoft. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt theo dõi vị trí Tìm thiết bị của tôi",
+      "UndoLabel": "Bật theo dõi vị trí Tìm thiết bị của tôi",
+      "ApplyUndoText": "Đang bật theo dõi vị trí Tìm thiết bị của tôi"
+    },
+    "DisableLockscreenTips": {
+      "Label": "Tắt mẹo & thủ thuật trên màn hình khóa",
+      "ToolTip": "Tắt tùy chọn spotlight trên màn hình khóa và vô hiệu hóa mẹo, thủ thuật cũng như thông tin thú vị hiển thị trên màn hình khóa.",
+      "ApplyText": "Đang tắt mẹo & thủ thuật trên màn hình khóa",
+      "UndoLabel": "Bật mẹo & thủ thuật trên màn hình khóa",
+      "ApplyUndoText": "Đang bật mẹo & thủ thuật trên màn hình khóa"
+    },
+    "EnableDesktopSpotlight": {
+      "Label": "Bật hình nền Windows Spotlight và lối tắt trên màn hình nền",
+      "ToolTip": "Khôi phục hình nền Windows Spotlight và lối tắt 'Tìm hiểu về ảnh này'.",
+      "ApplyText": "Đang khôi phục hình nền Windows Spotlight và lối tắt"
+    },
+    "DisableDesktopSpotlight": {
+      "Label": "Tắt hình nền Windows Spotlight",
+      "ToolTip": "Tắt Windows Spotlight cho hình nền máy tính (vốn xoay vòng hình ảnh và có thể hiển thị mẹo, thông tin thú vị). Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt hình nền Windows Spotlight",
+      "UndoLabel": "Bật hình nền Windows Spotlight",
+      "ApplyUndoText": "Đang khôi phục hình nền Windows Spotlight và lối tắt"
+    },
+    "HideDesktopSpotlightIcon": {
+      "Label": "Ẩn lối tắt 'Tìm hiểu về ảnh này' trên màn hình nền",
+      "ToolTip": "Ẩn lối tắt 'Tìm hiểu về ảnh này' trên màn hình nền nhưng vẫn giữ tính năng tự động đổi hình nền Windows Spotlight. Thiết lập này không tắt Windows Spotlight.",
+      "ApplyText": "Đang ẩn lối tắt 'Tìm hiểu về ảnh này' của Windows Spotlight",
+      "UndoLabel": "Hiện lối tắt 'Tìm hiểu về ảnh này' trên màn hình nền",
+      "ApplyUndoText": "Đang hiện lối tắt 'Tìm hiểu về ảnh này' của Windows Spotlight"
+    },
+    "DisableEdgeAds": {
+      "Label": "Tắt quảng cáo, đề xuất và bảng tin trong Edge",
+      "ToolTip": "Tắt các nội dung gây mất tập trung trong Microsoft Edge như quảng cáo, đề xuất và bảng tin MSN. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt quảng cáo, đề xuất và bảng tin MSN trong Microsoft Edge",
+      "UndoLabel": "Bật quảng cáo, đề xuất và bảng tin trong Edge",
+      "ApplyUndoText": "Đang bật quảng cáo, đề xuất và bảng tin MSN trong Microsoft Edge"
+    },
+    "DisableCopilot": {
+      "Label": "Tắt Microsoft Copilot",
+      "ToolTip": "Tắt và gỡ cài đặt Microsoft Copilot, trợ lý AI tích hợp sẵn của Windows.",
+      "ApplyText": "Đang tắt Microsoft Copilot",
+      "UndoLabel": "Bật Microsoft Copilot",
+      "ApplyUndoText": "Đang bật Microsoft Copilot"
+    },
+    "DisableRecall": {
+      "Label": "Tắt Windows Recall",
+      "ToolTip": "Tắt Windows Recall, tính năng AI giúp truy cập nhanh các tệp, ứng dụng và hoạt động gần đây. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt Windows Recall",
+      "UndoLabel": "Bật Windows Recall",
+      "ApplyUndoText": "Đang bật Windows Recall"
+    },
+    "DisableAISvcAutoStart": {
+      "Label": "Ngăn dịch vụ AI tự động khởi động",
+      "ToolTip": "Chuyển dịch vụ WSAIFabricSvc sang chế độ khởi động thủ công, ngăn dịch vụ này tự động chạy cùng Windows.",
+      "ApplyText": "Đang ngăn dịch vụ AI tự động khởi động",
+      "UndoLabel": "Cho phép dịch vụ AI tự động khởi động",
+      "ApplyUndoText": "Đang cho phép dịch vụ AI tự động khởi động"
+    },
+    "DisableDVR": {
+      "Label": "Tắt quay màn hình/trò chơi Xbox",
+      "ToolTip": "Tắt các tính năng quay màn hình và trò chơi Xbox đi kèm ứng dụng Game Bar. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt quay màn hình/trò chơi Xbox",
+      "UndoLabel": "Bật quay màn hình/trò chơi Xbox",
+      "ApplyUndoText": "Đang bật quay màn hình/trò chơi Xbox"
+    },
+    "DisableGameBarIntegration": {
+      "Label": "Tắt tích hợp Game Bar",
+      "ToolTip": "Tắt tích hợp Game Bar với trò chơi và tay cầm, giúp chặn các hộp thoại ms-gamebar gây phiền khi mở game hoặc kết nối tay cầm.",
+      "ApplyText": "Đang tắt tích hợp Game Bar",
+      "UndoLabel": "Bật tích hợp Game Bar",
+      "ApplyUndoText": "Đang bật tích hợp Game Bar"
+    },
+    "ClearStart": {
+      "Label": "Gỡ toàn bộ ứng dụng đã ghim trên menu Bắt đầu chỉ cho người dùng này",
+      "ApplyText": "Đang gỡ toàn bộ ứng dụng đã ghim trên menu Bắt đầu"
+    },
+    "ClearStartAllUsers": {
+      "Label": "Gỡ toàn bộ ứng dụng đã ghim trên menu Bắt đầu cho tất cả người dùng hiện có và mới",
+      "ApplyText": "Đang gỡ toàn bộ ứng dụng đã ghim trên menu Bắt đầu cho tất cả người dùng"
+    },
+    "ReplaceStart": {
+      "Label": "Thay thế bố cục menu Bắt đầu chỉ cho người dùng này bằng tệp mẫu được cung cấp",
+      "ApplyText": "Đang thay thế menu Bắt đầu"
+    },
+    "ReplaceStartAllUsers": {
+      "Label": "Thay thế bố cục menu Bắt đầu cho tất cả người dùng hiện có và mới bằng tệp mẫu được cung cấp",
+      "ApplyText": "Đang thay thế menu Bắt đầu cho tất cả người dùng"
+    },
+    "DisableStartRecommended": {
+      "Label": "Ẩn mục Được đề xuất trong menu Bắt đầu",
+      "ToolTip": "Ẩn mục Được đề xuất trong menu Bắt đầu (nơi hiển thị ứng dụng mới thêm, tệp mở gần đây và ứng dụng được đề xuất). Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang ẩn mục Được đề xuất trên menu Bắt đầu",
+      "UndoLabel": "Hiện mục Được đề xuất trong menu Bắt đầu",
+      "ApplyUndoText": "Đang hiện mục Được đề xuất trên menu Bắt đầu"
+    },
+    "DisableStartAllApps": {
+      "Label": "Ẩn mục 'Tất cả ứng dụng' trong menu Bắt đầu",
+      "ToolTip": "Ẩn mục 'Tất cả ứng dụng' trong menu Bắt đầu (nơi hiển thị toàn bộ ứng dụng đã cài đặt). CẢNH BÁO: Việc ẩn mục này có thể khiến bạn khó tìm các ứng dụng đã cài đặt hơn. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang ẩn mục 'Tất cả ứng dụng' trên menu Bắt đầu",
+      "UndoLabel": "Hiện mục 'Tất cả ứng dụng' trong menu Bắt đầu",
+      "ApplyUndoText": "Đang hiện mục 'Tất cả ứng dụng' trên menu Bắt đầu"
+    },
+    "DisableStartPhoneLink": {
+      "Label": "Tắt tích hợp Liên kết Điện thoại trong menu Bắt đầu",
+      "ToolTip": "Gỡ bỏ phần tích hợp Liên kết Điện thoại trong menu Bắt đầu khi bạn liên kết thiết bị di động với máy tính.",
+      "ApplyText": "Đang tắt tích hợp thiết bị di động Liên kết Điện thoại trong menu Bắt đầu",
+      "UndoLabel": "Bật tích hợp Liên kết Điện thoại trong menu Bắt đầu",
+      "ApplyUndoText": "Đang bật tích hợp thiết bị di động Liên kết Điện thoại trong menu Bắt đầu"
+    },
+    "DisableBing": {
+      "Label": "Tắt tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm",
+      "ToolTip": "Tắt kết quả tìm kiếm web Bing và tích hợp Copilot trong công cụ tìm kiếm của Windows. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm Windows",
+      "UndoLabel": "Bật tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm",
+      "ApplyUndoText": "Đang bật tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm Windows"
+    },
+    "DisableStoreSearchSuggestions": {
+      "Label": "Tắt đề xuất ứng dụng Microsoft Store trong Tìm kiếm",
+      "ToolTip": "Tắt các đề xuất ứng dụng từ Microsoft Store trong công cụ tìm kiếm của Windows.",
+      "ApplyText": "Đang tắt đề xuất ứng dụng Microsoft Store trong Tìm kiếm",
+      "UndoLabel": "Bật đề xuất ứng dụng Microsoft Store trong Tìm kiếm",
+      "ApplyUndoText": "Đang bật đề xuất ứng dụng Microsoft Store trong Tìm kiếm"
+    },
+    "DisableStartWebView2": {
+      "Label": "Tối ưu RAM cho Tìm kiếm Windows bằng cách tắt WebView2",
+      "ToolTip": "Giảm mức tiêu thụ bộ nhớ bằng cách ngăn Tìm kiếm Windows sử dụng WebView2. Thiết lập này áp dụng cho tất cả người dùng.",
+      "ApplyText": "Đang tắt WebView2 trong Tìm kiếm Windows",
+      "UndoLabel": "Khôi phục hành vi Tìm kiếm Windows mặc định",
+      "ApplyUndoText": "Đang khôi phục hành vi Tìm kiếm Windows mặc định"
+    },
+    "DisableSettings365Ads": {
+      "Label": "Ẩn quảng cáo Microsoft 365 Copilot trong Trang chủ Cài đặt",
+      "ToolTip": "Tắt quảng cáo Microsoft 365 Copilot hiển thị trên trang chủ của ứng dụng Cài đặt.",
+      "ApplyText": "Đang tắt quảng cáo Microsoft 365 Copilot trong Trang chủ Cài đặt",
+      "UndoLabel": "Hiện quảng cáo Microsoft 365 Copilot trong Trang chủ Cài đặt",
+      "ApplyUndoText": "Đang bật quảng cáo Microsoft 365 Copilot trong Trang chủ Cài đặt"
+    },
+    "DisableSettingsHome": {
+      "Label": "Ẩn trang 'Trang chủ' trong Cài đặt",
+      "ToolTip": "Loại bỏ trang 'Trang chủ' khỏi ứng dụng Cài đặt.",
+      "ApplyText": "Đang tắt trang Trang chủ trong Cài đặt",
+      "UndoLabel": "Hiện trang 'Trang chủ' trong Cài đặt",
+      "ApplyUndoText": "Đang bật trang Trang chủ trong Cài đặt"
+    },
+    "DisableEdgeAI": {
+      "Label": "Tắt các tính năng AI trong Microsoft Edge",
+      "ToolTip": "Tắt các tính năng AI trong Microsoft Edge như thanh bên AI và các tính năng Copilot. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt các tính năng AI trong Microsoft Edge",
+      "UndoLabel": "Bật các tính năng AI trong Microsoft Edge",
+      "ApplyUndoText": "Đang bật các tính năng AI trong Microsoft Edge"
+    },
+    "DisableChromeAI": {
+      "Label": "Tắt các tính năng AI trong Google Chrome",
+      "ToolTip": "Tắt các công cụ và tích hợp AI có sẵn của Google Chrome, bao gồm Gemini, tìm kiếm & đề xuất AI, hỗ trợ viết, tự động điền và các thành phần khác, đồng thời gỡ bỏ mô hình AI cục bộ. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt các tính năng AI trong Google Chrome",
+      "UndoLabel": "Bật các tính năng AI trong Google Chrome",
+      "ApplyUndoText": "Đang bật các tính năng AI trong Google Chrome"
+    },
+    "DisablePaintAI": {
+      "Label": "Tắt các tính năng AI trong Paint",
+      "ToolTip": "Tắt các tính năng AI trong Paint như công cụ tạo và chỉnh sửa ảnh bằng AI. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt các tính năng AI trong Paint",
+      "UndoLabel": "Bật các tính năng AI trong Paint",
+      "ApplyUndoText": "Đang bật các tính năng AI trong Paint"
+    },
+    "DisableNotepadAI": {
+      "Label": "Tắt các tính năng AI trong Notepad",
+      "ToolTip": "Tắt các tính năng AI trong Notepad như gợi ý viết bằng AI. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt các tính năng AI trong Notepad",
+      "UndoLabel": "Bật các tính năng AI trong Notepad",
+      "ApplyUndoText": "Đang bật các tính năng AI trong Notepad"
+    },
+    "EnableDarkMode": {
+      "Label": "Bật giao diện tối cho hệ thống và ứng dụng",
+      "ToolTip": "Đặt giao diện hệ thống và ứng dụng sang chế độ tối.",
+      "ApplyText": "Đang bật chế độ tối cho hệ thống và ứng dụng",
+      "UndoLabel": "Tắt giao diện tối cho hệ thống và ứng dụng",
+      "ApplyUndoText": "Đang tắt chế độ tối cho hệ thống và ứng dụng"
+    },
+    "RevertContextMenu": {
+      "Label": "Dùng kiểu menu ngữ cảnh cổ điển của Windows 10",
+      "ToolTip": "Khôi phục menu ngữ cảnh (menu chuột phải) kiểu Windows 10 cổ điển, vốn bị ẩn sau mục 'Hiển thị thêm tùy chọn' trong menu mới của Windows 11.",
+      "ApplyText": "Đang khôi phục menu ngữ cảnh kiểu Windows 10 cổ điển",
+      "UndoLabel": "Dùng kiểu menu ngữ cảnh Windows 11",
+      "ApplyUndoText": "Đang khôi phục menu ngữ cảnh kiểu Windows 11"
+    },
+    "DisableMouseAcceleration": {
+      "Label": "Tắt 'Nâng cao độ chính xác của con trỏ' (tăng tốc chuột)",
+      "ToolTip": "Tắt tính năng tăng tốc chuột được bật mặc định trên Windows, giúp chuyển động chuột ổn định và dễ đoán hơn.",
+      "ApplyText": "Đang tắt Nâng cao độ chính xác của con trỏ",
+      "UndoLabel": "Bật 'Nâng cao độ chính xác của con trỏ' (tăng tốc chuột)",
+      "ApplyUndoText": "Đang bật Nâng cao độ chính xác của con trỏ"
+    },
+    "DisableStickyKeys": {
+      "Label": "Tắt phím tắt Phím Dính (nhấn Shift 5 lần)",
+      "ToolTip": "Ngăn hộp thoại Phím Dính xuất hiện khi bạn nhấn phím Shift 5 lần liên tiếp.",
+      "ApplyText": "Đang tắt phím tắt Phím Dính",
+      "UndoLabel": "Bật phím tắt Phím Dính (nhấn Shift 5 lần)",
+      "ApplyUndoText": "Đang bật phím tắt Phím Dính"
+    },
+    "DisableWindowSnapping": {
+      "Label": "Tắt tính năng chia cửa sổ",
+      "ToolTip": "Tắt khả năng gắn cửa sổ vào các cạnh hoặc góc màn hình.",
+      "ApplyText": "Đang tắt tính năng chia cửa sổ",
+      "UndoLabel": "Bật tính năng chia cửa sổ",
+      "ApplyUndoText": "Đang bật tính năng chia cửa sổ"
+    },
+    "DisableSnapAssist": {
+      "Label": "Tắt gợi ý ứng dụng khi chia cửa sổ",
+      "ToolTip": "Tắt hiển thị gợi ý ứng dụng khi bạn gắn cửa sổ vào các cạnh hoặc góc màn hình.",
+      "ApplyText": "Đang tắt gợi ý ứng dụng khi chia cửa sổ",
+      "UndoLabel": "Bật gợi ý ứng dụng khi chia cửa sổ",
+      "ApplyUndoText": "Đang bật gợi ý ứng dụng khi chia cửa sổ"
+    },
+    "DisableSnapLayouts": {
+      "Label": "Ẩn bảng bố cục đính ở cạnh trên màn hình và trên nút phóng to",
+      "ToolTip": "Tắt bảng chọn bố cục đính xuất hiện khi bạn trỏ vào nút phóng to hoặc kéo cửa sổ lên cạnh trên màn hình.",
+      "ApplyText": "Đang ẩn bố cục đính khi kéo cửa sổ lên cạnh trên và trên nút phóng to",
+      "UndoLabel": "Hiện bảng bố cục đính ở cạnh trên màn hình và trên nút phóng to",
+      "ApplyUndoText": "Đang hiện bố cục đính khi kéo cửa sổ lên cạnh trên và trên nút phóng to"
+    },
+    "HideTabsInAltTab": {
+      "Label": "Ẩn các tab của ứng dụng khi chia cửa sổ hoặc nhấn Alt+Tab",
+      "ApplyText": "Đang tắt hiển thị tab của ứng dụng khi chia cửa sổ hoặc nhấn Alt+Tab"
+    },
+    "Show3TabsInAltTab": {
+      "Label": "Hiện 3 tab của ứng dụng khi chia cửa sổ hoặc nhấn Alt+Tab",
+      "ApplyText": "Đang bật hiển thị 3 tab của ứng dụng khi chia cửa sổ hoặc nhấn Alt+Tab"
+    },
+    "Show5TabsInAltTab": {
+      "Label": "Hiện 5 tab của ứng dụng khi chia cửa sổ hoặc nhấn Alt+Tab",
+      "ApplyText": "Đang bật hiển thị 5 tab của ứng dụng khi chia cửa sổ hoặc nhấn Alt+Tab"
+    },
+    "Show20TabsInAltTab": {
+      "Label": "Hiện 20 tab của ứng dụng khi chia cửa sổ hoặc nhấn Alt+Tab",
+      "ApplyText": "Đang bật hiển thị 20 tab của ứng dụng khi chia cửa sổ hoặc nhấn Alt+Tab"
+    },
+    "TaskbarAlignLeft": {
+      "Label": "Căn trái thanh tác vụ",
+      "ToolTip": "Mặc định trên Windows 11, các nút trên thanh tác vụ được căn giữa. Bật thiết lập này sẽ đưa các nút trên thanh tác vụ sang bên trái, tương tự các phiên bản Windows trước.",
+      "ApplyText": "Đang căn trái các nút trên thanh tác vụ",
+      "UndoLabel": "Căn giữa thanh tác vụ",
+      "ApplyUndoText": "Đang căn giữa các nút trên thanh tác vụ"
+    },
+    "HideSearchTb": {
+      "Label": "Ẩn biểu tượng tìm kiếm trên thanh tác vụ",
+      "ApplyText": "Đang ẩn biểu tượng tìm kiếm khỏi thanh tác vụ",
+      "UndoLabel": "Hiện hộp tìm kiếm trên thanh tác vụ",
+      "ApplyUndoText": "Đang chuyển tìm kiếm trên thanh tác vụ sang hộp tìm kiếm"
+    },
+    "ShowSearchIconTb": {
+      "Label": "Hiện biểu tượng tìm kiếm trên thanh tác vụ",
+      "ApplyText": "Đang chuyển tìm kiếm trên thanh tác vụ sang chỉ biểu tượng",
+      "UndoLabel": "Hiện hộp tìm kiếm trên thanh tác vụ",
+      "ApplyUndoText": "Đang chuyển tìm kiếm trên thanh tác vụ sang hộp tìm kiếm"
+    },
+    "ShowSearchLabelTb": {
+      "Label": "Hiện biểu tượng và nhãn tìm kiếm trên thanh tác vụ",
+      "ApplyText": "Đang chuyển tìm kiếm trên thanh tác vụ sang biểu tượng kèm nhãn",
+      "UndoLabel": "Hiện hộp tìm kiếm trên thanh tác vụ",
+      "ApplyUndoText": "Đang chuyển tìm kiếm trên thanh tác vụ sang hộp tìm kiếm"
+    },
+    "ShowSearchBoxTb": {
+      "Label": "Hiện hộp tìm kiếm trên thanh tác vụ",
+      "ApplyText": "Đang chuyển tìm kiếm trên thanh tác vụ sang hộp tìm kiếm"
+    },
+    "HideTaskview": {
+      "Label": "Ẩn nút 'Dạng xem Tác vụ' trên thanh tác vụ",
+      "ToolTip": "Tắt nút 'Dạng xem Tác vụ' trên thanh tác vụ (nút giúp xem tất cả cửa sổ đang mở và màn hình ảo).",
+      "ApplyText": "Đang ẩn nút Dạng xem Tác vụ khỏi thanh tác vụ",
+      "UndoLabel": "Hiện nút 'Dạng xem Tác vụ' trên thanh tác vụ",
+      "ApplyUndoText": "Đang hiện nút Dạng xem Tác vụ trên thanh tác vụ"
+    },
+    "DisableWidgets": {
+      "Label": "Tắt Tiện ích trên thanh tác vụ & màn hình khóa",
+      "ToolTip": "Tắt các tính năng Tiện ích trong Windows, bao gồm nút Tiện ích trên thanh tác vụ và các Tiện ích có thể xuất hiện trên màn hình khóa.",
+      "ApplyText": "Đang tắt Tiện ích trên thanh tác vụ & màn hình khóa"
+    },
+    "HideChat": {
+      "Label": "Ẩn biểu tượng Trò chuyện (Họp ngay) trên thanh tác vụ",
+      "ToolTip": "Tắt biểu tượng Trò chuyện (Họp ngay) trên thanh tác vụ.",
+      "ApplyText": "Đang ẩn biểu tượng Trò chuyện khỏi thanh tác vụ",
+      "UndoLabel": "Hiện biểu tượng Trò chuyện (Họp ngay) trên thanh tác vụ",
+      "ApplyUndoText": "Đang hiện biểu tượng Trò chuyện trên thanh tác vụ"
+    },
+    "DisableStorageSense": {
+      "Label": "Tắt tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ",
+      "ToolTip": "Tắt Nhận biết Lưu trữ, tính năng tự động giải phóng dung lượng đĩa bằng cách xóa tệp tạm, dọn Thùng rác và dọn tệp trong thư mục Tải xuống.",
+      "ApplyText": "Đang tắt tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ",
+      "UndoLabel": "Bật tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ",
+      "ApplyUndoText": "Đang bật tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ"
+    },
+    "DisableStartupDelay": {
+      "Label": "Tắt độ trễ khởi chạy ứng dụng khi khởi động",
+      "ToolTip": "Tắt khoảng trễ trước khi Windows chạy các ứng dụng khởi động cùng hệ thống sau khi đăng nhập, giúp chúng mở sớm hơn. Điều này có thể làm Windows phản hồi chậm hơn sau khi đăng nhập trên các thiết bị yếu hoặc cũ.",
+      "ApplyText": "Đang tắt độ trễ ứng dụng khởi động",
+      "UndoLabel": "Khôi phục độ trễ ứng dụng khởi động mặc định",
+      "ApplyUndoText": "Đang khôi phục độ trễ ứng dụng khởi động mặc định"
+    },
+    "DisableFastStartup": {
+      "Label": "Tắt Khởi động nhanh",
+      "ToolTip": "Khởi động nhanh giúp máy tính khởi động nhanh hơn sau khi tắt bằng cách lưu ảnh hệ thống vào ổ đĩa. Tắt Khởi động nhanh có thể khắc phục một số sự cố, nhưng thời gian khởi động có thể lâu hơn một chút.",
+      "ApplyText": "Đang tắt Khởi động nhanh",
+      "UndoLabel": "Bật Khởi động nhanh",
+      "ApplyUndoText": "Đang bật Khởi động nhanh"
+    },
+    "DisableBitlockerAutoEncryption": {
+      "Label": "Tắt tự động mã hóa thiết bị BitLocker",
+      "ToolTip": "Trên các thiết bị hỗ trợ, Windows 11 tự động bật mã hóa thiết bị BitLocker. Tắt tùy chọn này sẽ ngừng tự động mã hóa thiết bị, nhưng bạn vẫn có thể tự bật BitLocker thủ công nếu muốn. Các ổ đĩa đã được mã hóa bằng BitLocker trước đó sẽ vẫn giữ nguyên trạng thái mã hóa.",
+      "ApplyText": "Đang tắt tự động mã hóa thiết bị BitLocker",
+      "UndoLabel": "Bật tự động mã hóa thiết bị BitLocker",
+      "ApplyUndoText": "Đang bật tự động mã hóa thiết bị BitLocker"
+    },
+    "DisableModernStandbyNetworking": {
+      "Label": "Tắt kết nối mạng trong chế độ Modern Standby",
+      "ToolTip": "Mặc định, các thiết bị hỗ trợ Modern Standby vẫn duy trì kết nối mạng khi ở chế độ ngủ. Tắt kết nối mạng trong Modern Standby có thể giúp tiết kiệm pin.",
+      "ApplyText": "Đang tắt kết nối mạng trong chế độ Modern Standby",
+      "UndoLabel": "Bật kết nối mạng trong chế độ Modern Standby",
+      "ApplyUndoText": "Đang bật kết nối mạng trong chế độ Modern Standby"
+    },
+    "EnableEndTask": {
+      "Label": "Hiện tùy chọn 'Kết thúc tác vụ' trong menu ngữ cảnh của thanh tác vụ",
+      "ToolTip": "Khi bật, thêm tùy chọn 'Kết thúc tác vụ' vào menu chuột phải cho các ứng dụng trên thanh tác vụ, giúp bạn buộc đóng nhanh ứng dụng.",
+      "ApplyText": "Đang bật tùy chọn 'Kết thúc tác vụ' trong menu chuột phải của thanh tác vụ",
+      "UndoLabel": "Ẩn tùy chọn 'Kết thúc tác vụ' trong menu ngữ cảnh của thanh tác vụ",
+      "ApplyUndoText": "Đang tắt tùy chọn 'Kết thúc tác vụ' trong menu chuột phải của thanh tác vụ"
+    },
+    "EnableLastActiveClick": {
+      "Label": "Bật hành vi 'Nhấp vào cửa sổ hoạt động gần nhất' cho ứng dụng trên thanh tác vụ",
+      "ToolTip": "Khi bật, việc chọn một ứng dụng trên thanh tác vụ sẽ chuyển thẳng sang cửa sổ hoạt động gần nhất của ứng dụng đó thay vì chỉ hiện hình thu nhỏ xem trước.",
+      "ApplyText": "Đang bật hành vi 'Nhấp vào cửa sổ hoạt động gần nhất' trong khu vực ứng dụng trên thanh tác vụ",
+      "UndoLabel": "Tắt hành vi 'Nhấp vào cửa sổ hoạt động gần nhất' cho ứng dụng trên thanh tác vụ",
+      "ApplyUndoText": "Đang tắt hành vi 'Nhấp vào cửa sổ hoạt động gần nhất' trong khu vực ứng dụng trên thanh tác vụ"
+    },
+    "CombineTaskbarAlways": {
+      "Label": "Luôn gộp nút thanh tác vụ và ẩn nhãn trên màn hình chính",
+      "ApplyText": "Đang thiết lập thanh tác vụ trên màn hình chính luôn gộp nút và ẩn nhãn"
+    },
+    "CombineMMTaskbarAlways": {
+      "Label": "Luôn gộp nút thanh tác vụ và ẩn nhãn trên các màn hình phụ",
+      "ApplyText": "Đang thiết lập thanh tác vụ trên các màn hình phụ luôn gộp nút và ẩn nhãn"
+    },
+    "CombineTaskbarWhenFull": {
+      "Label": "Gộp nút thanh tác vụ và ẩn nhãn khi thanh tác vụ đầy trên màn hình chính",
+      "ApplyText": "Đang thiết lập thanh tác vụ trên màn hình chính chỉ gộp nút và ẩn nhãn khi thanh tác vụ đầy",
+      "UndoLabel": "Luôn gộp nút thanh tác vụ và ẩn nhãn trên màn hình chính",
+      "ApplyUndoText": "Đang thiết lập thanh tác vụ trên màn hình chính luôn gộp nút và ẩn nhãn"
+    },
+    "CombineMMTaskbarWhenFull": {
+      "Label": "Gộp nút thanh tác vụ và ẩn nhãn khi thanh tác vụ đầy trên các màn hình phụ",
+      "ApplyText": "Đang thiết lập thanh tác vụ trên các màn hình phụ chỉ gộp nút và ẩn nhãn khi thanh tác vụ đầy",
+      "UndoLabel": "Luôn gộp nút thanh tác vụ và ẩn nhãn trên các màn hình phụ",
+      "ApplyUndoText": "Đang thiết lập thanh tác vụ trên các màn hình phụ luôn gộp nút và ẩn nhãn"
+    },
+    "CombineTaskbarNever": {
+      "Label": "Không bao giờ gộp nút thanh tác vụ và luôn hiện nhãn trên màn hình chính",
+      "ApplyText": "Đang thiết lập thanh tác vụ trên màn hình chính không gộp nút và không ẩn nhãn",
+      "UndoLabel": "Luôn gộp nút thanh tác vụ và ẩn nhãn trên màn hình chính",
+      "ApplyUndoText": "Đang thiết lập thanh tác vụ trên màn hình chính luôn gộp nút và ẩn nhãn"
+    },
+    "CombineMMTaskbarNever": {
+      "Label": "Không bao giờ gộp nút thanh tác vụ và luôn hiện nhãn trên các màn hình phụ",
+      "ApplyText": "Đang thiết lập thanh tác vụ trên các màn hình phụ không gộp nút và không ẩn nhãn",
+      "UndoLabel": "Luôn gộp nút thanh tác vụ và ẩn nhãn trên các màn hình phụ",
+      "ApplyUndoText": "Đang thiết lập thanh tác vụ trên các màn hình phụ luôn gộp nút và ẩn nhãn"
+    },
+    "MMTaskbarModeAll": {
+      "Label": "Hiện biểu tượng ứng dụng trên tất cả thanh tác vụ",
+      "ApplyText": "Đang thiết lập thanh tác vụ hiện biểu tượng ứng dụng trên tất cả thanh tác vụ"
+    },
+    "MMTaskbarModeMainActive": {
+      "Label": "Hiện biểu tượng ứng dụng trên thanh tác vụ chính và thanh tác vụ nơi cửa sổ đang mở",
+      "ApplyText": "Đang thiết lập thanh tác vụ hiện biểu tượng ứng dụng trên thanh tác vụ chính và thanh tác vụ nơi cửa sổ đang mở",
+      "UndoLabel": "Hiện biểu tượng ứng dụng trên tất cả thanh tác vụ",
+      "ApplyUndoText": "Đang thiết lập thanh tác vụ hiện biểu tượng ứng dụng trên tất cả thanh tác vụ"
+    },
+    "MMTaskbarModeActive": {
+      "Label": "Chỉ hiện biểu tượng ứng dụng trên thanh tác vụ nơi cửa sổ đang mở",
+      "ApplyText": "Đang thiết lập thanh tác vụ chỉ hiện biểu tượng ứng dụng trên thanh tác vụ nơi cửa sổ đang mở",
+      "UndoLabel": "Hiện biểu tượng ứng dụng trên tất cả thanh tác vụ",
+      "ApplyUndoText": "Đang thiết lập thanh tác vụ hiện biểu tượng ứng dụng trên tất cả thanh tác vụ"
+    },
+    "ExplorerToHome": {
+      "Label": "Đổi vị trí mở mặc định của Trình khám phá Tệp thành 'Trang chủ'",
+      "ApplyText": "Đang đổi vị trí mở mặc định của Trình khám phá Tệp thành 'Trang chủ'"
+    },
+    "ExplorerToThisPC": {
+      "Label": "Đổi vị trí mở mặc định của Trình khám phá Tệp thành 'PC này'",
+      "ApplyText": "Đang đổi vị trí mở mặc định của Trình khám phá Tệp thành 'PC này'",
+      "UndoLabel": "Đổi vị trí mở mặc định của Trình khám phá Tệp thành 'Trang chủ'",
+      "ApplyUndoText": "Đang đổi vị trí mở mặc định của Trình khám phá Tệp thành 'Trang chủ'"
+    },
+    "ExplorerToDownloads": {
+      "Label": "Đổi vị trí mở mặc định của Trình khám phá Tệp thành 'Tải xuống'",
+      "ApplyText": "Đang đổi vị trí mở mặc định của Trình khám phá Tệp thành 'Tải xuống'",
+      "UndoLabel": "Đổi vị trí mở mặc định của Trình khám phá Tệp thành 'Trang chủ'",
+      "ApplyUndoText": "Đang đổi vị trí mở mặc định của Trình khám phá Tệp thành 'Trang chủ'"
+    },
+    "ExplorerToOneDrive": {
+      "Label": "Đổi vị trí mở mặc định của Trình khám phá Tệp thành 'OneDrive'",
+      "ApplyText": "Đang đổi vị trí mở mặc định của Trình khám phá Tệp thành 'OneDrive'",
+      "UndoLabel": "Đổi vị trí mở mặc định của Trình khám phá Tệp thành 'Trang chủ'",
+      "ApplyUndoText": "Đang đổi vị trí mở mặc định của Trình khám phá Tệp thành 'Trang chủ'"
+    },
+    "ShowKnownFileExt": {
+      "Label": "Hiện phần mở rộng cho các loại tệp đã biết",
+      "ToolTip": "Hiển thị phần mở rộng cho các loại tệp đã biết. Mặc định, Windows ẩn phần mở rộng tệp, điều này có thể gây nhầm lẫn và tiềm ẩn rủi ro bảo mật.",
+      "ApplyText": "Đang bật hiển thị phần mở rộng cho các loại tệp đã biết",
+      "UndoLabel": "Ẩn phần mở rộng cho các loại tệp đã biết",
+      "ApplyUndoText": "Đang tắt hiển thị phần mở rộng cho các loại tệp đã biết"
+    },
+    "ShowHiddenFolders": {
+      "Label": "Hiện tệp, thư mục và ổ đĩa ẩn",
+      "ToolTip": "Mặc định, Windows ẩn một số tệp, thư mục và ổ đĩa để tránh chỉnh sửa hoặc xóa nhầm. Bật tùy chọn này để hiện toàn bộ tệp trong Trình khám phá Tệp.",
+      "ApplyText": "Đang hiện tệp, thư mục và ổ đĩa ẩn",
+      "UndoLabel": "Ẩn tệp, thư mục và ổ đĩa ẩn",
+      "ApplyUndoText": "Đang ẩn tệp, thư mục và ổ đĩa ẩn"
+    },
+    "HideDupliDrive": {
+      "Label": "Ẩn các mục ổ đĩa rời bị trùng lặp",
+      "ToolTip": "Mặc định, Windows hiển thị ổ đĩa rời cả trong mục 'PC này' lẫn một mục riêng ở ngăn dẫn hướng. Bật thiết lập này để chỉ hiển thị ổ đĩa rời dưới 'PC này'.",
+      "ApplyText": "Đang ẩn các mục ổ đĩa rời trùng lặp khỏi ngăn dẫn hướng Trình khám phá Tệp",
+      "UndoLabel": "Hiện các mục ổ đĩa rời bị trùng lặp",
+      "ApplyUndoText": "Đang hiện các mục ổ đĩa rời trùng lặp trong ngăn dẫn hướng Trình khám phá Tệp"
+    },
+    "HideHome": {
+      "Label": "Ẩn mục 'Trang chủ' khỏi ngăn dẫn hướng",
+      "ToolTip": "Ẩn mục 'Trang chủ' khỏi ngăn dẫn hướng Trình khám phá Tệp. Cảnh báo: Điều này có thể khiến các liên kết Truy cập nhanh không cập nhật cho đến khi bạn khởi động lại máy tính hoặc Trình khám phá Tệp.",
+      "ApplyText": "Đang ẩn mục 'Trang chủ' khỏi ngăn dẫn hướng Trình khám phá Tệp",
+      "UndoLabel": "Hiện mục 'Trang chủ' trong ngăn dẫn hướng",
+      "ApplyUndoText": "Đang hiện mục 'Trang chủ' trong ngăn dẫn hướng Trình khám phá Tệp"
+    },
+    "HideGallery": {
+      "Label": "Ẩn mục 'Bộ sưu tập' khỏi ngăn dẫn hướng",
+      "ToolTip": "Ẩn mục 'Bộ sưu tập' khỏi ngăn dẫn hướng Trình khám phá Tệp.",
+      "ApplyText": "Đang ẩn mục 'Bộ sưu tập' khỏi ngăn dẫn hướng Trình khám phá Tệp",
+      "UndoLabel": "Hiện mục 'Bộ sưu tập' trong ngăn dẫn hướng",
+      "ApplyUndoText": "Đang hiện mục 'Bộ sưu tập' trong ngăn dẫn hướng Trình khám phá Tệp"
+    },
+    "DisableTransparency": {
+      "Label": "Tắt hiệu ứng trong suốt",
+      "ToolTip": "Tắt hiệu ứng trong suốt trên Windows và giao diện, có thể giúp cải thiện hiệu năng trên phần cứng cũ.",
+      "ApplyText": "Đang tắt hiệu ứng trong suốt",
+      "UndoLabel": "Bật hiệu ứng trong suốt",
+      "ApplyUndoText": "Đang bật hiệu ứng trong suốt"
+    },
+    "DisableAnimations": {
+      "Label": "Tắt hiệu ứng chuyển động và hình ảnh",
+      "ToolTip": "Tắt hiệu ứng chuyển động và một số hiệu ứng hình ảnh trong Windows, giúp giao diện phản hồi nhanh hơn, đặc biệt trên phần cứng cũ.",
+      "ApplyText": "Đang tắt hiệu ứng chuyển động và hình ảnh",
+      "UndoLabel": "Bật hiệu ứng chuyển động và hình ảnh",
+      "ApplyUndoText": "Đang bật hiệu ứng chuyển động và hình ảnh"
+    },
+    "DisableUpdateASAP": {
+      "Label": "Ngăn nhận bản cập nhật ngay khi vừa phát hành",
+      "ToolTip": "Ngăn máy tính của bạn nằm trong nhóm đầu tiên nhận các bản cập nhật phi bảo mật mới. Máy tính vẫn sẽ nhận các bản cập nhật này sau đó.",
+      "ApplyText": "Đang ngăn Windows nhận bản cập nhật ngay khi vừa phát hành",
+      "UndoLabel": "Cho phép nhận bản cập nhật ngay khi vừa phát hành",
+      "ApplyUndoText": "Đang cho phép Windows nhận bản cập nhật ngay khi vừa phát hành"
+    },
+    "PreventUpdateAutoReboot": {
+      "Label": "Ngăn tự động khởi động lại sau khi cập nhật khi đang đăng nhập",
+      "ToolTip": "Ngăn máy tính tự động khởi động lại sau khi cập nhật trong khi có bất kỳ người dùng nào đang đăng nhập.",
+      "ApplyText": "Đang ngăn tự động khởi động lại sau khi cập nhật khi đang đăng nhập",
+      "UndoLabel": "Cho phép tự động khởi động lại sau khi cập nhật khi đang đăng nhập",
+      "ApplyUndoText": "Đang cho phép tự động khởi động lại sau khi cập nhật khi đang đăng nhập"
+    },
+    "DisableDriverUpdates": {
+      "Label": "Tắt cập nhật trình điều khiển qua Windows Update",
+      "ToolTip": "Ngăn Windows tự động tải và cài đặt bản cập nhật trình điều khiển thông qua các bản cập nhật chất lượng thông thường. Windows vẫn có thể tự động cài trình điều khiển cho thiết bị mới. Các trình điều khiển đi kèm bản cập nhật bảo mật, quan trọng hoặc tính năng vẫn có thể được cài đặt.",
+      "ApplyText": "Đang tắt cập nhật trình điều khiển qua Windows Update",
+      "UndoLabel": "Bật cập nhật trình điều khiển qua Windows Update",
+      "ApplyUndoText": "Đang bật cập nhật trình điều khiển qua Windows Update"
+    },
+    "DisableDeliveryOptimization": {
+      "Label": "Tắt chia sẻ bản cập nhật đã tải với các máy tính khác",
+      "ToolTip": "Ngăn máy tính của bạn chia sẻ các bản cập nhật đã tải với các máy tính khác trong mạng nội bộ hoặc qua internet, đồng thời ngăn tải bản cập nhật từ các máy tính khác.",
+      "ApplyText": "Đang tắt chia sẻ bản cập nhật đã tải với các máy tính khác",
+      "UndoLabel": "Bật chia sẻ bản cập nhật đã tải với các máy tính khác",
+      "ApplyUndoText": "Đang bật chia sẻ bản cập nhật đã tải với các máy tính khác"
+    },
+    "DisableDeviceAutoAppDownload": {
+      "Label": "Ngăn Windows tự động cài ứng dụng đi kèm thiết bị",
+      "ToolTip": "Ngăn Windows âm thầm cài đặt ứng dụng đi kèm thiết bị qua Windows Update khi bạn kết nối một số thiết bị như màn hình LG và Alienware. Các thiết bị này vẫn hoạt động bình thường; thiết lập chỉ chặn Windows Update tự động cài thêm ứng dụng khi chưa được đồng ý.",
+      "ApplyText": "Đang ngăn tự động cài đặt ứng dụng đi kèm thiết bị",
+      "UndoLabel": "Cho phép tự động cài đặt ứng dụng đi kèm thiết bị",
+      "ApplyUndoText": "Đang cho phép tự động cài đặt ứng dụng đi kèm thiết bị"
+    },
+    "ForceRemoveEdge": {
+      "Label": "Buộc gỡ cài đặt Microsoft Edge. KHÔNG KHUYẾN NGHỊ!",
+      "ApplyText": "Đang buộc gỡ cài đặt Microsoft Edge"
+    },
+    "HideOnedrive": {
+      "Label": "Ẩn 'OneDrive' khỏi ngăn dẫn hướng",
+      "ToolTip": "Ẩn mục 'OneDrive' khỏi ngăn dẫn hướng Trình khám phá Tệp.",
+      "ApplyText": "Đang ẩn mục 'OneDrive' khỏi ngăn dẫn hướng Trình khám phá Tệp",
+      "UndoLabel": "Hiện 'OneDrive' trong ngăn dẫn hướng",
+      "ApplyUndoText": "Đang hiện mục 'OneDrive' trong ngăn dẫn hướng Trình khám phá Tệp"
+    },
+    "Hide3dObjects": {
+      "Label": "Ẩn thư mục 'Đối tượng 3D' dưới mục 'PC này'",
+      "ToolTip": "Ẩn thư mục 'Đối tượng 3D' khỏi ngăn dẫn hướng Trình khám phá Tệp.",
+      "ApplyText": "Đang ẩn thư mục 'Đối tượng 3D' khỏi ngăn dẫn hướng Trình khám phá Tệp",
+      "UndoLabel": "Hiện thư mục 'Đối tượng 3D' dưới mục 'PC này'",
+      "ApplyUndoText": "Đang hiện thư mục 'Đối tượng 3D' trong ngăn dẫn hướng Trình khám phá Tệp"
+    },
+    "HideMusic": {
+      "Label": "Ẩn thư mục 'Nhạc' dưới mục 'PC này'",
+      "ToolTip": "Ẩn thư mục 'Nhạc' khỏi ngăn dẫn hướng Trình khám phá Tệp.",
+      "ApplyText": "Đang ẩn thư mục 'Nhạc' khỏi ngăn dẫn hướng Trình khám phá Tệp",
+      "UndoLabel": "Hiện thư mục 'Nhạc' dưới mục 'PC này'",
+      "ApplyUndoText": "Đang hiện thư mục 'Nhạc' trong ngăn dẫn hướng Trình khám phá Tệp"
+    },
+    "AddFoldersToThisPC": {
+      "Label": "Thêm lại các thư mục phổ biến vào trang 'PC này'",
+      "ToolTip": "Đưa các thư mục phổ biến như Màn hình nền, Tài liệu, Tải xuống, Nhạc, Ảnh và Video trở lại trang 'PC này' trong Trình khám phá Tệp.",
+      "ApplyText": "Đang thêm lại các thư mục phổ biến (Màn hình nền, Tải xuống, v.v.) vào 'PC này' trong Trình khám phá Tệp",
+      "UndoLabel": "Xóa các thư mục phổ biến khỏi trang 'PC này'",
+      "ApplyUndoText": "Đang xóa các thư mục phổ biến (Màn hình nền, Tải xuống, v.v.) khỏi 'PC này' trong Trình khám phá Tệp"
+    },
+    "HideIncludeInLibrary": {
+      "Label": "Ẩn tùy chọn 'Đưa vào thư viện' trong menu ngữ cảnh",
+      "ToolTip": "Ẩn tùy chọn 'Đưa vào thư viện' khỏi menu ngữ cảnh Trình khám phá Tệp.",
+      "ApplyText": "Đang ẩn 'Đưa vào thư viện' trong menu ngữ cảnh",
+      "UndoLabel": "Hiện tùy chọn 'Đưa vào thư viện' trong menu ngữ cảnh",
+      "ApplyUndoText": "Đang hiện 'Đưa vào thư viện' trong menu ngữ cảnh"
+    },
+    "HideGiveAccessTo": {
+      "Label": "Ẩn tùy chọn 'Cấp quyền truy cập vào' trong menu ngữ cảnh",
+      "ToolTip": "Ẩn tùy chọn 'Cấp quyền truy cập vào' khỏi menu ngữ cảnh Trình khám phá Tệp.",
+      "ApplyText": "Đang ẩn 'Cấp quyền truy cập vào' trong menu ngữ cảnh",
+      "UndoLabel": "Hiện tùy chọn 'Cấp quyền truy cập vào' trong menu ngữ cảnh",
+      "ApplyUndoText": "Đang hiện 'Cấp quyền truy cập vào' trong menu ngữ cảnh"
+    },
+    "HideShare": {
+      "Label": "Ẩn tùy chọn 'Chia sẻ' trong menu ngữ cảnh",
+      "ToolTip": "Ẩn tùy chọn 'Chia sẻ' khỏi menu ngữ cảnh Trình khám phá Tệp.",
+      "ApplyText": "Đang ẩn 'Chia sẻ' trong menu ngữ cảnh",
+      "UndoLabel": "Hiện tùy chọn 'Chia sẻ' trong menu ngữ cảnh",
+      "ApplyUndoText": "Đang hiện 'Chia sẻ' trong menu ngữ cảnh"
+    },
+    "DisableBraveBloat": {
+      "Label": "Tắt các thành phần dư thừa trong trình duyệt Brave (AI, Crypto, v.v.)",
+      "ToolTip": "Tắt các tính năng tích hợp của Brave gồm AI, ví Crypto, News, Rewards, Talk và VPN. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ApplyText": "Đang tắt Brave AI, Crypto, News, Rewards, Talk và VPN trong trình duyệt Brave",
+      "UndoLabel": "Bật các tính năng của trình duyệt Brave (AI, Crypto, v.v.)",
+      "ApplyUndoText": "Đang bật Brave AI, Crypto, News, Rewards, Talk và VPN trong trình duyệt Brave"
+    },
+    "EnableWindowsSandbox": {
+      "Label": "Bật Windows Sandbox",
+      "ToolTip": "Windows Sandbox là môi trường desktop gọn nhẹ để chạy ứng dụng an toàn trong không gian tách biệt. Phần mềm cài trong Windows Sandbox luôn được cô lập và chạy tách rời khỏi máy chủ. Chỉ hỗ trợ trên các phiên bản Windows 11 Pro, Workstation, Enterprise và Education.",
+      "ApplyText": "Đang bật Windows Sandbox",
+      "UndoLabel": "Tắt Windows Sandbox",
+      "ApplyUndoText": "Đang tắt Windows Sandbox"
+    },
+    "EnableWindowsSubsystemForLinux": {
+      "Label": "Bật Hệ thống con của Windows cho Linux",
+      "ToolTip": "Hệ thống con của Windows cho Linux cho phép bạn chạy trực tiếp môi trường Linux trên Windows mà không cần máy ảo.",
+      "ApplyText": "Đang bật Hệ thống con của Windows cho Linux",
+      "UndoLabel": "Tắt Hệ thống con của Windows cho Linux",
+      "ApplyUndoText": "Đang tắt Hệ thống con của Windows cho Linux"
+    },
+    "ShowDriveLettersFirst": {
+      "Label": "Hiện ký tự ổ đĩa trước tên ổ đĩa",
+      "ToolTip": "Hiển thị ký tự ổ đĩa trước tên ổ đĩa trong Trình khám phá Tệp.",
+      "ApplyText": "Đang hiển thị ký tự ổ đĩa trước tên ổ đĩa",
+      "UndoLabel": "Hiện ký tự ổ đĩa sau tên ổ đĩa",
+      "ApplyUndoText": "Đang hiển thị ký tự ổ đĩa sau tên ổ đĩa"
+    },
+    "ShowDriveLettersLast": {
+      "Label": "Hiện ký tự ổ đĩa sau tên ổ đĩa",
+      "ToolTip": "Hiển thị ký tự ổ đĩa sau tên ổ đĩa trong Trình khám phá Tệp (hành vi mặc định của Windows).",
+      "ApplyText": "Đang hiển thị ký tự ổ đĩa sau tên ổ đĩa"
+    },
+    "ShowNetworkDriveLettersFirst": {
+      "Label": "Hiện ký tự ổ đĩa mạng trước tên ổ đĩa",
+      "ToolTip": "Chỉ hiển thị ký tự của ổ đĩa mạng trước tên ổ đĩa trong Trình khám phá Tệp.",
+      "ApplyText": "Đang hiển thị ký tự ổ đĩa mạng trước tên ổ đĩa",
+      "UndoLabel": "Hiện ký tự ổ đĩa sau tên ổ đĩa",
+      "ApplyUndoText": "Đang hiển thị ký tự ổ đĩa sau tên ổ đĩa"
+    },
+    "HideDriveLetters": {
+      "Label": "Ẩn toàn bộ ký tự ổ đĩa",
+      "ToolTip": "Ẩn toàn bộ ký tự ổ đĩa khỏi ngăn dẫn hướng Trình khám phá Tệp và mục 'PC này'.",
+      "ApplyText": "Đang ẩn toàn bộ ký tự ổ đĩa",
+      "UndoLabel": "Hiện ký tự ổ đĩa sau tên ổ đĩa",
+      "ApplyUndoText": "Đang hiển thị ký tự ổ đĩa sau tên ổ đĩa"
+    },
+    "StartAllAppsCategory": {
+      "Label": "Hiện Tất cả ứng dụng theo Danh mục (Mặc định)",
+      "ToolTip": "Thiết lập mục Tất cả ứng dụng trong menu Bắt đầu hiển thị ứng dụng được nhóm theo danh mục.",
+      "ApplyText": "Đang đặt chế độ xem Tất cả ứng dụng thành Danh mục"
+    },
+    "StartAllAppsGrid": {
+      "Label": "Hiện Tất cả ứng dụng dạng Lưới",
+      "ToolTip": "Thiết lập mục Tất cả ứng dụng trong menu Bắt đầu hiển thị ứng dụng theo bố cục lưới sắp xếp theo bảng chữ cái.",
+      "ApplyText": "Đang đặt chế độ xem Tất cả ứng dụng thành Lưới",
+      "UndoLabel": "Hiện Tất cả ứng dụng theo Danh mục",
+      "ApplyUndoText": "Đang đặt chế độ xem Tất cả ứng dụng thành Danh mục"
+    },
+    "StartAllAppsList": {
+      "Label": "Hiện Tất cả ứng dụng dạng Danh sách",
+      "ToolTip": "Thiết lập mục Tất cả ứng dụng trong menu Bắt đầu hiển thị ứng dụng theo bố cục danh sách sắp xếp theo bảng chữ cái.",
+      "ApplyText": "Đang đặt chế độ xem Tất cả ứng dụng thành Danh sách",
+      "UndoLabel": "Hiện Tất cả ứng dụng theo Danh mục",
+      "ApplyUndoText": "Đang đặt chế độ xem Tất cả ứng dụng thành Danh mục"
+    }
+  },
+  "UiGroups": {
+    "DesktopSpotlight": {
+      "Label": "Windows Spotlight trên màn hình nền",
+      "ToolTip": "Thiết lập này điều khiển tùy chọn hình nền Windows Spotlight. Bạn có thể giữ hình nền xoay vòng kèm hoặc không kèm lối tắt 'Tìm hiểu về ảnh này', hoặc tắt hoàn toàn Windows Spotlight.",
+      "Values": {
+        "EnableDesktopSpotlight": "Hiện lối tắt 'Tìm hiểu về ảnh này' (Mặc định)",
+        "HideDesktopSpotlightIcon": "Ẩn lối tắt 'Tìm hiểu về ảnh này'",
+        "DisableDesktopSpotlight": "Tắt hình nền Windows Spotlight"
+      }
+    },
+    "SearchIcon": {
+      "Label": "Kiểu tìm kiếm trên thanh tác vụ",
+      "ToolTip": "Thiết lập này cho phép bạn tùy chỉnh giao diện của hộp tìm kiếm trên thanh tác vụ.",
+      "Values": {
+        "ShowSearchBoxTb": "Hiện hộp tìm kiếm (Mặc định)",
+        "ShowSearchLabelTb": "Hiện biểu tượng và nhãn tìm kiếm",
+        "ShowSearchIconTb": "Chỉ hiện biểu tượng tìm kiếm",
+        "HideSearchTb": "Ẩn"
+      }
+    },
+    "MultiMon": {
+      "Label": "Hiện ứng dụng thanh tác vụ trên",
+      "ToolTip": "Thiết lập này cho phép bạn chọn nơi hiển thị nút ứng dụng thanh tác vụ khi sử dụng nhiều màn hình.",
+      "Values": {
+        "MMTaskbarModeAll": "Tất cả thanh tác vụ (Mặc định)",
+        "MMTaskbarModeMainActive": "Thanh tác vụ chính và thanh tác vụ nơi cửa sổ đang mở",
+        "MMTaskbarModeActive": "Thanh tác vụ nơi cửa sổ đang mở"
+      }
+    },
+    "CombineButtons": {
+      "Label": "Gộp nút thanh tác vụ trên màn hình chính",
+      "ToolTip": "Thiết lập này cho phép bạn chọn cách gộp các nút trên thanh tác vụ ở màn hình chính.",
+      "Values": {
+        "CombineTaskbarAlways": "Luôn luôn (Mặc định)",
+        "CombineTaskbarWhenFull": "Khi thanh tác vụ đầy",
+        "CombineTaskbarNever": "Không bao giờ"
+      }
+    },
+    "CombineMMButtons": {
+      "Label": "Gộp nút thanh tác vụ trên các màn hình phụ",
+      "ToolTip": "Thiết lập này cho phép bạn chọn cách gộp các nút trên thanh tác vụ ở các màn hình phụ.",
+      "Values": {
+        "CombineMMTaskbarAlways": "Luôn luôn (Mặc định)",
+        "CombineMMTaskbarWhenFull": "Khi thanh tác vụ đầy",
+        "CombineMMTaskbarNever": "Không bao giờ"
+      }
+    },
+    "ClearStart": {
+      "Label": "Gỡ ứng dụng đã ghim trên menu Bắt đầu",
+      "ToolTip": "Thiết lập này giúp bạn nhanh chóng gỡ bỏ toàn bộ ứng dụng đã ghim khỏi menu Bắt đầu.",
+      "Values": {
+        "ClearStart": "Gỡ cho người dùng đã chọn",
+        "ClearStartAllUsers": "Gỡ cho tất cả người dùng"
+      }
+    },
+    "ExplorerLocation": {
+      "Label": "Mở Trình khám phá Tệp tại",
+      "ToolTip": "Thiết lập này cho phép bạn chọn vị trí mặc định mà Trình khám phá Tệp sẽ mở.",
+      "Values": {
+        "ExplorerToHome": "Trang chủ (Mặc định)",
+        "ExplorerToThisPC": "PC này",
+        "ExplorerToDownloads": "Tải xuống",
+        "ExplorerToOneDrive": "OneDrive"
+      }
+    },
+    "DriveLetterPosition": {
+      "Label": "Vị trí ký tự ổ đĩa",
+      "ToolTip": "Thiết lập này cho phép bạn chọn vị trí hiển thị ký tự ổ đĩa trong Trình khám phá Tệp.",
+      "Values": {
+        "ShowDriveLettersLast": "Hiện ký tự ổ đĩa sau tên ổ đĩa (Mặc định)",
+        "ShowDriveLettersFirst": "Hiện ký tự ổ đĩa trước tên ổ đĩa",
+        "ShowNetworkDriveLettersFirst": "Hiện ký tự ổ đĩa mạng trước tên ổ đĩa",
+        "HideDriveLetters": "Ẩn toàn bộ ký tự ổ đĩa"
+      }
+    },
+    "ShowTabsInAltTab": {
+      "Label": "Hiện các tab của ứng dụng khi chia cửa sổ hoặc nhấn Alt+Tab",
+      "ToolTip": "Thiết lập này cho phép bạn chọn có hiển thị các tab của ứng dụng (như tab trình duyệt Edge) khi chia cửa sổ hoặc nhấn Alt+Tab hay không.",
+      "Values": {
+        "HideTabsInAltTab": "Không hiện tab",
+        "Show3TabsInAltTab": "Hiện 3 tab gần nhất (Mặc định)",
+        "Show5TabsInAltTab": "Hiện 5 tab gần nhất",
+        "Show20TabsInAltTab": "Hiện 20 tab gần nhất"
+      }
+    },
+    "StartAllAppsView": {
+      "Label": "Chế độ xem 'Tất cả ứng dụng' trên menu Bắt đầu",
+      "ToolTip": "Thiết lập này cho phép bạn đổi bố cục mục 'Tất cả ứng dụng' trong menu Bắt đầu hoặc ẩn hoàn toàn. Việc ẩn mục này có thể khiến bạn khó tìm các ứng dụng đã cài đặt hơn. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "Values": {
+        "DisableStartAllApps": "Ẩn",
+        "StartAllAppsCategory": "Danh mục (Mặc định)",
+        "StartAllAppsGrid": "Lưới",
+        "StartAllAppsList": "Danh sách"
+      }
+    }
+  }
+}

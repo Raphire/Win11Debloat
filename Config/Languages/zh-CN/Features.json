@@ -29,7 +29,7 @@
     },
     "DisableSuggestions": {
       "Label": "禁用 Windows 中的提示、技巧和推荐内容",
-      "ToolTip": "移除 Windows 中的多种干扰内容，包括通知、提醒和同步提供商广告，同时阻止自动安装推荐应用。",
+      "ToolTip": "移除 Windows 中的多种干扰内容，包括通知、提醒、广告及其他干扰，同时阻止自动安装推荐应用。",
       "ApplyText": "正在禁用 Windows 中的提示、技巧、推荐内容和广告",
       "UndoLabel": "启用 Windows 中的提示、技巧和推荐内容",
       "ApplyUndoText": "正在启用 Windows 中的提示、技巧、推荐内容和广告"
@@ -102,13 +102,6 @@
       "UndoLabel": "启用 Windows 回顾（Recall）",
       "ApplyUndoText": "正在启用 Windows 回顾（Recall）"
     },
-    "DisableClickToDo": {
-      "Label": "禁用“单击以执行”的AI文本与图像分析",
-      "ToolTip": "禁用“单击以执行”（Click to Do）。该功能在 Windows 中提供AI文本与图像分析。此功能通过策略实现，会锁定部分设置。",
-      "ApplyText": "正在禁用“单击以执行”",
-      "UndoLabel": "启用“单击以执行”的AI文本与图像分析",
-      "ApplyUndoText": "正在启用“单击以执行”"
-    },
     "DisableAISvcAutoStart": {
       "Label": "阻止AI服务自动启动",
       "ToolTip": "将 WSAIFabricSvc 服务设为手动启动，阻止它随 Windows 自动启动。",
@@ -159,6 +152,13 @@
       "ApplyText": "正在禁用开始菜单的“所有应用”区域",
       "UndoLabel": "显示开始菜单的“所有应用”区域",
       "ApplyUndoText": "正在启用开始菜单的“所有应用”区域"
+    },
+    "DisableStartWebView2": {
+      "Label": "禁用 WebView2 以优化Windows 搜索的内存使用",
+      "ToolTip": "通过阻止Windows 搜索使用 WebView2 来减少内存占用。此设置适用于所有用户。",
+      "ApplyText": "正在禁用Windows 搜索中的 WebView2",
+      "UndoLabel": "恢复Windows 搜索的默认行为",
+      "ApplyUndoText": "正在恢复Windows 搜索的默认行为"
     },
     "DisableStartPhoneLink": {
       "Label": "禁用开始菜单中的手机连接集成",
@@ -343,6 +343,13 @@
       "UndoLabel": "启用存储感知自动磁盘清理",
       "ApplyUndoText": "正在启用存储感知自动磁盘清理"
     },
+    "DisableStartupDelay": {
+      "Label": "取消启动应用运行前的等待时间",
+      "ToolTip": "取消随 Windows 自动启动的应用的等待时间，让这些应用更早启动。在较旧或性能较低的设备上，这可能会导致 Windows 在登录后的响应速度变慢。",
+      "ApplyText": "正在取消启动应用运行前的等待时间",
+      "UndoLabel": "恢复启动应用运行前的默认等待时间",
+      "ApplyUndoText": "正在恢复启动应用运行前的默认等待时间"
+    },
     "DisableFastStartup": {
       "Label": "禁用快速启动",
       "ToolTip": "快速启动会将系统映像保存到磁盘，以加快关机后的启动速度。禁用后可能解决某些问题，但开机时间可能略有增加。",
@@ -526,11 +533,11 @@
       "ApplyUndoText": "正在启用与其他电脑共享已下载的更新"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "阻止 Windows 自动安装设备配套应用",
-      "ToolTip": "连接 LG、Alienware 等品牌的显示器或某些设备时，阻止 Windows 通过 Windows 更新静默安装设备配套应用。设备仍可正常工作；此设置仅阻止未经同意自动安装附加应用。",
-      "ApplyText": "正在阻止自动安装设备配套应用",
-      "UndoLabel": "允许自动安装设备配套应用",
-      "ApplyUndoText": "正在允许自动安装设备配套应用"
+      "Label": "阻止自动安装设备和制造商应用",
+      "ToolTip": "连接显示器或鼠标等某些设备时，阻止 Windows 静默安装配套应用，并阻止电脑制造商自动安装其自有软件，例如 Armoury Crate 或 Lenovo Vantage。设备仍可正常工作，已安装的应用不会被删除。部分较旧的设备可能需要手动安装其软件，并且某些笔记本电脑内置的防盗软件将无法再使用。",
+      "ApplyText": "正在阻止自动安装设备和制造商应用",
+      "UndoLabel": "允许自动安装设备和制造商应用",
+      "ApplyUndoText": "正在允许自动安装设备和制造商应用"
     },
     "ForceRemoveEdge": {
       "Label": "强制卸载 Microsoft Edge。不推荐！",

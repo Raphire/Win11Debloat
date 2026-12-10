@@ -29,7 +29,7 @@
     },
     "DisableSuggestions": {
       "Label": "停用 Windows 各處的提示、技巧與建議內容",
-      "ToolTip": "此設定會移除 Windows 中許多惱人的干擾，包括通知、提醒和同步提供者廣告，也會阻止自動安裝建議的應用程式。",
+      "ToolTip": "此設定會移除 Windows 中許多惱人的干擾，包括通知、提醒、廣告及其他干擾，也會阻止自動安裝建議的應用程式。",
       "ApplyText": "正在停用 Windows 各處的提示、技巧、建議與廣告",
       "UndoLabel": "啟用 Windows 各處的提示、技巧與建議內容",
       "ApplyUndoText": "正在啟用 Windows 各處的提示、技巧、建議與廣告"
@@ -102,13 +102,6 @@
       "UndoLabel": "啟用 Windows 回顧",
       "ApplyUndoText": "正在啟用 Windows 回顧"
     },
-    "DisableClickToDo": {
-      "Label": "停用「按一下執行」(Click to Do) 的 AI 文字與影像分析",
-      "ToolTip": "這會停用「按一下執行」(Click to Do)，該功能會在 Windows 中提供 AI 文字與影像分析。此功能會透過原則鎖定某些設定。",
-      "ApplyText": "正在停用 Click to Do",
-      "UndoLabel": "啟用 Click to Do 的 AI 文字與影像分析",
-      "ApplyUndoText": "正在啟用 Click to Do"
-    },
     "DisableAISvcAutoStart": {
       "Label": "防止 AI 服務自動啟動",
       "ToolTip": "這會將 WSAIFabricSvc 服務設為手動啟動，避免該服務隨 Windows 自動啟動。",
@@ -159,6 +152,13 @@
       "ApplyText": "正在停用開始功能表中的「所有應用程式」區段",
       "UndoLabel": "顯示開始功能表中的「所有應用程式」區段",
       "ApplyUndoText": "正在啟用開始功能表中的「所有應用程式」區段"
+    },
+    "DisableStartWebView2": {
+      "Label": "停用 WebView2 以最佳化Windows 搜尋的記憶體使用量",
+      "ToolTip": "透過防止Windows 搜尋使用 WebView2 來減少記憶體用量。此設定適用於所有使用者。",
+      "ApplyText": "正在停用Windows 搜尋中的 WebView2",
+      "UndoLabel": "還原Windows 搜尋的預設行為",
+      "ApplyUndoText": "正在還原Windows 搜尋的預設行為"
     },
     "DisableStartPhoneLink": {
       "Label": "停用開始功能表中的手機連結整合",
@@ -343,6 +343,13 @@
       "UndoLabel": "啟用儲存空間感知器自動清理磁碟",
       "ApplyUndoText": "正在啟用儲存空間感知器自動清理磁碟"
     },
+    "DisableStartupDelay": {
+      "Label": "取消啟動應用程式執行前的等待時間",
+      "ToolTip": "取消隨 Windows 自動啟動的應用程式的等待時間，讓這些應用程式更早啟動。在較舊或效能較低的裝置上，這可能會使 Windows 在登入後的反應速度變慢。",
+      "ApplyText": "正在取消啟動應用程式執行前的等待時間",
+      "UndoLabel": "還原啟動應用程式執行前的預設等待時間",
+      "ApplyUndoText": "正在還原啟動應用程式執行前的預設等待時間"
+    },
     "DisableFastStartup": {
       "Label": "停用快速啟動",
       "ToolTip": "快速啟動會將系統映像儲存到磁碟，讓 PC 在關機後更快啟動。停用快速啟動有助於解決某些問題，但可能使開機時間稍微變長。",
@@ -526,11 +533,11 @@
       "ApplyUndoText": "正在啟用與其他 PC 共用已下載的更新"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "防止 Windows 自動安裝裝置配套應用程式",
-      "ToolTip": "當您連接特定裝置 (例如 LG 和 Alienware 的螢幕) 時，這會阻止 Windows 透過 Windows Update 無聲安裝裝置配套應用程式。這些裝置仍可正常運作，此設定只會阻止 Windows Update 在未經同意的情況下自動安裝額外應用程式。",
-      "ApplyText": "正在防止自動安裝裝置配套應用程式",
-      "UndoLabel": "允許自動安裝裝置配套應用程式",
-      "ApplyUndoText": "正在允許自動安裝裝置配套應用程式"
+      "Label": "防止自動安裝裝置與製造商應用程式",
+      "ToolTip": "當您連接特定裝置 (例如螢幕或滑鼠) 時，阻止 Windows 無聲安裝配套應用程式，並阻止電腦製造商自動安裝其自家軟體，例如 Armoury Crate 或 Lenovo Vantage。您的裝置仍可正常運作，已安裝的應用程式不會被移除。部分較舊的裝置可能需要手動安裝其軟體，且部分筆記型電腦內建的防盜軟體將無法再運作。",
+      "ApplyText": "正在防止自動安裝裝置與製造商應用程式",
+      "UndoLabel": "允許自動安裝裝置與製造商應用程式",
+      "ApplyUndoText": "正在允許自動安裝裝置與製造商應用程式"
     },
     "ForceRemoveEdge": {
       "Label": "強制解除安裝 Microsoft Edge。不建議！",

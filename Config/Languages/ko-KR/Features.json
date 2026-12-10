@@ -29,7 +29,7 @@
     },
     "DisableSuggestions": {
       "Label": "Windows 전반의 팁, 요령 및 추천 콘텐츠 사용 안 함",
-      "ToolTip": "이 설정은 Windows의 여러 가지 번거로운 방해 요소를 제거합니다. 알림, 미리 알림, 동기화 공급자 광고 등이 포함됩니다. 또한 추천 앱이 자동으로 설치되는 것을 방지합니다.",
+      "ToolTip": "이 설정은 Windows의 여러 가지 번거로운 방해 요소를 제거합니다. 알림, 미리 알림, 광고 및 기타 방해 요소가 포함됩니다. 또한 추천 앱이 자동으로 설치되는 것을 방지합니다.",
       "ApplyText": "Windows 전반의 팁, 요령, 추천 및 광고 사용 안 함 설정 중",
       "UndoLabel": "Windows 전반의 팁, 요령 및 추천 콘텐츠 사용",
       "ApplyUndoText": "Windows 전반의 팁, 요령, 추천 및 광고 사용 설정 중"
@@ -102,13 +102,6 @@
       "UndoLabel": "Windows Recall 사용",
       "ApplyUndoText": "Windows Recall 사용 설정 중"
     },
-    "DisableClickToDo": {
-      "Label": "Click To Do(AI 텍스트 및 이미지 분석) 사용 안 함",
-      "ToolTip": "Windows에서 AI 기반 텍스트 및 이미지 분석 기능을 제공하는 Click To Do를 사용하지 않도록 설정합니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
-      "ApplyText": "Click To Do 사용 안 함 설정 중",
-      "UndoLabel": "Click To Do(AI 텍스트 및 이미지 분석) 사용",
-      "ApplyUndoText": "Click To Do 사용 설정 중"
-    },
     "DisableAISvcAutoStart": {
       "Label": "AI 서비스 자동 시작 방지",
       "ToolTip": "WSAIFabricSvc 서비스를 수동 시작으로 설정하여 Windows와 함께 서비스가 자동으로 시작되지 않도록 합니다.",
@@ -159,6 +152,13 @@
       "ApplyText": "시작 메뉴의 '모든 앱' 섹션 사용 안 함 설정 중",
       "UndoLabel": "시작 메뉴에서 '모든 앱' 섹션 표시",
       "ApplyUndoText": "시작 메뉴의 '모든 앱' 섹션 사용 설정 중"
+    },
+    "DisableStartWebView2": {
+      "Label": "WebView2를 사용하지 않도록 하여 Windows 검색의 메모리 사용량 최적화",
+      "ToolTip": "Windows 검색에서 WebView2를 사용하지 않도록 하여 메모리 사용량을 줄입니다. 이 설정은 모든 사용자에게 적용됩니다.",
+      "ApplyText": "Windows 검색의 WebView2 사용 안 함 설정 중",
+      "UndoLabel": "Windows 검색의 기본 동작 복원",
+      "ApplyUndoText": "Windows 검색의 기본 동작 복원 중"
     },
     "DisableStartPhoneLink": {
       "Label": "시작 메뉴의 휴대폰과 연결 통합 사용 안 함",
@@ -343,6 +343,13 @@
       "UndoLabel": "저장 공간 센스 자동 디스크 정리 사용",
       "ApplyUndoText": "저장 공간 센스 자동 디스크 정리 사용 설정 중"
     },
+    "DisableStartupDelay": {
+      "Label": "시작 앱의 지연 실행 사용 안 함",
+      "ToolTip": "Windows와 함께 자동으로 실행되는 앱의 대기 시간을 없애 앱이 더 빨리 시작되도록 합니다. 오래되었거나 성능이 낮은 장치에서는 로그인 후 Windows의 응답성이 떨어질 수 있습니다.",
+      "ApplyText": "시작 앱 실행 지연 사용 안 함 설정 중",
+      "UndoLabel": "시작 앱 실행 지연을 기본값으로 복원",
+      "ApplyUndoText": "시작 앱 실행 지연을 기본값으로 복원 중"
+    },
     "DisableFastStartup": {
       "Label": "빠른 시작 사용 안 함",
       "ToolTip": "빠른 시작은 시스템 이미지를 디스크에 저장하여 종료 후 PC가 더 빠르게 시작되도록 돕습니다. 빠른 시작을 사용하지 않도록 설정하면 특정 문제가 해결될 수 있지만 부팅 시간이 약간 길어질 수 있습니다.",
@@ -526,11 +533,11 @@
       "ApplyUndoText": "다운로드한 업데이트를 다른 PC와 공유 설정 중"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "장치 컴패니언 앱 자동 설치 방지",
-      "ToolTip": "LG 및 Alienware 모니터 같은 특정 장치를 연결할 때 Windows Update를 통해 장치 컴패니언 앱이 자동으로 설치되지 않도록 합니다. 이러한 장치는 정상적으로 작동하며, 동의 없이 추가 앱이 자동으로 설치되는 것만 중지합니다.",
-      "ApplyText": "장치 컴패니언 앱 자동 설치 방지 설정 중",
-      "UndoLabel": "장치 컴패니언 앱 자동 설치 허용",
-      "ApplyUndoText": "장치 컴패니언 앱 자동 설치 허용 설정 중"
+      "Label": "장치 및 제조업체 앱 자동 설치 방지",
+      "ToolTip": "모니터나 마우스 같은 특정 장치를 연결할 때 컴패니언 앱이 자동으로 설치되지 않도록 하고, Armoury Crate나 Lenovo Vantage 같은 PC 제조업체 소프트웨어가 자동으로 설치되는 것도 막습니다. 장치는 정상적으로 작동하며 이미 설치된 앱은 제거되지 않습니다. 일부 오래된 장치는 소프트웨어를 수동으로 설치해야 할 수 있으며, 일부 노트북에 내장된 도난 방지 소프트웨어는 더 이상 작동하지 않습니다.",
+      "ApplyText": "장치 및 제조업체 앱 자동 설치 방지 설정 중",
+      "UndoLabel": "장치 및 제조업체 앱 자동 설치 허용",
+      "ApplyUndoText": "장치 및 제조업체 앱 자동 설치 허용 설정 중"
     },
     "ForceRemoveEdge": {
       "Label": "Microsoft Edge 강제 제거(권장하지 않음)",

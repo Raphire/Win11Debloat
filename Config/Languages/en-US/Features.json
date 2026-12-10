@@ -29,7 +29,7 @@
     },
     "DisableSuggestions": {
       "Label": "Disable tips, tricks & suggested content throughout Windows",
-      "ToolTip": "This setting removes many annoying distractions from Windows. This includes things like notifications, reminders and sync provider ads. It also prevents automated installation of suggested apps.",
+      "ToolTip": "This setting removes many annoying distractions from Windows. This includes things like notifications, reminders, ads and other interruptions. It also prevents automated installation of suggested apps.",
       "ApplyText": "Disabling tips, tricks, suggestions and ads throughout Windows",
       "UndoLabel": "Enable tips, tricks & suggested content throughout Windows",
       "ApplyUndoText": "Enabling tips, tricks, suggestions and ads throughout Windows"
@@ -101,13 +101,6 @@
       "ApplyText": "Disabling Windows Recall",
       "UndoLabel": "Enable Windows Recall",
       "ApplyUndoText": "Enabling Windows Recall"
-    },
-    "DisableClickToDo": {
-      "Label": "Disable Click To Do, AI text & image analysis",
-      "ToolTip": "This will disable Click To Do, which provides AI-powered text and image analysis features in Windows. This feature uses policies, which will lock down certain settings.",
-      "ApplyText": "Disabling Click to Do",
-      "UndoLabel": "Enable Click To Do, AI text & image analysis",
-      "ApplyUndoText": "Enabling Click to Do"
     },
     "DisableSettingsAgent": {
       "Label": "Disable AI-powered search in the Settings app",
@@ -194,6 +187,13 @@
       "ApplyText": "Disabling Microsoft Store app suggestions in search",
       "UndoLabel": "Enable Microsoft Store app suggestions in search",
       "ApplyUndoText": "Enabling Microsoft Store app suggestions in search"
+    },
+    "DisableStartWebView2": {
+      "Label": "Optimize Windows search memory usage by disabling WebView2",
+      "ToolTip": "Reduces memory usage by preventing Windows search from using WebView2. This setting applies to all users.",
+      "ApplyText": "Disabling WebView2 in Windows search",
+      "UndoLabel": "Restore default Windows search behavior",
+      "ApplyUndoText": "Restoring default Windows search behavior"
     },
     "DisableSettings365Ads": {
       "Label": "Hide Microsoft 365 Copilot ads in Settings Home",
@@ -356,6 +356,13 @@
       "ApplyText": "Disabling Storage Sense automatic disk cleanup",
       "UndoLabel": "Enable Storage Sense automatic disk cleanup",
       "ApplyUndoText": "Enabling Storage Sense automatic disk cleanup"
+    },
+    "DisableStartupDelay": {
+      "Label": "Disable delayed launch of startup apps",
+      "ToolTip": "Disables the delay before Windows runs startup apps after you sign in, allowing them to start sooner. This can make Windows less responsive after sign-in on less powerful or older devices.",
+      "ApplyText": "Disabling startup app delay",
+      "UndoLabel": "Restore default startup app delay",
+      "ApplyUndoText": "Restoring default startup app delay"
     },
     "DisableFastStartup": {
       "Label": "Disable fast start-up",
@@ -540,11 +547,11 @@
       "ApplyUndoText": "Enabling sharing of downloaded updates with other PCs"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Prevent Windows from auto-installing device companion apps",
-      "ToolTip": "Stops Windows from silently installing device companion apps via Windows Update when you connect certain devices, like monitors from LG and Alienware. These devices will still work as expected, this only stops Windows Update from automatically installing additional apps without consent.",
-      "ApplyText": "Preventing automatic installation of device companion apps",
-      "UndoLabel": "Allow automatic installation of device companion apps",
-      "ApplyUndoText": "Allowing automatic installation of device companion apps"
+      "Label": "Prevent automatic installation of device & manufacturer apps",
+      "ToolTip": "Stops Windows from silently installing companion apps when you connect certain devices, like monitors or mice, and stops PC manufacturers from automatically installing their own software, like Armoury Crate or Lenovo Vantage. Your devices will still work as expected, and apps that are already installed are not removed. Some older devices may need their software installed manually, and anti-theft software built into some laptops will no longer work.",
+      "ApplyText": "Preventing automatic installation of device & manufacturer apps",
+      "UndoLabel": "Allow automatic installation of device & manufacturer apps",
+      "ApplyUndoText": "Allowing automatic installation of device & manufacturer apps"
     },
     "ForceRemoveEdge": {
       "Label": "Forcefully uninstall Microsoft Edge. NOT RECOMMENDED!",

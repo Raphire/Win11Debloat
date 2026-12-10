@@ -29,7 +29,7 @@
     },
     "DisableSuggestions": {
       "Label": "Tipps, Tricks und vorgeschlagene Inhalte in ganz Windows deaktivieren",
-      "ToolTip": "Diese Einstellung entfernt viele störende Ablenkungen aus Windows. Dazu gehören Benachrichtigungen, Erinnerungen und Werbung von Synchronisierungsanbietern. Außerdem wird die automatische Installation vorgeschlagener Apps verhindert.",
+      "ToolTip": "Diese Einstellung entfernt viele störende Ablenkungen aus Windows. Dazu gehören Benachrichtigungen, Erinnerungen, Werbung und andere Unterbrechungen. Außerdem wird die automatische Installation vorgeschlagener Apps verhindert.",
       "ApplyText": "Tipps, Tricks, Vorschläge und Werbung in ganz Windows werden deaktiviert",
       "UndoLabel": "Tipps, Tricks und vorgeschlagene Inhalte in ganz Windows aktivieren",
       "ApplyUndoText": "Tipps, Tricks, Vorschläge und Werbung in ganz Windows werden aktiviert"
@@ -102,13 +102,6 @@
       "UndoLabel": "Windows Recall aktivieren",
       "ApplyUndoText": "Windows Recall wird aktiviert"
     },
-    "DisableClickToDo": {
-      "Label": "Aktion per Mausklick sowie KI-Text- und -Bildanalyse deaktivieren",
-      "ToolTip": "Hiermit wird Aktion per Mausklick deaktiviert, eine Funktion, die KI-gestützte Text- und Bildanalyse in Windows bereitstellt. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
-      "ApplyText": "Aktion per Mausklick wird deaktiviert",
-      "UndoLabel": "Aktion per Mausklick sowie KI-Text- und -Bildanalyse aktivieren",
-      "ApplyUndoText": "Aktion per Mausklick wird aktiviert"
-    },
     "DisableAISvcAutoStart": {
       "Label": "Automatischen Start des KI-Diensts verhindern",
       "ToolTip": "Hiermit wird der Dienst WSAIFabricSvc auf manuellen Start gesetzt, sodass er nicht automatisch mit Windows gestartet wird.",
@@ -159,6 +152,13 @@
       "ApplyText": "Bereich „Alle Apps“ im Startmenü wird deaktiviert",
       "UndoLabel": "Bereich „Alle Apps“ im Startmenü anzeigen",
       "ApplyUndoText": "Bereich „Alle Apps“ im Startmenü wird aktiviert"
+    },
+    "DisableStartWebView2": {
+      "Label": "Speicherverbrauch der Windows-Suche durch Deaktivieren von WebView2 optimieren",
+      "ToolTip": "Reduziert den Speicherverbrauch, indem die Verwendung von WebView2 in der Windows-Suche verhindert wird. Diese Einstellung gilt für alle Benutzer.",
+      "ApplyText": "WebView2 in der Windows-Suche wird deaktiviert",
+      "UndoLabel": "Standardverhalten der Windows-Suche wiederherstellen",
+      "ApplyUndoText": "Standardverhalten der Windows-Suche wird wiederhergestellt"
     },
     "DisableStartPhoneLink": {
       "Label": "Smartphone-Link-Integration im Startmenü deaktivieren",
@@ -343,6 +343,13 @@
       "UndoLabel": "Automatische Speicheroptimierung aktivieren",
       "ApplyUndoText": "Automatische Speicheroptimierung wird aktiviert"
     },
+    "DisableStartupDelay": {
+      "Label": "Verzögerten Start von Autostart-Apps deaktivieren",
+      "ToolTip": "Deaktiviert die Wartezeit für Apps, die automatisch mit Windows starten, sodass sie früher starten können. Auf älteren oder weniger leistungsstarken Geräten kann Windows dadurch nach der Anmeldung langsamer reagieren.",
+      "ApplyText": "Verzögerung für Autostart-Apps wird deaktiviert",
+      "UndoLabel": "Standardverzögerung für Autostart-Apps wiederherstellen",
+      "ApplyUndoText": "Standardverzögerung für Autostart-Apps wird wiederhergestellt"
+    },
     "DisableFastStartup": {
       "Label": "Schnellstart deaktivieren",
       "ToolTip": "Der Schnellstart hilft Ihrem PC, nach dem Herunterfahren schneller zu starten, indem ein Systemabbild auf dem Datenträger gespeichert wird. Das Deaktivieren des Schnellstarts kann bei bestimmten Problemen helfen, kann jedoch zu etwas längeren Startzeiten führen.",
@@ -526,11 +533,11 @@
       "ApplyUndoText": "Freigabe heruntergeladener Updates für andere PCs wird aktiviert"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Automatische Installation von Gerätebegleit-Apps durch Windows verhindern",
-      "ToolTip": "Verhindert, dass Windows beim Anschließen bestimmter Geräte, etwa Monitore von LG und Alienware, über Windows Update stillschweigend Gerätebegleit-Apps installiert. Diese Geräte funktionieren weiterhin wie erwartet; es wird lediglich verhindert, dass Windows Update ohne Zustimmung zusätzliche Apps installiert.",
-      "ApplyText": "Automatische Installation von Gerätebegleit-Apps wird verhindert",
-      "UndoLabel": "Automatische Installation von Gerätebegleit-Apps zulassen",
-      "ApplyUndoText": "Automatische Installation von Gerätebegleit-Apps wird zugelassen"
+      "Label": "Automatische Installation von Geräte- und Hersteller-Apps verhindern",
+      "ToolTip": "Verhindert, dass Windows beim Anschließen bestimmter Geräte, etwa Monitore oder Mäuse, stillschweigend Begleit-Apps installiert, und verhindert, dass PC-Hersteller automatisch eigene Software wie Armoury Crate oder Lenovo Vantage installieren. Ihre Geräte funktionieren weiterhin wie erwartet, und bereits installierte Apps werden nicht entfernt. Bei einigen älteren Geräten muss die zugehörige Software möglicherweise manuell installiert werden, und in manche Laptops integrierte Diebstahlschutz-Software funktioniert nicht mehr.",
+      "ApplyText": "Automatische Installation von Geräte- und Hersteller-Apps wird verhindert",
+      "UndoLabel": "Automatische Installation von Geräte- und Hersteller-Apps zulassen",
+      "ApplyUndoText": "Automatische Installation von Geräte- und Hersteller-Apps wird zugelassen"
     },
     "ForceRemoveEdge": {
       "Label": "Microsoft Edge gewaltsam deinstallieren. NICHT EMPFOHLEN!",

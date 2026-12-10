@@ -92,7 +92,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 
 #### AI Features
 
-- Disable & remove Microsoft Copilot, Windows Recall and Click to Do.
+- Disable & remove Microsoft Copilot and Windows Recall.
 - Disable AI-powered search in the Settings app and Windows agent connectors.
 - Prevent AI service (WSAIFabricSvc) from starting automatically.
 - Disable AI Features in Edge, Chrome, Paint and Notepad.
@@ -103,6 +103,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 - Turn off Enhance Pointer Precision (mouse acceleration).
 - Disable the Sticky Keys keyboard shortcut.
 - Disable Storage Sense automatic disk cleanup.
+- Disable the delay before startup apps run after signing in.
 - Disable fast start-up to ensure a full shutdown.
 - Disable BitLocker automatic device encryption.
 - Disable network connectivity during Modern Standby to reduce battery drain.
@@ -113,7 +114,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 - Prevent automatic restarts after updates while signed in.
 - Disable driver updates through Windows Update.
 - Disable sharing of downloaded updates with other PCs, also known as Delivery Optimization.
-- Prevent Windows from auto-installing device companion apps, like LG Monitor App, Alienware Command Center and more.
+- Prevent automatic installation of device companion apps and PC manufacturer software, like LG Monitor App, Alienware Command Center, Armoury Crate, Lenovo Vantage and more.
 
 #### Appearance
 
@@ -126,6 +127,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 - Customize the start menu by removing pinned apps, hiding recommendations, and customizing the 'All Apps' section.
 - Disable the Phone Link mobile devices integration in the start menu.
 - Disable Bing web search & Copilot integration and Microsoft Store app suggestions in Windows search.
+- Optimize Windows search memory usage by disabling WebView2-based rendering.
 
 #### Taskbar
 

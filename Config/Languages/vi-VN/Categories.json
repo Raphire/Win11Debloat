@@ -1,0 +1,38 @@
+{
+  "PrivacySuggestedContent": {
+    "Label": "Quyền riêng tư & Nội dung đề xuất"
+  },
+  "System": {
+    "Label": "Hệ thống"
+  },
+  "StartMenuSearch": {
+    "Label": "Menu Bắt đầu & Tìm kiếm"
+  },
+  "AI": {
+    "Label": "AI"
+  },
+  "WindowsUpdate": {
+    "Label": "Windows Update"
+  },
+  "Taskbar": {
+    "Label": "Thanh tác vụ"
+  },
+  "Appearance": {
+    "Label": "Giao diện"
+  },
+  "FileExplorer": {
+    "Label": "Trình khám phá Tệp"
+  },
+  "Gaming": {
+    "Label": "Chơi trò chơi"
+  },
+  "MultiTasking": {
+    "Label": "Đa nhiệm"
+  },
+  "OptionalWindowsFeatures": {
+    "Label": "Tính năng tùy chọn của Windows"
+  },
+  "Other": {
+    "Label": "Khác"
+  }
+}

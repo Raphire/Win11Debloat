@@ -196,3 +196,86 @@ Describe 'Test-WindowsOptionalFeatureEnabled' {
         Test-WindowsOptionalFeatureEnabled -FeatureName 'Feature.One' | Should -BeFalse
     }
 }
+
+Describe 'Get-WindowsOptionalFeatureEnabledStates' {
+    BeforeEach {
+        Mock Test-Path { $false } -ParameterFilter { $LiteralPath -like '*Component Based Servicing*' }
+        Mock Get-WindowsOptionalFeature {
+            switch ($FeatureName) {
+                'Feature.One' { [PSCustomObject]@{ State = 'Enabled' } }
+                'Feature.Two' { [PSCustomObject]@{ State = 'EnablePending' } }
+                'Feature.Three' { [PSCustomObject]@{ State = 'Disabled' } }
+                default { throw 'unknown feature' }
+            }
+        }
+    }
+
+    It 'answers from one WMI query when no servicing reboot is pending' {
+        Mock Get-CimInstance {
+            @(
+                [PSCustomObject]@{ Name = 'Feature.One'; InstallState = 1 }
+                [PSCustomObject]@{ Name = 'Feature.Two'; InstallState = 2 }
+                [PSCustomObject]@{ Name = 'Feature.Three'; InstallState = 3 }
+            )
+        }
+
+        $states = Get-WindowsOptionalFeatureEnabledStates -FeatureNames 'Feature.One', 'Feature.Two', 'Feature.Three'
+
+        $states['Feature.One'] | Should -BeTrue
+        $states['Feature.Two'] | Should -BeFalse
+        $states['Feature.Three'] | Should -BeFalse
+        Should -Invoke Get-CimInstance -Times 1 -Exactly -ParameterFilter { $ClassName -eq 'Win32_OptionalFeature' -and $Filter -eq "Name='Feature.One' OR Name='Feature.Two' OR Name='Feature.Three'" }
+        Should -Invoke Get-WindowsOptionalFeature -Times 0 -Exactly
+    }
+
+    It 'asks DISM only about features WMI did not answer for' {
+        Mock Get-CimInstance { @([PSCustomObject]@{ Name = 'Feature.Three'; InstallState = 2 }; [PSCustomObject]@{ Name = 'Feature.One'; InstallState = 4 }) }
+
+        $states = Get-WindowsOptionalFeatureEnabledStates -FeatureNames 'Feature.One', 'Feature.Three', 'Feature.Missing'
+
+        $states['Feature.One'] | Should -BeTrue
+        $states['Feature.Three'] | Should -BeFalse
+        $states['Feature.Missing'] | Should -BeFalse
+        Should -Invoke Get-WindowsOptionalFeature -Times 1 -Exactly -ParameterFilter { $FeatureName -eq 'Feature.One' }
+        Should -Invoke Get-WindowsOptionalFeature -Times 1 -Exactly -ParameterFilter { $FeatureName -eq 'Feature.Missing' }
+        Should -Invoke Get-WindowsOptionalFeature -Times 0 -Exactly -ParameterFilter { $FeatureName -eq 'Feature.Three' }
+    }
+
+    It 'discards the WMI answers when a servicing reboot becomes pending during the query' {
+        $script:PendingChecks = 0
+        Mock Test-Path { $script:PendingChecks++; $script:PendingChecks -gt 1 } -ParameterFilter { $LiteralPath -like '*\RebootPending' }
+        Mock Get-CimInstance {
+            @(
+                [PSCustomObject]@{ Name = 'Feature.One'; InstallState = 1 }
+                [PSCustomObject]@{ Name = 'Feature.Two'; InstallState = 1 }
+            )
+        }
+
+        $states = Get-WindowsOptionalFeatureEnabledStates -FeatureNames 'Feature.One', 'Feature.Two'
+
+        # WMI reported Feature.Two as enabled, but DISM sees it as EnablePending.
+        $states['Feature.One'] | Should -BeTrue
+        $states['Feature.Two'] | Should -BeFalse
+        Should -Invoke Get-CimInstance -Times 1 -Exactly
+        Should -Invoke Get-WindowsOptionalFeature -Times 2 -Exactly
+    }
+
+    It 'queries DISM by name when <Case>' -ForEach @(
+        @{ Case = 'a servicing reboot is pending'; PendingKey = 'RebootPending'; CimThrows = $false }
+        @{ Case = 'servicing packages are pending'; PendingKey = 'PackagesPending'; CimThrows = $false }
+        @{ Case = 'the WMI query fails'; PendingKey = $null; CimThrows = $true }
+    ) {
+        if ($PendingKey) { Mock Test-Path { $true } -ParameterFilter { $LiteralPath -like "*\$PendingKey" } }
+        Mock Get-CimInstance { if ($CimThrows) { throw 'WMI unavailable' }; @([PSCustomObject]@{ Name = 'Feature.Two'; InstallState = 1 }) }
+
+        $states = Get-WindowsOptionalFeatureEnabledStates -FeatureNames 'Feature.One', 'Feature.Two', 'Feature.Missing'
+
+        # A feature awaiting a reboot (EnablePending) is not reported as enabled.
+        $states['Feature.One'] | Should -BeTrue
+        $states['Feature.Two'] | Should -BeFalse
+        $states['Feature.Missing'] | Should -BeFalse
+        Should -Invoke Get-WindowsOptionalFeature -Times 3 -Exactly -ParameterFilter { $Online.IsPresent -and $FeatureName }
+        Should -Invoke Get-WindowsOptionalFeature -Times 0 -Exactly -ParameterFilter { -not $FeatureName }
+        if ($PendingKey) { Should -Invoke Get-CimInstance -Times 0 -Exactly }
+    }
+}

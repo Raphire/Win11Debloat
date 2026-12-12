@@ -599,6 +599,13 @@
       "UndoLabel": "Activer les fonctionnalités du navigateur Brave (IA, crypto, etc.)",
       "ApplyUndoText": "Activation de l'IA, de la crypto, d'Actualités, des Récompenses, de Talk et du VPN de Brave"
     },
+    "DisableLockScreen": {
+      "Label": "Désactiver l'écran de verrouillage",
+      "ToolTip": "Ignore l'écran de verrouillage et passe directement à l'écran de connexion au démarrage, à la sortie de veille ou au verrouillage du PC. Cette fonctionnalité utilise des stratégies qui verrouillent certains paramètres.",
+      "ApplyText": "Désactivation de l'écran de verrouillage",
+      "UndoLabel": "Activer l'écran de verrouillage",
+      "ApplyUndoText": "Activation de l'écran de verrouillage"
+    },
     "EnableWindowsSandbox": {
       "Label": "Activer Windows Sandbox",
       "ToolTip": "Windows Sandbox est un environnement de bureau léger permettant d'exécuter des applications en toute sécurité et de manière isolée. Les logiciels installés dans l'environnement Windows Sandbox restent « isolés » et s'exécutent séparément de la machine hôte. Uniquement pris en charge sur les éditions Windows 11 Pro, Workstation, Enterprise et Education.",

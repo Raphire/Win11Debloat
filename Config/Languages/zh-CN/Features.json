@@ -599,6 +599,13 @@
       "UndoLabel": "启用 Brave 浏览器功能（AI、加密货币等）",
       "ApplyUndoText": "正在启用 Brave 浏览器中的AI、加密货币、新闻、Rewards、Talk 和 VPN"
     },
+    "DisableLockScreen": {
+      "Label": "禁用锁屏界面",
+      "ToolTip": "启动、唤醒或锁定电脑时跳过锁屏界面，直接进入登录界面。此功能通过策略实现，会锁定部分设置。",
+      "ApplyText": "正在禁用锁屏界面",
+      "UndoLabel": "启用锁屏界面",
+      "ApplyUndoText": "正在启用锁屏界面"
+    },
     "EnableWindowsSandbox": {
       "Label": "启用 Windows 沙盒",
       "ToolTip": "Windows 沙盒是轻量级桌面环境，可在隔离环境中安全运行应用。安装在其中的软件与主机相互隔离。仅支持 Windows 11 专业版、专业工作站版、企业版和教育版。",

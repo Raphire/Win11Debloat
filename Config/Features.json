@@ -782,6 +782,14 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableLockScreen",
+      "Category": "System",
+      "RegistryKey": "Disable_Lock_Screen.reg",
+      "RegistryUndoKey": "Enable_Lock_Screen.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableBitlockerAutoEncryption",
       "Category": "System",
       "RegistryKey": "Disable_Bitlocker_Auto_Encryption.reg",

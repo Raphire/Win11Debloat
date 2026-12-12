@@ -599,6 +599,13 @@
       "UndoLabel": "Extra functies in Brave inschakelen (AI, crypto enz.)",
       "ApplyUndoText": "AI, cryptowallet, News, Rewards, Talk en VPN in Brave inschakelen"
     },
+    "DisableLockScreen": {
+      "Label": "Vergrendelscherm uitschakelen",
+      "ToolTip": "Sla het vergrendelscherm over en ga direct naar het aanmeldscherm wanneer je de pc opstart, uit slaapstand haalt of vergrendelt. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ApplyText": "Vergrendelscherm uitschakelen",
+      "UndoLabel": "Vergrendelscherm inschakelen",
+      "ApplyUndoText": "Vergrendelscherm inschakelen"
+    },
     "EnableWindowsSandbox": {
       "Label": "Windows Sandbox inschakelen",
       "ToolTip": "Met Windows Sandbox kun je apps in een afgeschermde bureaubladomgeving uitvoeren, los van je eigen Windows-installatie. Alleen beschikbaar in de Pro-, Workstation-, Enterprise- en Education-edities van Windows 11.",

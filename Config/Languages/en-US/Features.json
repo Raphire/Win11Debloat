@@ -599,6 +599,13 @@
       "UndoLabel": "Enable Brave browser features (AI, Crypto, etc.)",
       "ApplyUndoText": "Enabling Brave AI, Crypto, News, Rewards, Talk and VPN in Brave browser"
     },
+    "DisableLockScreen": {
+      "Label": "Disable the lock screen",
+      "ToolTip": "Skip the lock screen and go straight to the sign-in screen when you start, wake or lock your PC. This feature uses policies, which will lock down certain settings.",
+      "ApplyText": "Disabling the lock screen",
+      "UndoLabel": "Enable the lock screen",
+      "ApplyUndoText": "Enabling the lock screen"
+    },
     "EnableWindowsSandbox": {
       "Label": "Enable Windows Sandbox",
       "ToolTip": "Windows Sandbox is a lightweight desktop environment for safely running applications in isolation. Software installed inside the Windows Sandbox environment remains 'sandboxed' and runs separately from the host machine. Only supported on Windows 11 Pro, Workstation, Enterprise, and Education editions.",

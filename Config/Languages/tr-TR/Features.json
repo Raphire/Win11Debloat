@@ -599,6 +599,13 @@
       "UndoLabel": "Brave tarayıcı özelliklerini aç (yapay zeka, kripto vb.)",
       "ApplyUndoText": "Brave tarayıcısında yapay zeka, kripto, Haberler, Ödüller, Talk ve VPN açılıyor"
     },
+    "DisableLockScreen": {
+      "Label": "Kilit ekranını devre dışı bırak",
+      "ToolTip": "Bilgisayarınızı başlattığınızda, uyku modundan çıkardığınızda veya kilitlediğinizde kilit ekranını atlayın ve doğrudan oturum açma ekranına geçin. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler.",
+      "ApplyText": "Kilit ekranı devre dışı bırakılıyor",
+      "UndoLabel": "Kilit ekranını etkinleştir",
+      "ApplyUndoText": "Kilit ekranı etkinleştiriliyor"
+    },
     "EnableWindowsSandbox": {
       "Label": "Windows Korumalı Alanı'nı etkinleştir",
       "ToolTip": "Windows Korumalı Alanı (Windows Sandbox), uygulamaları yalıtılmış ortamda güvenle çalıştırmak için hafif bir masaüstüdür. İçine yüklenen yazılım ana bilgisayardan ayrı çalışır. Yalnızca Windows 11 Pro, Workstation, Enterprise ve Education sürümlerinde desteklenir.",

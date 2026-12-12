@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Empêcher les redémarrages automatiques après les mises à jour lorsque vous êtes connecté",
-      "ToolTip": "Cela empêche votre PC de redémarrer automatiquement après les mises à jour lorsqu'un utilisateur est connecté.",
+      "ToolTip": "Empêche Windows de redémarrer automatiquement après les mises à jour tant qu’un utilisateur est connecté. Windows peut toutefois redémarrer automatiquement si la date limite d’une mise à jour est atteinte.",
       "ApplyText": "Blocage des redémarrages automatiques après les mises à jour lorsque vous êtes connecté",
       "UndoLabel": "Autoriser les redémarrages automatiques après les mises à jour lorsque vous êtes connecté",
       "ApplyUndoText": "Autorisation des redémarrages automatiques après les mises à jour lorsque vous êtes connecté"

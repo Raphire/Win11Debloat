@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Impedir reinicializações automáticas após atualizações enquanto conectado",
-      "ToolTip": "Isto impedirá que seu PC reinicie automaticamente após atualizações enquanto qualquer usuário estiver conectado.",
+      "ToolTip": "Impede que o Windows reinicie automaticamente após as atualizações enquanto houver um usuário conectado. O Windows ainda poderá reiniciar automaticamente se o prazo de uma atualização for atingido.",
       "ApplyText": "Impedindo reinicializações automáticas após atualizações enquanto conectado",
       "UndoLabel": "Permitir reinicializações automáticas após atualizações enquanto conectado",
       "ApplyUndoText": "Permitindo reinicializações automáticas após atualizações enquanto conectado"

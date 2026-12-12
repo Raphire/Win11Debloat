@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Ngăn tự động khởi động lại sau khi cập nhật khi đang đăng nhập",
-      "ToolTip": "Ngăn máy tính tự động khởi động lại sau khi cập nhật trong khi có bất kỳ người dùng nào đang đăng nhập.",
+      "ToolTip": "Ngăn Windows tự động khởi động lại sau khi cập nhật nếu có người dùng đang đăng nhập. Windows vẫn có thể tự động khởi động lại khi đến hạn cập nhật.",
       "ApplyText": "Đang ngăn tự động khởi động lại sau khi cập nhật khi đang đăng nhập",
       "UndoLabel": "Cho phép tự động khởi động lại sau khi cập nhật khi đang đăng nhập",
       "ApplyUndoText": "Đang cho phép tự động khởi động lại sau khi cập nhật khi đang đăng nhập"

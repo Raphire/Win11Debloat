@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "用户已登录时阻止更新后自动重启",
-      "ToolTip": "只要有用户处于登录状态，就阻止电脑在更新后自动重启。",
+      "ToolTip": "当有用户登录时，阻止 Windows 在更新后自动重启。到达更新截止时间时，Windows 仍可能自动重启。",
       "ApplyText": "正在阻止用户已登录时更新后自动重启",
       "UndoLabel": "用户已登录时允许更新后自动重启",
       "ApplyUndoText": "正在允许用户已登录时更新后自动重启"

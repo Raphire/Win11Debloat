@@ -599,6 +599,13 @@
       "UndoLabel": "Brave-Browser-Funktionen aktivieren (KI, Krypto usw.)",
       "ApplyUndoText": "Brave-KI, Krypto, News, Rewards, Talk und VPN im Brave-Browser werden aktiviert"
     },
+    "DisableLockScreen": {
+      "Label": "Sperrbildschirm deaktivieren",
+      "ToolTip": "Sperrbildschirm überspringen und beim Starten, Aufwecken oder Sperren des PCs direkt zum Anmeldebildschirm wechseln. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ApplyText": "Sperrbildschirm wird deaktiviert",
+      "UndoLabel": "Sperrbildschirm aktivieren",
+      "ApplyUndoText": "Sperrbildschirm wird aktiviert"
+    },
     "EnableWindowsSandbox": {
       "Label": "Windows-Sandbox aktivieren",
       "ToolTip": "Die Windows-Sandbox ist eine schlanke Desktopumgebung, in der Anwendungen sicher isoliert ausgeführt werden können. Software, die in der Windows-Sandbox installiert wird, bleibt isoliert und wird getrennt vom Hostcomputer ausgeführt. Wird nur in den Editionen Windows 11 Pro, Workstation, Enterprise und Education unterstützt.",

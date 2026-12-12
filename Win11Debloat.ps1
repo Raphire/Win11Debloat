@@ -47,6 +47,7 @@ param (
     [switch]$DisableFindMyDevice,
     [switch]$DisableEdgeAds,
     [switch]$DisableBraveBloat,
+    [switch]$DisableLockScreen,
     [switch]$DisableSettings365Ads,
     [switch]$DisableSettingsHome,
     [switch]$ShowHiddenFolders,

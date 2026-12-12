@@ -599,6 +599,13 @@
       "UndoLabel": "Brave 브라우저 기능(AI, 암호화폐 등) 사용",
       "ApplyUndoText": "Brave 브라우저의 Brave AI, 암호화폐, 뉴스, 리워드, Talk 및 VPN 사용 설정 중"
     },
+    "DisableLockScreen": {
+      "Label": "잠금 화면 사용 안 함",
+      "ToolTip": "PC를 시작하거나 절전 모드에서 깨우거나 잠글 때 잠금 화면을 건너뛰고 바로 로그인 화면으로 이동합니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ApplyText": "잠금 화면 사용 안 함 설정 중",
+      "UndoLabel": "잠금 화면 사용",
+      "ApplyUndoText": "잠금 화면 사용 설정 중"
+    },
     "EnableWindowsSandbox": {
       "Label": "Windows 샌드박스 사용",
       "ToolTip": "Windows 샌드박스는 앱을 격리된 상태에서 안전하게 실행할 수 있는 경량 데스크톱 환경입니다. Windows 샌드박스 환경에 설치된 소프트웨어는 '샌드박스' 상태로 유지되며 호스트 컴퓨터와 별도로 실행됩니다. Windows 11 Pro, Workstation, Enterprise 및 Education 에디션에서만 지원됩니다.",

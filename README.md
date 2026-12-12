@@ -104,6 +104,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 - Disable Storage Sense automatic disk cleanup.
 - Disable the delay before startup apps run after signing in.
 - Disable fast start-up to ensure a full shutdown.
+- Disable the lock screen and go straight to the sign-in screen.
 - Disable BitLocker automatic device encryption.
 - Disable network connectivity during Modern Standby to reduce battery drain.
 

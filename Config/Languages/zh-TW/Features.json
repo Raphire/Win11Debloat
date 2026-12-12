@@ -599,6 +599,13 @@
       "UndoLabel": "啟用 Brave 瀏覽器功能 (AI、加密貨幣等)",
       "ApplyUndoText": "正在啟用 Brave 瀏覽器中的 AI、加密貨幣、新聞、獎勵、Talk 和 VPN"
     },
+    "DisableLockScreen": {
+      "Label": "停用鎖定畫面",
+      "ToolTip": "啟動、喚醒或鎖定電腦時略過鎖定畫面，直接進入登入畫面。此功能會透過原則鎖定某些設定。",
+      "ApplyText": "正在停用鎖定畫面",
+      "UndoLabel": "啟用鎖定畫面",
+      "ApplyUndoText": "正在啟用鎖定畫面"
+    },
     "EnableWindowsSandbox": {
       "Label": "啟用 Windows 沙箱",
       "ToolTip": "Windows 沙箱是輕量型桌面環境，可在隔離的環境中安全地執行應用程式。安裝在 Windows 沙箱環境中的軟體會維持「沙箱化」，並與主機分開執行。僅支援 Windows 11 專業版、專業工作站版、企業版和教育版。",

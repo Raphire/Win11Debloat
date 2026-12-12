@@ -599,6 +599,13 @@
       "UndoLabel": "Habilitar las funciones del navegador Brave (IA, criptomonedas, etc.)",
       "ApplyUndoText": "Habilitando IA, criptomonedas, Noticias, Rewards, Talk y VPN de Brave en el navegador Brave"
     },
+    "DisableLockScreen": {
+      "Label": "Deshabilitar la pantalla de bloqueo",
+      "ToolTip": "Omite la pantalla de bloqueo y ve directamente a la pantalla de inicio de sesión al iniciar, reactivar o bloquear el equipo. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ApplyText": "Deshabilitando la pantalla de bloqueo",
+      "UndoLabel": "Habilitar la pantalla de bloqueo",
+      "ApplyUndoText": "Habilitando la pantalla de bloqueo"
+    },
     "EnableWindowsSandbox": {
       "Label": "Habilitar Windows Sandbox",
       "ToolTip": "Windows Sandbox es un entorno de escritorio ligero para ejecutar aplicaciones de forma segura y aislada. El software instalado dentro del entorno de Windows Sandbox permanece en el espacio aislado y se ejecuta de forma independiente del equipo host. Solo se admite en las ediciones Windows 11 Pro, Workstation, Enterprise y Education.",

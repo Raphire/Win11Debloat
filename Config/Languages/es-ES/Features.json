@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Impedir los reinicios automáticos después de las actualizaciones mientras haya una sesión iniciada",
-      "ToolTip": "Impedirá que el equipo se reinicie automáticamente después de las actualizaciones mientras haya algún usuario con la sesión iniciada.",
+      "ToolTip": "Impide que Windows se reinicie automáticamente después de las actualizaciones mientras haya algún usuario con la sesión iniciada. Windows aún puede reiniciarse automáticamente si vence el plazo de una actualización.",
       "ApplyText": "Impidiendo los reinicios automáticos después de las actualizaciones mientras haya una sesión iniciada",
       "UndoLabel": "Permitir los reinicios automáticos después de las actualizaciones mientras haya una sesión iniciada",
       "ApplyUndoText": "Permitiendo los reinicios automáticos después de las actualizaciones mientras haya una sesión iniciada"

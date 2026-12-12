@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Prevent automatic restarts after updates while signed in",
-      "ToolTip": "This will prevent your PC from automatically restarting after updates while any user is signed in.",
+      "ToolTip": "Prevents Windows from automatically restarting after updates while a user is signed in. Windows may still restart automatically if an update deadline is reached.",
       "ApplyText": "Preventing automatic restarts after updates while signed in",
       "UndoLabel": "Allow automatic restarts after updates while signed in",
       "ApplyUndoText": "Allowing automatic restarts after updates while signed in"

@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmayı engelle",
-      "ToolTip": "Herhangi bir kullanıcı oturum açmışken bilgisayarın güncelleştirme sonrası kendiliğinden yeniden başlamasını engeller.",
+      "ToolTip": "Bir kullanıcı oturum açmışken Windows’un güncelleştirmelerden sonra otomatik olarak yeniden başlatılmasını engeller. Bir güncelleştirme için belirlenen süre dolduğunda Windows yine de otomatik olarak yeniden başlatılabilir.",
       "ApplyText": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatma engelleniyor",
       "UndoLabel": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmaya izin ver",
       "ApplyUndoText": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmaya izin veriliyor"

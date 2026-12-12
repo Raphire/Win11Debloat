@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Automatische Neustarts nach Updates bei aktiver Anmeldung verhindern",
-      "ToolTip": "Hiermit wird verhindert, dass Ihr PC nach Updates automatisch neu startet, während ein Benutzer angemeldet ist.",
+      "ToolTip": "Verhindert, dass Windows nach Updates automatisch neu startet, solange ein Benutzer angemeldet ist. Wenn die Frist für ein Update abläuft, kann Windows dennoch automatisch neu starten.",
       "ApplyText": "Automatische Neustarts nach Updates bei aktiver Anmeldung werden verhindert",
       "UndoLabel": "Automatische Neustarts nach Updates bei aktiver Anmeldung zulassen",
       "ApplyUndoText": "Automatische Neustarts nach Updates bei aktiver Anmeldung werden zugelassen"

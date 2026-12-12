@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "防止在有人登入時於更新後自動重新啟動",
-      "ToolTip": "這會防止您的 PC 在有任何使用者登入時，於更新後自動重新啟動。",
+      "ToolTip": "有使用者登入時，防止 Windows 在更新後自動重新啟動。到了更新期限，Windows 仍可能自動重新啟動。",
       "ApplyText": "正在防止登入期間更新後自動重新啟動",
       "UndoLabel": "允許登入期間更新後自動重新啟動",
       "ApplyUndoText": "正在允許登入期間更新後自動重新啟動"

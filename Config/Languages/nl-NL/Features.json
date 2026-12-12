@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Automatische herstarts na updates voorkomen zolang een gebruiker is aangemeld",
-      "ToolTip": "Voorkomt dat je pc na updates automatisch opnieuw start zolang er een gebruiker is aangemeld.",
+      "ToolTip": "Voorkomt dat Windows na updates automatisch opnieuw opstart zolang er een gebruiker is aangemeld. Windows kan alsnog automatisch opnieuw opstarten als de deadline voor een update is bereikt.",
       "ApplyText": "Automatische herstarts na updates voorkomen zolang een gebruiker is aangemeld",
       "UndoLabel": "Automatische herstarts na updates toestaan zolang een gebruiker is aangemeld",
       "ApplyUndoText": "Automatische herstarts na updates toestaan zolang een gebruiker is aangemeld"

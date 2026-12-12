@@ -513,7 +513,7 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Impedisci i riavvii automatici dopo gli aggiornamenti mentre l'utente è connesso",
-      "ToolTip": "Impedisce il riavvio automatico del PC dopo gli aggiornamenti quando un utente è connesso.",
+      "ToolTip": "Impedisce il riavvio automatico di Windows dopo gli aggiornamenti mentre un utente è connesso. Windows potrebbe comunque riavviarsi automaticamente alla scadenza del termine previsto per un aggiornamento.",
       "ApplyText": "Prevenzione dei riavvii automatici dopo gli aggiornamenti mentre l'utente è connesso",
       "UndoLabel": "Consenti i riavvii automatici dopo gli aggiornamenti mentre l'utente è connesso",
       "ApplyUndoText": "Abilitazione dei riavvii automatici dopo gli aggiornamenti mentre l'utente è connesso"

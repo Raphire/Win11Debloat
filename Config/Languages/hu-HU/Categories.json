@@ -1,0 +1,38 @@
+{
+  "PrivacySuggestedContent": {
+    "Label": "Adatvédelem és javasolt tartalom"
+  },
+  "System": {
+    "Label": "Rendszer"
+  },
+  "StartMenuSearch": {
+    "Label": "Start menü és keresés"
+  },
+  "AI": {
+    "Label": "MI"
+  },
+  "WindowsUpdate": {
+    "Label": "Windows Update"
+  },
+  "Taskbar": {
+    "Label": "Tálca"
+  },
+  "Appearance": {
+    "Label": "Megjelenés"
+  },
+  "FileExplorer": {
+    "Label": "Fájlkezelő"
+  },
+  "Gaming": {
+    "Label": "Játék"
+  },
+  "MultiTasking": {
+    "Label": "Többfeladatos munkavégzés"
+  },
+  "OptionalWindowsFeatures": {
+    "Label": "Választható Windows-funkciók"
+  },
+  "Other": {
+    "Label": "Egyéb"
+  }
+}

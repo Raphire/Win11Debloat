@@ -50,6 +50,7 @@ param (
     [switch]$DisableLocationServices,
     [switch]$DisableFindMyDevice,
     [switch]$DisableEdgeAds,
+    [switch]$DisableBackgroundApps,
     [switch]$DisableBraveBloat,
     [switch]$DisableLockScreen,
     [switch]$DisableSettings365Ads,

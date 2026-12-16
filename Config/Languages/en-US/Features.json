@@ -95,6 +95,13 @@
       "UndoLabel": "Enable ads, suggestions and newsfeed in Microsoft Edge",
       "ApplyUndoText": "Enabling ads, suggestions and the MSN news feed in Microsoft Edge"
     },
+    "DisableBackgroundApps": {
+      "Label": "Disable background apps",
+      "ToolTip": "Prevents Microsoft Store (UWP) apps from running in the background on Windows 10, which can help reduce background resource usage and battery drain.",
+      "ApplyText": "Disabling background apps",
+      "UndoLabel": "Enable background apps",
+      "ApplyUndoText": "Enabling background apps"
+    },
     "DisableCopilot": {
       "Label": "Disable Microsoft Copilot",
       "ToolTip": "This will disable and uninstall Microsoft Copilot, Windows' built-in AI assistant.",

@@ -84,7 +84,7 @@
     "Description": "Szoliter kártyajátékok gyűjteménye"
   },
   "Microsoft.MicrosoftStickyNotes": {
-    "FriendlyName": "Jegyzetek",
+    "FriendlyName": "Öntapadó jegyzetek",
     "Description": "Asztali jegyzetek készítése és szinkronizálása az eszközök között"
   },
   "Microsoft.MixedReality.Portal": {
@@ -340,7 +340,7 @@
     "Description": "Xbox játékalkalmazás Windowshoz, egyes PC-játékok telepítéséhez szükséges"
   },
   "Microsoft.GetHelp": {
-    "FriendlyName": "Súgó kérése",
+    "FriendlyName": "Segítség kérése",
     "Description": "Egyes Windows 11 hibaelhárítókhoz és támogatási interakciókhoz szükséges"
   },
   "Microsoft.M365Companions": {
@@ -365,7 +365,7 @@
   },
   "Microsoft.People": {
     "FriendlyName": "Személyek",
-    "Description": "Névjegyek tárolása és rendszerezése a Levelezéshez és a Naptárhoz (megszűnt)"
+    "Description": "Névjegyek tárolása és rendszerezése a Postához és a Naptárhoz (megszűnt)"
   },
   "MicrosoftCorporationII.Windows365": {
     "FriendlyName": "Windows App",
@@ -381,7 +381,7 @@
   },
   "Microsoft.StartExperiencesApp": {
     "FriendlyName": "Start Experiences App",
-    "Description": "Ez az alkalmazás működteti a Windows-minialkalmazásokat (Saját hírcsatorna)"
+    "Description": "Ez az alkalmazás működteti a Windows-widgeteket (Saját hírcsatorna)"
   },
   "Microsoft.SurfaceHub": {
     "FriendlyName": "Surface",
@@ -404,8 +404,8 @@
     "Description": "Fényképek készítése és videók rögzítése beépített vagy csatlakoztatott kamerával"
   },
   "Microsoft.windowscommunicationsapps": {
-    "FriendlyName": "Levelezés és Naptár",
-    "Description": "Levelezés és Naptár alkalmazáscsomag (megszűnt)"
+    "FriendlyName": "Posta és Naptár",
+    "Description": "Posta és Naptár alkalmazáscsomag (megszűnt)"
   },
   "Microsoft.WindowsNotepad": {
     "FriendlyName": "Jegyzettömb",
@@ -440,7 +440,7 @@
     "Description": "Beszédből szöveggé és szövegből beszéddé alakítás a támogatott játékok csevegéséhez. Figyelem: Ezt a Windows-összetevőt eltávolítás után nehéz lehet újratelepíteni"
   },
   "Microsoft.YourPhone": {
-    "FriendlyName": "Kapcsolat telefonnal",
+    "FriendlyName": "Telefon-kapcsolat",
     "Description": "Androidos telefon vagy iPhone csatlakoztatása értesítések fogadásához, üzenetek megtekintéséhez és hívások lebonyolításához a PC-n"
   },
   "Microsoft.ZuneMusic": {
@@ -452,12 +452,12 @@
     "Description": "Mobileszköz-integráció a Fájlkezelővel és kamerafunkciókkal"
   },
   "MicrosoftWindows.Client.WebExperience": {
-    "FriendlyName": "Windows-minialkalmazások",
-    "Description": "Segít bizonyos funkciók, például a minialkalmazások kézbesítésében és frissítésében a Microsoft Store-on keresztül"
+    "FriendlyName": "Widgetek",
+    "Description": "Segít bizonyos funkciók, például a widgetek kézbesítésében és frissítésében a Microsoft Store-on keresztül"
   },
   "Microsoft.WidgetsPlatformRuntime": {
-    "FriendlyName": "Minialkalmazások platform futtatókörnyezete",
-    "Description": "A Windows-minialkalmazások működéséhez szükséges futtatókörnyezet"
+    "FriendlyName": "Widgetek platform futtatókörnyezete",
+    "Description": "A Widgetek működéséhez szükséges futtatókörnyezet"
   },
   "AD2F1837.OMENCommandCenter": {
     "FriendlyName": "HP OMEN Gaming Hub",

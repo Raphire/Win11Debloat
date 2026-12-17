@@ -28,10 +28,10 @@
       "ApplyUndoText": "Telemetria és diagnosztikai adatgyűjtés engedélyezése"
     },
     "DisableSuggestions": {
-      "Label": "Tippek, trükkök és ajánlott tartalmak letiltása a Windows egészében",
-      "ToolTip": "Ez a beállítás számos zavaró elemet eltávolít a Windowsból, például értesítéseket, emlékeztetőket, hirdetéseket és egyéb megszakításokat. Megakadályozza a ajánlott alkalmazások automatikus telepítését is.",
+      "Label": "Tippek, trükkök és javasolt tartalmak letiltása a Windows egészében",
+      "ToolTip": "Ez a beállítás számos zavaró elemet eltávolít a Windowsból, például értesítéseket, emlékeztetőket, hirdetéseket és egyéb megszakításokat. Megakadályozza az ajánlott alkalmazások automatikus telepítését is.",
       "ApplyText": "Tippek, trükkök, javaslatok és hirdetések letiltása a Windows egészében",
-      "UndoLabel": "Tippek, trükkök és ajánlott tartalmak engedélyezése a Windows egészében",
+      "UndoLabel": "Tippek, trükkök és javasolt tartalmak engedélyezése a Windows egészében",
       "ApplyUndoText": "Tippek, trükkök, javaslatok és hirdetések engedélyezése a Windows egészében"
     },
     "DisableNotifications": {

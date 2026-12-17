@@ -188,6 +188,15 @@ function Get-PluralCategory {
         'vi' {
             return 'other'
         }
+        # Hungarian CLDR rule: 'one' for exactly 1, 'other' for every remaining count.
+        # Same split as English, listed explicitly so the rule is documented per language.
+        'hu' {
+            if ($Count -eq 1) {
+                return 'one'
+            }
+
+            return 'other'
+        }
         # English CLDR rule: singular only for exactly 1, plural otherwise. Also correct for Dutch/German.
         default {
             if ($Count -eq 1) {

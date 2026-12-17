@@ -1,0 +1,650 @@
+{
+  "Clipchamp.Clipchamp": {
+    "FriendlyName": "Microsoft Clipchamp",
+    "Description": "Videók készítése és szerkesztése vágással, feliratokkal és hanggal"
+  },
+  "Microsoft.3DBuilder": {
+    "FriendlyName": "3D Builder",
+    "Description": "Egyszerű 3D-modellező szoftver (megszűnt)"
+  },
+  "Microsoft.549981C3F5F10": {
+    "FriendlyName": "Cortana",
+    "Description": "A Microsoft Cortana hangasszisztense (megszűnt)"
+  },
+  "Microsoft.BingFinance": {
+    "FriendlyName": "Pénzügy",
+    "Description": "A Microsoft pénzügyi híreket és követést kínáló alkalmazása"
+  },
+  "Microsoft.BingFoodAndDrink": {
+    "FriendlyName": "MSN Food & Drink",
+    "Description": "Receptek és gasztronómiai hírek (megszűnt)"
+  },
+  "Microsoft.BingHealthAndFitness": {
+    "FriendlyName": "MSN Health & Fitness",
+    "Description": "Egészség- és fitneszkövetés, valamint hírek (megszűnt)"
+  },
+  "Microsoft.BingNews": {
+    "FriendlyName": "Hírek",
+    "Description": "Személyre szabott hírcsatornák és rendkívüli hírekről szóló értesítések"
+  },
+  "Microsoft.BingSports": {
+    "FriendlyName": "MSN Sports",
+    "Description": "Sporthírek és eredmények (megszűnt)"
+  },
+  "Microsoft.BingTranslator": {
+    "FriendlyName": "Microsoft Translator",
+    "Description": "A Microsoft fordítóalkalmazása (megszűnt)"
+  },
+  "Microsoft.BingTravel": {
+    "FriendlyName": "MSN Travel",
+    "Description": "Utazástervezés és utazási hírek (megszűnt)"
+  },
+  "Microsoft.BingWeather": {
+    "FriendlyName": "Időjárás",
+    "Description": "A Microsoft időjárás-előrejelző alkalmazása"
+  },
+  "XP9CXNGPPJ97XX": {
+    "FriendlyName": "Microsoft Copilot",
+    "Description": "MI-asszisztens kérdések megválaszolásához, szövegek megfogalmazásához és képek készítéséhez"
+  },
+  "Microsoft.Windows.AIHub": {
+    "FriendlyName": "Copilot+ AI Hub",
+    "Description": "MI-funkciók és -alkalmazások felfedezése Copilot+ PC-khez"
+  },
+  "Microsoft.PCManager": {
+    "FriendlyName": "PC Manager",
+    "Description": "A Microsoft PC Manager rendszertisztító és -optimalizáló eszköze (gyakran előre telepítve)"
+  },
+  "Microsoft.Getstarted": {
+    "FriendlyName": "Tippek",
+    "Description": "Tippek és útmutatók a Windows funkcióinak használatához (elavult)"
+  },
+  "Microsoft.Messaging": {
+    "FriendlyName": "Szolgáltatói üzenetek",
+    "Description": "Adatcsomagról és számlázásról szóló SMS-ek fogadása mobilhálózati kapcsolatra képes PC-ken; üzenetküldésre nem alkalmas"
+  },
+  "Microsoft.Microsoft3DViewer": {
+    "FriendlyName": "3D Viewer",
+    "Description": "3D-modellek megjelenítője (megszűnt)"
+  },
+  "Microsoft.MicrosoftJournal": {
+    "FriendlyName": "Journal",
+    "Description": "Kézzel írt jegyzetek készítése és vázlatok rajzolása digitális tollal"
+  },
+  "Microsoft.MicrosoftOfficeHub": {
+    "FriendlyName": "Microsoft 365 Copilot",
+    "Description": "MI-csevegés, tartalomkészítés, fájlkeresés és hozzáférés a Microsoft 365 alkalmazásaihoz"
+  },
+  "Microsoft.MicrosoftPowerBIForWindows": {
+    "FriendlyName": "Power BI",
+    "Description": "Üzleti elemző szolgáltatás ügyfélalkalmazása (megszűnt)"
+  },
+  "Microsoft.MicrosoftSolitaireCollection": {
+    "FriendlyName": "Szoliter és alkalmi játékok",
+    "Description": "Szoliter kártyajátékok gyűjteménye"
+  },
+  "Microsoft.MicrosoftStickyNotes": {
+    "FriendlyName": "Öntapadó jegyzetek",
+    "Description": "Asztali jegyzetek készítése és szinkronizálása az eszközök között"
+  },
+  "Microsoft.MixedReality.Portal": {
+    "FriendlyName": "Vegyesvalóság-portál",
+    "Description": "Portál a Windows Mixed Reality headsetekhez (elavult)"
+  },
+  "Microsoft.NetworkSpeedTest": {
+    "FriendlyName": "Hálózati sebességteszt",
+    "Description": "A letöltési és feltöltési sebesség, valamint a hálózati késleltetés mérése"
+  },
+  "Microsoft.Office.OneNote": {
+    "FriendlyName": "OneNote Windows 10 rendszerhez",
+    "Description": "Digitális jegyzetelő alkalmazás (Universal Windows Platform-verzió; megszűnt)"
+  },
+  "Microsoft.Office.Sway": {
+    "FriendlyName": "Sway",
+    "Description": "Interaktív bemutatók, jelentések és történetek készítése és megosztása"
+  },
+  "Microsoft.OneConnect": {
+    "FriendlyName": "Mobilcsomagok",
+    "Description": "Mobiladatcsomag választása kompatibilis PC-hez támogatott SIM-kártyával"
+  },
+  "Microsoft.Print3D": {
+    "FriendlyName": "Print 3D",
+    "Description": "3D-modellek előkészítése nyomtatáshoz (elavult)"
+  },
+  "Microsoft.PowerAutomateDesktop": {
+    "FriendlyName": "Power Automate",
+    "Description": "Ismétlődő PC-s feladatok automatizálása asztali munkafolyamatokkal"
+  },
+  "Microsoft.SkypeApp": {
+    "FriendlyName": "Skype",
+    "Description": "Skype kommunikációs alkalmazás, Universal Windows Platform-verzió (megszűnt)"
+  },
+  "Microsoft.Todos": {
+    "FriendlyName": "Microsoft To Do",
+    "Description": "Teendőlista- és feladatkezelő alkalmazás"
+  },
+  "Microsoft.Windows.DevHome": {
+    "FriendlyName": "Dev Home",
+    "Description": "Fejlesztői irányítópult és eszközbeállító segédprogram (megszűnt)"
+  },
+  "Microsoft.WindowsAlarms": {
+    "FriendlyName": "Óra",
+    "Description": "Alkalmazás ébresztésekhez, időzítőkhöz, stopperhez és fókuszmunkamenetekhez"
+  },
+  "Microsoft.WindowsFeedbackHub": {
+    "FriendlyName": "Visszajelzési központ",
+    "Description": "Alkalmazás a Windowszal kapcsolatos visszajelzések küldéséhez a Microsoftnak"
+  },
+  "Microsoft.WindowsMaps": {
+    "FriendlyName": "Térképek",
+    "Description": "Térkép- és navigációs alkalmazás (megszűnt)"
+  },
+  "Microsoft.WindowsSoundRecorder": {
+    "FriendlyName": "Hangrögzítő",
+    "Description": "Hang rögzítése mikrofonról és lejátszása"
+  },
+  "Microsoft.XboxApp": {
+    "FriendlyName": "Xbox Console Companion",
+    "Description": "Régi Xbox Console Companion alkalmazás (megszűnt)"
+  },
+  "Microsoft.ZuneVideo": {
+    "FriendlyName": "Filmek és TV",
+    "Description": "Alkalmazás megvásárolt videotartalmak lejátszásához (az új kölcsönzés és vásárlás megszűnt)"
+  },
+  "MicrosoftCorporationII.MicrosoftFamily": {
+    "FriendlyName": "Család",
+    "Description": "Alkalmazás a családi képernyőidő, a tartalomszűrők és a tevékenységjelentések kezeléséhez"
+  },
+  "MicrosoftCorporationII.QuickAssist": {
+    "FriendlyName": "Gyorssegéd",
+    "Description": "Képernyőmegosztás és távoli vezérlés PC-s hibaelhárításhoz"
+  },
+  "MicrosoftTeams": {
+    "FriendlyName": "Microsoft Teams (régi)",
+    "Description": "Régi Teams-ügyfélalkalmazás személyes csevegésekhez és hívásokhoz"
+  },
+  "MSTeams": {
+    "FriendlyName": "Microsoft Teams (új)",
+    "Description": "Csevegés, hívások és értekezletek munkahelyi, iskolai és személyes fiókokhoz"
+  },
+  "ACGMediaPlayer": {
+    "FriendlyName": "ACG Player",
+    "Description": "Helyi hang- és videofájlok lejátszása felirattal és DLNA-streameléssel"
+  },
+  "ActiproSoftwareLLC": {
+    "FriendlyName": "Actipro-alkalmazások (Code Writer)",
+    "Description": "Actipro-alkalmazások, köztük a Code Writer szöveg- és kódszerkesztő"
+  },
+  "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
+    "FriendlyName": "Adobe Express Photos",
+    "Description": "Fényképek szerkesztése, objektumok és hátterek eltávolítása, képernyőképek megjegyzetelése"
+  },
+  "Amazon.com.Amazon": {
+    "FriendlyName": "Amazon",
+    "Description": "Amazon vásárlási alkalmazás"
+  },
+  "AmazonVideo.PrimeVideo": {
+    "FriendlyName": "Prime Video",
+    "Description": "Az Amazon Prime Video streamingszolgáltatásának alkalmazása"
+  },
+  "Asphalt8Airborne": {
+    "FriendlyName": "Asphalt 8: Airborne",
+    "Description": "Arcade versenyzés autókkal, motorkerékpárokkal és többjátékos futamokkal"
+  },
+  "AutodeskSketchBook": {
+    "FriendlyName": "Autodesk SketchBook",
+    "Description": "Régi Autodesk rajzoló- és vázlatkészítő alkalmazás (megszűnt)"
+  },
+  "CaesarsSlotsFreeCasino": {
+    "FriendlyName": "Caesars Casino - Casino Slots Game",
+    "Description": "Kaszinós nyerőgépes játék"
+  },
+  "COOKINGFEVER": {
+    "FriendlyName": "Cooking Fever",
+    "Description": "Főzős és éttermi időgazdálkodási játék"
+  },
+  "CyberLinkMediaSuiteEssentials": {
+    "FriendlyName": "CyberLink Media Suite",
+    "Description": "Multimédiás szoftvercsomag (az OEM-gyártók gyakran előre telepítik)"
+  },
+  "DisneyMagicKingdoms": {
+    "FriendlyName": "Disney Magic Kingdoms",
+    "Description": "Disney vidámparképítő játék"
+  },
+  "Disney.37853FC22B2CE": {
+    "FriendlyName": "Disney+",
+    "Description": "A Disney+ streamingszolgáltatás alkalmazása"
+  },
+  "DrawboardPDF": {
+    "FriendlyName": "Drawboard PDF",
+    "Description": "PDF-dokumentumok megtekintése, szerkesztése és megjegyzetelése tollal, érintéssel vagy egérrel"
+  },
+  "Duolingo-LearnLanguagesforFree": {
+    "FriendlyName": "Duolingo",
+    "Description": "Nyelvtanuló alkalmazás"
+  },
+  "FACEBOOK.FACEBOOK": {
+    "FriendlyName": "Facebook",
+    "Description": "Facebook közösségi médiaalkalmazás"
+  },
+  "FarmVille2CountryEscape": {
+    "FriendlyName": "FarmVille 2: Country Escape",
+    "Description": "Gazdálkodási szimulációs játék"
+  },
+  "Flipboard": {
+    "FriendlyName": "Flipboard",
+    "Description": "Magazin jellegű hír- és közösségimédia-gyűjtő"
+  },
+  "HiddenCity": {
+    "FriendlyName": "Hidden City: Hidden Object Adventure",
+    "Description": "Rejtett tárgyas rejtvényes kalandjáték"
+  },
+  "HULULLC.HULUPLUS": {
+    "FriendlyName": "Hulu",
+    "Description": "A Hulu streamingszolgáltatás alkalmazása"
+  },
+  "iHeartRadio": {
+    "FriendlyName": "iHeart: Radio, Music, Podcasts",
+    "Description": "Élő rádió, zene és podcastok streamelése"
+  },
+  "Facebook.Instagram": {
+    "FriendlyName": "Instagram",
+    "Description": "Instagram közösségi médiaalkalmazás"
+  },
+  "king.com.BubbleWitch3Saga": {
+    "FriendlyName": "Bubble Witch 3 Saga",
+    "Description": "Buboréklövős rejtvényjáték varázslatos kihívásokkal"
+  },
+  "king.com.CandyCrushSaga": {
+    "FriendlyName": "Candy Crush Saga",
+    "Description": "Három egyforma cukorkát párosító rejtvényjáték"
+  },
+  "king.com.CandyCrushSodaSaga": {
+    "FriendlyName": "Candy Crush Soda Saga",
+    "Description": "Három egyforma cukorkát párosító rejtvények üdítőitalos témájú pályákkal és játékmódokkal"
+  },
+  "LinkedInforWindows": {
+    "FriendlyName": "LinkedIn",
+    "Description": "LinkedIn szakmai közösségi alkalmazás"
+  },
+  "MarchofEmpires": {
+    "FriendlyName": "March of Empires",
+    "Description": "Stratégiai játék"
+  },
+  "4DF9E0F8.Netflix": {
+    "FriendlyName": "Netflix",
+    "Description": "A Netflix streamingszolgáltatás alkalmazása"
+  },
+  "NYTCrossword": {
+    "FriendlyName": "NYT Crossword",
+    "Description": "A New York Times keresztrejtvény-alkalmazása"
+  },
+  "OneCalendar": {
+    "FriendlyName": "One Calendar",
+    "Description": "Több fiók naptárainak megtekintése és kezelése egy helyen"
+  },
+  "PandoraMediaInc": {
+    "FriendlyName": "Pandora",
+    "Description": "Pandora zenei streamingalkalmazás"
+  },
+  "PhototasticCollage": {
+    "FriendlyName": "Phototastic Collage",
+    "Description": "Fotókollázs-készítő alkalmazás"
+  },
+  "PicsArt-PhotoStudio": {
+    "FriendlyName": "Picsart - Photo Studio",
+    "Description": "Fotószerkesztő és kreatív alkalmazás"
+  },
+  "PolarrPhotoEditorAcademicEdition": {
+    "FriendlyName": "Polarr Pro Photo Editor",
+    "Description": "Fényképek szerkesztése szűrőkkel, színkorrekcióval és szelektív maszkokkal"
+  },
+  "flaregamesGmbH.RoyalRevolt": {
+    "FriendlyName": "Royal Revolt! / Royal Revolt 2",
+    "Description": "Csapatok vezetése és varázslatok használata várak meghódításához akció-stratégiai csatákban"
+  },
+  "Sidia.LiveWallpaper": {
+    "FriendlyName": "Samsung Live Wallpaper",
+    "Description": "Álló és animált háttérképek Samsung Galaxy Bookokhoz"
+  },
+  "SlingTV": {
+    "FriendlyName": "Sling TV",
+    "Description": "Élő tévés streamingszolgáltatás alkalmazása"
+  },
+  "SpotifyAB.SpotifyMusic": {
+    "FriendlyName": "Spotify",
+    "Description": "Zene és podcastok streamelése, lejátszási listák kezelése"
+  },
+  "BytedancePte.Ltd.TikTok": {
+    "FriendlyName": "TikTok",
+    "Description": "TikTok rövid videós alkalmazás"
+  },
+  "TuneInRadio": {
+    "FriendlyName": "TuneIn Radio",
+    "Description": "Élő rádió, sport, hírek és podcastok streamelése"
+  },
+  "WinZipUniversal": {
+    "FriendlyName": "WinZip Universal",
+    "Description": "Fájltömörítő és -kicsomagoló segédprogram (Universal Windows Platform-verzió)"
+  },
+  "Microsoft.BingSearch": {
+    "FriendlyName": "Microsoft Bing",
+    "Description": "Ez az alkalmazás integrálja a Microsoft Bing webes keresését a Windows-keresésbe"
+  },
+  "Microsoft.Edge": {
+    "FriendlyName": "Microsoft Edge",
+    "Description": "A Windows alapértelmezett böngészője. FIGYELEM: Az alkalmazás eltávolítása a Windows Sandbox egyetlen böngészőjét is eltávolítja, és más alkalmazásokra is hatással lehet"
+  },
+  "Microsoft.GamingApp": {
+    "FriendlyName": "XBOX",
+    "Description": "Xbox játékalkalmazás Windowshoz, egyes PC-játékok telepítéséhez szükséges"
+  },
+  "Microsoft.GetHelp": {
+    "FriendlyName": "Segítség kérése",
+    "Description": "Egyes Windows 11 hibaelhárítókhoz és támogatási interakciókhoz szükséges"
+  },
+  "Microsoft.M365Companions": {
+    "FriendlyName": "Microsoft 365 Companions",
+    "Description": "Tálcán megjelenő társalkalmazások a Microsoft 365 naptáraihoz, névjegyeihez és fájljaihoz (kivezetés alatt)"
+  },
+  "Microsoft.MSPaint": {
+    "FriendlyName": "Paint 3D",
+    "Description": "3D-rajzolóalkalmazás (megszűnt)"
+  },
+  "Microsoft.OneDrive": {
+    "FriendlyName": "OneDrive",
+    "Description": "Fájlok szinkronizálása és biztonsági mentése a OneDrive felhőtárhelyével"
+  },
+  "Microsoft.OutlookForWindows": {
+    "FriendlyName": "Outlook",
+    "Description": "E-mail- és naptáralkalmazás Microsoft- és más támogatott fiókokhoz"
+  },
+  "Microsoft.Paint": {
+    "FriendlyName": "Paint",
+    "Description": "Képek rajzolása, vágása, átméretezése és szerkesztése"
+  },
+  "Microsoft.People": {
+    "FriendlyName": "Személyek",
+    "Description": "Névjegyek tárolása és rendszerezése a Postához és a Naptárhoz (megszűnt)"
+  },
+  "MicrosoftCorporationII.Windows365": {
+    "FriendlyName": "Windows App",
+    "Description": "Távoli asztali és felhő-PC-ügyfélalkalmazás (a Távoli asztal alkalmazás helyett)"
+  },
+  "Microsoft.RemoteDesktop": {
+    "FriendlyName": "Távoli asztal",
+    "Description": "Távoli asztal ügyfélalkalmazás (Microsoft Store-verzió; megszűnt)"
+  },
+  "Microsoft.ScreenSketch": {
+    "FriendlyName": "Képmetsző",
+    "Description": "Képernyőképek készítése, megjegyzetelése, mentése és megosztása"
+  },
+  "Microsoft.StartExperiencesApp": {
+    "FriendlyName": "Start Experiences App",
+    "Description": "Ez az alkalmazás működteti a Windows-widgeteket (Saját hírcsatorna)"
+  },
+  "Microsoft.SurfaceHub": {
+    "FriendlyName": "Surface",
+    "Description": "Surface-eszközbeállítások és támogatás, beleértve az intelligens töltésvezérlést a támogatott modelleken"
+  },
+  "Microsoft.Whiteboard": {
+    "FriendlyName": "Microsoft Whiteboard",
+    "Description": "Digitális, együttműködésre alkalmas táblaalkalmazás"
+  },
+  "Microsoft.Windows.Photos": {
+    "FriendlyName": "Fényképek",
+    "Description": "Fényképek és videók megtekintése és rendszerezése, képek szerkesztése"
+  },
+  "Microsoft.WindowsCalculator": {
+    "FriendlyName": "Számológép",
+    "Description": "Alap-, tudományos és grafikonos számítások, valamint mértékegység-átváltások"
+  },
+  "Microsoft.WindowsCamera": {
+    "FriendlyName": "Kamera",
+    "Description": "Fényképek készítése és videók rögzítése beépített vagy csatlakoztatott kamerával"
+  },
+  "Microsoft.windowscommunicationsapps": {
+    "FriendlyName": "Posta és Naptár",
+    "Description": "Posta és Naptár alkalmazáscsomag (megszűnt)"
+  },
+  "Microsoft.WindowsNotepad": {
+    "FriendlyName": "Jegyzettömb",
+    "Description": "Egyszerű szövegfájlok, jegyzetek és parancsfájlok készítése és szerkesztése"
+  },
+  "Microsoft.WindowsStore": {
+    "FriendlyName": "Microsoft Store",
+    "Description": "Windows-alkalmazások és -játékok telepítése és frissítése. Figyelem: Az Áruház eltávolítása megnehezítheti az alkalmazások telepítését és helyreállítását"
+  },
+  "Microsoft.WindowsTerminal": {
+    "FriendlyName": "Terminál",
+    "Description": "A Windows 11 alapértelmezett terminálalkalmazása (Parancssor, PowerShell, WSL). FIGYELEM: Ne távolítsa el, ha a Win11Debloatot a Windows Terminálból indította, mert a parancsfájl hibával leáll."
+  },
+  "Microsoft.Xbox.TCUI": {
+    "FriendlyName": "Xbox Live (TCUI)",
+    "Description": "Xbox profilkártyákat, meghívókat és más játékon belüli Xbox-felületeket biztosít"
+  },
+  "Microsoft.XboxGameOverlay": {
+    "FriendlyName": "Xbox Game Overlay",
+    "Description": "Az Xbox Game Bar részét képező játékbeli átfedő felület. Ez az alkalmazás egyes játékokhoz szükséges. Figyelem: Az alkalmazás eltávolítása csökkentheti a játékok teljesítményét egyes modern processzorral rendelkező PC-ken."
+  },
+  "Microsoft.XboxGamingOverlay": {
+    "FriendlyName": "Game Bar",
+    "Description": "Ez az alkalmazás játékbeli átfedő felületet és Xbox-szolgáltatásokkal való integrációt biztosít. Egyes játékokhoz szükséges. Figyelem: Az alkalmazás eltávolítása csökkentheti a játékok teljesítményét egyes modern processzorral rendelkező PC-ken."
+  },
+  "Microsoft.XboxIdentityProvider": {
+    "FriendlyName": "Xbox Identity Provider",
+    "Description": "Xbox bejelentkezési keretrendszer, egyes játékokhoz és Xbox-szolgáltatásokhoz szükséges"
+  },
+  "Microsoft.XboxSpeechToTextOverlay": {
+    "FriendlyName": "Játékbeszédablak",
+    "Description": "Beszédből szöveggé és szövegből beszéddé alakítás a támogatott játékok csevegéséhez. Figyelem: Ezt a Windows-összetevőt eltávolítás után nehéz lehet újratelepíteni"
+  },
+  "Microsoft.YourPhone": {
+    "FriendlyName": "Telefon-kapcsolat",
+    "Description": "Androidos telefon vagy iPhone csatlakoztatása értesítések fogadásához, üzenetek megtekintéséhez és hívások lebonyolításához a PC-n"
+  },
+  "Microsoft.ZuneMusic": {
+    "FriendlyName": "Médialejátszó",
+    "Description": "Helyi hang- és videofájlok lejátszása és a zenei könyvtár rendszerezése"
+  },
+  "MicrosoftWindows.CrossDevice": {
+    "FriendlyName": "Mobileszközök",
+    "Description": "Mobileszköz-integráció a Fájlkezelővel és kamerafunkciókkal"
+  },
+  "MicrosoftWindows.Client.WebExperience": {
+    "FriendlyName": "Widgetek",
+    "Description": "Segít bizonyos funkciók, például a widgetek kézbesítésében és frissítésében a Microsoft Store-on keresztül"
+  },
+  "Microsoft.WidgetsPlatformRuntime": {
+    "FriendlyName": "Widgetek platform futtatókörnyezete",
+    "Description": "A Widgetek működéséhez szükséges futtatókörnyezet"
+  },
+  "AD2F1837.OMENCommandCenter": {
+    "FriendlyName": "HP OMEN Gaming Hub",
+    "Description": "HP játékközpont teljesítményfigyeléshez és eszközbeállításokhoz"
+  },
+  "AcerIncorporated.AcerCareCenterS": {
+    "FriendlyName": "Acer Care Center",
+    "Description": "Acer eszközinformációk, diagnosztika és karbantartási eszközök"
+  },
+  "B9ECED6F.ASUSPCAssistant": {
+    "FriendlyName": "MyASUS",
+    "Description": "ASUS eszközbeállítások, diagnosztika és támogatás, beleértve az akkumulátor- és ventilátorvezérlést a támogatott modelleken"
+  },
+  "B9ECED6F.Glidex": {
+    "FriendlyName": "ASUS GlideX",
+    "Description": "ASUS alkalmazás képernyőmegosztáshoz és fájlátvitelhez az eszközök között"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare": {
+    "FriendlyName": "Samsung Quick Share",
+    "Description": "Samsung alkalmazás fájlmegosztáshoz közeli eszközök között"
+  },
+  "9426MICRO-STARINTERNATION.MSICenter": {
+    "FriendlyName": "MSI Center",
+    "Description": "MSI eszközbeállítások és teljesítményfigyelés"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.PCGallery": {
+    "FriendlyName": "Samsung Gallery",
+    "Description": "Samsung fotó- és videógaléria"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungFlux": {
+    "FriendlyName": "Samsung Flow",
+    "Description": "Samsung telefon-PC kapcsolat, fájlmegosztás és értesítésszinkronizálás"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungNotes": {
+    "FriendlyName": "Samsung Notes",
+    "Description": "Jegyzetek, kézírás és PDF-megjegyzetelés a támogatott Galaxy Bookokon"
+  },
+  "B9ECED6F.ScreenPadMaster": {
+    "FriendlyName": "ASUS ScreenXpert",
+    "Description": "ASUS ablakkezelés és ScreenPad-vezérlés a támogatott modelleken"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungStudio": {
+    "FriendlyName": "Samsung Studio",
+    "Description": "Samsung videoszerkesztő alkalmazás"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungScreenRecording": {
+    "FriendlyName": "Samsung Screen recorder",
+    "Description": "A képernyő és a webkamera rögzítése a támogatott Galaxy Bookokon"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.Bixby": {
+    "FriendlyName": "Samsung Bixby",
+    "Description": "Hangutasítások alkalmazásokhoz, fájlokhoz és beállításokhoz a támogatott Galaxy Bookokon"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome": {
+    "FriendlyName": "Samsung Galaxy Book Experience",
+    "Description": "Samsung alkalmazásindító és funkcióismertetők Galaxy Bookhoz"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows": {
+    "FriendlyName": "Samsung SmartThings",
+    "Description": "Samsung alkalmazás okosotthon-eszközök csatlakoztatásához, figyeléséhez és vezérléséhez"
+  },
+  "SAMSUNGELECTRONICSCoLtd.MultiControl": {
+    "FriendlyName": "Samsung Multi control",
+    "Description": "Samsung billentyűzet- és egérmegosztás kompatibilis Galaxy eszközök között"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SecondScreen": {
+    "FriendlyName": "Samsung Second screen",
+    "Description": "Samsung alkalmazás kompatibilis Galaxy táblagép további PC-kijelzőként való használatához"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.PENUP": {
+    "FriendlyName": "Samsung PENUP",
+    "Description": "Samsung rajzoló- és színezőalkalmazás"
+  },
+  "9426MICRO-STARINTERNATION.BusinessCenter": {
+    "FriendlyName": "MSI Center Pro",
+    "Description": "MSI eszközbeállítások, diagnosztika és teljesítményoptimalizálás"
+  },
+  "AcerIncorporated.AcerRegistration": {
+    "FriendlyName": "Acer Product Registration",
+    "Description": "Acer termékregisztrációs alkalmazás"
+  },
+  "E0469640.SmartAppearance": {
+    "FriendlyName": "Lenovo Smart Appearance",
+    "Description": "Lenovo kameraeffektusok és videohívás-javítások"
+  },
+  "LGElectronics.LGMonitorApp": {
+    "FriendlyName": "LG Monitor App Installer",
+    "Description": "Kompatibilis LG monitor-segédprogramokat telepít. A Windows Update újratelepítheti, amikor LG monitort csatlakoztatnak"
+  },
+  "AD2F1837.HPAIExperienceCenter": {
+    "FriendlyName": "HP AI Experience Center",
+    "Description": "Egyes HP AI PC-ken előre telepített HP alkalmazás"
+  },
+  "AD2F1837.HPConnectedMusic": {
+    "FriendlyName": "HP Connected Music",
+    "Description": "Régi HP alkalmazás helyi zenéhez, iTunes-könyvtárakhoz és streamingszolgáltatásokhoz"
+  },
+  "AD2F1837.HPConnectedPhotopoweredbySnapfish": {
+    "FriendlyName": "HP Connected Photo",
+    "Description": "Régi HP alkalmazás fotószinkronizáláshoz, Snapfish-megosztáshoz és nyomtatási rendelésekhez"
+  },
+  "AD2F1837.HPDesktopSupportUtilities": {
+    "FriendlyName": "HP Desktop Support Utilities",
+    "Description": "Megjeleníti a HP PC modelljét, sorozatszámát és BIOS-információit"
+  },
+  "AD2F1837.HPEasyClean": {
+    "FriendlyName": "HP Easy Clean",
+    "Description": "Ideiglenesen letiltja a beviteli eszközöket tisztításhoz"
+  },
+  "AD2F1837.HPFileViewer": {
+    "FriendlyName": "HP File Viewer",
+    "Description": "HP fájlmegjelenítő; a támogatott formátumok nem ellenőrzöttek"
+  },
+  "AD2F1837.HPJumpStarts": {
+    "FriendlyName": "HP JumpStarts",
+    "Description": "HP PC-beállítás, termékregisztráció és alkalmazásajánlások"
+  },
+  "AD2F1837.HPPCHardwareDiagnosticsWindows": {
+    "FriendlyName": "HP PC Hardware Diagnostics Windows",
+    "Description": "Teszteli a PC hardverét, például a memóriát és a tárhelyet, a hibák diagnosztizálásához"
+  },
+  "AD2F1837.HPPowerManager": {
+    "FriendlyName": "HP Power Manager",
+    "Description": "Az akkumulátor állapotának figyelése és a töltési beállítások kezelése a támogatott HP laptopokon"
+  },
+  "AD2F1837.HPPrinterControl": {
+    "FriendlyName": "HP Smart",
+    "Description": "Nyomtatás, szkennelés és a támogatott HP nyomtatók kezelése"
+  },
+  "AD2F1837.HPPrivacySettings": {
+    "FriendlyName": "HP PC Privacy Settings",
+    "Description": "A HP alkalmazások adatvédelmi és adatmegosztási beállításainak kezelése"
+  },
+  "AD2F1837.HPQuickDrop": {
+    "FriendlyName": "HP QuickDrop",
+    "Description": "HP OEM szoftver gyors fájlátvitelhez az eszközök között (megszűnt)"
+  },
+  "AD2F1837.HPQuickTouch": {
+    "FriendlyName": "HP QuickTouch",
+    "Description": "HP QuickTouch összetevő; pontos funkciója nem ellenőrzött"
+  },
+  "AD2F1837.HPRegistration": {
+    "FriendlyName": "HP Registration",
+    "Description": "HP OEM szoftver termékregisztrációhoz"
+  },
+  "AD2F1837.HPSupportAssistant": {
+    "FriendlyName": "HP Support Assistant",
+    "Description": "HP OEM szoftver támogatáshoz, frissítésekhez és hibaelhárításhoz"
+  },
+  "AD2F1837.HPSureShieldAI": {
+    "FriendlyName": "HP Sure Shield AI",
+    "Description": "HP segédprogram; pontos funkciója nem ellenőrzött"
+  },
+  "AD2F1837.HPSystemInformation": {
+    "FriendlyName": "HP System Information",
+    "Description": "Megjeleníti a HP PC modelljét, sorozatszámát és BIOS-információit"
+  },
+  "AD2F1837.HPWelcome": {
+    "FriendlyName": "HP Welcome",
+    "Description": "HP üdvözlő- és támogatási alkalmazás"
+  },
+  "AD2F1837.HPWorkWell": {
+    "FriendlyName": "HP WorkWell",
+    "Description": "Szünetemlékeztetők, nyújtógyakorlatok és tippek az egészségesebb PC-használathoz (megszűnt)"
+  },
+  "AD2F1837.myHP": {
+    "FriendlyName": "HP",
+    "Description": "HP eszközbeállítások, támogatás és nyomtatófunkciók a támogatott eszközökön"
+  },
+  "E046963F.LenovoCompanion": {
+    "FriendlyName": "Lenovo Vantage",
+    "Description": "Lenovo OEM központi alkalmazás eszközbeállításokhoz, frissítésekhez és támogatáshoz"
+  },
+  "LenovoCompanyLimited.LenovoVantageService": {
+    "FriendlyName": "Lenovo Vantage Service",
+    "Description": "A Lenovo Vantage háttérszolgáltatás-összetevője"
+  },
+  "DellInc.DellSupportAssistforPCs": {
+    "FriendlyName": "Dell SupportAssist",
+    "Description": "Dell OEM támogatási, diagnosztikai és frissítőeszköz"
+  },
+  "DellInc.DellDigitalDelivery": {
+    "FriendlyName": "Dell Digital Delivery",
+    "Description": "Dell OEM szoftver előre megvásárolt szoftverek kézbesítéséhez (megszűnt)"
+  },
+  "DellInc.DellMobileConnect": {
+    "FriendlyName": "Dell Mobile Connect",
+    "Description": "Androidos telefonok és iPhone-ok csatlakoztatása Dell PC-hez (megszűnt)"
+  }
+}

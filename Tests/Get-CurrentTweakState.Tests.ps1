@@ -43,6 +43,7 @@ Describe 'Get-ExpectedRegistryValueKind' {
 Describe 'Test-FeatureApplied - special features' {
     BeforeEach {
         $script:Params = @{}
+        Clear-AppxPackageStateCache
         $script:Features = @{
             DisableWidgets = [PSCustomObject]@{}
             DisableStoreSearchSuggestions = [PSCustomObject]@{}
@@ -58,13 +59,21 @@ Describe 'Test-FeatureApplied - special features' {
     }
 
     It '<Case>' -ForEach @(
-        @{ Case = 'treats Widgets as disabled when all related packages are absent'; PresentPackage = $null; Expected = $true; ExpectedCalls = 3 }
-        @{ Case = 'treats Widgets as enabled when a related package is present'; PresentPackage = 'MicrosoftWindows.Client.WebExperience'; Expected = $false; ExpectedCalls = 2 }
+        @{ Case = 'treats Widgets as disabled when all related packages are absent'; PresentPackage = $null; Expected = $true }
+        @{ Case = 'treats Widgets as enabled when a related package is present'; PresentPackage = 'MicrosoftWindows.Client.WebExperience'; Expected = $false }
     ) {
-        Mock Get-AppxPackage { param($Name) if ($Name -eq $PresentPackage) { [PSCustomObject]@{ Name = $Name } } }
+        Mock Get-AppxPackage { if ($PresentPackage) { [PSCustomObject]@{ Name = $PresentPackage } } }
 
         Test-FeatureApplied -FeatureId 'DisableWidgets' | Should -Be $Expected
-        Should -Invoke Get-AppxPackage -Times $ExpectedCalls -Exactly
+        Should -Invoke Get-AppxPackage -Times 1 -Exactly
+    }
+
+    It 'reuses the AppX package lookup across repeated Widgets state checks' {
+        Mock Get-AppxPackage { [PSCustomObject]@{ Name = 'MicrosoftWindows.Client.WebExperience' } }
+
+        Test-FeatureApplied -FeatureId 'DisableWidgets' | Should -BeFalse
+        Test-FeatureApplied -FeatureId 'DisableWidgets' | Should -BeFalse
+        Should -Invoke Get-AppxPackage -Times 1 -Exactly
     }
 
     It 'uses <Case> Store detection' -ForEach @(

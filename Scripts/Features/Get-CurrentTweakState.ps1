@@ -24,6 +24,31 @@ function Get-ExpectedRegistryValueKind {
 
 <#
     .SYNOPSIS
+        Clears the cached AppX package names used by widget state detection.
+#>
+function Clear-AppxPackageStateCache {
+    $script:AppxPackageNames = $null
+}
+
+<#
+    .SYNOPSIS
+        Gets all installed AppX package names once and reuses them for state checks.
+#>
+function Get-AppxPackageNamesCache {
+    if ($null -eq $script:AppxPackageNames) {
+        $script:AppxPackageNames = @{}
+        foreach ($package in @(Get-AppxPackage -AllUsers -ErrorAction SilentlyContinue)) {
+            if ($package.Name -is [string] -and $package.Name.Length -gt 0) {
+                $script:AppxPackageNames[$package.Name] = $true
+            }
+        }
+    }
+
+    return $script:AppxPackageNames
+}
+
+<#
+    .SYNOPSIS
         Tests whether a feature's registry operations currently match the live registry.
 
     .DESCRIPTION
@@ -53,8 +78,9 @@ function Test-FeatureApplied {
                 'Microsoft.WidgetsPlatformRuntime'
             )
 
+            $packageNames = Get-AppxPackageNamesCache
             foreach ($appId in $widgetAppIds) {
-                if (Get-AppxPackage -Name $appId -AllUsers -ErrorAction SilentlyContinue) {
+                if ($packageNames.ContainsKey($appId)) {
                     return $false
                 }
             }

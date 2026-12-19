@@ -265,7 +265,7 @@ function Test-FeatureApplied {
 
     switch ($FeatureId) {
         { $_ -in @('EnableNumLock', 'DisableNumLock') } {
-            return (Test-NumLockAtStartup -Enabled ($FeatureId -eq 'EnableNumLock'))
+            return (Test-NumLockAtStartup -Feature $feature)
         }
         'DisableWidgets' {
             # Widgets packages cannot be reinstalled automatically, so we treat their

@@ -23,7 +23,7 @@ function New-RegistrySettingsBackup {
     $selectedFeatures = @(Get-SelectedFeatures -ActionableKeys $ActionableKeys)
     $undoFeatures = @($ExtraFeatures | Where-Object { $_ -ne $null })
     $allFeatures = @($selectedFeatures) + @($undoFeatures)
-    if (@($allFeatures | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_.RegistryKey) }).Count -eq 0) {
+    if (@(Get-RegistryBackedFeatures -Features $allFeatures).Count -eq 0) {
         return $null
     }
 
@@ -119,7 +119,9 @@ function Get-RegistryBackupPayload {
     $undoRegistryFeatures = @($UndoFeatures | Where-Object { 
         -not [string]::IsNullOrWhiteSpace([string]$_.RegistryUndoKey) -or -not [string]::IsNullOrWhiteSpace([string]$_.RegistryKey)
     })
-    $capturePlans = @(Get-RegistryBackupCapturePlans -SelectedRegistryFeatures $selectedRegistryFeatures -UndoRegistryFeatures $undoRegistryFeatures)
+    $target = Get-RegistryBackupTargetDescription
+    $useUserHive = $target -eq 'DefaultUserProfile' -or $target -like 'User:*'
+    $capturePlans = @(Get-RegistryBackupCapturePlans -SelectedRegistryFeatures $selectedRegistryFeatures -UndoRegistryFeatures $undoRegistryFeatures -UseSysprepRegFiles:$useUserHive)
     $registryKeys = @(Get-RegistrySnapshotsForBackup -CapturePlans $capturePlans)
 
     $backupPayload = @{
@@ -127,7 +129,7 @@ function Get-RegistryBackupPayload {
         BackupType = 'RegistryState'
         CreatedAt = $CreatedAt.ToString('o')
         CreatedBy = 'Win11Debloat'
-        Target = (Get-RegistryBackupTargetDescription)
+        Target = $target
         ComputerName = $env:COMPUTERNAME
         SelectedFeatures = @($selectedFeatureIds)
         RegistryKeys = @($registryKeys)

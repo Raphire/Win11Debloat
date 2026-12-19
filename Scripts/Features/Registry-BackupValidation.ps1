@@ -434,22 +434,16 @@ function Get-SelectedRegistryFeaturesForBackupValidation {
             continue
         }
 
-        # For undo features, check RegistryUndoKey if present (real features)
-        # Otherwise check RegistryKey (for synthetic features from backup capture)
-        $registryKeyToUse = if ($IsUndoFeature) {
-            $key = [string]$feature.RegistryUndoKey
-            if (-not [string]::IsNullOrWhiteSpace($key)) {
-                $key
-            }
-            else {
-                [string]$feature.RegistryKey
-            }
+        $include = if ($IsUndoFeature) {
+            # Synthetic undo entries carry the resolved undo file in RegistryKey.
+            -not [string]::IsNullOrWhiteSpace([string]$feature.RegistryUndoKey) -or
+                -not [string]::IsNullOrWhiteSpace([string]$feature.RegistryKey)
         }
         else {
-            [string]$feature.RegistryKey
+            Test-RegistryBackedFeature -Feature $feature
         }
 
-        if (-not [string]::IsNullOrWhiteSpace($registryKeyToUse)) {
+        if ($include) {
             $selectedRegistryFeatures.Add($feature)
         }
     }

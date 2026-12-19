@@ -1,4 +1,5 @@
 BeforeAll {
+    . (Join-Path $PSScriptRoot '..\Scripts\Features\Backup-RegistryFeatureSelection.ps1')
     function Import-RegistryFile { param($Message, $path) }
     function Remove-SelectedApps { param($Apps) $true }
     function Invoke-ForceRemoveEdge { $true }
@@ -450,6 +451,19 @@ Describe 'Invoke-AllChanges' {
         Should -Invoke New-RegistrySettingsBackup -Times 1 -Exactly -ParameterFilter {
             $ActionableKeys -contains 'RegistryApply' -and @($ExtraFeatures).Count -eq 1 -and $ExtraFeatures[0].RegistryKey -eq 'Undo\undo.reg'
         }
+    }
+
+    It 'backs up a custom feature with declared values when it is the only selection' {
+        $script:Params = @{ CustomApply = $true }
+        $script:UndoParams = @{}
+        $script:Features.CustomApply = [PSCustomObject]@{
+            RegistryBackupValues = @(@{ Path = 'HKEY_CURRENT_USER\Software\Example'; Name = 'Value' })
+        }
+
+        Invoke-AllChanges
+
+        Should -Invoke New-RegistrySettingsBackup -Times 1 -Exactly -ParameterFilter { $ActionableKeys -contains 'CustomApply' }
+        Should -Invoke Invoke-ApplyFeatures -Times 1 -Exactly
     }
 
     It 'prevents every mutation when registry backup creation fails' {

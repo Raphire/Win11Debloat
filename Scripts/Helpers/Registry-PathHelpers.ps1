@@ -1,3 +1,23 @@
+# Resolve catalog values without changing the declarations used by later runs.
+function Get-FeatureRegistryValues {
+    param(
+        [Parameter(Mandatory)]$Feature,
+        [switch]$UseUserHive
+    )
+
+    foreach ($value in $Feature.RegistryBackupValues) {
+        $path = [string]$value.Path
+        if ($path -notmatch '^HKEY_[^\\]+\\.+' -or $value.Name -isnot [string]) {
+            throw "Invalid RegistryBackupValues entry for '$($Feature.FeatureId)'."
+        }
+        if ($UseUserHive) {
+            # Split-RegistryPath maps Default to the mounted profile. .DEFAULT stays separate.
+            $path = $path -replace '^HKEY_CURRENT_USER\\', 'HKEY_USERS\Default\'
+        }
+        [PSCustomObject]@{ Path = $path; Name = $value.Name }
+    }
+}
+
 <#
     .SYNOPSIS
         Normalizes a rooted registry path and returns its hive and subkey components.

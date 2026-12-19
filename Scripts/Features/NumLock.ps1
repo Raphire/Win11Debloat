@@ -1,20 +1,30 @@
 function Get-KeyboardIndicators {
-    param([switch]$UseUserHive)
+    param(
+        [Parameter(Mandatory)]$Feature,
+        [switch]$UseUserHive
+    )
 
-    # Default is the mounted profile. .DEFAULT is always the sign-in screen.
-    $profile = if ($UseUserHive) { 'HKEY_USERS\Default' } else { 'HKEY_CURRENT_USER' }
-    foreach ($hive in $profile, 'HKEY_USERS\.DEFAULT') {
-        $path = "$hive\Control Panel\Keyboard"
-        $parts = Split-RegistryPath -Path $path
+    $targets = @(Get-FeatureRegistryValues -Feature $Feature -UseUserHive:$UseUserHive)
+    if (-not $targets.Count) { throw "No registry values declared for '$($Feature.FeatureId)'." }
+
+    foreach ($target in $targets) {
+        $parts = Split-RegistryPath -Path $target.Path
         $root = Get-RegistryRootKey -HiveName $parts.Hive
         $key = $root.OpenSubKey($parts.SubKey, $false)
         try {
-            $value = if ($key) { $key.GetValue('InitialKeyboardIndicators', $null) }
+            $value = if ($key) { $key.GetValue($target.Name, $null) }
             $flags = [uint32]0
             if ($null -ne $value -and -not [uint32]::TryParse($value, [ref]$flags)) {
-                throw "Invalid InitialKeyboardIndicators value at '$path'."
+                throw "Invalid $($target.Name) value at '$($target.Path)'."
             }
-            [PSCustomObject]@{ Root = $root; SubKey = $parts.SubKey; Flags = $flags; Exists = $null -ne $value }
+            [PSCustomObject]@{
+                Root = $root
+                SubKey = $parts.SubKey
+                Name = $target.Name
+                Flags = $flags
+                Exists = $null -ne $value
+                WriteKey = $null
+            }
         }
         finally {
             if ($key) { $key.Close() }
@@ -23,11 +33,12 @@ function Get-KeyboardIndicators {
 }
 
 function Test-NumLockAtStartup {
-    param([bool]$Enabled)
+    param([Parameter(Mandatory)]$Feature)
 
     try {
-        foreach ($setting in Get-KeyboardIndicators) {
-            if (-not $setting.Exists -or [bool]($setting.Flags -band 2) -ne $Enabled) { return $false }
+        $enabled = $Feature.FeatureId -eq 'EnableNumLock'
+        foreach ($setting in Get-KeyboardIndicators -Feature $Feature) {
+            if (-not $setting.Exists -or [bool]($setting.Flags -band 2) -ne $enabled) { return $false }
         }
         return $true
     }
@@ -35,30 +46,38 @@ function Test-NumLockAtStartup {
 }
 
 function Set-NumLockAtStartup {
-    param([Parameter(Mandatory)][bool]$Enabled)
+    param([Parameter(Mandatory)]$Feature)
 
     if ($script:Params.ContainsKey('WhatIf')) { return $true }
 
     $useUserHive = $script:Params.ContainsKey('Sysprep') -or $script:Params.ContainsKey('User')
     $apply = {
-        param($enable)
+        param($targetFeature)
 
-        # Validate both values before writing either. Only change the Num Lock bit.
-        $settings = Get-KeyboardIndicators -UseUserHive:$useUserHive
-        foreach ($setting in $settings) {
-            $flags = if ($enable) { $setting.Flags -bor 2L } else { $setting.Flags -band (-bnot 2L) }
-            $key = $setting.Root.CreateSubKey($setting.SubKey)
-            try {
-                $key.SetValue('InitialKeyboardIndicators', [string]$flags, [Microsoft.Win32.RegistryValueKind]::String)
+        # Validate both values and acquire both writable handles before changing either value.
+        $settings = Get-KeyboardIndicators -Feature $targetFeature -UseUserHive:$useUserHive
+        try {
+            foreach ($setting in $settings) {
+                $setting.WriteKey = $setting.Root.CreateSubKey($setting.SubKey)
+                if (-not $setting.WriteKey) { throw "Cannot open '$($setting.SubKey)' for writing." }
             }
-            finally { $key.Close() }
+
+            foreach ($setting in $settings) {
+                $flags = if ($targetFeature.FeatureId -eq 'EnableNumLock') { $setting.Flags -bor 2L } else { $setting.Flags -band (-bnot 2L) }
+                $setting.WriteKey.SetValue($setting.Name, [string]$flags, [Microsoft.Win32.RegistryValueKind]::String)
+            }
+        }
+        finally {
+            foreach ($setting in $settings) {
+                if ($setting.WriteKey) { $setting.WriteKey.Close() }
+            }
         }
         return $true
     }
 
     if ($useUserHive) {
         $user = if ($script:Params.ContainsKey('Sysprep')) { 'Default' } else { $script:Params['User'] }
-        return Invoke-WithTargetUserHive -TargetUserName $user -ScriptBlock $apply -ArgumentObject $Enabled
+        return Invoke-WithTargetUserHive -TargetUserName $user -ScriptBlock $apply -ArgumentObject $Feature
     }
-    return & $apply $Enabled
+    return & $apply $Feature
 }

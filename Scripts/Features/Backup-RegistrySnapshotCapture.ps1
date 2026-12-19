@@ -8,6 +8,14 @@ function Get-RegistryBackupCapturePlans {
     $planMap = @{}
 
     foreach ($feature in $SelectedRegistryFeatures) {
+        # Only the catalog declares backup locations. Never grant subtree or key deletion rights here.
+        foreach ($value in Get-FeatureRegistryValues -Feature $feature -UseUserHive:$UseSysprepRegFiles) {
+            Add-RegistryPlanOperation -PlanMap $planMap -Operation ([PSCustomObject]@{
+                OperationType = 'SetValue'; KeyPath = $value.Path; ValueName = $value.Name
+            })
+        }
+
+        if ([string]::IsNullOrWhiteSpace([string]$feature.RegistryKey)) { continue }
         $regFilePath = Get-RegistryFilePathForFeature -RegistryKey $feature.RegistryKey -UseSysprepRegFiles:$UseSysprepRegFiles
         if (-not (Test-Path $regFilePath)) {
             throw "Unable to find registry file for backup: $($feature.RegistryKey) ($regFilePath)"

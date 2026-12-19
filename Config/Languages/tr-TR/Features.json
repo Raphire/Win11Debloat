@@ -345,7 +345,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Microsoft Edge’in Windows ile birlikte arka planda başlamasını engelle",
-      "ToolTip": "Tüm kullanıcılar için başlangıç hızlandırmayı ve arka plan modunu kapatır. Edge oturum açıldığında önceden yüklenmez ve tarayıcı kapatıldığında uygulamalar ve uzantılar çalışmayı bırakır. Her iki ayar da ilkelerle kilitlenir.",
+      "ToolTip": "Tüm kullanıcılar için başlangıç hızlandırmayı ve arka plan modunu kapatır. Edge oturum açıldığında önceden yüklenmez ve tarayıcı kapatıldığında uygulamalar ve uzantılar çalışmayı bırakır. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler.",
       "ApplyText": "Microsoft Edge başlangıç hızlandırma ve arka plan modu devre dışı bırakılıyor",
       "UndoLabel": "Microsoft Edge’in Windows ile birlikte arka planda başlamasına izin ver",
       "ApplyUndoText": "Microsoft Edge başlangıç hızlandırma ve arka plan modu ilkeleri kaldırılıyor"

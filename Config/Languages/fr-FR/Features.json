@@ -345,7 +345,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Empêcher Microsoft Edge de démarrer en arrière-plan avec Windows",
-      "ToolTip": "Désactive le démarrage rapide et le mode en arrière-plan pour tous les utilisateurs. Edge ne se précharge plus à la connexion et les applications et extensions s’arrêtent à sa fermeture. Ces deux paramètres sont verrouillés par stratégie.",
+      "ToolTip": "Désactive le démarrage rapide et le mode en arrière-plan pour tous les utilisateurs. Edge ne se précharge plus à la connexion et les applications et extensions s’arrêtent à sa fermeture. Cette fonctionnalité utilise des stratégies qui verrouillent certains paramètres.",
       "ApplyText": "Désactivation du démarrage rapide et du mode en arrière-plan de Microsoft Edge",
       "UndoLabel": "Autoriser Microsoft Edge à démarrer en arrière-plan avec Windows",
       "ApplyUndoText": "Suppression des stratégies de démarrage rapide et de mode en arrière-plan de Microsoft Edge"

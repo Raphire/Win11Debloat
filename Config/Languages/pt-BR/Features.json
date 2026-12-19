@@ -345,7 +345,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Impedir que o Microsoft Edge inicie em segundo plano com o Windows",
-      "ToolTip": "Desativa a inicialização rápida e o modo em segundo plano para todos os usuários. O Edge não é pré-carregado ao entrar no Windows e os aplicativos e extensões param de funcionar ao fechar o navegador. As políticas bloqueiam as duas configurações.",
+      "ToolTip": "Desativa a inicialização rápida e o modo em segundo plano para todos os usuários. O Edge não é pré-carregado ao entrar no Windows e os aplicativos e extensões param de funcionar ao fechar o navegador. Esta funcionalidade usa políticas, que bloqueiam certas configurações.",
       "ApplyText": "Desativando a inicialização rápida e o modo em segundo plano do Microsoft Edge",
       "UndoLabel": "Permitir que o Microsoft Edge inicie em segundo plano com o Windows",
       "ApplyUndoText": "Removendo as políticas de inicialização rápida e modo em segundo plano do Microsoft Edge"

@@ -345,7 +345,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Hintergrundstart von Microsoft Edge beim Windows-Start verhindern",
-      "ToolTip": "Deaktiviert den Startboost und den Hintergrundmodus für alle Benutzer. Edge wird bei der Anmeldung nicht vorgeladen und Apps und Erweiterungen laufen nach dem Schließen nicht weiter. Beide Einstellungen sind per Richtlinie gesperrt.",
+      "ToolTip": "Deaktiviert den Startboost und den Hintergrundmodus für alle Benutzer. Edge wird bei der Anmeldung nicht vorgeladen und Apps und Erweiterungen laufen nach dem Schließen nicht weiter. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
       "ApplyText": "Startboost und Hintergrundmodus von Microsoft Edge werden deaktiviert",
       "UndoLabel": "Hintergrundstart von Microsoft Edge beim Windows-Start zulassen",
       "ApplyUndoText": "Richtlinien für Startboost und Hintergrundmodus von Microsoft Edge werden entfernt"

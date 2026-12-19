@@ -345,7 +345,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "阻止 Microsoft Edge 随 Windows 在后台启动",
-      "ToolTip": "为所有用户禁用启动增强和后台模式。登录时不会预加载 Edge，关闭浏览器后应用和扩展也会停止运行。这两项设置均由策略锁定。",
+      "ToolTip": "为所有用户禁用启动增强和后台模式。登录时不会预加载 Edge，关闭浏览器后应用和扩展也会停止运行。此功能通过策略实现，会锁定部分设置。",
       "ApplyText": "正在禁用 Microsoft Edge 启动增强和后台模式",
       "UndoLabel": "允许 Microsoft Edge 随 Windows 在后台启动",
       "ApplyUndoText": "正在删除 Microsoft Edge 启动增强和后台模式策略"

@@ -345,7 +345,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Ngăn Microsoft Edge khởi động ngầm cùng Windows",
-      "ToolTip": "Tắt tính năng tăng tốc khởi động và chế độ nền cho tất cả người dùng. Edge không tải trước khi đăng nhập và các ứng dụng, tiện ích mở rộng sẽ ngừng chạy khi đóng trình duyệt. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt tính năng tăng tốc khởi động và chế độ nền cho tất cả người dùng. Edge không được tải sẵn khi đăng nhập và các ứng dụng, tiện ích mở rộng sẽ ngừng chạy khi đóng trình duyệt. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
       "ApplyText": "Đang tắt tính năng tăng tốc khởi động và chế độ nền của Microsoft Edge",
       "UndoLabel": "Cho phép Microsoft Edge khởi động ngầm cùng Windows",
       "ApplyUndoText": "Đang gỡ chính sách tăng tốc khởi động và chế độ nền của Microsoft Edge"

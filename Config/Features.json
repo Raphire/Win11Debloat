@@ -442,6 +442,22 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableSettingsAgent",
+      "Category": "AI",
+      "RegistryKey": "Disable_Settings_Agent.reg",
+      "RegistryUndoKey": "Enable_Settings_Agent.reg",
+      "MinVersion": 26100,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableAgentConnectors",
+      "Category": "AI",
+      "RegistryKey": "Disable_Agent_Connectors.reg",
+      "RegistryUndoKey": "Enable_Agent_Connectors.reg",
+      "MinVersion": 26100,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableAISvcAutoStart",
       "Category": "AI",
       "RegistryKey": "Disable_AI_Service_Auto_Start.reg",

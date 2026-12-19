@@ -438,6 +438,7 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 
 # Helper functions
 . "$PSScriptRoot/Scripts/Helpers/Add-Parameter.ps1"
+. "$PSScriptRoot/Scripts/Helpers/Remove-FalseSwitchParameters.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Resolve-UserProfilePath.ps1"
 . "$PSScriptRoot/Scripts/Helpers/User-HiveHelpers.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Test-UserProfileExists.ps1"
@@ -483,6 +484,10 @@ $script:UiPreferences = Get-UiPreferences
 $script:Lang = Import-LanguageFile -LanguageCode 'en-US'
 
 $script:Params = $PSBoundParameters
+
+# A switch passed as -Switch:$false is still bound, but means "not requested", the same as when the script relaunches itself as administrator
+Remove-FalseSwitchParameters $script:Params
+
 $script:UndoParams = @{}
 
 # DisableClickToDo is deprecated, Click to Do is now disabled as part of DisableRecall

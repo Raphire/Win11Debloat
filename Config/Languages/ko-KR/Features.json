@@ -343,6 +343,13 @@
       "UndoLabel": "저장 공간 센스 자동 디스크 정리 사용",
       "ApplyUndoText": "저장 공간 센스 자동 디스크 정리 사용 설정 중"
     },
+    "DisableEdgeStartup": {
+      "Label": "Windows 시작 시 Microsoft Edge 백그라운드 자동 실행 방지",
+      "ToolTip": "모든 사용자의 시작 부스트와 백그라운드 모드를 끕니다. 로그인할 때 Edge를 미리 로드하지 않으며 브라우저를 닫으면 앱과 확장 프로그램도 중지됩니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ApplyText": "Microsoft Edge 시작 부스트 및 백그라운드 모드 끄는 중",
+      "UndoLabel": "Windows 시작 시 Microsoft Edge 백그라운드 자동 실행 허용",
+      "ApplyUndoText": "Microsoft Edge 시작 부스트 및 백그라운드 모드 정책 제거 중"
+    },
     "DisableStartupDelay": {
       "Label": "시작 앱의 지연 실행 사용 안 함",
       "ToolTip": "Windows와 함께 자동으로 실행되는 앱의 대기 시간을 없애 앱이 더 빨리 시작되도록 합니다. 오래되었거나 성능이 낮은 장치에서는 로그인 후 Windows의 응답성이 떨어질 수 있습니다.",

@@ -26,6 +26,7 @@ param (
     [switch]$EnableWindowsSubsystemForLinux,
     [switch]$DisableTelemetry,
     [switch]$DisableFastStartup,
+    [switch]$DisableEdgeStartup,
     [switch]$DisableStartupDelay,
     [switch]$DisableBitlockerAutoEncryption,
     [switch]$DisableModernStandbyNetworking,

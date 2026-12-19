@@ -102,6 +102,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 - Turn off Enhance Pointer Precision (mouse acceleration).
 - Disable the Sticky Keys keyboard shortcut.
 - Disable Storage Sense automatic disk cleanup.
+- Prevent Microsoft Edge from starting in the background at sign-in by disabling startup boost and background mode.
 - Disable the delay before startup apps run after signing in.
 - Disable fast start-up to ensure a full shutdown.
 - Disable the lock screen and go straight to the sign-in screen.

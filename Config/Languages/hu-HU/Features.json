@@ -343,6 +343,13 @@
       "UndoLabel": "Tárterületsegéd automatikus lemeztisztításának engedélyezése",
       "ApplyUndoText": "Tárterületsegéd automatikus lemeztisztításának engedélyezése"
     },
+    "DisableEdgeStartup": {
+      "Label": "A Microsoft Edge háttérben való indításának letiltása a Windows indításakor",
+      "ToolTip": "Minden felhasználónál letiltja az indításgyorsítást és a háttérben futást. Az Edge nem töltődik be előre bejelentkezéskor, és bezárásakor az alkalmazások és bővítmények is leállnak. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ApplyText": "A Microsoft Edge indításgyorsításának és háttérben futásának letiltása",
+      "UndoLabel": "A Microsoft Edge háttérben való indításának engedélyezése a Windows indításakor",
+      "ApplyUndoText": "A Microsoft Edge indításgyorsítását és háttérben futását szabályozó házirendek eltávolítása"
+    },
     "DisableStartupDelay": {
       "Label": "Indítási alkalmazások késleltetett indításának letiltása",
       "ToolTip": "Letiltja a bejelentkezés után az indítási alkalmazások futtatása előtti késleltetést, így azok hamarabb elindulhatnak. Ez kevésbé teljesítményes vagy régebbi eszközökön kevésbé reszponzívvá teheti a Windowst bejelentkezés után.",

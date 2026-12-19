@@ -343,6 +343,13 @@
       "UndoLabel": "Habilitar la limpieza automática de disco de Sensor de almacenamiento",
       "ApplyUndoText": "Habilitando la limpieza automática de disco de Sensor de almacenamiento"
     },
+    "DisableEdgeStartup": {
+      "Label": "Impedir que Microsoft Edge se inicie en segundo plano con Windows",
+      "ToolTip": "Desactiva el inicio rápido y el modo en segundo plano para todos los usuarios. Edge no se precarga al iniciar sesión y las aplicaciones y extensiones dejan de ejecutarse al cerrarlo. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ApplyText": "Desactivando el inicio rápido y el modo en segundo plano de Microsoft Edge",
+      "UndoLabel": "Permitir que Microsoft Edge se inicie en segundo plano con Windows",
+      "ApplyUndoText": "Eliminando las directivas de inicio rápido y modo en segundo plano de Microsoft Edge"
+    },
     "DisableStartupDelay": {
       "Label": "Deshabilitar el retraso de las aplicaciones de inicio",
       "ToolTip": "Deshabilita el tiempo de espera de las aplicaciones que se inician automáticamente con Windows, para que se abran antes. Esto puede hacer que Windows responda más lentamente después de iniciar sesión en dispositivos más antiguos o menos potentes.",

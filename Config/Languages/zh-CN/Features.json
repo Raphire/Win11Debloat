@@ -343,6 +343,13 @@
       "UndoLabel": "启用存储感知自动磁盘清理",
       "ApplyUndoText": "正在启用存储感知自动磁盘清理"
     },
+    "DisableEdgeStartup": {
+      "Label": "阻止 Microsoft Edge 随 Windows 在后台启动",
+      "ToolTip": "为所有用户禁用启动增强和后台模式。登录时不会预加载 Edge，关闭浏览器后应用和扩展也会停止运行。此功能通过策略实现，会锁定部分设置。",
+      "ApplyText": "正在禁用 Microsoft Edge 启动增强和后台模式",
+      "UndoLabel": "允许 Microsoft Edge 随 Windows 在后台启动",
+      "ApplyUndoText": "正在删除 Microsoft Edge 启动增强和后台模式策略"
+    },
     "DisableStartupDelay": {
       "Label": "取消启动应用运行前的等待时间",
       "ToolTip": "取消随 Windows 自动启动的应用的等待时间，让这些应用更早启动。在较旧或性能较低的设备上，这可能会导致 Windows 在登录后的响应速度变慢。",

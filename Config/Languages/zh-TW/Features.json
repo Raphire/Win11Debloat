@@ -251,6 +251,14 @@
       "UndoLabel": "啟用相黏鍵鍵盤快速鍵 (連按 5 次 Shift)",
       "ApplyUndoText": "正在啟用相黏鍵鍵盤快速鍵"
     },
+    "EnableNumLock": {
+      "Label": "啟動時開啟 Num Lock",
+      "ApplyText": "正在設定啟動時開啟 Num Lock"
+    },
+    "DisableNumLock": {
+      "Label": "啟動時關閉 Num Lock",
+      "ApplyText": "正在設定啟動時關閉 Num Lock"
+    },
     "DisableWindowSnapping": {
       "Label": "停用視窗貼齊",
       "ToolTip": "這會關閉將視窗貼齊至螢幕側邊或角落的功能。",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "啟動時的 Num Lock",
+      "ToolTip": "設定所選使用者設定檔及所有使用者登入畫面的 Num Lock 狀態。其他鎖定鍵的狀態保持不變。",
+      "Values": {
+        "EnableNumLock": "開啟",
+        "DisableNumLock": "關閉"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "桌面上的 Windows 焦點",
       "ToolTip": "此設定控制 Windows 焦點桌面背景選項。您可以保留輪替桌布並選擇是否顯示「深入了解此圖片」捷徑，或完全停用 Windows 焦點。",

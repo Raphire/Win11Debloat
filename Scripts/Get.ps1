@@ -87,6 +87,7 @@ param (
     [switch]$RevertContextMenu,
     [switch]$DisableMouseAcceleration,
     [switch]$DisableStickyKeys,
+    [switch]$EnableNumLock, [switch]$DisableNumLock,
     [switch]$DisableWindowSnapping,
     [switch]$DisableSnapAssist,
     [switch]$DisableSnapLayouts,

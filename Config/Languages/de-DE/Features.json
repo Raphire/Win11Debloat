@@ -251,6 +251,14 @@
       "UndoLabel": "Tastenkombination für Einrastfunktion aktivieren (5-mal Umschalt)",
       "ApplyUndoText": "Tastenkombination für Einrastfunktion wird aktiviert"
     },
+    "EnableNumLock": {
+      "Label": "Num-Lock beim Start aktivieren",
+      "ApplyText": "Num-Lock wird beim Start aktiviert"
+    },
+    "DisableNumLock": {
+      "Label": "Num-Lock beim Start deaktivieren",
+      "ApplyText": "Num-Lock wird beim Start deaktiviert"
+    },
     "DisableWindowSnapping": {
       "Label": "Fensterandocken deaktivieren",
       "ToolTip": "Hiermit wird die Möglichkeit ausgeschaltet, Fenster an den Seiten oder Ecken des Bildschirms anzudocken.",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "Num-Lock beim Start",
+      "ToolTip": "Legt den Num-Lock-Status für das ausgewählte Profil und den Anmeldebildschirm aller Benutzer fest. Andere Feststelltasten bleiben unverändert.",
+      "Values": {
+        "EnableNumLock": "Aktiviert",
+        "DisableNumLock": "Deaktiviert"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Windows-Blickpunkt auf dem Desktop",
       "ToolTip": "Diese Einstellung steuert die Option für den Desktophintergrund mit Windows-Blickpunkt. Behalten Sie die wechselnde Hintergrundbildrotation mit oder ohne die Verknüpfung „Informationen zu diesem Bild“ bei, oder deaktivieren Sie Windows-Blickpunkt vollständig.",

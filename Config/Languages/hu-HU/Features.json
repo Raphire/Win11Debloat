@@ -251,6 +251,14 @@
       "UndoLabel": "Beragadó billentyűk billentyűparancsának engedélyezése (5x Shift)",
       "ApplyUndoText": "Beragadó billentyűk billentyűparancsának engedélyezése"
     },
+    "EnableNumLock": {
+      "Label": "Num Lock bekapcsolása indításkor",
+      "ApplyText": "A Num Lock bekapcsolása indításkor"
+    },
+    "DisableNumLock": {
+      "Label": "Num Lock kikapcsolása indításkor",
+      "ApplyText": "A Num Lock kikapcsolása indításkor"
+    },
     "DisableWindowSnapping": {
       "Label": "Ablakillesztés letiltása",
       "ToolTip": "Kikapcsolja az ablakok képernyő széléhez vagy sarkaihoz illesztésének lehetőségét.",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "Num Lock indításkor",
+      "ToolTip": "Beállítja a Num Lock állapotát a kiválasztott profilban és minden felhasználó bejelentkezési képernyőjén. A többi zárolóbillentyű állapota nem változik.",
+      "Values": {
+        "EnableNumLock": "Bekapcsolva",
+        "DisableNumLock": "Kikapcsolva"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Windows Reflektorfény az asztalon",
       "ToolTip": "Ez a beállítás a Windows Reflektorfény asztali háttér beállítását szabályozza. Tartsa meg a váltakozó háttérképet a 'További információ a képről' parancsikonnal vagy anélkül, vagy tiltsa le teljesen a Windows Reflektorfény funkciót.",

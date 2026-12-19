@@ -64,6 +64,22 @@
   ],
   "UiGroups": [
     {
+      "GroupId": "NumLock",
+      "Category": "System",
+      "Values": [
+        {
+          "FeatureIds": [
+            "EnableNumLock"
+          ]
+        },
+        {
+          "FeatureIds": [
+            "DisableNumLock"
+          ]
+        }
+      ]
+    },
+    {
       "GroupId": "DesktopSpotlight",
       "Category": "Appearance",
       "Priority": 4,
@@ -626,6 +642,24 @@
       "RegistryUndoKey": "Enable_Sticky_Keys_Shortcut.reg",
       "RequiresReboot": true,
       "MinVersion": 26100,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "EnableNumLock",
+      "Category": "System",
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "RequiresReboot": true,
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableNumLock",
+      "Category": "System",
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "RequiresReboot": true,
+      "MinVersion": null,
       "MaxVersion": null
     },
     {

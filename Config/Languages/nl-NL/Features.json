@@ -251,6 +251,14 @@
       "UndoLabel": "De sneltoets voor Plaktoetsen inschakelen (5x Shift)",
       "ApplyUndoText": "De sneltoets voor Plaktoetsen inschakelen"
     },
+    "EnableNumLock": {
+      "Label": "Num Lock inschakelen bij het opstarten",
+      "ApplyText": "Num Lock inschakelen bij het opstarten"
+    },
+    "DisableNumLock": {
+      "Label": "Num Lock uitschakelen bij het opstarten",
+      "ApplyText": "Num Lock uitschakelen bij het opstarten"
+    },
     "DisableWindowSnapping": {
       "Label": "Vensters uitlijnen uitschakelen",
       "ToolTip": "Schakelt de mogelijkheid uit om vensters aan de zijkanten of in de hoeken van het scherm uit te lijnen.",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "Num Lock bij het opstarten",
+      "ToolTip": "Stelt Num Lock in voor het geselecteerde profiel en voor het aanmeldscherm van alle gebruikers. De andere vergrendeltoetsen blijven ongewijzigd.",
+      "Values": {
+        "EnableNumLock": "Ingeschakeld",
+        "DisableNumLock": "Uitgeschakeld"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Windows-spotlight op het bureaublad",
       "ToolTip": "Kies een wisselende bureaubladachtergrond met of zonder de snelkoppeling 'Meer informatie over deze afbeelding', of schakel Windows-spotlight uit.",

@@ -251,6 +251,14 @@
       "UndoLabel": "Abilita la scorciatoia da tastiera Tasti permanenti (5 volte Shift)",
       "ApplyUndoText": "Abilitazione della scorciatoia da tastiera Tasti permanenti"
     },
+    "EnableNumLock": {
+      "Label": "Attiva Bloc Num all’avvio",
+      "ApplyText": "Attivazione di Bloc Num all’avvio"
+    },
+    "DisableNumLock": {
+      "Label": "Disattiva Bloc Num all’avvio",
+      "ApplyText": "Disattivazione di Bloc Num all’avvio"
+    },
     "DisableWindowSnapping": {
       "Label": "Disabilita l'aggancio delle finestre",
       "ToolTip": "Disattiva la possibilità di agganciare le finestre ai lati o agli angoli dello schermo.",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "Bloc Num all’avvio",
+      "ToolTip": "Imposta Bloc Num per il profilo selezionato e la schermata di accesso di tutti gli utenti. Gli altri tasti di blocco rimangono invariati.",
+      "Values": {
+        "EnableNumLock": "Attivato",
+        "DisableNumLock": "Disattivato"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Spotlight di Windows sul desktop",
       "ToolTip": "Questa impostazione controlla l'opzione dello sfondo desktop di Spotlight di Windows. Mantieni lo sfondo a rotazione con o senza il collegamento 'Scopri questa immagine', oppure disabilita completamente Spotlight di Windows.",

@@ -251,6 +251,14 @@
       "UndoLabel": "Habilitar atalho de teclado das Teclas de Aderência (5x shift)",
       "ApplyUndoText": "Habilitando o atalho de teclado das Teclas de Aderência"
     },
+    "EnableNumLock": {
+      "Label": "Ativar Num Lock na inicialização",
+      "ApplyText": "Ativando o Num Lock na inicialização"
+    },
+    "DisableNumLock": {
+      "Label": "Desativar Num Lock na inicialização",
+      "ApplyText": "Desativando o Num Lock na inicialização"
+    },
     "DisableWindowSnapping": {
       "Label": "Desabilitar encaixe de janelas",
       "ToolTip": "Isto desabilitará a capacidade de encaixar janelas nas laterais ou cantos da tela.",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "Num Lock na inicialização",
+      "ToolTip": "Define o estado do Num Lock para o perfil selecionado e a tela de entrada de todos os usuários. As outras teclas de bloqueio permanecem inalteradas.",
+      "Values": {
+        "EnableNumLock": "Ativado",
+        "DisableNumLock": "Desativado"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Destaque do Windows na área de trabalho",
       "ToolTip": "Esta configuração controla a opção de papel de parede do destaque do Windows. Mantenha o papel de parede rotativo com ou sem o atalho 'Saiba mais sobre esta imagem', ou desabilite o destaque do Windows completamente.",

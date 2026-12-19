@@ -251,6 +251,14 @@
       "UndoLabel": "Bật phím tắt Phím Dính (nhấn Shift 5 lần)",
       "ApplyUndoText": "Đang bật phím tắt Phím Dính"
     },
+    "EnableNumLock": {
+      "Label": "Bật Num Lock khi khởi động",
+      "ApplyText": "Đang bật Num Lock khi khởi động"
+    },
+    "DisableNumLock": {
+      "Label": "Tắt Num Lock khi khởi động",
+      "ApplyText": "Đang tắt Num Lock khi khởi động"
+    },
     "DisableWindowSnapping": {
       "Label": "Tắt tính năng chia cửa sổ",
       "ToolTip": "Tắt khả năng gắn cửa sổ vào các cạnh hoặc góc màn hình.",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "Num Lock khi khởi động",
+      "ToolTip": "Đặt trạng thái Num Lock cho hồ sơ đã chọn và màn hình đăng nhập của tất cả người dùng. Các phím khóa khác không thay đổi.",
+      "Values": {
+        "EnableNumLock": "Bật",
+        "DisableNumLock": "Tắt"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Windows Spotlight trên màn hình nền",
       "ToolTip": "Thiết lập này điều khiển tùy chọn hình nền Windows Spotlight. Bạn có thể giữ hình nền xoay vòng kèm hoặc không kèm lối tắt 'Tìm hiểu về ảnh này', hoặc tắt hoàn toàn Windows Spotlight.",

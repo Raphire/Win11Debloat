@@ -251,6 +251,14 @@
       "UndoLabel": "Yapışkan Tuşlar kısayolunu aç (5 kez Shift)",
       "ApplyUndoText": "Yapışkan Tuşlar kısayolu açılıyor"
     },
+    "EnableNumLock": {
+      "Label": "Başlangıçta Num Lock’u aç",
+      "ApplyText": "Başlangıçta Num Lock etkinleştiriliyor"
+    },
+    "DisableNumLock": {
+      "Label": "Başlangıçta Num Lock’u kapat",
+      "ApplyText": "Başlangıçta Num Lock devre dışı bırakılıyor"
+    },
     "DisableWindowSnapping": {
       "Label": "Pencere tutturmayı kapat",
       "ToolTip": "Pencerelerin ekranın kenarlarına veya köşelerine tutturulmasını kapatır.",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "Başlangıçta Num Lock",
+      "ToolTip": "Seçili profil ve tüm kullanıcıların oturum açma ekranı için Num Lock durumunu ayarlar. Diğer kilit tuşlarının durumu değişmez.",
+      "Values": {
+        "EnableNumLock": "Açık",
+        "DisableNumLock": "Kapalı"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Masaüstünde Windows spot ışığı (Spotlight)",
       "ToolTip": "Windows spot ışığının masaüstü arka planını yönetir. 'Bu resim hakkında bilgi edinin' kısayolunu gösterebilir veya gizleyebilir, Windows spot ışığını kapatabilirsiniz.",

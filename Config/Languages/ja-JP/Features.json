@@ -251,6 +251,14 @@
       "UndoLabel": "固定キー機能のキーボード ショートカット (Shift キー 5 回) を有効にする",
       "ApplyUndoText": "固定キー機能のキーボード ショートカットを有効にしています"
     },
+    "EnableNumLock": {
+      "Label": "起動時に Num Lock をオンにする",
+      "ApplyText": "起動時に Num Lock をオンに設定しています"
+    },
+    "DisableNumLock": {
+      "Label": "起動時に Num Lock をオフにする",
+      "ApplyText": "起動時に Num Lock をオフに設定しています"
+    },
     "DisableWindowSnapping": {
       "Label": "ウィンドウのスナップを無効にする",
       "ToolTip": "画面の端や四隅にウィンドウをスナップする機能をオフにします。",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "起動時の Num Lock",
+      "ToolTip": "選択したプロファイルとすべてのユーザーのサインイン画面で Num Lock の状態を設定します。他のロックキーの状態は変更されません。",
+      "Values": {
+        "EnableNumLock": "有効",
+        "DisableNumLock": "無効"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "デスクトップの Windows Spotlight",
       "ToolTip": "この設定は、デスクトップ背景の Windows Spotlight オプションを制御します。「この写真に関する詳細情報」ショートカットの有無にかかわらず日替わりの壁紙を維持するか、Windows Spotlight を完全に無効にします。",

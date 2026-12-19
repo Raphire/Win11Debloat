@@ -101,6 +101,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 - Restore the old Windows 10 style context menu.
 - Turn off Enhance Pointer Precision (mouse acceleration).
 - Disable the Sticky Keys keyboard shortcut.
+- Enable or disable Num Lock at startup, including on the sign-in screen.
 - Disable Storage Sense automatic disk cleanup.
 - Disable the delay before startup apps run after signing in.
 - Disable fast start-up to ensure a full shutdown.

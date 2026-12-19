@@ -47,6 +47,10 @@ function Invoke-FeatureApply {
 
     # ---- Custom features (no registry backing, or special handling required) ----
     switch ($FeatureId) {
+        { $_ -in @('EnableNumLock', 'DisableNumLock') } {
+            Write-Host "> $applyText..."
+            return (Set-NumLockAtStartup -Enabled ($FeatureId -eq 'EnableNumLock'))
+        }
         'RemoveApps' {
             Write-Host "> $applyText for $(Get-FriendlyTargetUserName)..."
             $appsList = Generate-AppsList

@@ -251,6 +251,14 @@
       "UndoLabel": "Activer le raccourci clavier Touches rémanentes (5 appuis sur Maj)",
       "ApplyUndoText": "Activation du raccourci clavier Touches rémanentes"
     },
+    "EnableNumLock": {
+      "Label": "Activer le verrouillage numérique au démarrage",
+      "ApplyText": "Activation du verrouillage numérique au démarrage"
+    },
+    "DisableNumLock": {
+      "Label": "Désactiver le verrouillage numérique au démarrage",
+      "ApplyText": "Désactivation du verrouillage numérique au démarrage"
+    },
     "DisableWindowSnapping": {
       "Label": "Désactiver l'ancrage des fenêtres",
       "ToolTip": "Cela désactive la possibilité d'ancrer les fenêtres sur les côtés ou dans les coins de l'écran.",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "Verrouillage numérique au démarrage",
+      "ToolTip": "Configure le verrouillage numérique pour le profil sélectionné et l’écran de connexion de tous les utilisateurs. Les autres touches de verrouillage ne sont pas modifiées.",
+      "Values": {
+        "EnableNumLock": "Activé",
+        "DisableNumLock": "Désactivé"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Windows à la une sur le bureau",
       "ToolTip": "Ce paramètre contrôle l'option d'arrière-plan du bureau Windows à la une. Conservez le papier peint en rotation avec ou sans le raccourci « En savoir plus sur cette image », ou désactivez complètement Windows à la une.",

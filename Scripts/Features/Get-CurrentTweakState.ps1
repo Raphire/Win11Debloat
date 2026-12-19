@@ -264,6 +264,9 @@ function Test-FeatureApplied {
     $feature = $script:Features[$FeatureId]
 
     switch ($FeatureId) {
+        { $_ -in @('EnableNumLock', 'DisableNumLock') } {
+            return (Test-NumLockAtStartup -Enabled ($FeatureId -eq 'EnableNumLock'))
+        }
         'DisableWidgets' {
             # Widgets packages cannot be reinstalled automatically, so we treat their
             # absence as the applied state (checked) and presence as not-yet-applied.

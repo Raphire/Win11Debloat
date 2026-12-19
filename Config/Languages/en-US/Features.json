@@ -251,6 +251,14 @@
       "UndoLabel": "Enable Sticky Keys keyboard shortcut (5x shift)",
       "ApplyUndoText": "Enabling the Sticky Keys keyboard shortcut"
     },
+    "EnableNumLock": {
+      "Label": "Enable Num Lock at startup",
+      "ApplyText": "Enabling Num Lock at startup"
+    },
+    "DisableNumLock": {
+      "Label": "Disable Num Lock at startup",
+      "ApplyText": "Disabling Num Lock at startup"
+    },
     "DisableWindowSnapping": {
       "Label": "Disable window snapping",
       "ToolTip": "This will turn off the ability to snap windows to the sides or corners of the screen.",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "Num Lock at startup",
+      "ToolTip": "Sets Num Lock for the selected profile and the sign-in screen for all users. Other lock keys are unchanged.",
+      "Values": {
+        "EnableNumLock": "Enabled",
+        "DisableNumLock": "Disabled"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Windows spotlight on the desktop",
       "ToolTip": "This setting controls the Windows spotlight desktop background option. Keep the rotating wallpaper with or without the 'Learn about this picture' shortcut, or disable Windows spotlight entirely.",

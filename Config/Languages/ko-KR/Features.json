@@ -251,6 +251,14 @@
       "UndoLabel": "고정 키 바로 가기(Shift 5회) 사용",
       "ApplyUndoText": "고정 키 바로 가기 사용 설정 중"
     },
+    "EnableNumLock": {
+      "Label": "시작 시 Num Lock 켜기",
+      "ApplyText": "시작 시 Num Lock을 켜도록 설정하는 중"
+    },
+    "DisableNumLock": {
+      "Label": "시작 시 Num Lock 끄기",
+      "ApplyText": "시작 시 Num Lock을 끄도록 설정하는 중"
+    },
     "DisableWindowSnapping": {
       "Label": "창 스냅 사용 안 함",
       "ToolTip": "창을 화면 측면이나 모서리에 스냅하는 기능을 끕니다.",
@@ -667,6 +675,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "시작 시 Num Lock",
+      "ToolTip": "선택한 프로필과 모든 사용자의 로그인 화면에서 Num Lock 상태를 설정합니다. 다른 잠금 키의 상태는 변경되지 않습니다.",
+      "Values": {
+        "EnableNumLock": "켜짐",
+        "DisableNumLock": "꺼짐"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "바탕 화면의 Windows 스포트라이트",
       "ToolTip": "Windows 스포트라이트 바탕 화면 배경 옵션을 제어합니다. '이 사진에 대해 알아보기' 바로 가기가 있거나 없는 상태로 순환 배경 화면을 유지하거나 Windows 스포트라이트를 완전히 사용하지 않도록 설정할 수 있습니다.",

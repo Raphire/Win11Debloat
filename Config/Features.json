@@ -774,6 +774,14 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableEdgeStartup",
+      "Category": "System",
+      "RegistryKey": "Disable_Edge_Startup.reg",
+      "RegistryUndoKey": "Allow_Edge_Startup.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableFastStartup",
       "Category": "System",
       "RegistryKey": "Disable_Fast_Startup.reg",

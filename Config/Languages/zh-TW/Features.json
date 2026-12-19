@@ -343,6 +343,13 @@
       "UndoLabel": "啟用儲存空間感知器自動清理磁碟",
       "ApplyUndoText": "正在啟用儲存空間感知器自動清理磁碟"
     },
+    "DisableEdgeStartup": {
+      "Label": "防止 Microsoft Edge 隨 Windows 啟動",
+      "ToolTip": "為所有使用者停用啟動加速和背景模式。登入時不會預先載入 Edge，關閉瀏覽器後，應用程式和擴充功能也會停止執行。這兩項設定都會由原則鎖定。",
+      "ApplyText": "正在停用 Microsoft Edge 啟動加速和背景模式",
+      "UndoLabel": "允許 Microsoft Edge 隨 Windows 啟動",
+      "ApplyUndoText": "正在移除 Microsoft Edge 啟動加速和背景模式原則"
+    },
     "DisableStartupDelay": {
       "Label": "取消啟動應用程式執行前的等待時間",
       "ToolTip": "取消隨 Windows 自動啟動的應用程式的等待時間，讓這些應用程式更早啟動。在較舊或效能較低的裝置上，這可能會使 Windows 在登入後的反應速度變慢。",

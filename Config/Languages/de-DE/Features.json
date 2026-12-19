@@ -343,6 +343,13 @@
       "UndoLabel": "Automatische Speicheroptimierung aktivieren",
       "ApplyUndoText": "Automatische Speicheroptimierung wird aktiviert"
     },
+    "DisableEdgeStartup": {
+      "Label": "Automatischen Start von Microsoft Edge mit Windows verhindern",
+      "ToolTip": "Deaktiviert den Startboost und den Hintergrundmodus für alle Benutzer. Edge wird bei der Anmeldung nicht vorgeladen und Apps und Erweiterungen laufen nach dem Schließen nicht weiter. Beide Einstellungen sind per Richtlinie gesperrt.",
+      "ApplyText": "Startboost und Hintergrundmodus von Microsoft Edge werden deaktiviert",
+      "UndoLabel": "Automatischen Start von Microsoft Edge mit Windows zulassen",
+      "ApplyUndoText": "Richtlinien für Startboost und Hintergrundmodus von Microsoft Edge werden entfernt"
+    },
     "DisableStartupDelay": {
       "Label": "Verzögerten Start von Autostart-Apps deaktivieren",
       "ToolTip": "Deaktiviert die Wartezeit für Apps, die automatisch mit Windows starten, sodass sie früher starten können. Auf älteren oder weniger leistungsstarken Geräten kann Windows dadurch nach der Anmeldung langsamer reagieren.",

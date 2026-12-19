@@ -343,6 +343,13 @@
       "UndoLabel": "Activer le nettoyage automatique du disque (Assistant Stockage)",
       "ApplyUndoText": "Activation du nettoyage automatique du disque (Assistant Stockage)"
     },
+    "DisableEdgeStartup": {
+      "Label": "Empêcher Microsoft Edge de démarrer avec Windows",
+      "ToolTip": "Désactive le démarrage rapide et le mode en arrière-plan pour tous les utilisateurs. Edge ne se précharge plus à la connexion et les applications et extensions s’arrêtent à sa fermeture. Ces deux paramètres sont verrouillés par stratégie.",
+      "ApplyText": "Désactivation du démarrage rapide et du mode en arrière-plan de Microsoft Edge",
+      "UndoLabel": "Autoriser Microsoft Edge à démarrer avec Windows",
+      "ApplyUndoText": "Suppression des stratégies de démarrage rapide et de mode en arrière-plan de Microsoft Edge"
+    },
     "DisableStartupDelay": {
       "Label": "Désactiver le lancement différé des applications au démarrage",
       "ToolTip": "Supprime le délai de lancement des applications qui démarrent automatiquement avec Windows, pour leur permettre de démarrer plus tôt. Sur les appareils plus anciens ou moins puissants, Windows peut alors être moins réactif après la connexion.",

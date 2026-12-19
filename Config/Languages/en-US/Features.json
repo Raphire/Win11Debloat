@@ -38,8 +38,8 @@
       "Label": "Disable clipboard sync across devices",
       "ToolTip": "Applies the AllowCrossDeviceClipboard policy to stop clipboard content from syncing between devices. While this policy is active, the clipboard settings page may show that the option is managed by your organization.",
       "ApplyText": "Disabling clipboard sync across devices",
-      "UndoLabel": "Enable clipboard sync across devices",
-      "ApplyUndoText": "Enabling clipboard sync across devices"
+      "UndoLabel": "Remove clipboard sync policy",
+      "ApplyUndoText": "Removing clipboard sync policy"
     },
     "DisableNotifications": {
       "Label": "Disable Windows system and app notifications",

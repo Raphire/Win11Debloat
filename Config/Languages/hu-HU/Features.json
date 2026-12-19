@@ -594,7 +594,7 @@
     },
     "DisableExplorerPreloading": {
       "Label": "A Fájlkezelő előzetes betöltésének letiltása",
-      "ToolTip": "A Windows előre betölti a Fájlkezelőt, hogy gyorsabban megnyíljon. Ez akkor is memóriát foglal, ha a Fájlkezelő összes ablaka zárva van. A letiltással memória szabadul fel, de a Fájlkezelő lassabban nyílhat meg.",
+      "ToolTip": "A Windows előre betölti a Fájlkezelőt, hogy gyorsabban megnyíljon. Ez akkor is memóriát foglal, ha a Fájlkezelő összes ablaka zárva van. A letiltás csökkentheti a memóriahasználatot, de a Fájlkezelő lassabban nyílhat meg.",
       "ApplyText": "A Fájlkezelő előzetes betöltésének letiltása folyamatban",
       "UndoLabel": "A Fájlkezelő előzetes betöltésének engedélyezése",
       "ApplyUndoText": "A Fájlkezelő előzetes betöltésének engedélyezése folyamatban"

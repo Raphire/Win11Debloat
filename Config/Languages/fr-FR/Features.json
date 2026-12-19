@@ -594,7 +594,7 @@
     },
     "DisableExplorerPreloading": {
       "Label": "Désactiver le préchargement de l’Explorateur de fichiers",
-      "ToolTip": "Windows précharge l’Explorateur de fichiers pour accélérer son ouverture. Cela occupe de la mémoire même si toutes ses fenêtres sont fermées. Désactiver le préchargement libère cette mémoire, mais peut ralentir l’ouverture.",
+      "ToolTip": "Windows précharge l’Explorateur de fichiers pour accélérer son ouverture. Cela occupe de la mémoire même si toutes ses fenêtres sont fermées. Désactiver le préchargement peut réduire la consommation de mémoire, mais aussi ralentir l’ouverture.",
       "ApplyText": "Désactivation du préchargement de l’Explorateur de fichiers",
       "UndoLabel": "Activer le préchargement de l’Explorateur de fichiers",
       "ApplyUndoText": "Activation du préchargement de l’Explorateur de fichiers"

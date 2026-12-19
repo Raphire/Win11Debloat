@@ -594,7 +594,7 @@
     },
     "DisableExplorerPreloading": {
       "Label": "Vooraf laden van Verkenner uitschakelen",
-      "ToolTip": "Windows laadt Verkenner vooraf zodat deze sneller opent. Dit kost ook geheugen als er geen Verkenner-vensters openstaan. Als je dit uitschakelt, komt dat geheugen vrij, maar kan Verkenner trager openen.",
+      "ToolTip": "Windows laadt Verkenner vooraf zodat deze sneller opent. Dit kost ook geheugen als er geen Verkenner-vensters openstaan. Als je dit uitschakelt, kan het geheugengebruik afnemen, maar kan het langer duren voordat Verkenner opent.",
       "ApplyText": "Vooraf laden van Verkenner wordt uitgeschakeld",
       "UndoLabel": "Vooraf laden van Verkenner inschakelen",
       "ApplyUndoText": "Vooraf laden van Verkenner wordt ingeschakeld"

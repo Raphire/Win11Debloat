@@ -594,7 +594,7 @@
     },
     "DisableExplorerPreloading": {
       "Label": "Desativar o pré-carregamento do Explorador de Arquivos",
-      "ToolTip": "O Windows pré-carrega o Explorador de Arquivos para que ele abra mais rápido. Isso consome memória mesmo com todas as janelas fechadas. Desativar o pré-carregamento libera essa memória, mas o Explorador pode demorar mais para abrir.",
+      "ToolTip": "O Windows pré-carrega o Explorador de Arquivos para que ele abra mais rápido. Isso consome memória mesmo com todas as janelas fechadas. Desativar o pré-carregamento pode reduzir o uso de memória, mas o Explorador pode demorar mais para abrir.",
       "ApplyText": "Desativando o pré-carregamento do Explorador de Arquivos",
       "UndoLabel": "Ativar o pré-carregamento do Explorador de Arquivos",
       "ApplyUndoText": "Ativando o pré-carregamento do Explorador de Arquivos"

@@ -594,7 +594,7 @@
     },
     "DisableExplorerPreloading": {
       "Label": "Desactivar la precarga del Explorador de archivos",
-      "ToolTip": "Windows precarga el Explorador de archivos para que se abra más rápido. Esto consume memoria incluso cuando todas sus ventanas están cerradas. Desactivar la precarga libera esa memoria, pero el Explorador puede tardar más en abrirse.",
+      "ToolTip": "Windows precarga el Explorador de archivos para que se abra más rápido. Esto consume memoria incluso cuando todas sus ventanas están cerradas. Desactivar la precarga puede reducir el uso de memoria, pero el Explorador puede tardar más en abrirse.",
       "ApplyText": "Desactivando la precarga del Explorador de archivos",
       "UndoLabel": "Activar la precarga del Explorador de archivos",
       "ApplyUndoText": "Activando la precarga del Explorador de archivos"

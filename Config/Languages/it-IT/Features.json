@@ -594,7 +594,7 @@
     },
     "DisableExplorerPreloading": {
       "Label": "Disattiva il precaricamento di Esplora file",
-      "ToolTip": "Windows precarica Esplora file per velocizzarne l’apertura. Questo occupa memoria anche quando tutte le finestre sono chiuse. Disattivare il precaricamento libera memoria, ma può rallentare l’apertura di Esplora file.",
+      "ToolTip": "Windows precarica Esplora file per velocizzarne l’apertura. Questo occupa memoria anche quando tutte le finestre sono chiuse. Disattivare il precaricamento può ridurre il consumo di memoria, ma anche rallentare l’apertura di Esplora file.",
       "ApplyText": "Disattivazione del precaricamento di Esplora file",
       "UndoLabel": "Attiva il precaricamento di Esplora file",
       "ApplyUndoText": "Attivazione del precaricamento di Esplora file"

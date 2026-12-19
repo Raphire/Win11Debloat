@@ -594,7 +594,7 @@
     },
     "DisableExplorerPreloading": {
       "Label": "Tắt tính năng tải trước File Explorer",
-      "ToolTip": "Windows tải trước File Explorer để mở nhanh hơn. Việc này vẫn chiếm bộ nhớ ngay cả khi đã đóng tất cả cửa sổ File Explorer. Tắt tính năng tải trước sẽ giải phóng bộ nhớ nhưng có thể khiến File Explorer mở chậm hơn.",
+      "ToolTip": "Windows tải trước File Explorer để mở nhanh hơn. Việc này vẫn chiếm bộ nhớ ngay cả khi đã đóng tất cả cửa sổ File Explorer. Tắt tính năng tải trước có thể giảm mức sử dụng bộ nhớ nhưng cũng có thể khiến File Explorer mở chậm hơn.",
       "ApplyText": "Đang tắt tính năng tải trước File Explorer",
       "UndoLabel": "Bật tính năng tải trước File Explorer",
       "ApplyUndoText": "Đang bật tính năng tải trước File Explorer"

@@ -594,7 +594,7 @@
     },
     "DisableExplorerPreloading": {
       "Label": "Dosya Gezgini’nin önceden yüklenmesini devre dışı bırak",
-      "ToolTip": "Windows, daha hızlı açılması için Dosya Gezgini’ni önceden yükler. Bu işlem tüm pencereler kapalıyken bile bellek kullanır. Önceden yüklemeyi devre dışı bırakmak belleği boşaltır ancak Dosya Gezgini daha yavaş açılabilir.",
+      "ToolTip": "Windows, daha hızlı açılması için Dosya Gezgini’ni önceden yükler. Bu işlem tüm pencereler kapalıyken bile bellek kullanır. Önceden yüklemeyi devre dışı bırakmak bellek kullanımını azaltabilir, ancak Dosya Gezgini daha yavaş açılabilir.",
       "ApplyText": "Dosya Gezgini’nin önceden yüklenmesi devre dışı bırakılıyor",
       "UndoLabel": "Dosya Gezgini’nin önceden yüklenmesini etkinleştir",
       "ApplyUndoText": "Dosya Gezgini’nin önceden yüklenmesi etkinleştiriliyor"

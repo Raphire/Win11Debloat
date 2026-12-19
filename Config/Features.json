@@ -359,6 +359,15 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableCrossDeviceClipboard",
+      "Category": "Privacy & Suggested Content",
+      "Priority": 3,
+      "RegistryKey": "Disable_CrossDeviceClipboard.reg",
+      "RegistryUndoKey": "Enable_CrossDeviceClipboard.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableNotifications",
       "Category": "System",
       "RegistryKey": "Disable_Notifications.reg",

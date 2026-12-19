@@ -45,6 +45,7 @@ param (
     [switch]$EnableDesktopSpotlight,
     [switch]$DisableLockscreenTips,
     [switch]$DisableSuggestions,
+    [switch]$DisableCrossDeviceClipboard,
     [switch]$DisableLocationServices,
     [switch]$DisableFindMyDevice,
     [switch]$DisableEdgeAds,

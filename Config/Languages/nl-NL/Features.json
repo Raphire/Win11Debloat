@@ -592,6 +592,13 @@
       "UndoLabel": "De optie 'Delen' in het contextmenu tonen",
       "ApplyUndoText": "'Delen' in het contextmenu tonen"
     },
+    "DisableExplorerPreloading": {
+      "Label": "Vooraf laden van Verkenner uitschakelen",
+      "ToolTip": "Windows laadt Verkenner vooraf zodat deze sneller opent. Dit kost ook geheugen als er geen Verkenner-vensters openstaan. Als je dit uitschakelt, komt dat geheugen vrij, maar kan Verkenner trager openen.",
+      "ApplyText": "Vooraf laden van Verkenner wordt uitgeschakeld",
+      "UndoLabel": "Vooraf laden van Verkenner inschakelen",
+      "ApplyUndoText": "Vooraf laden van Verkenner wordt ingeschakeld"
+    },
     "DisableBraveBloat": {
       "Label": "Extra functies in Brave uitschakelen (AI, crypto enz.)",
       "ToolTip": "Schakelt de ingebouwde AI-functies, cryptowallet, News, Rewards, Talk en VPN van Brave uit. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",

@@ -592,6 +592,13 @@
       "UndoLabel": "显示右键菜单中的“共享”",
       "ApplyUndoText": "正在显示右键菜单中的“共享”"
     },
+    "DisableExplorerPreloading": {
+      "Label": "禁用文件资源管理器预加载",
+      "ToolTip": "Windows 会预加载文件资源管理器以加快打开速度，因此即使关闭所有文件资源管理器窗口，仍会占用部分内存。禁用预加载可释放这部分内存，但文件资源管理器的打开速度可能会变慢。",
+      "ApplyText": "正在禁用文件资源管理器预加载",
+      "UndoLabel": "启用文件资源管理器预加载",
+      "ApplyUndoText": "正在启用文件资源管理器预加载"
+    },
     "DisableBraveBloat": {
       "Label": "禁用 Brave 浏览器中的附加功能（AI、加密货币等）",
       "ToolTip": "禁用 Brave 内置的AI、加密货币钱包、新闻、Rewards、Talk 和 VPN 功能。此功能通过策略实现，会锁定部分设置。",

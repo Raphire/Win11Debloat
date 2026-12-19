@@ -592,6 +592,13 @@
       "UndoLabel": "Mostrar opção 'Compartilhar' no menu de contexto",
       "ApplyUndoText": "Mostrando 'Compartilhar' no menu de contexto"
     },
+    "DisableExplorerPreloading": {
+      "Label": "Desativar o pré-carregamento do Explorador de Arquivos",
+      "ToolTip": "O Windows pré-carrega o Explorador de Arquivos para que ele abra mais rápido. Isso consome memória mesmo com todas as janelas fechadas. Desativar o pré-carregamento libera essa memória, mas o Explorador pode demorar mais para abrir.",
+      "ApplyText": "Desativando o pré-carregamento do Explorador de Arquivos",
+      "UndoLabel": "Ativar o pré-carregamento do Explorador de Arquivos",
+      "ApplyUndoText": "Ativando o pré-carregamento do Explorador de Arquivos"
+    },
     "DisableBraveBloat": {
       "Label": "Desabilitar bloat no navegador Brave (IA, Crypto, etc.)",
       "ToolTip": "Isto desabilitará as funcionalidades de IA integradas do Brave, carteira Crypto, Notícias, Rewards, Talk e VPN. Esta funcionalidade usa políticas, que bloqueiam certas configurações.",

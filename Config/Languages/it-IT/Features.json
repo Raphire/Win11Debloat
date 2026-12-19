@@ -592,6 +592,13 @@
       "UndoLabel": "Mostra l'opzione 'Condividi' nel menu contestuale",
       "ApplyUndoText": "Visualizzazione di 'Condividi' nel menu contestuale"
     },
+    "DisableExplorerPreloading": {
+      "Label": "Disattiva il precaricamento di Esplora file",
+      "ToolTip": "Windows precarica Esplora file per velocizzarne l’apertura. Questo occupa memoria anche quando tutte le finestre sono chiuse. Disattivare il precaricamento libera memoria, ma può rallentare l’apertura di Esplora file.",
+      "ApplyText": "Disattivazione del precaricamento di Esplora file",
+      "UndoLabel": "Attiva il precaricamento di Esplora file",
+      "ApplyUndoText": "Attivazione del precaricamento di Esplora file"
+    },
     "DisableBraveBloat": {
       "Label": "Disabilita il bloat nel browser Brave (IA, Crypto, ecc.)",
       "ToolTip": "Disabilita le funzionalità IA integrate di Brave, il portafoglio Crypto, News, Rewards, Talk e VPN. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",

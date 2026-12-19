@@ -592,6 +592,13 @@
       "UndoLabel": "Option „Freigeben“ im Kontextmenü anzeigen",
       "ApplyUndoText": "„Freigeben“ wird im Kontextmenü angezeigt"
     },
+    "DisableExplorerPreloading": {
+      "Label": "Vorladen des Datei-Explorers deaktivieren",
+      "ToolTip": "Windows lädt den Datei-Explorer vor, damit er schneller startet. Das belegt auch bei geschlossenen Fenstern Arbeitsspeicher. Ohne Vorladen wird dieser Speicher frei, der Start kann aber länger dauern.",
+      "ApplyText": "Vorladen des Datei-Explorers wird deaktiviert",
+      "UndoLabel": "Vorladen des Datei-Explorers aktivieren",
+      "ApplyUndoText": "Vorladen des Datei-Explorers wird aktiviert"
+    },
     "DisableBraveBloat": {
       "Label": "Überflüssige Funktionen im Brave-Browser deaktivieren (KI, Krypto usw.)",
       "ToolTip": "Hiermit werden die integrierten KI-Funktionen, die Krypto-Wallet, News, Rewards, Talk und VPN von Brave deaktiviert. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",

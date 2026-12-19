@@ -1112,6 +1112,15 @@
       "MaxVersion": 21999
     },
     {
+      "FeatureId": "DisableExplorerPreloading",
+      "Category": "File Explorer",
+      "Priority": 14,
+      "RegistryKey": "Disable_Explorer_Preloading.reg",
+      "RegistryUndoKey": "Enable_Explorer_Preloading.reg",
+      "MinVersion": 26100,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableBraveBloat",
       "Category": "Other",
       "RegistryKey": "Disable_Brave_Bloat.reg",

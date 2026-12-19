@@ -103,6 +103,7 @@ param (
     [switch]$HideIncludeInLibrary,
     [switch]$HideGiveAccessTo,
     [switch]$HideShare,
+    [switch]$DisableExplorerPreloading,
     [switch]$ShowDriveLettersFirst,
     [switch]$ShowDriveLettersLast,
     [switch]$ShowNetworkDriveLettersFirst,

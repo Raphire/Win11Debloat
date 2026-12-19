@@ -599,6 +599,13 @@
       "UndoLabel": "Mostrar la opción «Compartir» del menú contextual",
       "ApplyUndoText": "Mostrando «Compartir» en el menú contextual"
     },
+    "DisableExplorerPreloading": {
+      "Label": "Desactivar la precarga del Explorador de archivos",
+      "ToolTip": "Windows precarga el Explorador de archivos para que se abra más rápido. Esto consume memoria incluso cuando todas sus ventanas están cerradas. Desactivar la precarga puede reducir el uso de memoria, pero el Explorador puede tardar más en abrirse.",
+      "ApplyText": "Desactivando la precarga del Explorador de archivos",
+      "UndoLabel": "Activar la precarga del Explorador de archivos",
+      "ApplyUndoText": "Activando la precarga del Explorador de archivos"
+    },
     "DisableBraveBloat": {
       "Label": "Deshabilitar el software innecesario del navegador Brave (IA, criptomonedas, etc.)",
       "ToolTip": "Deshabilitará las funciones de IA integradas de Brave, la cartera de criptomonedas, Noticias, Rewards, Talk y VPN. Esta función usa directivas, que bloquearán determinados ajustes.",

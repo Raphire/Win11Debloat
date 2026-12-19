@@ -344,10 +344,10 @@
       "ApplyUndoText": "Automatische schijfopruiming inschakelen"
     },
     "DisableEdgeStartup": {
-      "Label": "Voorkomen dat Microsoft Edge met Windows opstart",
+      "Label": "Voorkomen dat Microsoft Edge op de achtergrond opstart met Windows",
       "ToolTip": "Schakelt opstartboost en de achtergrondmodus uit voor alle gebruikers. Edge wordt niet vooraf geladen bij het aanmelden en apps en extensies blijven na het sluiten niet actief. Beide instellingen worden vergrendeld via beleid.",
       "ApplyText": "Opstartboost en achtergrondmodus van Microsoft Edge uitschakelen",
-      "UndoLabel": "Toestaan dat Microsoft Edge met Windows opstart",
+      "UndoLabel": "Toestaan dat Microsoft Edge op de achtergrond opstart met Windows",
       "ApplyUndoText": "Beleidsregels voor opstartboost en achtergrondmodus van Microsoft Edge verwijderen"
     },
     "DisableStartupDelay": {

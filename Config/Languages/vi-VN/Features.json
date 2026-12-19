@@ -344,10 +344,10 @@
       "ApplyUndoText": "Đang bật tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ"
     },
     "DisableEdgeStartup": {
-      "Label": "Ngăn Microsoft Edge khởi động cùng Windows",
+      "Label": "Ngăn Microsoft Edge khởi động ngầm cùng Windows",
       "ToolTip": "Tắt tính năng tăng tốc khởi động và chế độ nền cho tất cả người dùng. Edge không tải trước khi đăng nhập và các ứng dụng, tiện ích mở rộng sẽ ngừng chạy khi đóng trình duyệt. Cả hai cài đặt đều bị khóa bằng chính sách.",
       "ApplyText": "Đang tắt tính năng tăng tốc khởi động và chế độ nền của Microsoft Edge",
-      "UndoLabel": "Cho phép Microsoft Edge khởi động cùng Windows",
+      "UndoLabel": "Cho phép Microsoft Edge khởi động ngầm cùng Windows",
       "ApplyUndoText": "Đang gỡ chính sách tăng tốc khởi động và chế độ nền của Microsoft Edge"
     },
     "DisableStartupDelay": {

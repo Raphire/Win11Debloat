@@ -344,10 +344,10 @@
       "ApplyUndoText": "正在啟用儲存空間感知器自動清理磁碟"
     },
     "DisableEdgeStartup": {
-      "Label": "防止 Microsoft Edge 隨 Windows 啟動",
+      "Label": "防止 Microsoft Edge 隨 Windows 在背景啟動",
       "ToolTip": "為所有使用者停用啟動加速和背景模式。登入時不會預先載入 Edge，關閉瀏覽器後，應用程式和擴充功能也會停止執行。這兩項設定都會由原則鎖定。",
       "ApplyText": "正在停用 Microsoft Edge 啟動加速和背景模式",
-      "UndoLabel": "允許 Microsoft Edge 隨 Windows 啟動",
+      "UndoLabel": "允許 Microsoft Edge 隨 Windows 在背景啟動",
       "ApplyUndoText": "正在移除 Microsoft Edge 啟動加速和背景模式原則"
     },
     "DisableStartupDelay": {

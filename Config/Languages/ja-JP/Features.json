@@ -344,10 +344,10 @@
       "ApplyUndoText": "ストレージ センサーの自動ディスク クリーンアップを有効にしています"
     },
     "DisableEdgeStartup": {
-      "Label": "Windows 起動時に Microsoft Edge が自動的に起動しないようにする",
+      "Label": "Windows 起動時に Microsoft Edge がバックグラウンドで起動しないようにする",
       "ToolTip": "すべてのユーザーのスタートアップ ブーストとバックグラウンド モードを無効にします。サインイン時に Edge が事前に読み込まれず、ブラウザーを閉じるとアプリと拡張機能も停止します。両方の設定はポリシーによってロックされます。",
       "ApplyText": "Microsoft Edge のスタートアップ ブーストとバックグラウンド モードを無効にしています",
-      "UndoLabel": "Windows 起動時に Microsoft Edge の自動起動を許可する",
+      "UndoLabel": "Windows 起動時に Microsoft Edge のバックグラウンドでの起動を許可する",
       "ApplyUndoText": "Microsoft Edge のスタートアップ ブーストとバックグラウンド モードのポリシーを削除しています"
     },
     "DisableStartupDelay": {

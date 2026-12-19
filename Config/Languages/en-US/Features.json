@@ -344,10 +344,10 @@
       "ApplyUndoText": "Enabling Storage Sense automatic disk cleanup"
     },
     "DisableEdgeStartup": {
-      "Label": "Prevent Microsoft Edge from starting with Windows",
+      "Label": "Prevent Microsoft Edge from starting in the background with Windows",
       "ToolTip": "Disables startup boost and background mode for all users so Edge won't preload at sign-in or keep apps and extensions running after you close it. Both settings are locked by policy.",
       "ApplyText": "Disabling Microsoft Edge startup boost and background mode",
-      "UndoLabel": "Allow Microsoft Edge to start with Windows",
+      "UndoLabel": "Allow Microsoft Edge to start in the background with Windows",
       "ApplyUndoText": "Removing Microsoft Edge startup boost and background mode policies"
     },
     "DisableStartupDelay": {

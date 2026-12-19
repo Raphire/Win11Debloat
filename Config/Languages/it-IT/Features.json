@@ -344,10 +344,10 @@
       "ApplyUndoText": "Abilitazione della pulizia automatica del disco di Sensore memoria"
     },
     "DisableEdgeStartup": {
-      "Label": "Impedisci l'avvio di Microsoft Edge con Windows",
+      "Label": "Impedisci l'avvio in background di Microsoft Edge con Windows",
       "ToolTip": "Disattiva l'avvio rapido e la modalità in background per tutti gli utenti. Edge non viene precaricato all'accesso e le app e le estensioni si arrestano alla chiusura del browser. Entrambe le impostazioni sono bloccate dai criteri.",
       "ApplyText": "Disattivazione dell'avvio rapido e della modalità in background di Microsoft Edge",
-      "UndoLabel": "Consenti l'avvio di Microsoft Edge con Windows",
+      "UndoLabel": "Consenti l'avvio in background di Microsoft Edge con Windows",
       "ApplyUndoText": "Rimozione dei criteri per l'avvio rapido e la modalità in background di Microsoft Edge"
     },
     "DisableStartupDelay": {

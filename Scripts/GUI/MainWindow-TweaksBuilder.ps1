@@ -229,7 +229,8 @@ function New-DynamicTweakControls {
             Creates and maps a localized control for an individual feature.
 
         .PARAMETER Feature
-            The feature definition to display.
+            The feature definition to display. Its PresetCategoryIds are stored in the control
+            mapping so that other category presets can also select the feature.
 
         .PARAMETER Parent
             The category panel that receives the generated control.

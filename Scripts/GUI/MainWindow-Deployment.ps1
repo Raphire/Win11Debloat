@@ -394,6 +394,20 @@ function Register-TweakPresetControlStateHandlers {
     }
 }
 
+<#
+    .SYNOPSIS
+        Builds the default, last-used, privacy (PrivacyAds), and AI tweak preset maps, and shows
+        the last-used preset button only when last-used settings exist.
+
+    .PARAMETER Window
+        The main window that contains the tweak controls.
+
+    .PARAMETER DefaultSettingsJson
+        The default settings used to build the default tweak preset map.
+
+    .PARAMETER LastUsedSettingsJson
+        The last-used settings used to build the last-used tweak preset map.
+#>
 function Initialize-TweakPresetSources {
     param(
         [System.Windows.Window]$Window,

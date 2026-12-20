@@ -398,11 +398,12 @@ function ConvertTo-CompatibleRegistryKeySnapshots {
 
 <#
     .SYNOPSIS
-        Resolves selected feature IDs to their catalog entries, keeping only the ones with a
-        registry-backed apply or undo key relevant to the requested direction.
+        Selects features for registry backup validation.
 
     .DESCRIPTION
-        Warns and skips feature IDs that are no longer in the current catalog.
+        Apply requires a non-blank RegistryKey or non-empty RegistryValues.
+        Undo requires a non-blank RegistryUndoKey or RegistryKey.
+        Skips unknown feature IDs with a warning.
 #>
 function Get-SelectedRegistryFeaturesForBackupValidation {
     param(

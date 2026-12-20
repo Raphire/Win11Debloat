@@ -1,9 +1,9 @@
 <#
     .SYNOPSIS
-        Resolves the registry values shared by custom feature code and backup.
+        Returns path and name pairs from RegistryValues without changing the catalog.
 
     .DESCRIPTION
-        Returns path and name pairs from RegistryValues without modifying the catalog.
+        Throws if Path lacks an HKEY_ root or subkey, or Name is not a string.
 
     .PARAMETER Feature
         The catalog feature whose registry values to resolve.

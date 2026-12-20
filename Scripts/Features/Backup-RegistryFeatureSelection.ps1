@@ -1,9 +1,6 @@
 <#
     .SYNOPSIS
-        Checks whether a feature has registry settings to back up.
-
-    .DESCRIPTION
-        Returns $true if RegistryValues is non-empty or RegistryKey is a non-blank string.
+        Returns $true for a non-null feature with non-empty RegistryValues or a non-blank RegistryKey.
 
     .PARAMETER Feature
         The feature definition to check.

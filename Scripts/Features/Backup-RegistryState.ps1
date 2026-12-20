@@ -74,11 +74,11 @@ function Get-SelectedFeatures {
 
 <#
     .SYNOPSIS
-        Builds the full backup payload object from selected and undo features.
+        Builds a registry backup for selected apply and undo actions.
 
     .DESCRIPTION
-        Deduplicates feature IDs, resolves registry capture plans, snapshots all
-        registry keys, and assembles the final backup hashtable with metadata.
+        For DefaultUserProfile and User:* targets, uses Sysprep apply files and
+        remaps declared HKEY_CURRENT_USER paths to the target profile.
 
     .PARAMETER SelectedFeatures
         Feature objects from the apply side.

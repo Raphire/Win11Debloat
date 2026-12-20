@@ -1,6 +1,6 @@
 {
-  "PrivacySuggestedContent": {
-    "Label": "Quyền riêng tư & Nội dung đề xuất"
+  "PrivacyAds": {
+    "Label": "Quyền riêng tư & Quảng cáo"
   },
   "System": {
     "Label": "Hệ thống"
@@ -17,20 +17,26 @@
   "Taskbar": {
     "Label": "Thanh tác vụ"
   },
-  "Appearance": {
-    "Label": "Giao diện"
+  "Browsers": {
+    "Label": "Trình duyệt"
   },
   "FileExplorer": {
     "Label": "Trình khám phá Tệp"
   },
+  "KeyboardMouse": {
+    "Label": "Bàn phím & Chuột"
+  },
+  "Appearance": {
+    "Label": "Giao diện"
+  },
   "Gaming": {
     "Label": "Chơi trò chơi"
   },
-  "MultiTasking": {
-    "Label": "Đa nhiệm"
+  "WindowsFeatures": {
+    "Label": "Tính năng Windows"
   },
-  "OptionalWindowsFeatures": {
-    "Label": "Tính năng tùy chọn của Windows"
+  "Multitasking": {
+    "Label": "Đa nhiệm"
   },
   "Other": {
     "Label": "Khác"

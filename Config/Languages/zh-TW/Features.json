@@ -43,14 +43,14 @@
     },
     "DisableLocationServices": {
       "Label": "停用 Windows 定位服務與應用程式定位存取權",
-      "ToolTip": "這會關閉 Windows 定位服務，並拒絕應用程式存取您的位置。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會關閉 Windows 定位服務，並拒絕應用程式存取您的位置。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 定位服務與應用程式定位存取權",
       "UndoLabel": "啟用 Windows 定位服務與應用程式定位存取權",
       "ApplyUndoText": "正在啟用 Windows 定位服務與應用程式定位存取權"
     },
     "DisableFindMyDevice": {
       "Label": "停用「尋找我的裝置」定位追蹤",
-      "ToolTip": "這會關閉「尋找我的裝置」功能，該功能會定期將裝置位置傳送給 Microsoft。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會關閉「尋找我的裝置」功能，該功能會定期將裝置位置傳送給 Microsoft。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用「尋找我的裝置」定位追蹤",
       "UndoLabel": "啟用「尋找我的裝置」定位追蹤",
       "ApplyUndoText": "正在啟用「尋找我的裝置」定位追蹤"
@@ -69,7 +69,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "停用 Windows 焦點桌面背景",
-      "ToolTip": "關閉桌面背景的 Windows 焦點，該功能會輪播影像，並可能顯示提示和趣味知識。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "關閉桌面背景的 Windows 焦點，該功能會輪播影像，並可能顯示提示和趣味知識。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 焦點桌面背景",
       "UndoLabel": "啟用 Windows 焦點桌面背景",
       "ApplyUndoText": "正在還原 Windows 焦點桌面背景與捷徑"
@@ -82,10 +82,10 @@
       "ApplyUndoText": "正在顯示 Windows 焦點的「深入了解此圖片」桌面捷徑"
     },
     "DisableEdgeAds": {
-      "Label": "停用 Edge 中的廣告、建議與新聞摘要",
-      "ToolTip": "這會關閉 Microsoft Edge 中的各種干擾，例如廣告、建議和 MSN 新聞摘要。此功能會透過原則鎖定某些設定。",
+      "Label": "停用 Microsoft Edge 中的廣告、建議與新聞摘要",
+      "ToolTip": "這會關閉 Microsoft Edge 中的各種干擾，例如廣告、建議和 MSN 新聞摘要。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Microsoft Edge 中的廣告、建議與 MSN 新聞摘要",
-      "UndoLabel": "啟用 Edge 中的廣告、建議與新聞摘要",
+      "UndoLabel": "啟用 Microsoft Edge 中的廣告、建議與新聞摘要",
       "ApplyUndoText": "正在啟用 Microsoft Edge 中的廣告、建議與 MSN 新聞摘要"
     },
     "DisableCopilot": {
@@ -97,7 +97,7 @@
     },
     "DisableRecall": {
       "Label": "停用 Windows 回顧 (Recall)",
-      "ToolTip": "這會停用 Windows 回顧 (Recall)，這是一項 AI 功能，可快速存取最近使用的檔案、應用程式和活動。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會停用 Windows 回顧 (Recall)，這是一項 AI 功能，可快速存取最近使用的檔案、應用程式和活動。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 回顧",
       "UndoLabel": "啟用 Windows 回顧",
       "ApplyUndoText": "正在啟用 Windows 回顧"
@@ -111,7 +111,7 @@
     },
     "DisableDVR": {
       "Label": "停用 Xbox 遊戲/螢幕錄製",
-      "ToolTip": "這會停用 Game Bar 應用程式隨附的 Xbox 遊戲/螢幕錄製功能。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會停用 Game Bar 應用程式隨附的 Xbox 遊戲/螢幕錄製功能。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Xbox 遊戲/螢幕錄製",
       "UndoLabel": "啟用 Xbox 遊戲/螢幕錄製",
       "ApplyUndoText": "正在啟用 Xbox 遊戲/螢幕錄製"
@@ -141,14 +141,14 @@
     },
     "DisableStartRecommended": {
       "Label": "隱藏開始功能表中的建議區段",
-      "ToolTip": "這會隱藏開始功能表中的建議區段，該區段會顯示最近新增的應用程式、最近開啟的檔案和應用程式建議。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會隱藏開始功能表中的建議區段，該區段會顯示最近新增的應用程式、最近開啟的檔案和應用程式建議。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用開始功能表的建議區段",
       "UndoLabel": "顯示開始功能表中的建議區段",
       "ApplyUndoText": "正在啟用開始功能表的建議區段"
     },
     "DisableStartAllApps": {
       "Label": "隱藏開始功能表中的「所有應用程式」區段",
-      "ToolTip": "這會隱藏開始功能表中的「所有應用程式」區段，該區段會顯示所有已安裝的應用程式。警告：隱藏此區段可能使您更難在系統上找到已安裝的應用程式。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會隱藏開始功能表中的「所有應用程式」區段，該區段會顯示所有已安裝的應用程式。警告：隱藏此區段可能使您更難在系統上找到已安裝的應用程式。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用開始功能表中的「所有應用程式」區段",
       "UndoLabel": "顯示開始功能表中的「所有應用程式」區段",
       "ApplyUndoText": "正在啟用開始功能表中的「所有應用程式」區段"
@@ -169,7 +169,7 @@
     },
     "DisableBing": {
       "Label": "停用搜尋中的 Bing 網頁搜尋與 Copilot 整合",
-      "ToolTip": "這會關閉 Windows 搜尋體驗中的 Bing 網頁搜尋結果與 Copilot 整合。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會關閉 Windows 搜尋體驗中的 Bing 網頁搜尋結果與 Copilot 整合。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 搜尋中的 Bing 網頁搜尋與 Copilot 整合",
       "UndoLabel": "啟用搜尋中的 Bing 網頁搜尋與 Copilot 整合",
       "ApplyUndoText": "正在啟用 Windows 搜尋中的 Bing 網頁搜尋與 Copilot 整合"
@@ -197,28 +197,28 @@
     },
     "DisableEdgeAI": {
       "Label": "停用 Microsoft Edge 中的 AI 功能",
-      "ToolTip": "這會關閉 Microsoft Edge 中的 AI 功能，例如 AI 側邊欄和 Copilot 功能。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會關閉 Microsoft Edge 中的 AI 功能，例如 AI 側邊欄和 Copilot 功能。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Microsoft Edge 中的 AI 功能",
       "UndoLabel": "啟用 Microsoft Edge 中的 AI 功能",
       "ApplyUndoText": "正在啟用 Microsoft Edge 中的 AI 功能"
     },
     "DisableChromeAI": {
       "Label": "停用 Google Chrome 中的 AI 功能",
-      "ToolTip": "停用 Google Chrome 內建的 AI 工具與整合功能，包括 Gemini、AI 搜尋與建議、寫作輔助、自動填入等。這也會移除本機 AI 模型。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "停用 Google Chrome 內建的 AI 工具與整合功能，包括 Gemini、AI 搜尋與建議、寫作輔助、自動填入等。這也會移除本機 AI 模型。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Google Chrome 中的 AI 功能",
       "UndoLabel": "啟用 Google Chrome 中的 AI 功能",
       "ApplyUndoText": "正在啟用 Google Chrome 中的 AI 功能"
     },
     "DisablePaintAI": {
       "Label": "停用 Paint (小畫家) 中的 AI 功能",
-      "ToolTip": "這會關閉 Paint (小畫家) 中的 AI 功能，例如 AI 影像產生和編輯工具。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會關閉 Paint (小畫家) 中的 AI 功能，例如 AI 影像產生和編輯工具。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Paint (小畫家) 中的 AI 功能",
       "UndoLabel": "啟用 Paint (小畫家) 中的 AI 功能",
       "ApplyUndoText": "正在啟用 Paint (小畫家) 中的 AI 功能"
     },
     "DisableNotepadAI": {
       "Label": "停用 Notepad (記事本) 中的 AI 功能",
-      "ToolTip": "這會關閉 Notepad (記事本) 中的 AI 功能，例如 AI 寫作建議。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會關閉 Notepad (記事本) 中的 AI 功能，例如 AI 寫作建議。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Notepad (記事本) 中的 AI 功能",
       "UndoLabel": "啟用 Notepad (記事本) 中的 AI 功能",
       "ApplyUndoText": "正在啟用 Notepad (記事本) 中的 AI 功能"
@@ -353,7 +353,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "防止 Microsoft Edge 隨 Windows 在背景啟動",
-      "ToolTip": "為所有使用者停用啟動加速和背景模式。登入時不會預先載入 Edge，關閉瀏覽器後，應用程式和擴充功能也會停止執行。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "為所有使用者停用啟動加速和背景模式。登入時不會預先載入 Edge，關閉瀏覽器後，應用程式和擴充功能也會停止執行。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Microsoft Edge 啟動加速和背景模式",
       "UndoLabel": "允許 Microsoft Edge 隨 Windows 在背景啟動",
       "ApplyUndoText": "正在移除 Microsoft Edge 啟動加速和背景模式原則"
@@ -616,14 +616,14 @@
     },
     "DisableBraveBloat": {
       "Label": "停用 Brave 瀏覽器中的內建多餘元件 (AI、加密貨幣等)",
-      "ToolTip": "這會停用 Brave 內建的 AI 功能、加密貨幣錢包、新聞、獎勵、Talk 和 VPN。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "這會停用 Brave 內建的 AI 功能、加密貨幣錢包、新聞、獎勵、Talk 和 VPN。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Brave 瀏覽器中的 AI、加密貨幣、新聞、獎勵、Talk 和 VPN",
       "UndoLabel": "啟用 Brave 瀏覽器功能 (AI、加密貨幣等)",
       "ApplyUndoText": "正在啟用 Brave 瀏覽器中的 AI、加密貨幣、新聞、獎勵、Talk 和 VPN"
     },
     "DisableLockScreen": {
       "Label": "停用鎖定畫面",
-      "ToolTip": "啟動、喚醒或鎖定電腦時略過鎖定畫面，直接進入登入畫面。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "啟動、喚醒或鎖定電腦時略過鎖定畫面，直接進入登入畫面。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用鎖定畫面",
       "UndoLabel": "啟用鎖定畫面",
       "ApplyUndoText": "正在啟用鎖定畫面"
@@ -783,7 +783,7 @@
     },
     "StartAllAppsView": {
       "Label": "開始功能表「所有應用程式」檢視",
-      "ToolTip": "此設定可讓您變更開始功能表中「所有應用程式」區段的版面配置，或完全隱藏該區段。隱藏此區段可能使您更難在系統上找到已安裝的應用程式。此功能會透過原則鎖定某些設定。",
+      "ToolTip": "此設定可讓您變更開始功能表中「所有應用程式」區段的版面配置，或完全隱藏該區段。隱藏此區段可能使您更難在系統上找到已安裝的應用程式。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "Values": {
         "DisableStartAllApps": "隱藏",
         "StartAllAppsCategory": "類別 (預設)",

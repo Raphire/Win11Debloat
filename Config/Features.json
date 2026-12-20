@@ -2,8 +2,8 @@
   "Version": "1.0",
   "Categories": [
     {
-      "CategoryId": "PrivacySuggestedContent",
-      "Name": "Privacy & Suggested Content",
+      "CategoryId": "PrivacyAds",
+      "Name": "Privacy & Ads",
       "Icon": "&#xE72E;"
     },
     {
@@ -32,9 +32,9 @@
       "Icon": "&#xe75b;"
     },
     {
-      "CategoryId": "Appearance",
-      "Name": "Appearance",
-      "Icon": "&#xE771;"
+      "CategoryId": "Browsers",
+      "Name": "Browsers",
+      "Icon": "&#xE774;"
     },
     {
       "CategoryId": "FileExplorer",
@@ -42,19 +42,29 @@
       "Icon": "&#xec50;"
     },
     {
+      "CategoryId": "KeyboardMouse",
+      "Name": "Keyboard & Mouse",
+      "Icon": "&#xE765;"
+    },
+    {
+      "CategoryId": "Appearance",
+      "Name": "Appearance",
+      "Icon": "&#xE771;"
+    },
+    {
       "CategoryId": "Gaming",
       "Name": "Gaming",
       "Icon": "&#xE7FC;"
     },
     {
-      "CategoryId": "MultiTasking",
-      "Name": "Multi-tasking",
-      "Icon": "&#xE7C4;"
+      "CategoryId": "WindowsFeatures",
+      "Name": "Windows Features",
+      "Icon": "&#xefda;"
     },
     {
-      "CategoryId": "OptionalWindowsFeatures",
-      "Name": "Optional Windows Features",
-      "Icon": "&#xefda;"
+      "CategoryId": "Multitasking",
+      "Name": "Multitasking",
+      "Icon": "&#xE7C4;"
     },
     {
       "CategoryId": "Other",
@@ -65,8 +75,8 @@
   "UiGroups": [
     {
       "GroupId": "NumLock",
-      "Category": "System",
-      "Priority": 5,
+      "Category": "Keyboard & Mouse",
+      "Priority": 3,
       "Values": [
         {
           "FeatureIds": [
@@ -238,7 +248,7 @@
     {
       "GroupId": "DriveLetterPosition",
       "Category": "File Explorer",
-      "Priority": 20,
+      "Priority": 11,
       "Values": [
         {
           "FeatureIds": [
@@ -264,7 +274,7 @@
     },
     {
       "GroupId": "ShowTabsInAltTab",
-      "Category": "Multi-tasking",
+      "Category": "Multitasking",
       "Priority": 10,
       "Values": [
         {
@@ -359,7 +369,7 @@
     },
     {
       "FeatureId": "DisableTelemetry",
-      "Category": "Privacy & Suggested Content",
+      "Category": "Privacy & Ads",
       "Priority": 1,
       "RegistryKey": "Disable_Telemetry.reg",
       "RegistryUndoKey": "Enable_Telemetry.reg",
@@ -368,8 +378,8 @@
     },
     {
       "FeatureId": "DisableSuggestions",
-      "Category": "Privacy & Suggested Content",
-      "Priority": 2,
+      "Category": "Privacy & Ads",
+      "Priority": 4,
       "RegistryKey": "Disable_Windows_Suggestions.reg",
       "RegistryUndoKey": "Enable_Windows_Suggestions.reg",
       "MinVersion": null,
@@ -386,8 +396,8 @@
     },
     {
       "FeatureId": "DisableLocationServices",
-      "Category": "Privacy & Suggested Content",
-      "Priority": 4,
+      "Category": "Privacy & Ads",
+      "Priority": 2,
       "RegistryKey": "Disable_Location_Services.reg",
       "RegistryUndoKey": "Enable_Location_Services.reg",
       "MinVersion": null,
@@ -395,8 +405,8 @@
     },
     {
       "FeatureId": "DisableFindMyDevice",
-      "Category": "Privacy & Suggested Content",
-      "Priority": 5,
+      "Category": "Privacy & Ads",
+      "Priority": 3,
       "RegistryKey": "Disable_Find_My_Device.reg",
       "RegistryUndoKey": "Enable_Find_My_Device.reg",
       "MinVersion": null,
@@ -404,8 +414,8 @@
     },
     {
       "FeatureId": "DisableLockscreenTips",
-      "Category": "Privacy & Suggested Content",
-      "Priority": 6,
+      "Category": "Privacy & Ads",
+      "Priority": 5,
       "RegistryKey": "Disable_Lockscreen_Tips.reg",
       "RegistryUndoKey": "Enable_Lockscreen_Tips.reg",
       "MinVersion": null,
@@ -437,7 +447,9 @@
     },
     {
       "FeatureId": "DisableEdgeAds",
-      "Category": "Privacy & Suggested Content",
+      "Category": "Browsers",
+      "Priority": 1,
+      "PresetCategoryIds": ["PrivacyAds"],
       "RegistryKey": "Disable_Edge_Ads_And_Suggestions.reg",
       "RegistryUndoKey": "Enable_Edge_Ads_And_Suggestions.reg",
       "MinVersion": null,
@@ -566,7 +578,7 @@
     },
     {
       "FeatureId": "DisableSettings365Ads",
-      "Category": "Privacy & Suggested Content",
+      "Category": "Privacy & Ads",
       "RegistryKey": "Disable_Settings_365_Ads.reg",
       "RegistryUndoKey": "Enable_Settings_365_Ads.reg",
       "MinVersion": 22000,
@@ -582,14 +594,18 @@
     },
     {
       "FeatureId": "DisableEdgeAI",
-      "Category": "AI",
+      "Category": "Browsers",
+      "Priority": 2,
+      "PresetCategoryIds": ["AI"],
       "RegistryKey": "Disable_Edge_AI_Features.reg",
       "RegistryUndoKey": "Enable_Edge_AI_Features.reg",
       "MinVersion": 22621,
       "MaxVersion": null
     },{
       "FeatureId": "DisableChromeAI",
-      "Category": "AI",
+      "Category": "Browsers",
+      "Priority": 4,
+      "PresetCategoryIds": ["AI"],
       "RegistryKey": "Disable_Chrome_AI_Features.reg",
       "RegistryUndoKey": "Enable_Chrome_AI_Features.reg",
       "MinVersion": 22621,
@@ -631,8 +647,8 @@
     },
     {
       "FeatureId": "DisableMouseAcceleration",
-      "Category": "System",
-      "Priority": 3,
+      "Category": "Keyboard & Mouse",
+      "Priority": 1,
       "RegistryKey": "Disable_Enhance_Pointer_Precision.reg",
       "RegistryUndoKey": "Enable_Enhance_Pointer_Precision.reg",
       "RequiresReboot": true,
@@ -641,8 +657,8 @@
     },
     {
       "FeatureId": "DisableStickyKeys",
-      "Category": "System",
-      "Priority": 4,
+      "Category": "Keyboard & Mouse",
+      "Priority": 2,
       "RegistryKey": "Disable_Sticky_Keys_Shortcut.reg",
       "RegistryUndoKey": "Enable_Sticky_Keys_Shortcut.reg",
       "RequiresReboot": true,
@@ -689,7 +705,7 @@
     },
     {
       "FeatureId": "DisableWindowSnapping",
-      "Category": "Multi-tasking",
+      "Category": "Multitasking",
       "Priority": 1,
       "RegistryKey": "Disable_Window_Snapping.reg",
       "RegistryUndoKey": "Enable_Window_Snapping.reg",
@@ -699,7 +715,7 @@
     },
     {
       "FeatureId": "DisableSnapAssist",
-      "Category": "Multi-tasking",
+      "Category": "Multitasking",
       "Priority": 2,
       "RegistryKey": "Disable_Snap_Assist.reg",
       "RegistryUndoKey": "Enable_Snap_Assist.reg",
@@ -708,7 +724,7 @@
     },
     {
       "FeatureId": "DisableSnapLayouts",
-      "Category": "Multi-tasking",
+      "Category": "Multitasking",
       "Priority": 3,
       "RegistryKey": "Disable_Snap_Layouts.reg",
       "RegistryUndoKey": "Enable_Snap_Layouts.reg",
@@ -717,7 +733,7 @@
     },
     {
       "FeatureId": "HideTabsInAltTab",
-      "Category": "Multi-tasking",
+      "Category": "Multitasking",
       "RegistryKey": "Hide_Tabs_In_Alt_Tab.reg",
       "RegistryUndoKey": null,
       "MinVersion": 22000,
@@ -725,7 +741,7 @@
     },
     {
       "FeatureId": "Show3TabsInAltTab",
-      "Category": "Multi-tasking",
+      "Category": "Multitasking",
       "RegistryKey": "Show_3_Tabs_In_Alt_Tab.reg",
       "RegistryUndoKey": null,
       "MinVersion": 22000,
@@ -733,7 +749,7 @@
     },
     {
       "FeatureId": "Show5TabsInAltTab",
-      "Category": "Multi-tasking",
+      "Category": "Multitasking",
       "RegistryKey": "Show_5_Tabs_In_Alt_Tab.reg",
       "RegistryUndoKey": null,
       "MinVersion": 22000,
@@ -741,7 +757,7 @@
     },
     {
       "FeatureId": "Show20TabsInAltTab",
-      "Category": "Multi-tasking",
+      "Category": "Multitasking",
       "RegistryKey": "Show_20_Tabs_In_Alt_Tab.reg",
       "RegistryUndoKey": null,
       "MinVersion": 22000,
@@ -834,7 +850,8 @@
     },
     {
       "FeatureId": "DisableEdgeStartup",
-      "Category": "System",
+      "Category": "Browsers",
+      "Priority": 3,
       "RegistryKey": "Disable_Edge_Startup.reg",
       "RegistryUndoKey": "Allow_Edge_Startup.reg",
       "MinVersion": null,
@@ -1015,7 +1032,7 @@
     {
       "FeatureId": "HideDupliDrive",
       "Category": "File Explorer",
-      "Priority": 4,
+      "Priority": 7,
       "RegistryKey": "Hide_duplicate_removable_drives_from_navigation_pane_of_File_Explorer.reg",
       "RegistryUndoKey": "Show_duplicate_removable_drives_in_navigation_pane_of_File_Explorer.reg",
       "MinVersion": null,
@@ -1024,7 +1041,7 @@
     {
       "FeatureId": "HideHome",
       "Category": "File Explorer",
-      "Priority": 5,
+      "Priority": 4,
       "RegistryKey": "Hide_Home_from_Explorer.reg",
       "RegistryUndoKey": "Show_Home_in_Explorer.reg",
       "MinVersion": 22000,
@@ -1033,7 +1050,7 @@
     {
       "FeatureId": "HideGallery",
       "Category": "File Explorer",
-      "Priority": 6,
+      "Priority": 5,
       "RegistryKey": "Hide_Gallery_from_Explorer.reg",
       "RegistryUndoKey": "Show_Gallery_in_Explorer.reg",
       "MinVersion": 22000,
@@ -1110,7 +1127,7 @@
     {
       "FeatureId": "HideOnedrive",
       "Category": "File Explorer",
-      "Priority": 7,
+      "Priority": 6,
       "RegistryKey": "Hide_Onedrive_Folder.reg",
       "RegistryUndoKey": "Show_Onedrive_Folder.reg",
       "MinVersion": null,
@@ -1146,7 +1163,7 @@
     {
       "FeatureId": "HideIncludeInLibrary",
       "Category": "File Explorer",
-      "Priority": 11,
+      "Priority": 12,
       "RegistryKey": "Disable_Include_in_library_from_context_menu.reg",
       "RegistryUndoKey": "Enable_Include_in_library_in_context_menu.reg",
       "MinVersion": null,
@@ -1155,7 +1172,7 @@
     {
       "FeatureId": "HideGiveAccessTo",
       "Category": "File Explorer",
-      "Priority": 12,
+      "Priority": 13,
       "RegistryKey": "Disable_Give_access_to_context_menu.reg",
       "RegistryUndoKey": "Enable_Give_access_to_context_menu.reg",
       "MinVersion": null,
@@ -1164,7 +1181,7 @@
     {
       "FeatureId": "HideShare",
       "Category": "File Explorer",
-      "Priority": 13,
+      "Priority": 14,
       "RegistryKey": "Disable_Share_from_context_menu.reg",
       "RegistryUndoKey": "Enable_Share_in_context_menu.reg",
       "MinVersion": null,
@@ -1173,7 +1190,7 @@
     {
       "FeatureId": "DisableExplorerPreloading",
       "Category": "File Explorer",
-      "Priority": 14,
+      "Priority": 15,
       "RegistryKey": "Disable_Explorer_Preloading.reg",
       "RegistryUndoKey": "Enable_Explorer_Preloading.reg",
       "MinVersion": 26100,
@@ -1181,7 +1198,8 @@
     },
     {
       "FeatureId": "DisableBraveBloat",
-      "Category": "Other",
+      "Category": "Browsers",
+      "Priority": 5,
       "RegistryKey": "Disable_Brave_Bloat.reg",
       "RegistryUndoKey": "Enable_Brave_Bloat.reg",
       "MinVersion": null,
@@ -1189,7 +1207,7 @@
     },
     {
       "FeatureId": "EnableWindowsSandbox",
-      "Category": "Optional Windows Features",
+      "Category": "Windows Features",
       "RegistryKey": null,
       "RegistryUndoKey": null,
       "RequiresReboot": true,
@@ -1198,7 +1216,7 @@
     },
     {
       "FeatureId": "EnableWindowsSubsystemForLinux",
-      "Category": "Optional Windows Features",
+      "Category": "Windows Features",
       "RegistryKey": null,
       "RegistryUndoKey": null,
       "RequiresReboot": true,

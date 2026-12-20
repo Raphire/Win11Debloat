@@ -49,7 +49,7 @@ Describe 'Tweak category identifiers' {
         $feature = $script:Features['DisableTelemetry'] | Select-Object *
         $feature.Category = 'Legacy Category'
         $legacyCatalog = [PSCustomObject]@{
-            Categories = @([PSCustomObject]@{ Name = 'Legacy Category'; CategoryId = 'PrivacySuggestedContent'; Icon = '&#xE72E;' })
+            Categories = @([PSCustomObject]@{ Name = 'Legacy Category'; CategoryId = 'PrivacyAds'; Icon = '&#xE72E;' })
             Features = @($feature)
         }
         Mock Import-JsonFile { $legacyCatalog } -ParameterFilter { $filePath -eq $script:FeaturesFilePath }
@@ -59,8 +59,8 @@ Describe 'Tweak category identifiers' {
 
         $controlName = 'Feature_DisableTelemetry_Combo'
         $script:UiControlMappings.Count | Should -Be 1
-        $script:UiControlMappings[$controlName].CategoryId | Should -Be 'PrivacySuggestedContent'
-        $map = Get-CategoryTweakPresetMap -Window $window -CategoryId 'PrivacySuggestedContent'
+        $script:UiControlMappings[$controlName].CategoryId | Should -Be 'PrivacyAds'
+        $map = Get-CategoryTweakPresetMap -Window $window -CategoryId 'PrivacyAds'
         $map.Count | Should -Be 1
         $map[$controlName].Control | Should -Be ($window.FindName($controlName))
         $map[$controlName].DesiredValue | Should -BeTrue

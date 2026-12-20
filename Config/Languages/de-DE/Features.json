@@ -43,14 +43,14 @@
     },
     "DisableLocationServices": {
       "Label": "Windows-Standortdienste und App-Standortzugriff deaktivieren",
-      "ToolTip": "Hiermit werden die Windows-Standortdienste ausgeschaltet und Apps der Zugriff auf Ihren Standort verweigert. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit werden die Windows-Standortdienste ausgeschaltet und Apps der Zugriff auf Ihren Standort verweigert. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Windows-Standortdienste und App-Standortzugriff werden deaktiviert",
       "UndoLabel": "Windows-Standortdienste und App-Standortzugriff aktivieren",
       "ApplyUndoText": "Windows-Standortdienste und App-Standortzugriff werden aktiviert"
     },
     "DisableFindMyDevice": {
       "Label": "Standortnachverfolgung „Mein Gerät suchen“ deaktivieren",
-      "ToolTip": "Hiermit wird die Funktion „Mein Gerät suchen“ ausgeschaltet, die in regelmäßigen Abständen den Standort Ihres Geräts an Microsoft sendet. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit wird die Funktion „Mein Gerät suchen“ ausgeschaltet, die in regelmäßigen Abständen den Standort Ihres Geräts an Microsoft sendet. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Standortnachverfolgung „Mein Gerät suchen“ wird deaktiviert",
       "UndoLabel": "Standortnachverfolgung „Mein Gerät suchen“ aktivieren",
       "ApplyUndoText": "Standortnachverfolgung „Mein Gerät suchen“ wird aktiviert"
@@ -69,7 +69,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "Windows-Blickpunkt auf dem Desktop deaktivieren",
-      "ToolTip": "Schaltet Windows-Blickpunkt für den Desktophintergrund aus, der wechselnde Bilder anzeigt und möglicherweise Tipps und Fun-Facts einblendet. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Schaltet Windows-Blickpunkt für den Desktophintergrund aus, der wechselnde Bilder anzeigt und möglicherweise Tipps und Fun-Facts einblendet. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Windows-Blickpunkt auf dem Desktop wird deaktiviert",
       "UndoLabel": "Windows-Blickpunkt auf dem Desktop aktivieren",
       "ApplyUndoText": "Windows-Blickpunkt auf dem Desktop und Verknüpfung werden wiederhergestellt"
@@ -82,10 +82,10 @@
       "ApplyUndoText": "Desktopverknüpfung „Informationen zu diesem Bild“ von Windows-Blickpunkt wird angezeigt"
     },
     "DisableEdgeAds": {
-      "Label": "Werbung, Vorschläge und Newsfeed in Edge deaktivieren",
-      "ToolTip": "Hiermit werden verschiedene Ablenkungen von Microsoft Edge ausgeschaltet, etwa Werbung, Vorschläge und den MSN-Newsfeed. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "Label": "Werbung, Vorschläge und Newsfeed in Microsoft Edge deaktivieren",
+      "ToolTip": "Hiermit werden verschiedene Ablenkungen von Microsoft Edge ausgeschaltet, etwa Werbung, Vorschläge und den MSN-Newsfeed. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Werbung, Vorschläge und MSN-Newsfeed in Microsoft Edge werden deaktiviert",
-      "UndoLabel": "Werbung, Vorschläge und Newsfeed in Edge aktivieren",
+      "UndoLabel": "Werbung, Vorschläge und Newsfeed in Microsoft Edge aktivieren",
       "ApplyUndoText": "Werbung, Vorschläge und MSN-Newsfeed in Microsoft Edge werden aktiviert"
     },
     "DisableCopilot": {
@@ -97,7 +97,7 @@
     },
     "DisableRecall": {
       "Label": "Windows Recall deaktivieren",
-      "ToolTip": "Hiermit wird Windows Recall deaktiviert, eine KI-gestützte Funktion, die schnellen Zugriff auf zuletzt verwendete Dateien, Apps und Aktivitäten bietet. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit wird Windows Recall deaktiviert, eine KI-gestützte Funktion, die schnellen Zugriff auf zuletzt verwendete Dateien, Apps und Aktivitäten bietet. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Windows Recall wird deaktiviert",
       "UndoLabel": "Windows Recall aktivieren",
       "ApplyUndoText": "Windows Recall wird aktiviert"
@@ -111,7 +111,7 @@
     },
     "DisableDVR": {
       "Label": "Xbox-Spiel- und Bildschirmaufzeichnung deaktivieren",
-      "ToolTip": "Hiermit werden die Xbox-Funktionen für Spiel- und Bildschirmaufzeichnung deaktiviert, die in der Game Bar-App enthalten sind. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit werden die Xbox-Funktionen für Spiel- und Bildschirmaufzeichnung deaktiviert, die in der Game Bar-App enthalten sind. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Xbox-Spiel- und Bildschirmaufzeichnung wird deaktiviert",
       "UndoLabel": "Xbox-Spiel- und Bildschirmaufzeichnung aktivieren",
       "ApplyUndoText": "Xbox-Spiel- und Bildschirmaufzeichnung wird aktiviert"
@@ -141,14 +141,14 @@
     },
     "DisableStartRecommended": {
       "Label": "Empfohlenen Bereich im Startmenü ausblenden",
-      "ToolTip": "Hiermit wird der Bereich „Empfohlen“ im Startmenü ausgeblendet, der kürzlich hinzugefügte Apps, zuletzt geöffnete Dateien und App-Empfehlungen anzeigt. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit wird der Bereich „Empfohlen“ im Startmenü ausgeblendet, der kürzlich hinzugefügte Apps, zuletzt geöffnete Dateien und App-Empfehlungen anzeigt. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Bereich „Empfohlen“ im Startmenü wird deaktiviert",
       "UndoLabel": "Empfohlenen Bereich im Startmenü anzeigen",
       "ApplyUndoText": "Bereich „Empfohlen“ im Startmenü wird aktiviert"
     },
     "DisableStartAllApps": {
       "Label": "Bereich „Alle Apps“ im Startmenü ausblenden",
-      "ToolTip": "Hiermit wird der Bereich „Alle Apps“ im Startmenü ausgeblendet, der alle installierten Apps anzeigt. WARNUNG: Durch das Ausblenden dieses Bereichs ist es möglicherweise schwieriger, installierte Apps auf Ihrem System zu finden. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit wird der Bereich „Alle Apps“ im Startmenü ausgeblendet, der alle installierten Apps anzeigt. WARNUNG: Durch das Ausblenden dieses Bereichs ist es möglicherweise schwieriger, installierte Apps auf Ihrem System zu finden. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Bereich „Alle Apps“ im Startmenü wird deaktiviert",
       "UndoLabel": "Bereich „Alle Apps“ im Startmenü anzeigen",
       "ApplyUndoText": "Bereich „Alle Apps“ im Startmenü wird aktiviert"
@@ -169,7 +169,7 @@
     },
     "DisableBing": {
       "Label": "Bing-Websuche und Copilot-Integration in der Suche deaktivieren",
-      "ToolTip": "Hiermit werden Bing-Websuchergebnisse und die Copilot-Integration in der Windows-Suche ausgeschaltet. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit werden Bing-Websuchergebnisse und die Copilot-Integration in der Windows-Suche ausgeschaltet. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Bing-Websuche und Copilot-Integration in der Windows-Suche werden deaktiviert",
       "UndoLabel": "Bing-Websuche und Copilot-Integration in der Suche aktivieren",
       "ApplyUndoText": "Bing-Websuche und Copilot-Integration in der Windows-Suche werden aktiviert"
@@ -197,28 +197,28 @@
     },
     "DisableEdgeAI": {
       "Label": "KI-Funktionen in Microsoft Edge deaktivieren",
-      "ToolTip": "Hiermit werden KI-Funktionen in Microsoft Edge ausgeschaltet, etwa die KI-gestützte Seitenleiste und Copilot-Funktionen. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit werden KI-Funktionen in Microsoft Edge ausgeschaltet, etwa die KI-gestützte Seitenleiste und Copilot-Funktionen. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "KI-Funktionen in Microsoft Edge werden deaktiviert",
       "UndoLabel": "KI-Funktionen in Microsoft Edge aktivieren",
       "ApplyUndoText": "KI-Funktionen in Microsoft Edge werden aktiviert"
     },
     "DisableChromeAI": {
       "Label": "KI-Funktionen in Google Chrome deaktivieren",
-      "ToolTip": "Hiermit werden die in Google Chrome integrierten KI-Tools und -Integrationen deaktiviert, darunter Gemini, KI-Suche und -Vorschläge, Schreibassistenz, Autofill und mehr. Außerdem werden lokale KI-Modelle entfernt. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit werden die in Google Chrome integrierten KI-Tools und -Integrationen deaktiviert, darunter Gemini, KI-Suche und -Vorschläge, Schreibassistenz, Autofill und mehr. Außerdem werden lokale KI-Modelle entfernt. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "KI-Funktionen in Google Chrome werden deaktiviert",
       "UndoLabel": "KI-Funktionen in Google Chrome aktivieren",
       "ApplyUndoText": "KI-Funktionen in Google Chrome werden aktiviert"
     },
     "DisablePaintAI": {
       "Label": "KI-Funktionen in Paint deaktivieren",
-      "ToolTip": "Hiermit werden KI-Funktionen in Paint ausgeschaltet, etwa die KI-gestützte Bildgenerierung und die Bildbearbeitungswerkzeuge. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit werden KI-Funktionen in Paint ausgeschaltet, etwa die KI-gestützte Bildgenerierung und die Bildbearbeitungswerkzeuge. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "KI-Funktionen in Paint werden deaktiviert",
       "UndoLabel": "KI-Funktionen in Paint aktivieren",
       "ApplyUndoText": "KI-Funktionen in Paint werden aktiviert"
     },
     "DisableNotepadAI": {
       "Label": "KI-Funktionen im Editor deaktivieren",
-      "ToolTip": "Hiermit werden KI-Funktionen im Editor ausgeschaltet, etwa KI-gestützte Schreibvorschläge. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit werden KI-Funktionen im Editor ausgeschaltet, etwa KI-gestützte Schreibvorschläge. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "KI-Funktionen im Editor werden deaktiviert",
       "UndoLabel": "KI-Funktionen im Editor aktivieren",
       "ApplyUndoText": "KI-Funktionen im Editor werden aktiviert"
@@ -353,7 +353,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Hintergrundstart von Microsoft Edge beim Windows-Start verhindern",
-      "ToolTip": "Deaktiviert den Startboost und den Hintergrundmodus für alle Benutzer. Edge wird bei der Anmeldung nicht vorgeladen und Apps und Erweiterungen laufen nach dem Schließen nicht weiter. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Deaktiviert den Startboost und den Hintergrundmodus für alle Benutzer. Edge wird bei der Anmeldung nicht vorgeladen und Apps und Erweiterungen laufen nach dem Schließen nicht weiter. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Startboost und Hintergrundmodus von Microsoft Edge werden deaktiviert",
       "UndoLabel": "Hintergrundstart von Microsoft Edge beim Windows-Start zulassen",
       "ApplyUndoText": "Richtlinien für Startboost und Hintergrundmodus von Microsoft Edge werden entfernt"
@@ -616,14 +616,14 @@
     },
     "DisableBraveBloat": {
       "Label": "Überflüssige Funktionen im Brave-Browser deaktivieren (KI, Krypto usw.)",
-      "ToolTip": "Hiermit werden die integrierten KI-Funktionen, die Krypto-Wallet, News, Rewards, Talk und VPN von Brave deaktiviert. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Hiermit werden die integrierten KI-Funktionen, die Krypto-Wallet, News, Rewards, Talk und VPN von Brave deaktiviert. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Brave-KI, Krypto, News, Rewards, Talk und VPN im Brave-Browser werden deaktiviert",
       "UndoLabel": "Brave-Browser-Funktionen aktivieren (KI, Krypto usw.)",
       "ApplyUndoText": "Brave-KI, Krypto, News, Rewards, Talk und VPN im Brave-Browser werden aktiviert"
     },
     "DisableLockScreen": {
       "Label": "Sperrbildschirm deaktivieren",
-      "ToolTip": "Sperrbildschirm überspringen und beim Starten, Aufwecken oder Sperren des PCs direkt zum Anmeldebildschirm wechseln. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Sperrbildschirm überspringen und beim Starten, Aufwecken oder Sperren des PCs direkt zum Anmeldebildschirm wechseln. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Sperrbildschirm wird deaktiviert",
       "UndoLabel": "Sperrbildschirm aktivieren",
       "ApplyUndoText": "Sperrbildschirm wird aktiviert"
@@ -783,7 +783,7 @@
     },
     "StartAllAppsView": {
       "Label": "Ansicht „Alle Apps“ im Startmenü",
-      "ToolTip": "Mit dieser Einstellung können Sie das Layout des Bereichs „Alle Apps“ im Startmenü ändern oder den Bereich vollständig ausblenden. Das Ausblenden dieses Bereichs kann es erschweren, installierte Apps auf Ihrem System zu finden. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",
+      "ToolTip": "Mit dieser Einstellung können Sie das Layout des Bereichs „Alle Apps“ im Startmenü ändern oder den Bereich vollständig ausblenden. Das Ausblenden dieses Bereichs kann es erschweren, installierte Apps auf Ihrem System zu finden. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "Values": {
         "DisableStartAllApps": "Ausblenden",
         "StartAllAppsCategory": "Kategorie (Standard)",

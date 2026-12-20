@@ -43,14 +43,14 @@
     },
     "DisableLocationServices": {
       "Label": "Windows helymeghatározó szolgáltatások és alkalmazások helyhozzáférésének letiltása",
-      "ToolTip": "Kikapcsolja a Windows helymeghatározó szolgáltatásait, és megtagadja az alkalmazásoktól a tartózkodási helyéhez való hozzáférést. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Kikapcsolja a Windows helymeghatározó szolgáltatásait, és megtagadja az alkalmazásoktól a tartózkodási helyéhez való hozzáférést. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Windows helymeghatározó szolgáltatások és alkalmazások helyhozzáférésének letiltása",
       "UndoLabel": "Windows helymeghatározó szolgáltatások és alkalmazások helyhozzáférésének engedélyezése",
       "ApplyUndoText": "Windows helymeghatározó szolgáltatások és alkalmazások helyhozzáférésének engedélyezése"
     },
     "DisableFindMyDevice": {
       "Label": "'Eszköz keresése' helykövetés letiltása",
-      "ToolTip": "Kikapcsolja 'Eszköz keresése' funkciót, amely rendszeresen elküldi az eszköz tartózkodási helyét a Microsoftnak. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Kikapcsolja 'Eszköz keresése' funkciót, amely rendszeresen elküldi az eszköz tartózkodási helyét a Microsoftnak. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "'Eszköz keresése' helykövetés letiltása",
       "UndoLabel": "'Eszköz keresése' helykövetés engedélyezése",
       "ApplyUndoText": "'Eszköz keresése' helykövetés engedélyezése"
@@ -69,7 +69,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "Windows Reflektorfény asztali háttér letiltása",
-      "ToolTip": "Kikapcsolja az asztali háttérhez használt Windows Reflektorfény funkciót, amely váltakozó képeket jelenít meg, és tippeket, valamint érdekességeket is mutathat. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Kikapcsolja az asztali háttérhez használt Windows Reflektorfény funkciót, amely váltakozó képeket jelenít meg, és tippeket, valamint érdekességeket is mutathat. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Windows Reflektorfény asztali háttér letiltása",
       "UndoLabel": "Windows Reflektorfény asztali háttér engedélyezése",
       "ApplyUndoText": "Windows Reflektorfény asztali háttér és parancsikon visszaállítása"
@@ -82,10 +82,10 @@
       "ApplyUndoText": "Windows Reflektorfény 'További információ a képről' asztali parancsikonjának megjelenítése"
     },
     "DisableEdgeAds": {
-      "Label": "Hirdetések, javaslatok és hírcsatorna letiltása az Edge-ben",
-      "ToolTip": "Kikapcsolja a Microsoft Edge különböző zavaró elemeit, például a hirdetéseket, a javaslatokat és az MSN hírcsatornát. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "Label": "Hirdetések, javaslatok és hírcsatorna letiltása a Microsoft Edge-ben",
+      "ToolTip": "Kikapcsolja a Microsoft Edge különböző zavaró elemeit, például a hirdetéseket, a javaslatokat és az MSN hírcsatornát. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Hirdetések, javaslatok és az MSN hírcsatorna letiltása a Microsoft Edge-ben",
-      "UndoLabel": "Hirdetések, javaslatok és hírcsatorna engedélyezése az Edge-ben",
+      "UndoLabel": "Hirdetések, javaslatok és hírcsatorna engedélyezése a Microsoft Edge-ben",
       "ApplyUndoText": "Hirdetések, javaslatok és az MSN hírcsatorna engedélyezése a Microsoft Edge-ben"
     },
     "DisableCopilot": {
@@ -97,7 +97,7 @@
     },
     "DisableRecall": {
       "Label": "Windows Recall letiltása",
-      "ToolTip": "Letiltja a Windows Recall funkciót, egy MI-alapú funkciót, amely gyors hozzáférést biztosít a nemrég használt fájlokhoz, alkalmazásokhoz és tevékenységekhez. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Letiltja a Windows Recall funkciót, egy MI-alapú funkciót, amely gyors hozzáférést biztosít a nemrég használt fájlokhoz, alkalmazásokhoz és tevékenységekhez. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Windows Recall letiltása",
       "UndoLabel": "Windows Recall engedélyezése",
       "ApplyUndoText": "Windows Recall engedélyezése"
@@ -111,7 +111,7 @@
     },
     "DisableDVR": {
       "Label": "Xbox játék- és képernyőrögzítés letiltása",
-      "ToolTip": "Letiltja a Game Bar alkalmazásban található Xbox játék- és képernyőrögzítési funkciókat. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Letiltja a Game Bar alkalmazásban található Xbox játék- és képernyőrögzítési funkciókat. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Xbox játék- és képernyőrögzítés letiltása",
       "UndoLabel": "Xbox játék- és képernyőrögzítés engedélyezése",
       "ApplyUndoText": "Xbox játék- és képernyőrögzítés engedélyezése"
@@ -141,14 +141,14 @@
     },
     "DisableStartRecommended": {
       "Label": "'Ajánlott' szakasz elrejtése a Start menüben",
-      "ToolTip": "Elrejti a Start menü 'Ajánlott' szakaszát, amely a nemrég hozzáadott alkalmazásokat, a nemrég megnyitott fájlokat és az alkalmazásjavaslatokat mutatja. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Elrejti a Start menü 'Ajánlott' szakaszát, amely a nemrég hozzáadott alkalmazásokat, a nemrég megnyitott fájlokat és az alkalmazásjavaslatokat mutatja. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Start menü 'Ajánlott' szakaszának letiltása",
       "UndoLabel": "'Ajánlott' szakasz megjelenítése a Start menüben",
       "ApplyUndoText": "Start menü 'Ajánlott' szakaszának engedélyezése"
     },
     "DisableStartAllApps": {
       "Label": "'Minden alkalmazás' szakasz elrejtése a Start menüben",
-      "ToolTip": "Elrejti a Start menü 'Minden alkalmazás' szakaszát, amely az összes telepített alkalmazást mutatja. FIGYELMEZTETÉS: A szakasz elrejtése megnehezítheti a telepített alkalmazások megtalálását a rendszeren. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Elrejti a Start menü 'Minden alkalmazás' szakaszát, amely az összes telepített alkalmazást mutatja. FIGYELMEZTETÉS: A szakasz elrejtése megnehezítheti a telepített alkalmazások megtalálását a rendszeren. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Start menü 'Minden alkalmazás' szakaszának letiltása",
       "UndoLabel": "'Minden alkalmazás' szakasz megjelenítése a Start menüben",
       "ApplyUndoText": "Start menü 'Minden alkalmazás' szakaszának engedélyezése"
@@ -162,7 +162,7 @@
     },
     "DisableBing": {
       "Label": "Bing webes keresés és Copilot-integráció letiltása a keresésben",
-      "ToolTip": "Kikapcsolja a Bing webes keresési találatait és a Copilot-integrációt a Windows keresési felületén. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Kikapcsolja a Bing webes keresési találatait és a Copilot-integrációt a Windows keresési felületén. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Bing webes keresés és Copilot-integráció letiltása a Windows keresésében",
       "UndoLabel": "Bing webes keresés és Copilot-integráció engedélyezése a keresésben",
       "ApplyUndoText": "Bing webes keresés és Copilot-integráció engedélyezése a Windows keresésében"
@@ -197,28 +197,28 @@
     },
     "DisableEdgeAI": {
       "Label": "MI-funkciók letiltása a Microsoft Edge-ben",
-      "ToolTip": "Kikapcsolja a Microsoft Edge MI-funkcióit, például az MI-alapú oldalsávot és a Copilot funkciókat. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Kikapcsolja a Microsoft Edge MI-funkcióit, például az MI-alapú oldalsávot és a Copilot funkciókat. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "MI-funkciók letiltása a Microsoft Edge-ben",
       "UndoLabel": "MI-funkciók engedélyezése a Microsoft Edge-ben",
       "ApplyUndoText": "MI-funkciók engedélyezése a Microsoft Edge-ben"
     },
     "DisableChromeAI": {
       "Label": "MI-funkciók letiltása a Google Chrome-ban",
-      "ToolTip": "Letiltja a Google Chrome beépített MI-eszközeit és integrációit, beleértve a Geminit, az MI-keresést és -javaslatokat, az írássegédet, az automatikus kitöltést és egyebeket. Eltávolítja a helyi MI-modelleket is. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Letiltja a Google Chrome beépített MI-eszközeit és integrációit, beleértve a Geminit, az MI-keresést és -javaslatokat, az írássegédet, az automatikus kitöltést és egyebeket. Eltávolítja a helyi MI-modelleket is. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "MI-funkciók letiltása a Google Chrome-ban",
       "UndoLabel": "MI-funkciók engedélyezése a Google Chrome-ban",
       "ApplyUndoText": "MI-funkciók engedélyezése a Google Chrome-ban"
     },
     "DisablePaintAI": {
       "Label": "MI-funkciók letiltása a Paintben",
-      "ToolTip": "Kikapcsolja a Paint MI-funkcióit, például az MI-alapú képalkotó és képszerkesztő eszközöket. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Kikapcsolja a Paint MI-funkcióit, például az MI-alapú képalkotó és képszerkesztő eszközöket. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "MI-funkciók letiltása a Paintben",
       "UndoLabel": "MI-funkciók engedélyezése a Paintben",
       "ApplyUndoText": "MI-funkciók engedélyezése a Paintben"
     },
     "DisableNotepadAI": {
       "Label": "MI-funkciók letiltása a Jegyzettömbben",
-      "ToolTip": "Kikapcsolja a Jegyzettömb MI-funkcióit, például az MI-alapú írásjavaslatokat. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Kikapcsolja a Jegyzettömb MI-funkcióit, például az MI-alapú írásjavaslatokat. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "MI-funkciók letiltása a Jegyzettömbben",
       "UndoLabel": "MI-funkciók engedélyezése a Jegyzettömbben",
       "ApplyUndoText": "MI-funkciók engedélyezése a Jegyzettömbben"
@@ -353,7 +353,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "A Microsoft Edge háttérben való indításának letiltása a Windows indításakor",
-      "ToolTip": "Minden felhasználónál letiltja az indításgyorsítást és a háttérben futást. Az Edge nem töltődik be előre bejelentkezéskor, és bezárásakor az alkalmazások és bővítmények is leállnak. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Minden felhasználónál letiltja az indításgyorsítást és a háttérben futást. Az Edge nem töltődik be előre bejelentkezéskor, és bezárásakor az alkalmazások és bővítmények is leállnak. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "A Microsoft Edge indításgyorsításának és háttérben futásának letiltása",
       "UndoLabel": "A Microsoft Edge háttérben való indításának engedélyezése a Windows indításakor",
       "ApplyUndoText": "A Microsoft Edge indításgyorsítását és háttérben futását szabályozó házirendek eltávolítása"
@@ -616,14 +616,14 @@
     },
     "DisableBraveBloat": {
       "Label": "Felesleges funkciók letiltása a Brave böngészőben (MI, Crypto stb.)",
-      "ToolTip": "Letiltja a Brave beépített MI-funkcióit, Crypto pénztárcáját, a Híreket, a Jutalmakat, a Talkot és a VPN-t. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Letiltja a Brave beépített MI-funkcióit, Crypto pénztárcáját, a Híreket, a Jutalmakat, a Talkot és a VPN-t. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Brave MI, Crypto, Hírek, Jutalmak, Talk és VPN letiltása a Brave böngészőben",
       "UndoLabel": "Brave böngésző funkcióinak engedélyezése (MI, Crypto stb.)",
       "ApplyUndoText": "Brave MI, Crypto, Hírek, Jutalmak, Talk és VPN engedélyezése a Brave böngészőben"
     },
     "DisableLockScreen": {
       "Label": "Zárolási képernyő letiltása",
-      "ToolTip": "Kihagyja a zárolási képernyőt, és közvetlenül a bejelentkezési képernyőre lép a számítógép indításakor, felébresztésekor vagy zárolásakor. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Kihagyja a zárolási képernyőt, és közvetlenül a bejelentkezési képernyőre lép a számítógép indításakor, felébresztésekor vagy zárolásakor. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Zárolási képernyő letiltása",
       "UndoLabel": "Zárolási képernyő engedélyezése",
       "ApplyUndoText": "Zárolási képernyő engedélyezése"
@@ -783,7 +783,7 @@
     },
     "StartAllAppsView": {
       "Label": "Start menü 'Minden alkalmazás' nézete",
-      "ToolTip": "Ez a beállítás lehetővé teszi a Start menü 'Minden alkalmazás' szakasz elrendezésének módosítását vagy teljes elrejtését. A szakasz elrejtése megnehezítheti a telepített alkalmazások megtalálását a rendszeren. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",
+      "ToolTip": "Ez a beállítás lehetővé teszi a Start menü 'Minden alkalmazás' szakasz elrendezésének módosítását vagy teljes elrejtését. A szakasz elrejtése megnehezítheti a telepített alkalmazások megtalálását a rendszeren. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "Values": {
         "DisableStartAllApps": "Elrejtés",
         "StartAllAppsCategory": "Kategória (alapértelmezett)",

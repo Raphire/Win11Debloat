@@ -43,14 +43,14 @@
     },
     "DisableLocationServices": {
       "Label": "Deshabilitar los servicios de ubicación de Windows y el acceso de las aplicaciones a la ubicación",
-      "ToolTip": "Desactivará los servicios de ubicación de Windows y denegará a las aplicaciones el acceso a su ubicación. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Desactivará los servicios de ubicación de Windows y denegará a las aplicaciones el acceso a su ubicación. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando los servicios de ubicación de Windows y el acceso de las aplicaciones a la ubicación",
       "UndoLabel": "Habilitar los servicios de ubicación de Windows y el acceso de las aplicaciones a la ubicación",
       "ApplyUndoText": "Habilitando los servicios de ubicación de Windows y el acceso de las aplicaciones a la ubicación"
     },
     "DisableFindMyDevice": {
       "Label": "Deshabilitar el seguimiento de ubicación de Buscar mi dispositivo",
-      "ToolTip": "Desactivará la función «Buscar mi dispositivo», que envía periódicamente la ubicación del dispositivo a Microsoft. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Desactivará la función «Buscar mi dispositivo», que envía periódicamente la ubicación del dispositivo a Microsoft. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando el seguimiento de ubicación de Buscar mi dispositivo",
       "UndoLabel": "Habilitar el seguimiento de ubicación de Buscar mi dispositivo",
       "ApplyUndoText": "Habilitando el seguimiento de ubicación de Buscar mi dispositivo"
@@ -69,7 +69,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "Deshabilitar el fondo de escritorio de Contenido destacado de Windows",
-      "ToolTip": "Desactiva la Contenido destacado de Windows como fondo de escritorio, que muestra imágenes rotativas y puede mostrar consejos y datos curiosos. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Desactiva la Contenido destacado de Windows como fondo de escritorio, que muestra imágenes rotativas y puede mostrar consejos y datos curiosos. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando el fondo de escritorio de Contenido destacado de Windows",
       "UndoLabel": "Habilitar el fondo de escritorio de Contenido destacado de Windows",
       "ApplyUndoText": "Restaurando el fondo de escritorio de Contenido destacado de Windows y su acceso directo"
@@ -82,10 +82,10 @@
       "ApplyUndoText": "Mostrando el acceso directo de escritorio «Más información sobre esta imagen» de la Contenido destacado de Windows"
     },
     "DisableEdgeAds": {
-      "Label": "Deshabilitar los anuncios, las sugerencias y la fuente de noticias en Edge",
-      "ToolTip": "Desactivará varias distracciones de Microsoft Edge, como los anuncios, las sugerencias y la fuente de noticias de MSN. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "Label": "Deshabilitar los anuncios, las sugerencias y la fuente de noticias en Microsoft Edge",
+      "ToolTip": "Desactivará varias distracciones de Microsoft Edge, como los anuncios, las sugerencias y la fuente de noticias de MSN. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando los anuncios, las sugerencias y la fuente de noticias de MSN en Microsoft Edge",
-      "UndoLabel": "Habilitar los anuncios, las sugerencias y la fuente de noticias en Edge",
+      "UndoLabel": "Habilitar los anuncios, las sugerencias y la fuente de noticias en Microsoft Edge",
       "ApplyUndoText": "Habilitando los anuncios, las sugerencias y la fuente de noticias de MSN en Microsoft Edge"
     },
     "DisableCopilot": {
@@ -97,7 +97,7 @@
     },
     "DisableRecall": {
       "Label": "Deshabilitar Recuerdos (Recall)",
-      "ToolTip": "Deshabilitará Recuerdos (Recall), una función basada en IA que proporciona acceso rápido a los archivos, aplicaciones y actividades usados recientemente. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Deshabilitará Recuerdos (Recall), una función basada en IA que proporciona acceso rápido a los archivos, aplicaciones y actividades usados recientemente. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando Recuerdos (Recall)",
       "UndoLabel": "Habilitar Recuerdos (Recall)",
       "ApplyUndoText": "Habilitando Recuerdos (Recall)"
@@ -111,7 +111,7 @@
     },
     "DisableDVR": {
       "Label": "Deshabilitar la grabación de juegos y pantalla de Xbox",
-      "ToolTip": "Deshabilitará las funciones de grabación de juegos y pantalla de Xbox incluidas en la aplicación Barra de juegos. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Deshabilitará las funciones de grabación de juegos y pantalla de Xbox incluidas en la aplicación Barra de juegos. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando la grabación de juegos y pantalla de Xbox",
       "UndoLabel": "Habilitar la grabación de juegos y pantalla de Xbox",
       "ApplyUndoText": "Habilitando la grabación de juegos y pantalla de Xbox"
@@ -141,14 +141,14 @@
     },
     "DisableStartRecommended": {
       "Label": "Ocultar la sección Recomendado del menú Inicio",
-      "ToolTip": "Ocultará la sección Recomendado del menú Inicio, que muestra las aplicaciones agregadas recientemente, los archivos abiertos recientemente y las recomendaciones de aplicaciones. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Ocultará la sección Recomendado del menú Inicio, que muestra las aplicaciones agregadas recientemente, los archivos abiertos recientemente y las recomendaciones de aplicaciones. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando la sección Recomendado del menú Inicio",
       "UndoLabel": "Mostrar la sección Recomendado del menú Inicio",
       "ApplyUndoText": "Habilitando la sección Recomendado del menú Inicio"
     },
     "DisableStartAllApps": {
       "Label": "Ocultar la sección «Todas las aplicaciones» del menú Inicio",
-      "ToolTip": "Ocultará la sección «Todas las aplicaciones» del menú Inicio, que muestra todas las aplicaciones instaladas. ADVERTENCIA: ocultar esta sección puede dificultar la búsqueda de aplicaciones instaladas en el sistema. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Ocultará la sección «Todas las aplicaciones» del menú Inicio, que muestra todas las aplicaciones instaladas. ADVERTENCIA: ocultar esta sección puede dificultar la búsqueda de aplicaciones instaladas en el sistema. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando la sección «Todas las aplicaciones» del menú Inicio",
       "UndoLabel": "Mostrar la sección «Todas las aplicaciones» del menú Inicio",
       "ApplyUndoText": "Habilitando la sección «Todas las aplicaciones» del menú Inicio"
@@ -169,7 +169,7 @@
     },
     "DisableBing": {
       "Label": "Deshabilitar la búsqueda web de Bing y la integración de Copilot en la búsqueda",
-      "ToolTip": "Desactivará los resultados de búsqueda web de Bing y la integración de Copilot en la experiencia de búsqueda de Windows. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Desactivará los resultados de búsqueda web de Bing y la integración de Copilot en la experiencia de búsqueda de Windows. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando la búsqueda web de Bing y la integración de Copilot en la búsqueda de Windows",
       "UndoLabel": "Habilitar la búsqueda web de Bing y la integración de Copilot en la búsqueda",
       "ApplyUndoText": "Habilitando la búsqueda web de Bing y la integración de Copilot en la búsqueda de Windows"
@@ -197,28 +197,28 @@
     },
     "DisableEdgeAI": {
       "Label": "Deshabilitar las funciones de IA en Microsoft Edge",
-      "ToolTip": "Desactivará las funciones de IA de Microsoft Edge, como la barra lateral basada en IA y las funciones de Copilot. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Desactivará las funciones de IA de Microsoft Edge, como la barra lateral basada en IA y las funciones de Copilot. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando las funciones de IA en Microsoft Edge",
       "UndoLabel": "Habilitar las funciones de IA en Microsoft Edge",
       "ApplyUndoText": "Habilitando las funciones de IA en Microsoft Edge"
     },
     "DisableChromeAI": {
       "Label": "Deshabilitar las funciones de IA en Google Chrome",
-      "ToolTip": "Deshabilitará las herramientas e integraciones de IA integradas de Google Chrome, incluidas Gemini, la búsqueda y las sugerencias de IA, la asistencia de escritura, el autorrelleno y mucho más. También quita los modelos de IA locales. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Deshabilitará las herramientas e integraciones de IA integradas de Google Chrome, incluidas Gemini, la búsqueda y las sugerencias de IA, la asistencia de escritura, el autorrelleno y mucho más. También quita los modelos de IA locales. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando las funciones de IA en Google Chrome",
       "UndoLabel": "Habilitar las funciones de IA en Google Chrome",
       "ApplyUndoText": "Habilitando las funciones de IA en Google Chrome"
     },
     "DisablePaintAI": {
       "Label": "Deshabilitar las funciones de IA en Paint",
-      "ToolTip": "Desactivará las funciones de IA de Paint, como las herramientas de edición y generación de imágenes basadas en IA. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Desactivará las funciones de IA de Paint, como las herramientas de edición y generación de imágenes basadas en IA. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando las funciones de IA en Paint",
       "UndoLabel": "Habilitar las funciones de IA en Paint",
       "ApplyUndoText": "Habilitando las funciones de IA en Paint"
     },
     "DisableNotepadAI": {
       "Label": "Deshabilitar las funciones de IA en el Bloc de notas",
-      "ToolTip": "Desactivará las funciones de IA del Bloc de notas, como las sugerencias de escritura basadas en IA. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Desactivará las funciones de IA del Bloc de notas, como las sugerencias de escritura basadas en IA. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando las funciones de IA en el Bloc de notas",
       "UndoLabel": "Habilitar las funciones de IA en el Bloc de notas",
       "ApplyUndoText": "Habilitando las funciones de IA en el Bloc de notas"
@@ -353,7 +353,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Impedir que Microsoft Edge se inicie en segundo plano con Windows",
-      "ToolTip": "Desactiva el inicio rápido y el modo en segundo plano para todos los usuarios. Edge no se precarga al iniciar sesión y las aplicaciones y extensiones dejan de ejecutarse al cerrarlo. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Desactiva el inicio rápido y el modo en segundo plano para todos los usuarios. Edge no se precarga al iniciar sesión y las aplicaciones y extensiones dejan de ejecutarse al cerrarlo. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Desactivando el inicio rápido y el modo en segundo plano de Microsoft Edge",
       "UndoLabel": "Permitir que Microsoft Edge se inicie en segundo plano con Windows",
       "ApplyUndoText": "Eliminando las directivas de inicio rápido y modo en segundo plano de Microsoft Edge"
@@ -616,14 +616,14 @@
     },
     "DisableBraveBloat": {
       "Label": "Deshabilitar el software innecesario del navegador Brave (IA, criptomonedas, etc.)",
-      "ToolTip": "Deshabilitará las funciones de IA integradas de Brave, la cartera de criptomonedas, Noticias, Rewards, Talk y VPN. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Deshabilitará las funciones de IA integradas de Brave, la cartera de criptomonedas, Noticias, Rewards, Talk y VPN. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando IA, criptomonedas, Noticias, Rewards, Talk y VPN de Brave en el navegador Brave",
       "UndoLabel": "Habilitar las funciones del navegador Brave (IA, criptomonedas, etc.)",
       "ApplyUndoText": "Habilitando IA, criptomonedas, Noticias, Rewards, Talk y VPN de Brave en el navegador Brave"
     },
     "DisableLockScreen": {
       "Label": "Deshabilitar la pantalla de bloqueo",
-      "ToolTip": "Omite la pantalla de bloqueo y ve directamente a la pantalla de inicio de sesión al iniciar, reactivar o bloquear el equipo. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Omite la pantalla de bloqueo y ve directamente a la pantalla de inicio de sesión al iniciar, reactivar o bloquear el equipo. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando la pantalla de bloqueo",
       "UndoLabel": "Habilitar la pantalla de bloqueo",
       "ApplyUndoText": "Habilitando la pantalla de bloqueo"
@@ -783,7 +783,7 @@
     },
     "StartAllAppsView": {
       "Label": "Vista «Todas las aplicaciones» del menú Inicio",
-      "ToolTip": "Este ajuste permite cambiar el diseño de la sección «Todas las aplicaciones» del menú Inicio, u ocultarla por completo. Ocultar esta sección puede dificultar la búsqueda de aplicaciones instaladas en el sistema. Esta función usa directivas, que bloquearán determinados ajustes.",
+      "ToolTip": "Este ajuste permite cambiar el diseño de la sección «Todas las aplicaciones» del menú Inicio, u ocultarla por completo. Ocultar esta sección puede dificultar la búsqueda de aplicaciones instaladas en el sistema. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "Values": {
         "DisableStartAllApps": "Ocultar",
         "StartAllAppsCategory": "Categorías (predeterminada)",

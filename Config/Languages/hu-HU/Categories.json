@@ -1,6 +1,6 @@
 {
-  "PrivacySuggestedContent": {
-    "Label": "Adatvédelem és javasolt tartalom"
+  "PrivacyAds": {
+    "Label": "Adatvédelem és hirdetések"
   },
   "System": {
     "Label": "Rendszer"
@@ -17,20 +17,26 @@
   "Taskbar": {
     "Label": "Tálca"
   },
-  "Appearance": {
-    "Label": "Megjelenés"
+  "Browsers": {
+    "Label": "Böngészők"
   },
   "FileExplorer": {
     "Label": "Fájlkezelő"
   },
+  "KeyboardMouse": {
+    "Label": "Billentyűzet és egér"
+  },
+  "Appearance": {
+    "Label": "Megjelenés"
+  },
   "Gaming": {
     "Label": "Játék"
   },
-  "MultiTasking": {
-    "Label": "Többfeladatos munkavégzés"
+  "WindowsFeatures": {
+    "Label": "Windows-funkciók"
   },
-  "OptionalWindowsFeatures": {
-    "Label": "Választható Windows-funkciók"
+  "Multitasking": {
+    "Label": "Többfeladatos munkavégzés"
   },
   "Other": {
     "Label": "Egyéb"

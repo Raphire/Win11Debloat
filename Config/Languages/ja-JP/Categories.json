@@ -1,6 +1,6 @@
 {
-  "PrivacySuggestedContent": {
-    "Label": "プライバシーとおすすめコンテンツ"
+  "PrivacyAds": {
+    "Label": "プライバシーと広告"
   },
   "System": {
     "Label": "システム"
@@ -17,20 +17,26 @@
   "Taskbar": {
     "Label": "タスク バー"
   },
-  "Appearance": {
-    "Label": "外観"
+  "Browsers": {
+    "Label": "ブラウザー"
   },
   "FileExplorer": {
     "Label": "エクスプローラー"
   },
+  "KeyboardMouse": {
+    "Label": "キーボードとマウス"
+  },
+  "Appearance": {
+    "Label": "外観"
+  },
   "Gaming": {
     "Label": "ゲーム"
   },
-  "MultiTasking": {
-    "Label": "マルチタスク"
+  "WindowsFeatures": {
+    "Label": "Windows の機能"
   },
-  "OptionalWindowsFeatures": {
-    "Label": "Windows のオプション機能"
+  "Multitasking": {
+    "Label": "マルチタスク"
   },
   "Other": {
     "Label": "その他"

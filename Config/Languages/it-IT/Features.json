@@ -43,14 +43,14 @@
     },
     "DisableLocationServices": {
       "Label": "Disabilita i servizi di posizione di Windows e l'accesso alla posizione da parte delle app",
-      "ToolTip": "Disattiva i Servizi di posizione di Windows e impedisce alle app di accedere alla tua posizione. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disattiva i Servizi di posizione di Windows e impedisce alle app di accedere alla tua posizione. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione dei servizi di posizione di Windows e dell'accesso alla posizione da parte delle app",
       "UndoLabel": "Abilita i servizi di posizione di Windows e l'accesso alla posizione da parte delle app",
       "ApplyUndoText": "Abilitazione dei servizi di posizione di Windows e dell'accesso alla posizione da parte delle app"
     },
     "DisableFindMyDevice": {
       "Label": "Disabilita il rilevamento della posizione di Trova il mio dispositivo",
-      "ToolTip": "Disattiva la funzionalità 'Trova il mio dispositivo', che invia periodicamente a Microsoft la posizione del dispositivo. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disattiva la funzionalità 'Trova il mio dispositivo', che invia periodicamente a Microsoft la posizione del dispositivo. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione del rilevamento della posizione di Trova il mio dispositivo",
       "UndoLabel": "Abilita il rilevamento della posizione di Trova il mio dispositivo",
       "ApplyUndoText": "Abilitazione del rilevamento della posizione di Trova il mio dispositivo"
@@ -69,7 +69,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "Disabilita lo sfondo Spotlight di Windows sul desktop",
-      "ToolTip": "Disattiva Spotlight di Windows per lo sfondo del desktop, che mostra immagini a rotazione e può visualizzare suggerimenti e curiosità. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disattiva Spotlight di Windows per lo sfondo del desktop, che mostra immagini a rotazione e può visualizzare suggerimenti e curiosità. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione dello sfondo Spotlight di Windows sul desktop",
       "UndoLabel": "Abilita lo sfondo Spotlight di Windows sul desktop",
       "ApplyUndoText": "Ripristino dello sfondo Spotlight di Windows sul desktop e del collegamento"
@@ -82,10 +82,10 @@
       "ApplyUndoText": "Visualizzazione del collegamento sul desktop Spotlight di Windows 'Scopri questa immagine'"
     },
     "DisableEdgeAds": {
-      "Label": "Disabilita annunci, suggerimenti e feed di notizie in Edge",
-      "ToolTip": "Disattiva varie distrazioni di Microsoft Edge, come annunci, suggerimenti e il feed di notizie MSN. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "Label": "Disabilita annunci, suggerimenti e feed di notizie in Microsoft Edge",
+      "ToolTip": "Disattiva varie distrazioni di Microsoft Edge, come annunci, suggerimenti e il feed di notizie MSN. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione di annunci, suggerimenti e feed di notizie MSN in Microsoft Edge",
-      "UndoLabel": "Abilita annunci, suggerimenti e feed di notizie in Edge",
+      "UndoLabel": "Abilita annunci, suggerimenti e feed di notizie in Microsoft Edge",
       "ApplyUndoText": "Abilitazione di annunci, suggerimenti e feed di notizie MSN in Microsoft Edge"
     },
     "DisableCopilot": {
@@ -97,7 +97,7 @@
     },
     "DisableRecall": {
       "Label": "Disabilita Windows Recall",
-      "ToolTip": "Disabilita Windows Recall, una funzionalità basata sull'IA che fornisce un accesso rapido a file, app e attività utilizzati di recente. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disabilita Windows Recall, una funzionalità basata sull'IA che fornisce un accesso rapido a file, app e attività utilizzati di recente. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione di Windows Recall",
       "UndoLabel": "Abilita Windows Recall",
       "ApplyUndoText": "Abilitazione di Windows Recall"
@@ -111,7 +111,7 @@
     },
     "DisableDVR": {
       "Label": "Disabilita la registrazione di giochi/schermo Xbox",
-      "ToolTip": "Disabilita le funzionalità di registrazione di giochi e schermo Xbox incluse nell'app Game Bar. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disabilita le funzionalità di registrazione di giochi e schermo Xbox incluse nell'app Game Bar. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione della registrazione di giochi/schermo Xbox",
       "UndoLabel": "Abilita la registrazione di giochi/schermo Xbox",
       "ApplyUndoText": "Abilitazione della registrazione di giochi/schermo Xbox"
@@ -141,14 +141,14 @@
     },
     "DisableStartRecommended": {
       "Label": "Nascondi la sezione Consigliati nel Menu Start",
-      "ToolTip": "Nasconde la sezione Consigliati nel Menu Start, che mostra app aggiunte di recente, file aperti di recente e consigli sulle app. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Nasconde la sezione Consigliati nel Menu Start, che mostra app aggiunte di recente, file aperti di recente e consigli sulle app. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione della sezione Consigliati del Menu Start",
       "UndoLabel": "Mostra la sezione Consigliati nel Menu Start",
       "ApplyUndoText": "Abilitazione della sezione Consigliati del Menu Start"
     },
     "DisableStartAllApps": {
       "Label": "Nascondi la sezione 'Tutte le app' nel Menu Start",
-      "ToolTip": "Nasconde la sezione 'Tutte le app' nel Menu Start, che mostra tutte le app installate. ATTENZIONE: nascondere questa sezione potrebbe rendere più difficile trovare le app installate nel sistema. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Nasconde la sezione 'Tutte le app' nel Menu Start, che mostra tutte le app installate. ATTENZIONE: nascondere questa sezione potrebbe rendere più difficile trovare le app installate nel sistema. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione della sezione 'Tutte le app' nel Menu Start",
       "UndoLabel": "Mostra la sezione 'Tutte le app' nel Menu Start",
       "ApplyUndoText": "Abilitazione della sezione 'Tutte le app' nel Menu Start"
@@ -169,7 +169,7 @@
     },
     "DisableBing": {
       "Label": "Disabilita la ricerca web Bing e l'integrazione di Copilot nella ricerca",
-      "ToolTip": "Disattiva i risultati della ricerca web Bing e l'integrazione di Copilot nell'esperienza di ricerca di Windows. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disattiva i risultati della ricerca web Bing e l'integrazione di Copilot nell'esperienza di ricerca di Windows. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione della ricerca web Bing e dell'integrazione di Copilot nella ricerca di Windows",
       "UndoLabel": "Abilita la ricerca web Bing e l'integrazione di Copilot nella ricerca",
       "ApplyUndoText": "Abilitazione della ricerca web Bing e dell'integrazione di Copilot nella ricerca di Windows"
@@ -197,28 +197,28 @@
     },
     "DisableEdgeAI": {
       "Label": "Disabilita le funzionalità IA in Microsoft Edge",
-      "ToolTip": "Disattiva le funzionalità IA in Microsoft Edge, come la barra laterale basata sull'IA e le funzionalità di Copilot. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disattiva le funzionalità IA in Microsoft Edge, come la barra laterale basata sull'IA e le funzionalità di Copilot. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione delle funzionalità IA in Microsoft Edge",
       "UndoLabel": "Abilita le funzionalità IA in Microsoft Edge",
       "ApplyUndoText": "Abilitazione delle funzionalità IA in Microsoft Edge"
     },
     "DisableChromeAI": {
       "Label": "Disabilita le funzionalità IA in Google Chrome",
-      "ToolTip": "Disattiva gli strumenti e le integrazioni IA incorporati in Google Chrome, tra cui Gemini, ricerca e suggerimenti basati sull'IA, assistenza alla scrittura, compilazione automatica e altro. Rimuove anche i modelli IA locali. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disattiva gli strumenti e le integrazioni IA incorporati in Google Chrome, tra cui Gemini, ricerca e suggerimenti basati sull'IA, assistenza alla scrittura, compilazione automatica e altro. Rimuove anche i modelli IA locali. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione delle funzionalità IA in Google Chrome",
       "UndoLabel": "Abilita le funzionalità IA in Google Chrome",
       "ApplyUndoText": "Abilitazione delle funzionalità IA in Google Chrome"
     },
     "DisablePaintAI": {
       "Label": "Disabilita le funzionalità IA in Paint",
-      "ToolTip": "Disattiva le funzionalità IA in Paint, come gli strumenti basati sull'IA per la generazione e la modifica delle immagini. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disattiva le funzionalità IA in Paint, come gli strumenti basati sull'IA per la generazione e la modifica delle immagini. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione delle funzionalità IA in Paint",
       "UndoLabel": "Abilita le funzionalità IA in Paint",
       "ApplyUndoText": "Abilitazione delle funzionalità IA in Paint"
     },
     "DisableNotepadAI": {
       "Label": "Disabilita le funzionalità IA in Blocco note",
-      "ToolTip": "Disattiva le funzionalità IA in Blocco note, come i suggerimenti di scrittura basati sull'IA. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disattiva le funzionalità IA in Blocco note, come i suggerimenti di scrittura basati sull'IA. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione delle funzionalità IA in Blocco note",
       "UndoLabel": "Abilita le funzionalità IA in Blocco note",
       "ApplyUndoText": "Abilitazione delle funzionalità IA in Blocco note"
@@ -353,7 +353,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Impedisci l'avvio in background di Microsoft Edge con Windows",
-      "ToolTip": "Disattiva l'avvio rapido e la modalità in background per tutti gli utenti. Edge non viene precaricato all'accesso e le app e le estensioni si arrestano alla chiusura del browser. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disattiva l'avvio rapido e la modalità in background per tutti gli utenti. Edge non viene precaricato all'accesso e le app e le estensioni si arrestano alla chiusura del browser. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disattivazione dell'avvio rapido e della modalità in background di Microsoft Edge",
       "UndoLabel": "Consenti l'avvio in background di Microsoft Edge con Windows",
       "ApplyUndoText": "Rimozione dei criteri per l'avvio rapido e la modalità in background di Microsoft Edge"
@@ -616,14 +616,14 @@
     },
     "DisableBraveBloat": {
       "Label": "Disabilita il bloat nel browser Brave (IA, Crypto, ecc.)",
-      "ToolTip": "Disabilita le funzionalità IA integrate di Brave, il portafoglio Crypto, News, Rewards, Talk e VPN. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Disabilita le funzionalità IA integrate di Brave, il portafoglio Crypto, News, Rewards, Talk e VPN. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione di Brave IA, Crypto, News, Rewards, Talk e VPN nel browser Brave",
       "UndoLabel": "Abilita le funzionalità del browser Brave (IA, Crypto, ecc.)",
       "ApplyUndoText": "Abilitazione di Brave IA, Crypto, News, Rewards, Talk e VPN nel browser Brave"
     },
     "DisableLockScreen": {
       "Label": "Disabilita la schermata di blocco",
-      "ToolTip": "Salta la schermata di blocco e passa direttamente alla schermata di accesso quando avvii, riattivi o blocchi il PC. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Salta la schermata di blocco e passa direttamente alla schermata di accesso quando avvii, riattivi o blocchi il PC. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione della schermata di blocco",
       "UndoLabel": "Abilita la schermata di blocco",
       "ApplyUndoText": "Abilitazione della schermata di blocco"
@@ -783,7 +783,7 @@
     },
     "StartAllAppsView": {
       "Label": "Visualizzazione 'Tutte le app' del Menu Start",
-      "ToolTip": "Questa impostazione consente di modificare il layout della sezione 'Tutte le app' del Menu Start oppure di nasconderla completamente. Nascondere questa sezione potrebbe rendere più difficile trovare le app installate nel sistema. Questa funzionalità utilizza criteri che bloccheranno alcune impostazioni.",
+      "ToolTip": "Questa impostazione consente di modificare il layout della sezione 'Tutte le app' del Menu Start oppure di nasconderla completamente. Nascondere questa sezione potrebbe rendere più difficile trovare le app installate nel sistema. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "Values": {
         "DisableStartAllApps": "Nascondi",
         "StartAllAppsCategory": "Categoria (Predefinito)",

@@ -30,7 +30,7 @@ function Update-WindowLanguageResources {
 #>
 function Get-SupportLinkUrl {
     if ($script:Lang.LanguageCode -eq 'ru-RU') {
-        return 'https://war.ukraine.ua/support-ukraine/'
+        return 'https://redcross.org.ua/en/donate/'
     }
     return 'https://ko-fi.com/raphire'
 }

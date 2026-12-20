@@ -36,7 +36,7 @@
     },
     "DisableNotifications": {
       "Label": "Disable Windows system and app notifications",
-      "ToolTip": "Disables native Windows system and app notifications, this includes notifications from apps like Discord, WhatsApp, Teams, and Slack.",
+      "ToolTip": "Disables native Windows system and app notifications. This includes notifications from apps like Discord, WhatsApp, Teams and Slack.",
       "ApplyText": "Disabling Windows notifications and reminders",
       "UndoLabel": "Enable Windows notifications and reminders",
       "ApplyUndoText": "Enabling Windows notifications and reminders"
@@ -507,7 +507,7 @@
     },
     "DisableTransparency": {
       "Label": "Disable transparency effects",
-      "ToolTip": "This will disable transparency effects on Windows and interfaces. Which can help improve performance on older hardware.",
+      "ToolTip": "This will disable transparency effects in Windows, which can help improve performance on older hardware.",
       "ApplyText": "Disabling transparency effects",
       "UndoLabel": "Enable transparency effects",
       "ApplyUndoText": "Enabling transparency effects"

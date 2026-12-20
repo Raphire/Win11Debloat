@@ -607,6 +607,13 @@
       "UndoLabel": "Show 'Share' option in the context menu",
       "ApplyUndoText": "Showing 'Share' in the context menu"
     },
+    "DisableExplorerPreloading": {
+      "Label": "Disable File Explorer preloading",
+      "ToolTip": "Windows preloads File Explorer so it opens faster, using memory even when no File Explorer windows are open. Disabling preloading can reduce memory usage but may make File Explorer slower to open.",
+      "ApplyText": "Disabling File Explorer preloading",
+      "UndoLabel": "Enable File Explorer preloading",
+      "ApplyUndoText": "Enabling File Explorer preloading"
+    },
     "DisableBraveBloat": {
       "Label": "Disable bloat in Brave browser (AI, Crypto, etc.)",
       "ToolTip": "This will disable Brave's built-in AI features, Crypto wallet, News, Rewards, Talk and VPN. This feature uses policies, which will lock down certain settings.",

@@ -607,6 +607,13 @@
       "UndoLabel": "Sağ tık menüsündeki 'Paylaş' seçeneğini göster",
       "ApplyUndoText": "Sağ tık menüsündeki 'Paylaş' gösteriliyor"
     },
+    "DisableExplorerPreloading": {
+      "Label": "Dosya Gezgini’nin önceden yüklenmesini devre dışı bırak",
+      "ToolTip": "Windows, daha hızlı açılması için Dosya Gezgini’ni önceden yükler. Bu işlem tüm pencereler kapalıyken bile bellek kullanır. Önceden yüklemeyi devre dışı bırakmak bellek kullanımını azaltabilir, ancak Dosya Gezgini daha yavaş açılabilir.",
+      "ApplyText": "Dosya Gezgini’nin önceden yüklenmesi devre dışı bırakılıyor",
+      "UndoLabel": "Dosya Gezgini’nin önceden yüklenmesini etkinleştir",
+      "ApplyUndoText": "Dosya Gezgini’nin önceden yüklenmesi etkinleştiriliyor"
+    },
     "DisableBraveBloat": {
       "Label": "Brave tarayıcısındaki gereksiz özellikleri kapat (yapay zeka, kripto vb.)",
       "ToolTip": "Brave'in yerleşik yapay zeka özelliklerini, kripto cüzdanını, Haberler, Ödüller, Talk ve VPN'i kapatır. Bu ayar ilke aracılığıyla uygulanır ve bazı seçenekleri kilitler.",

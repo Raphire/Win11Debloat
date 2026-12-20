@@ -607,6 +607,13 @@
       "UndoLabel": "Hiện tùy chọn 'Chia sẻ' trong menu ngữ cảnh",
       "ApplyUndoText": "Đang hiện 'Chia sẻ' trong menu ngữ cảnh"
     },
+    "DisableExplorerPreloading": {
+      "Label": "Tắt tính năng tải trước File Explorer",
+      "ToolTip": "Windows tải trước File Explorer để mở nhanh hơn. Việc này vẫn chiếm bộ nhớ ngay cả khi đã đóng tất cả cửa sổ File Explorer. Tắt tính năng tải trước có thể giảm mức sử dụng bộ nhớ nhưng cũng có thể khiến File Explorer mở chậm hơn.",
+      "ApplyText": "Đang tắt tính năng tải trước File Explorer",
+      "UndoLabel": "Bật tính năng tải trước File Explorer",
+      "ApplyUndoText": "Đang bật tính năng tải trước File Explorer"
+    },
     "DisableBraveBloat": {
       "Label": "Tắt các thành phần dư thừa trong trình duyệt Brave (AI, Crypto, v.v.)",
       "ToolTip": "Tắt các tính năng tích hợp của Brave gồm AI, ví Crypto, News, Rewards, Talk và VPN. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",

@@ -607,6 +607,13 @@
       "UndoLabel": "'Megosztás' lehetőség megjelenítése a helyi menüben",
       "ApplyUndoText": "'Megosztás' megjelenítése a helyi menüben"
     },
+    "DisableExplorerPreloading": {
+      "Label": "A Fájlkezelő előzetes betöltésének letiltása",
+      "ToolTip": "A Windows előre betölti a Fájlkezelőt, hogy gyorsabban megnyíljon. Ez akkor is memóriát foglal, ha a Fájlkezelő összes ablaka zárva van. A letiltás csökkentheti a memóriahasználatot, de a Fájlkezelő lassabban nyílhat meg.",
+      "ApplyText": "A Fájlkezelő előzetes betöltésének letiltása folyamatban",
+      "UndoLabel": "A Fájlkezelő előzetes betöltésének engedélyezése",
+      "ApplyUndoText": "A Fájlkezelő előzetes betöltésének engedélyezése folyamatban"
+    },
     "DisableBraveBloat": {
       "Label": "Felesleges funkciók letiltása a Brave böngészőben (MI, Crypto stb.)",
       "ToolTip": "Letiltja a Brave beépített MI-funkcióit, Crypto pénztárcáját, a Híreket, a Jutalmakat, a Talkot és a VPN-t. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",

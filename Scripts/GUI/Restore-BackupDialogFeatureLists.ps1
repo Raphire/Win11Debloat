@@ -48,9 +48,7 @@ function Get-RestoreDialogFeatureDefinition {
         Determines whether a feature can be automatically reverted via registry restore.
 
     .DESCRIPTION
-        Returns $true when the feature has a non-empty RegistryKey, indicating
-        an apply .reg file exists that can be undone automatically. Features
-        with custom logic (no RegistryKey) must be manually reverted.
+        Returns $true for features whose settings are captured in registry backups.
 
     .PARAMETER FeatureId
         The feature identifier to check.
@@ -70,7 +68,7 @@ function Test-RestoreDialogFeatureCanAutoRevert {
 
     $featureDefinition = Get-RestoreDialogFeatureDefinition -FeatureId $FeatureId -Features $Features
     if ($featureDefinition) {
-        return -not [string]::IsNullOrWhiteSpace([string]$featureDefinition.RegistryKey)
+        return Test-RegistryBackedFeature -Feature $featureDefinition
     }
 
     return $false
@@ -242,7 +240,7 @@ function Get-SelectedFeatureIdsFromBackup {
 
     .DESCRIPTION
         Iterates the provided feature IDs, filters to those visible in the overview,
-        and separates them into auto-revertible (has a RegistryKey) and non-revertible
+        and separates them into auto-revertible (registry-backed) and non-revertible
         (requires manual undo) buckets. Each entry includes a display label.
 
     .PARAMETER SelectedFeatureIds

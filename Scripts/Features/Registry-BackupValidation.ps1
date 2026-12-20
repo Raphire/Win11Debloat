@@ -398,11 +398,12 @@ function ConvertTo-CompatibleRegistryKeySnapshots {
 
 <#
     .SYNOPSIS
-        Resolves selected feature IDs to their catalog entries, keeping only the ones with a
-        registry-backed apply or undo key relevant to the requested direction.
+        Selects features for registry backup validation.
 
     .DESCRIPTION
-        Warns and skips feature IDs that are no longer in the current catalog.
+        Apply requires a non-blank RegistryKey or non-empty RegistryValues.
+        Undo requires a non-blank RegistryUndoKey or RegistryKey.
+        Skips unknown feature IDs with a warning.
 #>
 function Get-SelectedRegistryFeaturesForBackupValidation {
     param(
@@ -434,22 +435,16 @@ function Get-SelectedRegistryFeaturesForBackupValidation {
             continue
         }
 
-        # For undo features, check RegistryUndoKey if present (real features)
-        # Otherwise check RegistryKey (for synthetic features from backup capture)
-        $registryKeyToUse = if ($IsUndoFeature) {
-            $key = [string]$feature.RegistryUndoKey
-            if (-not [string]::IsNullOrWhiteSpace($key)) {
-                $key
-            }
-            else {
-                [string]$feature.RegistryKey
-            }
+        $include = if ($IsUndoFeature) {
+            # Synthetic undo entries carry the resolved undo file in RegistryKey.
+            -not [string]::IsNullOrWhiteSpace([string]$feature.RegistryUndoKey) -or
+                -not [string]::IsNullOrWhiteSpace([string]$feature.RegistryKey)
         }
         else {
-            [string]$feature.RegistryKey
+            Test-RegistryBackedFeature -Feature $feature
         }
 
-        if (-not [string]::IsNullOrWhiteSpace($registryKeyToUse)) {
+        if ($include) {
             $selectedRegistryFeatures.Add($feature)
         }
     }

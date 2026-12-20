@@ -23,7 +23,7 @@ function New-RegistrySettingsBackup {
     $selectedFeatures = @(Get-SelectedFeatures -ActionableKeys $ActionableKeys)
     $undoFeatures = @($ExtraFeatures | Where-Object { $_ -ne $null })
     $allFeatures = @($selectedFeatures) + @($undoFeatures)
-    if (@($allFeatures | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_.RegistryKey) }).Count -eq 0) {
+    if (@(Get-RegistryBackedFeatures -Features $allFeatures).Count -eq 0) {
         return $null
     }
 
@@ -74,11 +74,11 @@ function Get-SelectedFeatures {
 
 <#
     .SYNOPSIS
-        Builds the full backup payload object from selected and undo features.
+        Builds a registry backup for selected apply and undo actions.
 
     .DESCRIPTION
-        Deduplicates feature IDs, resolves registry capture plans, snapshots all
-        registry keys, and assembles the final backup hashtable with metadata.
+        For DefaultUserProfile and User:* targets, uses Sysprep apply files and
+        remaps declared HKEY_CURRENT_USER paths to the target profile.
 
     .PARAMETER SelectedFeatures
         Feature objects from the apply side.
@@ -119,7 +119,9 @@ function Get-RegistryBackupPayload {
     $undoRegistryFeatures = @($UndoFeatures | Where-Object { 
         -not [string]::IsNullOrWhiteSpace([string]$_.RegistryUndoKey) -or -not [string]::IsNullOrWhiteSpace([string]$_.RegistryKey)
     })
-    $capturePlans = @(Get-RegistryBackupCapturePlans -SelectedRegistryFeatures $selectedRegistryFeatures -UndoRegistryFeatures $undoRegistryFeatures)
+    $target = Get-RegistryBackupTargetDescription
+    $useUserHive = $target -eq 'DefaultUserProfile' -or $target -like 'User:*'
+    $capturePlans = @(Get-RegistryBackupCapturePlans -SelectedRegistryFeatures $selectedRegistryFeatures -UndoRegistryFeatures $undoRegistryFeatures -UseSysprepRegFiles:$useUserHive)
     $registryKeys = @(Get-RegistrySnapshotsForBackup -CapturePlans $capturePlans)
 
     $backupPayload = @{
@@ -127,7 +129,7 @@ function Get-RegistryBackupPayload {
         BackupType = 'RegistryState'
         CreatedAt = $CreatedAt.ToString('o')
         CreatedBy = 'Win11Debloat'
-        Target = (Get-RegistryBackupTargetDescription)
+        Target = $target
         ComputerName = $env:COMPUTERNAME
         SelectedFeatures = @($selectedFeatureIds)
         RegistryKeys = @($registryKeys)

@@ -47,6 +47,10 @@ function Invoke-FeatureApply {
 
     # ---- Custom features (no registry backing, or special handling required) ----
     switch ($FeatureId) {
+        { $_ -in @('EnableNumLock', 'DisableNumLock') } {
+            Write-Host "> $applyText..."
+            return (Set-NumLockAtStartup -Feature $feature)
+        }
         'RemoveApps' {
             Write-Host "> $applyText for $(Get-FriendlyTargetUserName)..."
             $appsList = Generate-AppsList
@@ -379,7 +383,7 @@ function Invoke-AllChanges {
     $needsBackup = $false
     foreach ($id in $applyIds) {
         $f = $script:Features[$id]
-        if ($f -and -not [string]::IsNullOrWhiteSpace([string]$f.RegistryKey)) {
+        if (Test-RegistryBackedFeature -Feature $f) {
             $needsBackup = $true
             break
         }

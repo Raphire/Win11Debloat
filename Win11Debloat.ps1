@@ -86,6 +86,7 @@ param (
     [switch]$RevertContextMenu,
     [switch]$DisableMouseAcceleration,
     [switch]$DisableStickyKeys,
+    [switch]$EnableNumLock, [switch]$DisableNumLock,
     [switch]$DisableWindowSnapping,
     [switch]$DisableSnapAssist,
     [switch]$DisableSnapLayouts,
@@ -386,6 +387,7 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 . "$PSScriptRoot/Scripts/CLI/Write-CliHeader.ps1"
 
 # Features functions
+. "$PSScriptRoot/Scripts/Features/NumLock.ps1"
 . "$PSScriptRoot/Scripts/Features/Get-CurrentTweakState.ps1"
 . "$PSScriptRoot/Scripts/Features/Invoke-Changes.ps1"
 . "$PSScriptRoot/Scripts/Features/Invoke-SystemRestorePoint.ps1"

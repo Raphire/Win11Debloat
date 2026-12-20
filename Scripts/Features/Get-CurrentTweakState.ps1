@@ -239,13 +239,15 @@ function Test-TweakOptionalFeatureEnabled {
 
 <#
     .SYNOPSIS
-        Tests whether a feature's registry operations currently match the live registry.
+        Tests whether a feature matches the current system state.
 
     .DESCRIPTION
-        Returns $true when ALL operations in the apply .reg file match current system
-        state. Returns $false if the feature has no RegistryKey, the reg file is
-        missing, or any operation mismatches. Special-cased features (Widgets, Store
-        suggestions, Windows Sandbox, WSL) bypass .reg checking entirely.
+        EnableNumLock and DisableNumLock use Test-NumLockAtStartup to check the
+        live keyboard indicators. Widgets, Store suggestions, Windows Sandbox
+        and WSL also use feature-specific checks.
+
+        Other features return $true only when RegistryKey points to a readable
+        apply .reg file with at least one operation and all operations match.
 
     .PARAMETER FeatureId
         The feature identifier to test.
@@ -264,6 +266,9 @@ function Test-FeatureApplied {
     $feature = $script:Features[$FeatureId]
 
     switch ($FeatureId) {
+        { $_ -in @('EnableNumLock', 'DisableNumLock') } {
+            return (Test-NumLockAtStartup -Feature $feature)
+        }
         'DisableWidgets' {
             # Widgets packages cannot be reinstalled automatically, so we treat their
             # absence as the applied state (checked) and presence as not-yet-applied.

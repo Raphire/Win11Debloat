@@ -64,6 +64,23 @@
   ],
   "UiGroups": [
     {
+      "GroupId": "NumLock",
+      "Category": "System",
+      "Priority": 5,
+      "Values": [
+        {
+          "FeatureIds": [
+            "EnableNumLock"
+          ]
+        },
+        {
+          "FeatureIds": [
+            "DisableNumLock"
+          ]
+        }
+      ]
+    },
+    {
       "GroupId": "DesktopSpotlight",
       "Category": "Appearance",
       "Priority": 4,
@@ -361,6 +378,7 @@
     {
       "FeatureId": "DisableNotifications",
       "Category": "System",
+      "Priority": 1,
       "RegistryKey": "Disable_Notifications.reg",
       "RegistryUndoKey": "Enable_Notifications.reg",
       "MinVersion": null,
@@ -605,6 +623,7 @@
     {
       "FeatureId": "RevertContextMenu",
       "Category": "System",
+      "Priority": 2,
       "RegistryKey": "Disable_Show_More_Options_Context_Menu.reg",
       "RegistryUndoKey": "Enable_W11_Style_Context_Menu.reg",
       "MinVersion": 22000,
@@ -613,6 +632,7 @@
     {
       "FeatureId": "DisableMouseAcceleration",
       "Category": "System",
+      "Priority": 3,
       "RegistryKey": "Disable_Enhance_Pointer_Precision.reg",
       "RegistryUndoKey": "Enable_Enhance_Pointer_Precision.reg",
       "RequiresReboot": true,
@@ -622,10 +642,49 @@
     {
       "FeatureId": "DisableStickyKeys",
       "Category": "System",
+      "Priority": 4,
       "RegistryKey": "Disable_Sticky_Keys_Shortcut.reg",
       "RegistryUndoKey": "Enable_Sticky_Keys_Shortcut.reg",
       "RequiresReboot": true,
       "MinVersion": 26100,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "EnableNumLock",
+      "Category": "System",
+      "RegistryValues": [
+        {
+          "Path": "HKEY_CURRENT_USER\\Control Panel\\Keyboard",
+          "Name": "InitialKeyboardIndicators"
+        },
+        {
+          "Path": "HKEY_USERS\\.DEFAULT\\Control Panel\\Keyboard",
+          "Name": "InitialKeyboardIndicators"
+        }
+      ],
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "RequiresReboot": true,
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableNumLock",
+      "Category": "System",
+      "RegistryValues": [
+        {
+          "Path": "HKEY_CURRENT_USER\\Control Panel\\Keyboard",
+          "Name": "InitialKeyboardIndicators"
+        },
+        {
+          "Path": "HKEY_USERS\\.DEFAULT\\Control Panel\\Keyboard",
+          "Name": "InitialKeyboardIndicators"
+        }
+      ],
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "RequiresReboot": true,
+      "MinVersion": null,
       "MaxVersion": null
     },
     {

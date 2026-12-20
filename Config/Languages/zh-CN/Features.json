@@ -251,6 +251,14 @@
       "UndoLabel": "启用粘滞键快捷键（连按 5 次 Shift）",
       "ApplyUndoText": "正在启用粘滞键快捷键"
     },
+    "EnableNumLock": {
+      "Label": "启动时开启 Num Lock",
+      "ApplyText": "正在设置启动时开启 Num Lock"
+    },
+    "DisableNumLock": {
+      "Label": "启动时关闭 Num Lock",
+      "ApplyText": "正在设置启动时关闭 Num Lock"
+    },
     "DisableWindowSnapping": {
       "Label": "禁用窗口贴靠",
       "ToolTip": "关闭将窗口贴靠到屏幕边缘或角落的功能。",
@@ -674,6 +682,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "启动时的 Num Lock",
+      "ToolTip": "设置所选用户配置文件和所有用户登录屏幕的 Num Lock 状态。其他锁定键的状态保持不变。",
+      "Values": {
+        "EnableNumLock": "开启",
+        "DisableNumLock": "关闭"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Windows 聚焦桌面背景",
       "ToolTip": "设置 Windows 聚焦桌面背景。可以保留轮换壁纸并选择是否显示“了解此图片”快捷方式，也可以完全禁用 Windows 聚焦。",

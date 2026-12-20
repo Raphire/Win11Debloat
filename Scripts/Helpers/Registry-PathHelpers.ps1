@@ -1,5 +1,41 @@
 <#
     .SYNOPSIS
+        Returns path and name pairs from RegistryValues without changing the catalog.
+
+    .DESCRIPTION
+        Throws if Path lacks an HKEY_ root or subkey, or Name is not a string.
+
+    .PARAMETER Feature
+        The catalog feature whose registry values to resolve.
+
+    .PARAMETER UseUserHive
+        Rewrites the HKEY_CURRENT_USER\ prefix to HKEY_USERS\Default\ for the
+        mounted profile. HKEY_USERS\.DEFAULT\ remains the sign-in screen hive.
+
+    .EXAMPLE
+        Get-FeatureRegistryValues -Feature $script:Features['EnableNumLock'] -UseUserHive
+#>
+function Get-FeatureRegistryValues {
+    param(
+        [Parameter(Mandatory)]$Feature,
+        [switch]$UseUserHive
+    )
+
+    foreach ($value in $Feature.RegistryValues) {
+        $path = [string]$value.Path
+        if ($path -notmatch '^HKEY_[^\\]+\\.+' -or $value.Name -isnot [string]) {
+            throw "Invalid RegistryValues entry for '$($Feature.FeatureId)'."
+        }
+        if ($UseUserHive) {
+            # Split-RegistryPath maps Default to the mounted profile. .DEFAULT stays separate.
+            $path = $path -replace '^HKEY_CURRENT_USER\\', 'HKEY_USERS\Default\'
+        }
+        [PSCustomObject]@{ Path = $path; Name = $value.Name }
+    }
+}
+
+<#
+    .SYNOPSIS
         Normalizes a rooted registry path and returns its hive and subkey components.
 #>
 function Split-RegistryPath {

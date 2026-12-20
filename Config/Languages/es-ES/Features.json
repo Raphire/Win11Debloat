@@ -251,6 +251,14 @@
       "UndoLabel": "Habilitar el método abreviado de teclado de Teclas especiales (Mayús 5 veces)",
       "ApplyUndoText": "Habilitando el método abreviado de teclado de Teclas especiales"
     },
+    "EnableNumLock": {
+      "Label": "Activar Bloq Num al iniciar",
+      "ApplyText": "Activando Bloq Num al iniciar"
+    },
+    "DisableNumLock": {
+      "Label": "Desactivar Bloq Num al iniciar",
+      "ApplyText": "Desactivando Bloq Num al iniciar"
+    },
     "DisableWindowSnapping": {
       "Label": "Deshabilitar el ajuste de ventanas",
       "ToolTip": "Desactivará la posibilidad de ajustar ventanas a los lados o las esquinas de la pantalla.",
@@ -674,6 +682,14 @@
     }
   },
   "UiGroups": {
+    "NumLock": {
+      "Label": "Bloq Num al iniciar",
+      "ToolTip": "Configura Bloq Num para el perfil seleccionado y la pantalla de inicio de sesión de todos los usuarios. No afecta a las demás teclas de bloqueo.",
+      "Values": {
+        "EnableNumLock": "Activado",
+        "DisableNumLock": "Desactivado"
+      }
+    },
     "DesktopSpotlight": {
       "Label": "Contenido destacado de Windows en el escritorio",
       "ToolTip": "Este ajuste controla la opción de fondo de escritorio de Contenido destacado de Windows. Mantenga el fondo de pantalla rotativo con o sin el acceso directo «Más información sobre esta imagen», o deshabilite por completo la Contenido destacado de Windows.",

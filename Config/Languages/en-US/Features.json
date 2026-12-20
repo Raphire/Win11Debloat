@@ -160,6 +160,13 @@
       "UndoLabel": "Enable Phone Link integration in the start menu",
       "ApplyUndoText": "Enabling the Phone Link mobile devices integration in the start menu"
     },
+    "HideStartUserInformation": {
+      "Label": "Hide user name and picture in the start menu",
+      "ToolTip": "This will hide your user name and account picture in the start menu. This feature uses policies, which will lock down certain settings.",
+      "ApplyText": "Hiding the user name and picture in the start menu",
+      "UndoLabel": "Show user name and picture in the start menu",
+      "ApplyUndoText": "Showing the user name and picture in the start menu"
+    },
     "DisableBing": {
       "Label": "Disable Bing web search & Copilot integration in search",
       "ToolTip": "This will turn off Bing web search results and Copilot integration in the Windows search experience. This feature uses policies, which will lock down certain settings.",

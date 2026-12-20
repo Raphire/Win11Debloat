@@ -1,3 +1,16 @@
+<#
+    .SYNOPSIS
+        Checks whether a feature has registry settings to back up.
+
+    .DESCRIPTION
+        Returns $true if RegistryValues is non-empty or RegistryKey is a non-blank string.
+
+    .PARAMETER Feature
+        The feature definition to check.
+
+    .EXAMPLE
+        Test-RegistryBackedFeature -Feature $script:Features['EnableNumLock']
+#>
 function Test-RegistryBackedFeature {
     param($Feature)
 

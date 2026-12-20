@@ -1,3 +1,25 @@
+<#
+    .SYNOPSIS
+        Builds registry capture plans for selected apply and undo actions.
+
+    .DESCRIPTION
+        Treats each RegistryValues entry as a SetValue operation for planning.
+        A blank RegistryKey skips the apply file while retaining the declared
+        values. Combines operations by registry path without writing to the registry.
+
+    .PARAMETER SelectedRegistryFeatures
+        Features to apply, with declared registry values, an apply file or both.
+
+    .PARAMETER UndoRegistryFeatures
+        Features whose undo files provide additional operations to capture.
+
+    .PARAMETER UseSysprepRegFiles
+        Selects Sysprep apply files and remaps declared current-user paths to
+        the default or named user profile.
+
+    .EXAMPLE
+        Get-RegistryBackupCapturePlans -SelectedRegistryFeatures @($script:Features['EnableNumLock'])
+#>
 function Get-RegistryBackupCapturePlans {
     param(
         [object[]]$SelectedRegistryFeatures = @(),

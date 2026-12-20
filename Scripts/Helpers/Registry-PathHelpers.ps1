@@ -1,4 +1,20 @@
-# Resolve the registry values shared by custom feature code and backup without changing the catalog.
+<#
+    .SYNOPSIS
+        Resolves the registry values shared by custom feature code and backup.
+
+    .DESCRIPTION
+        Returns path and name pairs from RegistryValues without modifying the catalog.
+
+    .PARAMETER Feature
+        The catalog feature whose registry values to resolve.
+
+    .PARAMETER UseUserHive
+        Rewrites the HKEY_CURRENT_USER\ prefix to HKEY_USERS\Default\ for the
+        mounted profile. HKEY_USERS\.DEFAULT\ remains the sign-in screen hive.
+
+    .EXAMPLE
+        Get-FeatureRegistryValues -Feature $script:Features['EnableNumLock'] -UseUserHive
+#>
 function Get-FeatureRegistryValues {
     param(
         [Parameter(Mandatory)]$Feature,

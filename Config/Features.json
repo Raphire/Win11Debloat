@@ -554,6 +554,7 @@
     {
       "FeatureId": "DisableBing",
       "Category": "Start Menu & Search",
+      "PresetCategoryIds": ["AI"],
       "RegistryKey": "Disable_Bing_Cortana_In_Search.reg",
       "RegistryUndoKey": "Enable_Bing_Cortana_In_Search.reg",
       "MinVersion": null,

@@ -83,10 +83,10 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 
 - Remove a wide variety of preinstalled apps. Click [here](https://github.com/Raphire/Win11Debloat/wiki/App-Removal) for more info.
 
-#### Privacy & Suggested Content
+#### Privacy & Ads
 
 - Disable telemetry, diagnostic data, activity history, app-launch tracking & targeted ads.
-- Disable tips, tricks, suggestions & ads across Windows, the lock screen and Microsoft Edge.
+- Disable tips, tricks, suggestions & ads across Windows and the lock screen.
 - Disable Windows location services, app location access and Find My Device location tracking.
 - Hide Microsoft 365 ads on the Settings 'Home' page, or hide the 'Home' page entirely.
 
@@ -94,21 +94,30 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 
 - Disable & remove Microsoft Copilot and Windows Recall.
 - Prevent AI service (WSAIFabricSvc) from starting automatically.
-- Disable AI Features in Edge, Chrome, Paint and Notepad.
+- Disable AI Features in Paint and Notepad.
+
+#### Browsers
+
+- Disable AI Features in Microsoft Edge and Google Chrome.
+- Disable ads, suggestions and the newsfeed in Microsoft Edge.
+- Prevent Microsoft Edge from starting in the background at sign-in by disabling startup boost and background mode.
+- Disable bloat in Brave browser (AI, Crypto, News, etc.)
 
 #### System
 
 - Restore the old Windows 10 style context menu.
-- Turn off Enhance Pointer Precision (mouse acceleration).
-- Disable the Sticky Keys keyboard shortcut.
-- Enable or disable Num Lock at startup, including on the sign-in screen.
 - Disable Storage Sense automatic disk cleanup.
-- Prevent Microsoft Edge from starting in the background at sign-in by disabling startup boost and background mode.
 - Disable the delay before startup apps run after signing in.
-- Disable fast start-up to ensure a full shutdown.
+- Disable fast startup to ensure a full shutdown.
 - Disable the lock screen and go straight to the sign-in screen.
 - Disable BitLocker automatic device encryption.
 - Disable network connectivity during Modern Standby to reduce battery drain.
+
+#### Keyboard & Mouse
+
+- Turn off Enhance Pointer Precision (mouse acceleration).
+- Disable the Sticky Keys keyboard shortcut.
+- Enable or disable Num Lock at startup, including on the sign-in screen.
 
 #### Windows Update
 
@@ -151,21 +160,20 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 - Add all common folders (Desktop, Downloads, etc.) back to 'This PC' in File Explorer.
 - Change drive letter position or visibility in File Explorer.
 
-#### Multi-tasking
+#### Multitasking
 
 - Disable window snapping.
 - Disable Snap Assist and Snap Layout suggestions when dragging or snapping windows.
 - Change whether tabs are shown when snapping windows or pressing Alt+Tab.
 
-#### Optional Windows Features
+#### Windows Features
 
 - Enable Windows Sandbox, a lightweight desktop environment for safely running applications in isolation.
 - Enable Windows Subsystem for Linux which allows you to run a Linux environment directly on Windows.
 
-#### Other
+#### Gaming
 
 - Disable Xbox Game Bar integration & game/screen recording. This also disables `ms-gamingoverlay`/`ms-gamebar` popups if you uninstall the Xbox Game Bar.
-- Disable bloat in Brave browser (AI, Crypto, News, etc.)
 
 #### Advanced Features
 

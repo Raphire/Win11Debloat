@@ -43,14 +43,14 @@
     },
     "DisableLocationServices": {
       "Label": "禁用 Windows 定位服务及应用的位置访问权限",
-      "ToolTip": "关闭 Windows 定位服务，并拒绝应用访问你的位置信息。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "关闭 Windows 定位服务，并拒绝应用访问你的位置信息。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 定位服务及应用的位置访问权限",
       "UndoLabel": "启用 Windows 定位服务及应用的位置访问权限",
       "ApplyUndoText": "正在启用 Windows 定位服务及应用的位置访问权限"
     },
     "DisableFindMyDevice": {
       "Label": "禁用“查找我的设备”的位置跟踪",
-      "ToolTip": "关闭“查找我的设备”功能。该功能会定期将设备位置发送给 Microsoft。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "关闭“查找我的设备”功能。该功能会定期将设备位置发送给 Microsoft。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用“查找我的设备”的位置跟踪",
       "UndoLabel": "启用“查找我的设备”的位置跟踪",
       "ApplyUndoText": "正在启用“查找我的设备”的位置跟踪"
@@ -69,7 +69,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "禁用 Windows 聚焦桌面背景",
-      "ToolTip": "关闭桌面背景的 Windows 聚焦功能。该功能会轮换显示图片，也可能显示提示和趣闻。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "关闭桌面背景的 Windows 聚焦功能。该功能会轮换显示图片，也可能显示提示和趣闻。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 聚焦桌面背景",
       "UndoLabel": "启用 Windows 聚焦桌面背景",
       "ApplyUndoText": "正在恢复 Windows 聚焦桌面背景和快捷方式"
@@ -82,10 +82,10 @@
       "ApplyUndoText": "正在显示 Windows 聚焦的“了解此图片”桌面快捷方式"
     },
     "DisableEdgeAds": {
-      "Label": "禁用 Edge 中的广告、推荐内容和资讯流",
-      "ToolTip": "关闭 Microsoft Edge 中的广告、推荐内容和 MSN 资讯流等干扰内容。此功能通过策略实现，会锁定部分设置。",
+      "Label": "禁用 Microsoft Edge 中的广告、推荐内容和资讯流",
+      "ToolTip": "关闭 Microsoft Edge 中的广告、推荐内容和 MSN 资讯流等干扰内容。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Microsoft Edge 中的广告、推荐内容和 MSN 资讯流",
-      "UndoLabel": "启用 Edge 中的广告、推荐内容和资讯流",
+      "UndoLabel": "启用 Microsoft Edge 中的广告、推荐内容和资讯流",
       "ApplyUndoText": "正在启用 Microsoft Edge 中的广告、推荐内容和 MSN 资讯流"
     },
     "DisableCopilot": {
@@ -97,7 +97,7 @@
     },
     "DisableRecall": {
       "Label": "禁用 Windows 回顾（Recall）",
-      "ToolTip": "禁用 Windows 回顾（Recall）。该AI功能可快速访问最近使用的文件、应用和活动。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "禁用 Windows 回顾（Recall）。该AI功能可快速访问最近使用的文件、应用和活动。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 回顾（Recall）",
       "UndoLabel": "启用 Windows 回顾（Recall）",
       "ApplyUndoText": "正在启用 Windows 回顾（Recall）"
@@ -111,7 +111,7 @@
     },
     "DisableDVR": {
       "Label": "禁用 Xbox 游戏录制和屏幕录制",
-      "ToolTip": "禁用 Game Bar 应用提供的 Xbox 游戏录制和屏幕录制功能。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "禁用 Game Bar 应用提供的 Xbox 游戏录制和屏幕录制功能。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Xbox 游戏录制和屏幕录制",
       "UndoLabel": "启用 Xbox 游戏录制和屏幕录制",
       "ApplyUndoText": "正在启用 Xbox 游戏录制和屏幕录制"
@@ -141,14 +141,14 @@
     },
     "DisableStartRecommended": {
       "Label": "隐藏开始菜单的“推荐的项目”区域",
-      "ToolTip": "隐藏开始菜单中显示最近添加的应用、最近打开的文件和应用推荐的区域。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "隐藏开始菜单中显示最近添加的应用、最近打开的文件和应用推荐的区域。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用开始菜单的“推荐的项目”区域",
       "UndoLabel": "显示开始菜单的“推荐的项目”区域",
       "ApplyUndoText": "正在启用开始菜单的“推荐的项目”区域"
     },
     "DisableStartAllApps": {
       "Label": "隐藏开始菜单的“所有应用”区域",
-      "ToolTip": "隐藏开始菜单中列出所有已安装应用的“所有应用”区域。警告：隐藏后可能更难找到已安装的应用。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "隐藏开始菜单中列出所有已安装应用的“所有应用”区域。警告：隐藏后可能更难找到已安装的应用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用开始菜单的“所有应用”区域",
       "UndoLabel": "显示开始菜单的“所有应用”区域",
       "ApplyUndoText": "正在启用开始菜单的“所有应用”区域"
@@ -169,7 +169,7 @@
     },
     "DisableBing": {
       "Label": "禁用搜索中的必应网络搜索和 Copilot 集成",
-      "ToolTip": "关闭 Windows 搜索中的必应网络搜索结果和 Copilot 集成。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "关闭 Windows 搜索中的必应网络搜索结果和 Copilot 集成。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 搜索中的必应网络搜索和 Copilot 集成",
       "UndoLabel": "启用搜索中的必应网络搜索和 Copilot 集成",
       "ApplyUndoText": "正在启用 Windows 搜索中的必应网络搜索和 Copilot 集成"
@@ -197,28 +197,28 @@
     },
     "DisableChromeAI": {
       "Label": "禁用 Google Chrome 中的AI功能",
-      "ToolTip": "禁用 Google Chrome 内置的AI工具及集成功能，包括 Gemini、AI搜索与建议、写作辅助、自动填充等，同时移除本地AI模型。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "禁用 Google Chrome 内置的AI工具及集成功能，包括 Gemini、AI搜索与建议、写作辅助、自动填充等，同时移除本地AI模型。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Google Chrome 中的AI功能",
       "UndoLabel": "启用 Google Chrome 中的AI功能",
       "ApplyUndoText": "正在启用 Google Chrome 中的AI功能"
     },
     "DisableEdgeAI": {
       "Label": "禁用 Microsoft Edge 中的AI功能",
-      "ToolTip": "关闭 Microsoft Edge 中的AI功能，例如AI侧边栏和 Copilot。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "关闭 Microsoft Edge 中的AI功能，例如AI侧边栏和 Copilot。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Microsoft Edge 中的AI功能",
       "UndoLabel": "启用 Microsoft Edge 中的AI功能",
       "ApplyUndoText": "正在启用 Microsoft Edge 中的AI功能"
     },
     "DisablePaintAI": {
       "Label": "禁用画图中的AI功能",
-      "ToolTip": "关闭画图中的AI功能，例如AI图像生成和编辑工具。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "关闭画图中的AI功能，例如AI图像生成和编辑工具。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用画图中的AI功能",
       "UndoLabel": "启用画图中的AI功能",
       "ApplyUndoText": "正在启用画图中的AI功能"
     },
     "DisableNotepadAI": {
       "Label": "禁用记事本中的AI功能",
-      "ToolTip": "关闭记事本中的AI功能，例如AI写作建议。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "关闭记事本中的AI功能，例如AI写作建议。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用记事本中的AI功能",
       "UndoLabel": "启用记事本中的AI功能",
       "ApplyUndoText": "正在启用记事本中的AI功能"
@@ -353,7 +353,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "阻止 Microsoft Edge 随 Windows 在后台启动",
-      "ToolTip": "为所有用户禁用启动增强和后台模式。登录时不会预加载 Edge，关闭浏览器后应用和扩展也会停止运行。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "为所有用户禁用启动增强和后台模式。登录时不会预加载 Edge，关闭浏览器后应用和扩展也会停止运行。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Microsoft Edge 启动增强和后台模式",
       "UndoLabel": "允许 Microsoft Edge 随 Windows 在后台启动",
       "ApplyUndoText": "正在删除 Microsoft Edge 启动增强和后台模式策略"
@@ -616,14 +616,14 @@
     },
     "DisableBraveBloat": {
       "Label": "禁用 Brave 浏览器中的附加功能（AI、加密货币等）",
-      "ToolTip": "禁用 Brave 内置的AI、加密货币钱包、新闻、Rewards、Talk 和 VPN 功能。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "禁用 Brave 内置的AI、加密货币钱包、新闻、Rewards、Talk 和 VPN 功能。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Brave 浏览器中的AI、加密货币、新闻、Rewards、Talk 和 VPN",
       "UndoLabel": "启用 Brave 浏览器功能（AI、加密货币等）",
       "ApplyUndoText": "正在启用 Brave 浏览器中的AI、加密货币、新闻、Rewards、Talk 和 VPN"
     },
     "DisableLockScreen": {
       "Label": "禁用锁屏界面",
-      "ToolTip": "启动、唤醒或锁定电脑时跳过锁屏界面，直接进入登录界面。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "启动、唤醒或锁定电脑时跳过锁屏界面，直接进入登录界面。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用锁屏界面",
       "UndoLabel": "启用锁屏界面",
       "ApplyUndoText": "正在启用锁屏界面"
@@ -783,7 +783,7 @@
     },
     "StartAllAppsView": {
       "Label": "开始菜单的“所有应用”视图",
-      "ToolTip": "更改开始菜单中“所有应用”区域的布局，或将其完全隐藏。隐藏后可能更难找到已安装的应用。此功能通过策略实现，会锁定部分设置。",
+      "ToolTip": "更改开始菜单中“所有应用”区域的布局，或将其完全隐藏。隐藏后可能更难找到已安装的应用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "Values": {
         "DisableStartAllApps": "隐藏",
         "StartAllAppsCategory": "类别（默认）",

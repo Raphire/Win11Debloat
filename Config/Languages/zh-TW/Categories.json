@@ -1,6 +1,6 @@
 {
-  "PrivacySuggestedContent": {
-    "Label": "隱私權與建議內容"
+  "PrivacyAds": {
+    "Label": "隱私權與廣告"
   },
   "System": {
     "Label": "系統"
@@ -17,20 +17,26 @@
   "Taskbar": {
     "Label": "工作列"
   },
-  "Appearance": {
-    "Label": "外觀"
+  "Browsers": {
+    "Label": "瀏覽器"
   },
   "FileExplorer": {
     "Label": "檔案總管"
   },
+  "KeyboardMouse": {
+    "Label": "鍵盤與滑鼠"
+  },
+  "Appearance": {
+    "Label": "外觀"
+  },
   "Gaming": {
     "Label": "遊戲"
   },
-  "MultiTasking": {
-    "Label": "多工作業"
+  "WindowsFeatures": {
+    "Label": "Windows 功能"
   },
-  "OptionalWindowsFeatures": {
-    "Label": "選用的 Windows 功能"
+  "Multitasking": {
+    "Label": "多工作業"
   },
   "Other": {
     "Label": "其他"

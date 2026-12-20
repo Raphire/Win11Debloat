@@ -229,7 +229,8 @@ function New-DynamicTweakControls {
             Creates and maps a localized control for an individual feature.
 
         .PARAMETER Feature
-            The feature definition to display.
+            The feature definition to display. Its PresetCategoryIds are stored in the control
+            mapping so that other category presets can also select the feature.
 
         .PARAMETER Parent
             The category panel that receives the generated control.
@@ -238,7 +239,7 @@ function New-DynamicTweakControls {
             The category identifier stored in the control mapping.
     #>
     function Add-FeatureTweakControl($feature, $parent, $categoryId) {
-        $mapping = @{ Type = 'feature'; FeatureId = $feature.FeatureId; CategoryId = $categoryId }
+        $mapping = @{ Type = 'feature'; FeatureId = $feature.FeatureId; CategoryId = $categoryId; PresetCategoryIds = @($feature.PresetCategoryIds | Where-Object { $_ }) }
         $text = Get-TweakControlText -Mapping $mapping -Features $featureMap
         $controlName = ("Feature_{0}_Combo" -f $feature.FeatureId) -replace '[^a-zA-Z0-9_]', ''
         $control = New-LabeledCombo -parent $parent -labelText $text.Label -comboName $controlName -items $text.Options

@@ -43,14 +43,14 @@
     },
     "DisableLocationServices": {
       "Label": "Locatieservices en locatietoegang voor apps uitschakelen",
-      "ToolTip": "Schakelt de locatieservices van Windows uit en voorkomt dat apps je locatie kunnen gebruiken. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt de locatieservices van Windows uit en voorkomt dat apps je locatie kunnen gebruiken. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Locatieservices en locatietoegang voor apps uitschakelen",
       "UndoLabel": "Locatieservices en locatietoegang voor apps inschakelen",
       "ApplyUndoText": "Locatieservices en locatietoegang voor apps inschakelen"
     },
     "DisableFindMyDevice": {
       "Label": "'Mijn apparaat zoeken' uitschakelen",
-      "ToolTip": "Schakelt 'Mijn apparaat zoeken' uit. Deze functie verzendt regelmatig de locatie van je apparaat naar Microsoft. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt 'Mijn apparaat zoeken' uit. Deze functie verzendt regelmatig de locatie van je apparaat naar Microsoft. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "'Mijn apparaat zoeken' uitschakelen",
       "UndoLabel": "'Mijn apparaat zoeken' inschakelen",
       "ApplyUndoText": "'Mijn apparaat zoeken' inschakelen"
@@ -69,7 +69,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "Windows-spotlight als bureaubladachtergrond uitschakelen",
-      "ToolTip": "Schakelt Windows-spotlight voor de bureaubladachtergrond uit. Deze functie toont wisselende afbeeldingen en kan tips en weetjes weergeven. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt Windows-spotlight voor de bureaubladachtergrond uit. Deze functie toont wisselende afbeeldingen en kan tips en weetjes weergeven. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Windows-spotlight als bureaubladachtergrond uitschakelen",
       "UndoLabel": "Windows-spotlight als bureaubladachtergrond inschakelen",
       "ApplyUndoText": "De bureaubladachtergrond en snelkoppeling van Windows-spotlight herstellen"
@@ -82,10 +82,10 @@
       "ApplyUndoText": "De snelkoppeling van Windows-spotlight op het bureaublad tonen"
     },
     "DisableEdgeAds": {
-      "Label": "Advertenties, aanbevelingen en nieuwsfeed in Edge uitschakelen",
-      "ToolTip": "Schakelt verschillende afleidingen in Microsoft Edge uit, zoals advertenties, aanbevelingen en de MSN-nieuwsfeed. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "Label": "Advertenties, aanbevelingen en nieuwsfeed in Microsoft Edge uitschakelen",
+      "ToolTip": "Schakelt verschillende afleidingen in Microsoft Edge uit, zoals advertenties, aanbevelingen en de MSN-nieuwsfeed. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Advertenties, aanbevelingen en de MSN-nieuwsfeed in Microsoft Edge uitschakelen",
-      "UndoLabel": "Advertenties, aanbevelingen en nieuwsfeed in Edge inschakelen",
+      "UndoLabel": "Advertenties, aanbevelingen en nieuwsfeed in Microsoft Edge inschakelen",
       "ApplyUndoText": "Advertenties, aanbevelingen en de MSN-nieuwsfeed in Microsoft Edge inschakelen"
     },
     "DisableCopilot": {
@@ -97,7 +97,7 @@
     },
     "DisableRecall": {
       "Label": "Windows Recall uitschakelen",
-      "ToolTip": "Schakelt Windows Recall uit, een AI-functie die snel toegang biedt tot recent gebruikte bestanden, apps en activiteiten. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt Windows Recall uit, een AI-functie die snel toegang biedt tot recent gebruikte bestanden, apps en activiteiten. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Windows Recall uitschakelen",
       "UndoLabel": "Windows Recall inschakelen",
       "ApplyUndoText": "Windows Recall inschakelen"
@@ -111,7 +111,7 @@
     },
     "DisableDVR": {
       "Label": "Game- en schermopnamen via Xbox uitschakelen",
-      "ToolTip": "Schakelt de functies voor game- en schermopnamen in Xbox Game Bar uit. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt de functies voor game- en schermopnamen in Xbox Game Bar uit. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Game- en schermopnamen via Xbox uitschakelen",
       "UndoLabel": "Game- en schermopnamen via Xbox inschakelen",
       "ApplyUndoText": "Game- en schermopnamen via Xbox inschakelen"
@@ -141,14 +141,14 @@
     },
     "DisableStartRecommended": {
       "Label": "De sectie 'Aanbevolen' in het Startmenu verbergen",
-      "ToolTip": "Verbergt de sectie 'Aanbevolen' in het Startmenu. Hier staan recent toegevoegde apps, recent geopende bestanden en app-aanbevelingen. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Verbergt de sectie 'Aanbevolen' in het Startmenu. Hier staan recent toegevoegde apps, recent geopende bestanden en app-aanbevelingen. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "De sectie 'Aanbevolen' in het Startmenu uitschakelen",
       "UndoLabel": "De sectie 'Aanbevolen' in het Startmenu tonen",
       "ApplyUndoText": "De sectie 'Aanbevolen' in het Startmenu inschakelen"
     },
     "DisableStartAllApps": {
       "Label": "De sectie 'Alle apps' in het Startmenu verbergen",
-      "ToolTip": "Verbergt de sectie 'Alle apps' in het Startmenu, waarin alle geïnstalleerde apps staan. WAARSCHUWING: hierdoor kan het moeilijker worden om geïnstalleerde apps op je systeem te vinden. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Verbergt de sectie 'Alle apps' in het Startmenu, waarin alle geïnstalleerde apps staan. WAARSCHUWING: hierdoor kan het moeilijker worden om geïnstalleerde apps op je systeem te vinden. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "De sectie 'Alle apps' in het Startmenu uitschakelen",
       "UndoLabel": "De sectie 'Alle apps' in het Startmenu tonen",
       "ApplyUndoText": "De sectie 'Alle apps' in het Startmenu inschakelen"
@@ -169,7 +169,7 @@
     },
     "DisableBing": {
       "Label": "Bing en Copilot in Windows Zoeken uitschakelen",
-      "ToolTip": "Schakelt Bing-webzoekresultaten en Copilot-integratie in Windows Zoeken uit. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt Bing-webzoekresultaten en Copilot-integratie in Windows Zoeken uit. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Bing en Copilot in Windows Zoeken uitschakelen",
       "UndoLabel": "Bing en Copilot in Windows Zoeken inschakelen",
       "ApplyUndoText": "Bing en Copilot in Windows Zoeken inschakelen"
@@ -197,28 +197,28 @@
     },
     "DisableEdgeAI": {
       "Label": "AI-functies in Microsoft Edge uitschakelen",
-      "ToolTip": "Schakelt AI-functies in Microsoft Edge uit, zoals de AI-zijbalk en Copilot-functies. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt AI-functies in Microsoft Edge uit, zoals de AI-zijbalk en Copilot-functies. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "AI-functies in Microsoft Edge uitschakelen",
       "UndoLabel": "AI-functies in Microsoft Edge inschakelen",
       "ApplyUndoText": "AI-functies in Microsoft Edge inschakelen"
     },
     "DisablePaintAI": {
       "Label": "AI-functies in Paint uitschakelen",
-      "ToolTip": "Schakelt AI-functies in Paint uit, zoals het genereren en bewerken van afbeeldingen. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt AI-functies in Paint uit, zoals het genereren en bewerken van afbeeldingen. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "AI-functies in Paint uitschakelen",
       "UndoLabel": "AI-functies in Paint inschakelen",
       "ApplyUndoText": "AI-functies in Paint inschakelen"
     },
     "DisableChromeAI": {
       "Label": "AI-functies in Google Chrome uitschakelen",
-      "ToolTip": "Schakelt de ingebouwde AI-hulpmiddelen en -integraties van Google Chrome uit, waaronder Gemini, AI-zoeken en -suggesties, schrijfhulp en automatisch invullen. Ook worden lokale AI-modellen verwijderd. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt de ingebouwde AI-hulpmiddelen en -integraties van Google Chrome uit, waaronder Gemini, AI-zoeken en -suggesties, schrijfhulp en automatisch invullen. Ook worden lokale AI-modellen verwijderd. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "AI-functies in Google Chrome uitschakelen",
       "UndoLabel": "AI-functies in Google Chrome inschakelen",
       "ApplyUndoText": "AI-functies in Google Chrome inschakelen"
     },
     "DisableNotepadAI": {
       "Label": "AI-functies in Kladblok uitschakelen",
-      "ToolTip": "Schakelt AI-functies in Kladblok uit, zoals AI-schrijfsuggesties. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt AI-functies in Kladblok uit, zoals AI-schrijfsuggesties. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "AI-functies in Kladblok uitschakelen",
       "UndoLabel": "AI-functies in Kladblok inschakelen",
       "ApplyUndoText": "AI-functies in Kladblok inschakelen"
@@ -353,7 +353,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Voorkomen dat Microsoft Edge op de achtergrond opstart met Windows",
-      "ToolTip": "Schakelt opstartboost en de achtergrondmodus uit voor alle gebruikers. Edge wordt niet vooraf geladen bij het aanmelden en apps en extensies blijven na het sluiten niet actief. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt opstartboost en de achtergrondmodus uit voor alle gebruikers. Edge wordt niet vooraf geladen bij het aanmelden en apps en extensies blijven na het sluiten niet actief. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Opstartboost en achtergrondmodus van Microsoft Edge uitschakelen",
       "UndoLabel": "Toestaan dat Microsoft Edge op de achtergrond opstart met Windows",
       "ApplyUndoText": "Beleidsregels voor opstartboost en achtergrondmodus van Microsoft Edge verwijderen"
@@ -616,14 +616,14 @@
     },
     "DisableBraveBloat": {
       "Label": "Extra functies in Brave uitschakelen (AI, crypto enz.)",
-      "ToolTip": "Schakelt de ingebouwde AI-functies, cryptowallet, News, Rewards, Talk en VPN van Brave uit. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Schakelt de ingebouwde AI-functies, cryptowallet, News, Rewards, Talk en VPN van Brave uit. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "AI, cryptowallet, News, Rewards, Talk en VPN in Brave uitschakelen",
       "UndoLabel": "Extra functies in Brave inschakelen (AI, crypto enz.)",
       "ApplyUndoText": "AI, cryptowallet, News, Rewards, Talk en VPN in Brave inschakelen"
     },
     "DisableLockScreen": {
       "Label": "Vergrendelscherm uitschakelen",
-      "ToolTip": "Sla het vergrendelscherm over en ga direct naar het aanmeldscherm wanneer je de pc opstart, uit slaapstand haalt of vergrendelt. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Sla het vergrendelscherm over en ga direct naar het aanmeldscherm wanneer je de pc opstart, uit slaapstand haalt of vergrendelt. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Vergrendelscherm uitschakelen",
       "UndoLabel": "Vergrendelscherm inschakelen",
       "ApplyUndoText": "Vergrendelscherm inschakelen"
@@ -783,7 +783,7 @@
     },
     "StartAllAppsView": {
       "Label": "Weergave van 'Alle apps' in het Startmenu",
-      "ToolTip": "Kies hoe de sectie 'Alle apps' in het Startmenu wordt weergegeven, of verberg deze helemaal. Als je de sectie verbergt, kan het lastiger zijn om geïnstalleerde apps te vinden. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",
+      "ToolTip": "Kies hoe de sectie 'Alle apps' in het Startmenu wordt weergegeven, of verberg deze helemaal. Als je de sectie verbergt, kan het lastiger zijn om geïnstalleerde apps te vinden. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "Values": {
         "DisableStartAllApps": "Verbergen",
         "StartAllAppsCategory": "Categorie (standaard)",

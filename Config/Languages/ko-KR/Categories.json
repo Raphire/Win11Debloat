@@ -1,6 +1,6 @@
 {
-  "PrivacySuggestedContent": {
-    "Label": "개인 정보 및 추천 콘텐츠"
+  "PrivacyAds": {
+    "Label": "개인 정보 및 광고"
   },
   "System": {
     "Label": "시스템"
@@ -17,20 +17,26 @@
   "Taskbar": {
     "Label": "작업 표시줄"
   },
-  "Appearance": {
-    "Label": "개인 설정"
+  "Browsers": {
+    "Label": "브라우저"
   },
   "FileExplorer": {
     "Label": "파일 탐색기"
   },
+  "KeyboardMouse": {
+    "Label": "키보드 및 마우스"
+  },
+  "Appearance": {
+    "Label": "개인 설정"
+  },
   "Gaming": {
     "Label": "게임"
   },
-  "MultiTasking": {
-    "Label": "멀티태스킹"
+  "WindowsFeatures": {
+    "Label": "Windows 기능"
   },
-  "OptionalWindowsFeatures": {
-    "Label": "선택적 Windows 기능"
+  "Multitasking": {
+    "Label": "멀티태스킹"
   },
   "Other": {
     "Label": "기타"

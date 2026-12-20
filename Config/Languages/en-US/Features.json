@@ -36,21 +36,21 @@
     },
     "DisableNotifications": {
       "Label": "Disable Windows system and app notifications",
-      "ToolTip": "Disables native Windows system and app notifications, this includes notifications from apps like Discord, WhatsApp, Teams, and Slack.",
+      "ToolTip": "Disables native Windows system and app notifications. This includes notifications from apps like Discord, WhatsApp, Teams and Slack.",
       "ApplyText": "Disabling Windows notifications and reminders",
       "UndoLabel": "Enable Windows notifications and reminders",
       "ApplyUndoText": "Enabling Windows notifications and reminders"
     },
     "DisableLocationServices": {
       "Label": "Disable Windows location services & app location access",
-      "ToolTip": "This will turn off Windows Location Services and deny apps access to your location. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will turn off Windows Location Services and deny apps access to your location. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling Windows location services and app location access",
       "UndoLabel": "Enable Windows location services & app location access",
       "ApplyUndoText": "Enabling Windows location services and app location access"
     },
     "DisableFindMyDevice": {
       "Label": "Disable Find My Device location tracking",
-      "ToolTip": "This will turn off the 'Find My Device' feature, which periodically sends your device's location to Microsoft. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will turn off the 'Find My Device' feature, which periodically sends your device's location to Microsoft. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling Find My Device location tracking",
       "UndoLabel": "Enable Find My Device location tracking",
       "ApplyUndoText": "Enabling Find My Device location tracking"
@@ -69,7 +69,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "Disable Windows spotlight desktop background",
-      "ToolTip": "Turns off Windows spotlight for the desktop background, which displays rotating images and may show tips and fun facts. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "Turns off Windows spotlight for the desktop background, which displays rotating images and may show tips and fun facts. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling the Windows spotlight desktop background",
       "UndoLabel": "Enable Windows spotlight desktop background",
       "ApplyUndoText": "Restoring the Windows spotlight desktop background and shortcut"
@@ -82,10 +82,10 @@
       "ApplyUndoText": "Showing the Windows spotlight 'Learn about this picture' desktop shortcut"
     },
     "DisableEdgeAds": {
-      "Label": "Disable ads, suggestions and newsfeed in Edge",
-      "ToolTip": "This will turn off various distractions from Microsoft Edge such as ads, suggestions and the MSN news feed. This feature uses policies, which will lock down certain settings.",
+      "Label": "Disable ads, suggestions and newsfeed in Microsoft Edge",
+      "ToolTip": "This will turn off various distractions from Microsoft Edge such as ads, suggestions and the MSN news feed. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling ads, suggestions and the MSN news feed in Microsoft Edge",
-      "UndoLabel": "Enable ads, suggestions and newsfeed in Edge",
+      "UndoLabel": "Enable ads, suggestions and newsfeed in Microsoft Edge",
       "ApplyUndoText": "Enabling ads, suggestions and the MSN news feed in Microsoft Edge"
     },
     "DisableCopilot": {
@@ -97,7 +97,7 @@
     },
     "DisableRecall": {
       "Label": "Disable Windows Recall",
-      "ToolTip": "This will disable Windows Recall, an AI-powered feature that provides quick access to recently used files, apps and activities. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will disable Windows Recall, an AI-powered feature that provides quick access to recently used files, apps and activities. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling Windows Recall",
       "UndoLabel": "Enable Windows Recall",
       "ApplyUndoText": "Enabling Windows Recall"
@@ -111,7 +111,7 @@
     },
     "DisableDVR": {
       "Label": "Disable Xbox game/screen recording",
-      "ToolTip": "This will disable the Xbox game/screen recording features included with the Game Bar app. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will disable the Xbox game/screen recording features included with the Game Bar app. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling Xbox game/screen recording",
       "UndoLabel": "Enable Xbox game/screen recording",
       "ApplyUndoText": "Enabling Xbox game/screen recording"
@@ -141,14 +141,14 @@
     },
     "DisableStartRecommended": {
       "Label": "Hide recommended section in the start menu",
-      "ToolTip": "This will hide the recommended section in the start menu, which shows recently added apps, recently opened files and app recommendations. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will hide the recommended section in the start menu, which shows recently added apps, recently opened files and app recommendations. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling the start menu recommended section",
       "UndoLabel": "Show recommended section in the start menu",
       "ApplyUndoText": "Enabling the start menu recommended section"
     },
     "DisableStartAllApps": {
       "Label": "Hide 'All Apps' section in the start menu",
-      "ToolTip": "This will hide the 'All Apps' section in the start menu, which shows all installed apps. WARNING: Hiding this section may make it harder to find installed apps on your system. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will hide the 'All Apps' section in the start menu, which shows all installed apps. WARNING: Hiding this section may make it harder to find installed apps on your system. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling the 'All Apps' section in the start menu",
       "UndoLabel": "Show 'All Apps' section in the start menu",
       "ApplyUndoText": "Enabling the 'All Apps' section in the start menu"
@@ -162,7 +162,7 @@
     },
     "DisableBing": {
       "Label": "Disable Bing web search & Copilot integration in search",
-      "ToolTip": "This will turn off Bing web search results and Copilot integration in the Windows search experience. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will turn off Bing web search results and Copilot integration in the Windows search experience. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling Bing web search & Copilot integration in Windows search",
       "UndoLabel": "Enable Bing web search & Copilot integration in search",
       "ApplyUndoText": "Enabling Bing web search & Copilot integration in Windows search"
@@ -182,43 +182,43 @@
       "ApplyUndoText": "Restoring default Windows search behavior"
     },
     "DisableSettings365Ads": {
-      "Label": "Hide Microsoft 365 Copilot ads in Settings Home",
-      "ToolTip": "This will turn off the Microsoft 365 Copilot ads that appear in the Settings Home page.",
-      "ApplyText": "Disabling Microsoft 365 Copilot ads in Settings Home",
-      "UndoLabel": "Show Microsoft 365 Copilot ads in Settings Home",
-      "ApplyUndoText": "Enabling Microsoft 365 Copilot ads in Settings Home"
+      "Label": "Hide Microsoft 365 Copilot ads on the Settings 'Home' page",
+      "ToolTip": "This will turn off the Microsoft 365 Copilot ads that appear on the Settings 'Home' page.",
+      "ApplyText": "Disabling Microsoft 365 Copilot ads on the Settings 'Home' page",
+      "UndoLabel": "Show Microsoft 365 Copilot ads on the Settings 'Home' page",
+      "ApplyUndoText": "Enabling Microsoft 365 Copilot ads on the Settings 'Home' page"
     },
     "DisableSettingsHome": {
       "Label": "Hide Settings 'Home' page",
       "ToolTip": "Removes the 'Home' page from the Settings app.",
-      "ApplyText": "Disabling the Settings Home page",
+      "ApplyText": "Disabling the Settings 'Home' page",
       "UndoLabel": "Show Settings 'Home' page",
-      "ApplyUndoText": "Enabling the Settings Home page"
+      "ApplyUndoText": "Enabling the Settings 'Home' page"
     },
     "DisableEdgeAI": {
       "Label": "Disable AI features in Microsoft Edge",
-      "ToolTip": "This will turn off AI features in Microsoft Edge, such as the AI-powered sidebar and Copilot features. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will turn off AI features in Microsoft Edge, such as the AI-powered sidebar and Copilot features. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling AI features in Microsoft Edge",
       "UndoLabel": "Enable AI features in Microsoft Edge",
       "ApplyUndoText": "Enabling AI features in Microsoft Edge"
     },
     "DisableChromeAI": {
       "Label": "Disable AI features in Google Chrome",
-      "ToolTip": "Disables Google Chrome's built-in AI tools and integrations, including Gemini, AI search & suggestions, writing assistance, autofill and more. It also removes local AI models. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "Disables Google Chrome's built-in AI tools and integrations, including Gemini, AI search & suggestions, writing assistance, autofill and more. It also removes local AI models. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling AI features in Google Chrome",
       "UndoLabel": "Enable AI features in Google Chrome",
       "ApplyUndoText": "Enabling AI features in Google Chrome"
     },
     "DisablePaintAI": {
       "Label": "Disable AI features in Paint",
-      "ToolTip": "This will turn off AI features in Paint, such as the AI-powered image generation and editing tools. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will turn off AI features in Paint, such as the AI-powered image generation and editing tools. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling AI features in Paint",
       "UndoLabel": "Enable AI features in Paint",
       "ApplyUndoText": "Enabling AI features in Paint"
     },
     "DisableNotepadAI": {
       "Label": "Disable AI features in Notepad",
-      "ToolTip": "This will turn off AI features in Notepad, such as the AI-powered writing suggestions. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will turn off AI features in Notepad, such as the AI-powered writing suggestions. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling AI features in Notepad",
       "UndoLabel": "Enable AI features in Notepad",
       "ApplyUndoText": "Enabling AI features in Notepad"
@@ -353,7 +353,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Prevent Microsoft Edge from starting in the background with Windows",
-      "ToolTip": "Disables startup boost and background mode for all users so Edge won't preload at sign-in or keep apps and extensions running after you close it. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "Disables startup boost and background mode for all users so Edge won't preload at sign-in or keep apps and extensions running after you close it. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling Microsoft Edge startup boost and background mode",
       "UndoLabel": "Allow Microsoft Edge to start in the background with Windows",
       "ApplyUndoText": "Removing Microsoft Edge startup boost and background mode policies"
@@ -366,11 +366,11 @@
       "ApplyUndoText": "Restoring default startup app delay"
     },
     "DisableFastStartup": {
-      "Label": "Disable fast start-up",
-      "ToolTip": "Fast Start-up helps your PC start faster after shutdown by saving a system image to disk. Disabling Fast Start-up can help with certain issues, but may result in slightly longer boot times.",
-      "ApplyText": "Disabling Fast Start-up",
-      "UndoLabel": "Enable fast start-up",
-      "ApplyUndoText": "Enabling Fast Start-up"
+      "Label": "Disable fast startup",
+      "ToolTip": "Fast startup helps your PC start faster after shutdown by saving a system image to disk. Disabling fast startup can help with certain issues, but may result in slightly longer boot times.",
+      "ApplyText": "Disabling fast startup",
+      "UndoLabel": "Enable fast startup",
+      "ApplyUndoText": "Enabling fast startup"
     },
     "DisableBitlockerAutoEncryption": {
       "Label": "Disable BitLocker automatic device encryption",
@@ -507,7 +507,7 @@
     },
     "DisableTransparency": {
       "Label": "Disable transparency effects",
-      "ToolTip": "This will disable transparency effects on Windows and interfaces. Which can help improve performance on older hardware.",
+      "ToolTip": "This will disable transparency effects in Windows, which can help improve performance on older hardware.",
       "ApplyText": "Disabling transparency effects",
       "UndoLabel": "Enable transparency effects",
       "ApplyUndoText": "Enabling transparency effects"
@@ -616,14 +616,14 @@
     },
     "DisableBraveBloat": {
       "Label": "Disable bloat in Brave browser (AI, Crypto, etc.)",
-      "ToolTip": "This will disable Brave's built-in AI features, Crypto wallet, News, Rewards, Talk and VPN. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This will disable Brave's built-in AI features, Crypto wallet, News, Rewards, Talk and VPN. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling Brave AI, Crypto, News, Rewards, Talk and VPN in Brave browser",
       "UndoLabel": "Enable Brave browser features (AI, Crypto, etc.)",
       "ApplyUndoText": "Enabling Brave AI, Crypto, News, Rewards, Talk and VPN in Brave browser"
     },
     "DisableLockScreen": {
       "Label": "Disable the lock screen",
-      "ToolTip": "Skip the lock screen and go straight to the sign-in screen when you start, wake or lock your PC. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "Skip the lock screen and go straight to the sign-in screen when you start, wake or lock your PC. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling the lock screen",
       "UndoLabel": "Enable the lock screen",
       "ApplyUndoText": "Enabling the lock screen"
@@ -783,7 +783,7 @@
     },
     "StartAllAppsView": {
       "Label": "Start menu 'All Apps' view",
-      "ToolTip": "This setting allows you to change the layout of the 'All Apps' section in the start menu, or hide it entirely. Hiding this section may make it harder to find installed apps on your system. This feature uses policies, which will lock down certain settings.",
+      "ToolTip": "This setting allows you to change the layout of the 'All Apps' section in the start menu, or hide it entirely. Hiding this section may make it harder to find installed apps on your system. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "Values": {
         "DisableStartAllApps": "Hide",
         "StartAllAppsCategory": "Category (Default)",

@@ -155,12 +155,31 @@ Describe 'Get-PendingTweakActions' {
         $checkBox = New-Object System.Windows.Controls.CheckBox
         $checkBox.Visibility = 'Visible'
         $window.RegisterName('DisableTelemetryCheckBox', $checkBox)
-        $script:UiControlMappings = @{ DisableTelemetryCheckBox = [PSCustomObject]@{ CategoryId = 'PrivacySuggestedContent'; Type = 'feature'; FeatureId = 'DisableTelemetry' } }
+        $script:UiControlMappings = @{ DisableTelemetryCheckBox = [PSCustomObject]@{ CategoryId = 'PrivacyAds'; Type = 'feature'; FeatureId = 'DisableTelemetry' } }
 
-        $map = Get-CategoryTweakPresetMap -Window $window -CategoryId 'PrivacySuggestedContent'
+        $map = Get-CategoryTweakPresetMap -Window $window -CategoryId 'PrivacyAds'
 
         $map['DisableTelemetryCheckBox'].ControlType | Should -Be 'CheckBox'
         $map['DisableTelemetryCheckBox'].DesiredValue | Should -BeTrue
+    }
+
+    It 'includes controls from other categories that list the preset in PresetCategoryIds' {
+        $window = New-TestWindow
+        foreach ($name in @('EdgeAICombo', 'BraveCombo')) {
+            $checkBox = New-Object System.Windows.Controls.CheckBox
+            $checkBox.Visibility = 'Visible'
+            $window.RegisterName($name, $checkBox)
+        }
+        $script:UiControlMappings = @{
+            EdgeAICombo = [PSCustomObject]@{ CategoryId = 'Browsers'; PresetCategoryIds = @('AI'); Type = 'feature'; FeatureId = 'DisableEdgeAI' }
+            BraveCombo = [PSCustomObject]@{ CategoryId = 'Browsers'; PresetCategoryIds = @(); Type = 'feature'; FeatureId = 'DisableBraveBloat' }
+        }
+
+        $aiMap = Get-CategoryTweakPresetMap -Window $window -CategoryId 'AI'
+        $browserMap = Get-CategoryTweakPresetMap -Window $window -CategoryId 'Browsers'
+
+        @($aiMap.Keys) | Should -Be @('EdgeAICombo')
+        @($browserMap.Keys | Sort-Object) | Should -Be @('BraveCombo', 'EdgeAICombo')
     }
 
     It 'updates navigation visibility and progress indicators for an interior tab' {

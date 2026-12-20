@@ -219,7 +219,8 @@ function Get-TweakPresetControlMap {
         The window that owns the visible tweak controls.
 
     .PARAMETER CategoryId
-        The stable CategoryId (from Features.json) whose mapped controls are included.
+        The stable CategoryId (from Features.json) whose mapped controls are included. Controls
+        whose feature lists this id in PresetCategoryIds are included too.
 
     .OUTPUTS
         System.Collections.Hashtable. Control metadata keyed by control name.
@@ -235,7 +236,7 @@ function Get-CategoryTweakPresetMap {
 
     foreach ($controlName in $script:UiControlMappings.Keys) {
         $mapping = $script:UiControlMappings[$controlName]
-        if ($mapping.CategoryId -ne $CategoryId) { continue }
+        if ($mapping.CategoryId -ne $CategoryId -and @($mapping.PresetCategoryIds) -notcontains $CategoryId) { continue }
 
         $control = $Window.FindName($controlName)
         if (-not $control -or $control.Visibility -ne 'Visible') { continue }
@@ -393,6 +394,20 @@ function Register-TweakPresetControlStateHandlers {
     }
 }
 
+<#
+    .SYNOPSIS
+        Builds the default, last-used, privacy (PrivacyAds), and AI tweak preset maps, and shows
+        the last-used preset button only when last-used settings exist.
+
+    .PARAMETER Window
+        The main window that contains the tweak controls.
+
+    .PARAMETER DefaultSettingsJson
+        The default settings used to build the default tweak preset map.
+
+    .PARAMETER LastUsedSettingsJson
+        The last-used settings used to build the last-used tweak preset map.
+#>
 function Initialize-TweakPresetSources {
     param(
         [System.Windows.Window]$Window,
@@ -402,7 +417,7 @@ function Initialize-TweakPresetSources {
 
     $script:DefaultTweakPresetMap = Get-TweakPresetControlMap -Window $Window -SettingsJson $DefaultSettingsJson
     $script:LastUsedTweakPresetMap = Get-TweakPresetControlMap -Window $Window -SettingsJson $LastUsedSettingsJson
-    $script:PrivacyTweakPresetMap = Get-CategoryTweakPresetMap -Window $Window -CategoryId 'PrivacySuggestedContent'
+    $script:PrivacyTweakPresetMap = Get-CategoryTweakPresetMap -Window $Window -CategoryId 'PrivacyAds'
     $script:AITweakPresetMap = Get-CategoryTweakPresetMap -Window $Window -CategoryId 'AI'
 
     $presetLastUsedTweaksBtn = $Window.FindName('PresetLastUsedTweaksBtn')

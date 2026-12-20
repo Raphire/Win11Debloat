@@ -1,6 +1,6 @@
 {
-  "PrivacySuggestedContent": {
-    "Label": "隐私与推荐内容"
+  "PrivacyAds": {
+    "Label": "隐私与广告"
   },
   "System": {
     "Label": "系统"
@@ -17,20 +17,26 @@
   "Taskbar": {
     "Label": "任务栏"
   },
-  "Appearance": {
-    "Label": "外观"
+  "Browsers": {
+    "Label": "浏览器"
   },
   "FileExplorer": {
     "Label": "文件资源管理器"
   },
+  "KeyboardMouse": {
+    "Label": "键盘和鼠标"
+  },
+  "Appearance": {
+    "Label": "外观"
+  },
   "Gaming": {
     "Label": "游戏"
   },
-  "MultiTasking": {
-    "Label": "多任务处理"
+  "WindowsFeatures": {
+    "Label": "Windows 功能"
   },
-  "OptionalWindowsFeatures": {
-    "Label": "Windows 可选功能"
+  "Multitasking": {
+    "Label": "多任务处理"
   },
   "Other": {
     "Label": "其他"

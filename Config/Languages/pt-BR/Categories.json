@@ -1,6 +1,6 @@
 {
-  "PrivacySuggestedContent": {
-    "Label": "Privacidade e Conteúdo Sugerido"
+  "PrivacyAds": {
+    "Label": "Privacidade e Anúncios"
   },
   "System": {
     "Label": "Sistema"
@@ -17,20 +17,26 @@
   "Taskbar": {
     "Label": "Barra de tarefas"
   },
-  "Appearance": {
-    "Label": "Aparência"
+  "Browsers": {
+    "Label": "Navegadores"
   },
   "FileExplorer": {
     "Label": "Explorador de Arquivos"
   },
+  "KeyboardMouse": {
+    "Label": "Teclado e Mouse"
+  },
+  "Appearance": {
+    "Label": "Aparência"
+  },
   "Gaming": {
     "Label": "Jogos"
   },
-  "MultiTasking": {
-    "Label": "Multi-tarefa"
+  "WindowsFeatures": {
+    "Label": "Funcionalidades do Windows"
   },
-  "OptionalWindowsFeatures": {
-    "Label": "Funcionalidades Opcionais do Windows"
+  "Multitasking": {
+    "Label": "Multitarefa"
   },
   "Other": {
     "Label": "Outros"

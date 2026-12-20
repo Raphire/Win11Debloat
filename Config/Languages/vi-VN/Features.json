@@ -43,14 +43,14 @@
     },
     "DisableLocationServices": {
       "Label": "Tắt dịch vụ vị trí Windows & quyền truy cập vị trí của ứng dụng",
-      "ToolTip": "Tắt dịch vụ vị trí của Windows và chặn ứng dụng truy cập vị trí của bạn. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt dịch vụ vị trí của Windows và chặn ứng dụng truy cập vị trí của bạn. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt dịch vụ vị trí Windows và quyền truy cập vị trí của ứng dụng",
       "UndoLabel": "Bật dịch vụ vị trí Windows & quyền truy cập vị trí của ứng dụng",
       "ApplyUndoText": "Đang bật dịch vụ vị trí Windows và quyền truy cập vị trí của ứng dụng"
     },
     "DisableFindMyDevice": {
       "Label": "Tắt theo dõi vị trí Tìm thiết bị của tôi",
-      "ToolTip": "Tắt tính năng 'Tìm thiết bị của tôi', vốn định kỳ gửi vị trí thiết bị của bạn về Microsoft. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt tính năng 'Tìm thiết bị của tôi', vốn định kỳ gửi vị trí thiết bị của bạn về Microsoft. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt theo dõi vị trí Tìm thiết bị của tôi",
       "UndoLabel": "Bật theo dõi vị trí Tìm thiết bị của tôi",
       "ApplyUndoText": "Đang bật theo dõi vị trí Tìm thiết bị của tôi"
@@ -69,7 +69,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "Tắt hình nền Windows Spotlight",
-      "ToolTip": "Tắt Windows Spotlight cho hình nền máy tính (vốn xoay vòng hình ảnh và có thể hiển thị mẹo, thông tin thú vị). Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt Windows Spotlight cho hình nền máy tính (vốn xoay vòng hình ảnh và có thể hiển thị mẹo, thông tin thú vị). Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt hình nền Windows Spotlight",
       "UndoLabel": "Bật hình nền Windows Spotlight",
       "ApplyUndoText": "Đang khôi phục hình nền Windows Spotlight và lối tắt"
@@ -82,10 +82,10 @@
       "ApplyUndoText": "Đang hiện lối tắt 'Tìm hiểu về ảnh này' của Windows Spotlight"
     },
     "DisableEdgeAds": {
-      "Label": "Tắt quảng cáo, đề xuất và bảng tin trong Edge",
-      "ToolTip": "Tắt các nội dung gây mất tập trung trong Microsoft Edge như quảng cáo, đề xuất và bảng tin MSN. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "Label": "Tắt quảng cáo, đề xuất và bảng tin trong Microsoft Edge",
+      "ToolTip": "Tắt các nội dung gây mất tập trung trong Microsoft Edge như quảng cáo, đề xuất và bảng tin MSN. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt quảng cáo, đề xuất và bảng tin MSN trong Microsoft Edge",
-      "UndoLabel": "Bật quảng cáo, đề xuất và bảng tin trong Edge",
+      "UndoLabel": "Bật quảng cáo, đề xuất và bảng tin trong Microsoft Edge",
       "ApplyUndoText": "Đang bật quảng cáo, đề xuất và bảng tin MSN trong Microsoft Edge"
     },
     "DisableCopilot": {
@@ -97,7 +97,7 @@
     },
     "DisableRecall": {
       "Label": "Tắt Windows Recall",
-      "ToolTip": "Tắt Windows Recall, tính năng AI giúp truy cập nhanh các tệp, ứng dụng và hoạt động gần đây. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt Windows Recall, tính năng AI giúp truy cập nhanh các tệp, ứng dụng và hoạt động gần đây. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt Windows Recall",
       "UndoLabel": "Bật Windows Recall",
       "ApplyUndoText": "Đang bật Windows Recall"
@@ -111,7 +111,7 @@
     },
     "DisableDVR": {
       "Label": "Tắt quay màn hình/trò chơi Xbox",
-      "ToolTip": "Tắt các tính năng quay màn hình và trò chơi Xbox đi kèm ứng dụng Game Bar. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt các tính năng quay màn hình và trò chơi Xbox đi kèm ứng dụng Game Bar. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt quay màn hình/trò chơi Xbox",
       "UndoLabel": "Bật quay màn hình/trò chơi Xbox",
       "ApplyUndoText": "Đang bật quay màn hình/trò chơi Xbox"
@@ -141,14 +141,14 @@
     },
     "DisableStartRecommended": {
       "Label": "Ẩn mục Được đề xuất trong menu Bắt đầu",
-      "ToolTip": "Ẩn mục Được đề xuất trong menu Bắt đầu (nơi hiển thị ứng dụng mới thêm, tệp mở gần đây và ứng dụng được đề xuất). Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Ẩn mục Được đề xuất trong menu Bắt đầu (nơi hiển thị ứng dụng mới thêm, tệp mở gần đây và ứng dụng được đề xuất). Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang ẩn mục Được đề xuất trên menu Bắt đầu",
       "UndoLabel": "Hiện mục Được đề xuất trong menu Bắt đầu",
       "ApplyUndoText": "Đang hiện mục Được đề xuất trên menu Bắt đầu"
     },
     "DisableStartAllApps": {
       "Label": "Ẩn mục 'Tất cả ứng dụng' trong menu Bắt đầu",
-      "ToolTip": "Ẩn mục 'Tất cả ứng dụng' trong menu Bắt đầu (nơi hiển thị toàn bộ ứng dụng đã cài đặt). CẢNH BÁO: Việc ẩn mục này có thể khiến bạn khó tìm các ứng dụng đã cài đặt hơn. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Ẩn mục 'Tất cả ứng dụng' trong menu Bắt đầu (nơi hiển thị toàn bộ ứng dụng đã cài đặt). CẢNH BÁO: Việc ẩn mục này có thể khiến bạn khó tìm các ứng dụng đã cài đặt hơn. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang ẩn mục 'Tất cả ứng dụng' trên menu Bắt đầu",
       "UndoLabel": "Hiện mục 'Tất cả ứng dụng' trong menu Bắt đầu",
       "ApplyUndoText": "Đang hiện mục 'Tất cả ứng dụng' trên menu Bắt đầu"
@@ -162,7 +162,7 @@
     },
     "DisableBing": {
       "Label": "Tắt tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm",
-      "ToolTip": "Tắt kết quả tìm kiếm web Bing và tích hợp Copilot trong công cụ tìm kiếm của Windows. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt kết quả tìm kiếm web Bing và tích hợp Copilot trong công cụ tìm kiếm của Windows. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm Windows",
       "UndoLabel": "Bật tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm",
       "ApplyUndoText": "Đang bật tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm Windows"
@@ -197,28 +197,28 @@
     },
     "DisableEdgeAI": {
       "Label": "Tắt các tính năng AI trong Microsoft Edge",
-      "ToolTip": "Tắt các tính năng AI trong Microsoft Edge như thanh bên AI và các tính năng Copilot. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt các tính năng AI trong Microsoft Edge như thanh bên AI và các tính năng Copilot. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt các tính năng AI trong Microsoft Edge",
       "UndoLabel": "Bật các tính năng AI trong Microsoft Edge",
       "ApplyUndoText": "Đang bật các tính năng AI trong Microsoft Edge"
     },
     "DisableChromeAI": {
       "Label": "Tắt các tính năng AI trong Google Chrome",
-      "ToolTip": "Tắt các công cụ và tích hợp AI có sẵn của Google Chrome, bao gồm Gemini, tìm kiếm & đề xuất AI, hỗ trợ viết, tự động điền và các thành phần khác, đồng thời gỡ bỏ mô hình AI cục bộ. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt các công cụ và tích hợp AI có sẵn của Google Chrome, bao gồm Gemini, tìm kiếm & đề xuất AI, hỗ trợ viết, tự động điền và các thành phần khác, đồng thời gỡ bỏ mô hình AI cục bộ. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt các tính năng AI trong Google Chrome",
       "UndoLabel": "Bật các tính năng AI trong Google Chrome",
       "ApplyUndoText": "Đang bật các tính năng AI trong Google Chrome"
     },
     "DisablePaintAI": {
       "Label": "Tắt các tính năng AI trong Paint",
-      "ToolTip": "Tắt các tính năng AI trong Paint như công cụ tạo và chỉnh sửa ảnh bằng AI. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt các tính năng AI trong Paint như công cụ tạo và chỉnh sửa ảnh bằng AI. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt các tính năng AI trong Paint",
       "UndoLabel": "Bật các tính năng AI trong Paint",
       "ApplyUndoText": "Đang bật các tính năng AI trong Paint"
     },
     "DisableNotepadAI": {
       "Label": "Tắt các tính năng AI trong Notepad",
-      "ToolTip": "Tắt các tính năng AI trong Notepad như gợi ý viết bằng AI. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt các tính năng AI trong Notepad như gợi ý viết bằng AI. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt các tính năng AI trong Notepad",
       "UndoLabel": "Bật các tính năng AI trong Notepad",
       "ApplyUndoText": "Đang bật các tính năng AI trong Notepad"
@@ -353,7 +353,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Ngăn Microsoft Edge khởi động ngầm cùng Windows",
-      "ToolTip": "Tắt tính năng tăng tốc khởi động và chế độ nền cho tất cả người dùng. Edge không được tải sẵn khi đăng nhập và các ứng dụng, tiện ích mở rộng sẽ ngừng chạy khi đóng trình duyệt. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt tính năng tăng tốc khởi động và chế độ nền cho tất cả người dùng. Edge không được tải sẵn khi đăng nhập và các ứng dụng, tiện ích mở rộng sẽ ngừng chạy khi đóng trình duyệt. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt tính năng tăng tốc khởi động và chế độ nền của Microsoft Edge",
       "UndoLabel": "Cho phép Microsoft Edge khởi động ngầm cùng Windows",
       "ApplyUndoText": "Đang gỡ chính sách tăng tốc khởi động và chế độ nền của Microsoft Edge"
@@ -616,14 +616,14 @@
     },
     "DisableBraveBloat": {
       "Label": "Tắt các thành phần dư thừa trong trình duyệt Brave (AI, Crypto, v.v.)",
-      "ToolTip": "Tắt các tính năng tích hợp của Brave gồm AI, ví Crypto, News, Rewards, Talk và VPN. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Tắt các tính năng tích hợp của Brave gồm AI, ví Crypto, News, Rewards, Talk và VPN. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt Brave AI, Crypto, News, Rewards, Talk và VPN trong trình duyệt Brave",
       "UndoLabel": "Bật các tính năng của trình duyệt Brave (AI, Crypto, v.v.)",
       "ApplyUndoText": "Đang bật Brave AI, Crypto, News, Rewards, Talk và VPN trong trình duyệt Brave"
     },
     "DisableLockScreen": {
       "Label": "Tắt màn hình khóa",
-      "ToolTip": "Bỏ qua màn hình khóa và chuyển thẳng đến màn hình đăng nhập khi bạn khởi động, đánh thức hoặc khóa PC. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Bỏ qua màn hình khóa và chuyển thẳng đến màn hình đăng nhập khi bạn khởi động, đánh thức hoặc khóa PC. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt màn hình khóa",
       "UndoLabel": "Bật màn hình khóa",
       "ApplyUndoText": "Đang bật màn hình khóa"
@@ -783,7 +783,7 @@
     },
     "StartAllAppsView": {
       "Label": "Chế độ xem 'Tất cả ứng dụng' trên menu Bắt đầu",
-      "ToolTip": "Thiết lập này cho phép bạn đổi bố cục mục 'Tất cả ứng dụng' trong menu Bắt đầu hoặc ẩn hoàn toàn. Việc ẩn mục này có thể khiến bạn khó tìm các ứng dụng đã cài đặt hơn. Tính năng này sử dụng chính sách, nên một số cài đặt sẽ bị khóa.",
+      "ToolTip": "Thiết lập này cho phép bạn đổi bố cục mục 'Tất cả ứng dụng' trong menu Bắt đầu hoặc ẩn hoàn toàn. Việc ẩn mục này có thể khiến bạn khó tìm các ứng dụng đã cài đặt hơn. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "Values": {
         "DisableStartAllApps": "Ẩn",
         "StartAllAppsCategory": "Danh mục (Mặc định)",

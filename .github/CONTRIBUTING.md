@@ -312,7 +312,7 @@ Add your feature to the `"Features"` array in `Config/Features.json`:
 ```json
 {
   "FeatureId": "YourFeatureId",
-  "Category": "Privacy & Suggested Content",
+  "Category": "Privacy & Ads",
   "Priority": 1,
   "RegistryKey": "Disable_YourFeature.reg",
   "RegistryUndoKey": "Enable_YourFeature.reg",
@@ -327,6 +327,7 @@ Add your feature to the `"Features"` array in `Config/Features.json`:
 
 - `FeatureId`: Unique identifier, this must match parameter name in the Win11Debloat.ps1 and Get.ps1 files.
 - `Category`: One of the predefined categories (see Categories array in Features.json), features without a category won't be loaded into the GUI.
+- `PresetCategoryIds`: Optional. An array of `CategoryId` values whose GUI quick-select preset (currently `PrivacyAds` and `AI`) should also select this feature, even though it's shown in a different category.
 - `Priority`: Optional. The priority value (int) is used to sort features within a category. If this field is omitted the feature will be sorted based on the order in the Features.json file.
 - `RegistryKey`: Filename of the registry file to apply (in Regfiles/ directory) or null if feature does not require registry changes.
 - `RegistryUndoKey`: Filename of the registry file to revert changes or null if feature does not require registry changes.

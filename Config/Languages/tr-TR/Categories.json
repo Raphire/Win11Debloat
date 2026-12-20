@@ -1,6 +1,6 @@
 {
-  "PrivacySuggestedContent": {
-    "Label": "Gizlilik ve önerilen içerik"
+  "PrivacyAds": {
+    "Label": "Gizlilik ve reklamlar"
   },
   "System": {
     "Label": "Sistem"
@@ -17,20 +17,26 @@
   "Taskbar": {
     "Label": "Görev çubuğu"
   },
-  "Appearance": {
-    "Label": "Görünüm"
+  "Browsers": {
+    "Label": "Tarayıcılar"
   },
   "FileExplorer": {
     "Label": "Dosya Gezgini"
   },
+  "KeyboardMouse": {
+    "Label": "Klavye ve fare"
+  },
+  "Appearance": {
+    "Label": "Görünüm"
+  },
   "Gaming": {
     "Label": "Oyun"
   },
-  "MultiTasking": {
-    "Label": "Çoklu görev"
+  "WindowsFeatures": {
+    "Label": "Windows özellikleri"
   },
-  "OptionalWindowsFeatures": {
-    "Label": "İsteğe bağlı özellikler"
+  "Multitasking": {
+    "Label": "Çoklu görev"
   },
   "Other": {
     "Label": "Diğer"

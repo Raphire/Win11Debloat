@@ -1,14 +1,16 @@
 {
-  "PrivacySuggestedContent": { "Label": "Privacy en aanbevolen inhoud" },
+  "PrivacyAds": { "Label": "Privacy en advertenties" },
   "System": { "Label": "Systeem" },
   "StartMenuSearch": { "Label": "Startmenu en zoeken" },
   "AI": { "Label": "AI" },
   "WindowsUpdate": { "Label": "Windows Update" },
   "Taskbar": { "Label": "Taakbalk" },
-  "Appearance": { "Label": "Vormgeving" },
+  "Browsers": { "Label": "Browsers" },
   "FileExplorer": { "Label": "Verkenner" },
+  "KeyboardMouse": { "Label": "Toetsenbord en muis" },
+  "Appearance": { "Label": "Vormgeving" },
   "Gaming": { "Label": "Gamen" },
-  "MultiTasking": { "Label": "Multitasking" },
-  "OptionalWindowsFeatures": { "Label": "Optionele Windows-onderdelen" },
+  "WindowsFeatures": { "Label": "Windows-onderdelen" },
+  "Multitasking": { "Label": "Multitasking" },
   "Other": { "Label": "Overig" }
 }

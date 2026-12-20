@@ -43,14 +43,14 @@
     },
     "DisableLocationServices": {
       "Label": "Windows 위치 서비스 및 앱 위치 액세스 사용 안 함",
-      "ToolTip": "Windows 위치 서비스를 끄고 앱이 위치에 액세스하지 못하도록 합니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "Windows 위치 서비스를 끄고 앱이 위치에 액세스하지 못하도록 합니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Windows 위치 서비스 및 앱 위치 액세스 사용 안 함 설정 중",
       "UndoLabel": "Windows 위치 서비스 및 앱 위치 액세스 사용",
       "ApplyUndoText": "Windows 위치 서비스 및 앱 위치 액세스 사용 설정 중"
     },
     "DisableFindMyDevice": {
       "Label": "내 장치 찾기 위치 추적 사용 안 함",
-      "ToolTip": "주기적으로 장치 위치를 Microsoft로 보내는 '내 장치 찾기' 기능을 끕니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "주기적으로 장치 위치를 Microsoft로 보내는 '내 장치 찾기' 기능을 끕니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "내 장치 찾기 위치 추적 사용 안 함 설정 중",
       "UndoLabel": "내 장치 찾기 위치 추적 사용",
       "ApplyUndoText": "내 장치 찾기 위치 추적 사용 설정 중"
@@ -69,7 +69,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "Windows 스포트라이트 바탕 화면 배경 사용 안 함",
-      "ToolTip": "바탕 화면 배경에 사용되는 Windows 스포트라이트를 끕니다. 이 기능은 순환 이미지를 표시하며 팁과 재미있는 사실을 보여 줄 수 있습니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "바탕 화면 배경에 사용되는 Windows 스포트라이트를 끕니다. 이 기능은 순환 이미지를 표시하며 팁과 재미있는 사실을 보여 줄 수 있습니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Windows 스포트라이트 바탕 화면 배경 사용 안 함 설정 중",
       "UndoLabel": "Windows 스포트라이트 바탕 화면 배경 사용",
       "ApplyUndoText": "Windows 스포트라이트 바탕 화면 배경 및 바로 가기 복원 중"
@@ -82,10 +82,10 @@
       "ApplyUndoText": "Windows 스포트라이트 '이 사진에 대해 알아보기' 바탕 화면 바로 가기를 표시하는 중"
     },
     "DisableEdgeAds": {
-      "Label": "Edge의 광고, 추천 및 뉴스 피드 사용 안 함",
-      "ToolTip": "Microsoft Edge의 광고, 추천, MSN 뉴스 피드 같은 여러 방해 요소를 끕니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "Label": "Microsoft Edge의 광고, 추천 및 뉴스 피드 사용 안 함",
+      "ToolTip": "Microsoft Edge의 광고, 추천, MSN 뉴스 피드 같은 여러 방해 요소를 끕니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Microsoft Edge의 광고, 추천 및 MSN 뉴스 피드 사용 안 함 설정 중",
-      "UndoLabel": "Edge의 광고, 추천 및 뉴스 피드 사용",
+      "UndoLabel": "Microsoft Edge의 광고, 추천 및 뉴스 피드 사용",
       "ApplyUndoText": "Microsoft Edge의 광고, 추천 및 MSN 뉴스 피드 사용 설정 중"
     },
     "DisableCopilot": {
@@ -97,7 +97,7 @@
     },
     "DisableRecall": {
       "Label": "Windows Recall 사용 안 함",
-      "ToolTip": "최근에 사용한 파일, 앱 및 활동에 빠르게 액세스할 수 있는 AI 기반 기능인 Windows Recall을 사용하지 않도록 설정합니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "최근에 사용한 파일, 앱 및 활동에 빠르게 액세스할 수 있는 AI 기반 기능인 Windows Recall을 사용하지 않도록 설정합니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Windows Recall 사용 안 함 설정 중",
       "UndoLabel": "Windows Recall 사용",
       "ApplyUndoText": "Windows Recall 사용 설정 중"
@@ -111,7 +111,7 @@
     },
     "DisableDVR": {
       "Label": "Xbox 게임/화면 녹화 사용 안 함",
-      "ToolTip": "게임 바 앱에 포함된 Xbox 게임/화면 녹화 기능을 사용하지 않도록 설정합니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "게임 바 앱에 포함된 Xbox 게임/화면 녹화 기능을 사용하지 않도록 설정합니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Xbox 게임/화면 녹화 사용 안 함 설정 중",
       "UndoLabel": "Xbox 게임/화면 녹화 사용",
       "ApplyUndoText": "Xbox 게임/화면 녹화 사용 설정 중"
@@ -141,14 +141,14 @@
     },
     "DisableStartRecommended": {
       "Label": "시작 메뉴의 권장 섹션 숨기기",
-      "ToolTip": "최근에 추가된 앱, 최근에 연 파일 및 앱 추천을 보여 주는 시작 메뉴의 권장 섹션을 숨깁니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "최근에 추가된 앱, 최근에 연 파일 및 앱 추천을 보여 주는 시작 메뉴의 권장 섹션을 숨깁니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "시작 메뉴 권장 섹션 사용 안 함 설정 중",
       "UndoLabel": "시작 메뉴의 권장 섹션 표시",
       "ApplyUndoText": "시작 메뉴 권장 섹션 사용 설정 중"
     },
     "DisableStartAllApps": {
       "Label": "시작 메뉴에서 '모든 앱' 섹션 숨기기",
-      "ToolTip": "설치된 모든 앱을 보여 주는 시작 메뉴의 '모든 앱' 섹션을 숨깁니다. 경고: 이 섹션을 숨기면 시스템에 설치된 앱을 찾기 어려워질 수 있습니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "설치된 모든 앱을 보여 주는 시작 메뉴의 '모든 앱' 섹션을 숨깁니다. 경고: 이 섹션을 숨기면 시스템에 설치된 앱을 찾기 어려워질 수 있습니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "시작 메뉴의 '모든 앱' 섹션 사용 안 함 설정 중",
       "UndoLabel": "시작 메뉴에서 '모든 앱' 섹션 표시",
       "ApplyUndoText": "시작 메뉴의 '모든 앱' 섹션 사용 설정 중"
@@ -169,7 +169,7 @@
     },
     "DisableBing": {
       "Label": "검색에서 Bing 웹 검색 및 Copilot 통합 사용 안 함",
-      "ToolTip": "Windows 검색 환경에서 Bing 웹 검색 결과와 Copilot 통합을 끕니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "Windows 검색 환경에서 Bing 웹 검색 결과와 Copilot 통합을 끕니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Windows 검색의 Bing 웹 검색 및 Copilot 통합 사용 안 함 설정 중",
       "UndoLabel": "검색에서 Bing 웹 검색 및 Copilot 통합 사용",
       "ApplyUndoText": "Windows 검색의 Bing 웹 검색 및 Copilot 통합 사용 설정 중"
@@ -197,28 +197,28 @@
     },
     "DisableEdgeAI": {
       "Label": "Microsoft Edge의 AI 기능 사용 안 함",
-      "ToolTip": "Microsoft Edge의 AI 기반 사이드바 및 Copilot 기능 같은 AI 기능을 끕니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "Microsoft Edge의 AI 기반 사이드바 및 Copilot 기능 같은 AI 기능을 끕니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Microsoft Edge의 AI 기능 사용 안 함 설정 중",
       "UndoLabel": "Microsoft Edge의 AI 기능 사용",
       "ApplyUndoText": "Microsoft Edge의 AI 기능 사용 설정 중"
     },
     "DisableChromeAI": {
       "Label": "Google Chrome의 AI 기능 사용 안 함",
-      "ToolTip": "Gemini, AI 검색 및 추천, 쓰기 지원, 자동 완성 등 Google Chrome에 기본 제공되는 AI 도구와 통합 기능을 사용하지 않도록 설정합니다. 로컬 AI 모델도 제거합니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "Gemini, AI 검색 및 추천, 쓰기 지원, 자동 완성 등 Google Chrome에 기본 제공되는 AI 도구와 통합 기능을 사용하지 않도록 설정합니다. 로컬 AI 모델도 제거합니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Google Chrome의 AI 기능 사용 안 함 설정 중",
       "UndoLabel": "Google Chrome의 AI 기능 사용",
       "ApplyUndoText": "Google Chrome의 AI 기능 사용 설정 중"
     },
     "DisablePaintAI": {
       "Label": "그림판의 AI 기능 사용 안 함",
-      "ToolTip": "그림판의 AI 기반 이미지 생성 및 편집 도구 같은 AI 기능을 끕니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "그림판의 AI 기반 이미지 생성 및 편집 도구 같은 AI 기능을 끕니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "그림판의 AI 기능 사용 안 함 설정 중",
       "UndoLabel": "그림판의 AI 기능 사용",
       "ApplyUndoText": "그림판의 AI 기능 사용 설정 중"
     },
     "DisableNotepadAI": {
       "Label": "메모장의 AI 기능 사용 안 함",
-      "ToolTip": "메모장의 AI 기반 쓰기 추천 같은 AI 기능을 끕니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "메모장의 AI 기반 쓰기 추천 같은 AI 기능을 끕니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "메모장의 AI 기능 사용 안 함 설정 중",
       "UndoLabel": "메모장의 AI 기능 사용",
       "ApplyUndoText": "메모장의 AI 기능 사용 설정 중"
@@ -353,7 +353,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Windows 시작 시 Microsoft Edge 백그라운드 자동 실행 방지",
-      "ToolTip": "모든 사용자의 시작 부스트와 백그라운드 모드를 끕니다. 로그인할 때 Edge를 미리 로드하지 않으며 브라우저를 닫으면 앱과 확장 프로그램도 중지됩니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "모든 사용자의 시작 부스트와 백그라운드 모드를 끕니다. 로그인할 때 Edge를 미리 로드하지 않으며 브라우저를 닫으면 앱과 확장 프로그램도 중지됩니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Microsoft Edge 시작 부스트 및 백그라운드 모드 끄는 중",
       "UndoLabel": "Windows 시작 시 Microsoft Edge 백그라운드 자동 실행 허용",
       "ApplyUndoText": "Microsoft Edge 시작 부스트 및 백그라운드 모드 정책 제거 중"
@@ -616,14 +616,14 @@
     },
     "DisableBraveBloat": {
       "Label": "Brave 브라우저의 불필요한 기능(AI, 암호화폐 등) 사용 안 함",
-      "ToolTip": "Brave에 기본 제공되는 AI 기능, 암호화폐 지갑, 뉴스, 리워드, Talk 및 VPN을 사용하지 않도록 설정합니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "Brave에 기본 제공되는 AI 기능, 암호화폐 지갑, 뉴스, 리워드, Talk 및 VPN을 사용하지 않도록 설정합니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Brave 브라우저의 Brave AI, 암호화폐, 뉴스, 리워드, Talk 및 VPN 사용 안 함 설정 중",
       "UndoLabel": "Brave 브라우저 기능(AI, 암호화폐 등) 사용",
       "ApplyUndoText": "Brave 브라우저의 Brave AI, 암호화폐, 뉴스, 리워드, Talk 및 VPN 사용 설정 중"
     },
     "DisableLockScreen": {
       "Label": "잠금 화면 사용 안 함",
-      "ToolTip": "PC를 시작하거나 절전 모드에서 깨우거나 잠글 때 잠금 화면을 건너뛰고 바로 로그인 화면으로 이동합니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",
+      "ToolTip": "PC를 시작하거나 절전 모드에서 깨우거나 잠글 때 잠금 화면을 건너뛰고 바로 로그인 화면으로 이동합니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "잠금 화면 사용 안 함 설정 중",
       "UndoLabel": "잠금 화면 사용",
       "ApplyUndoText": "잠금 화면 사용 설정 중"
@@ -783,7 +783,7 @@
     },
     "StartAllAppsView": {
       "Label": "시작 메뉴 '모든 앱' 보기",
-      "ToolTip": "시작 메뉴의 '모든 앱' 섹션 레이아웃을 변경하거나 섹션을 완전히 숨길 수 있습니다. 이 섹션을 숨기면 시스템에 설치된 앱을 찾기 어려워질 수 있습니다. 이 기능은 정책을 사용하므로 일부 설정이 잠깁니다.",
+      "ToolTip": "시작 메뉴의 '모든 앱' 섹션 레이아웃을 변경하거나 섹션을 완전히 숨길 수 있습니다. 이 섹션을 숨기면 시스템에 설치된 앱을 찾기 어려워질 수 있습니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "Values": {
         "DisableStartAllApps": "숨기기",
         "StartAllAppsCategory": "범주(기본값)",

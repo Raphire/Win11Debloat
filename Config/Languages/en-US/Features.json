@@ -182,18 +182,18 @@
       "ApplyUndoText": "Restoring default Windows search behavior"
     },
     "DisableSettings365Ads": {
-      "Label": "Hide Microsoft 365 Copilot ads in Settings Home",
-      "ToolTip": "This will turn off the Microsoft 365 Copilot ads that appear in the Settings Home page.",
-      "ApplyText": "Disabling Microsoft 365 Copilot ads in Settings Home",
-      "UndoLabel": "Show Microsoft 365 Copilot ads in Settings Home",
-      "ApplyUndoText": "Enabling Microsoft 365 Copilot ads in Settings Home"
+      "Label": "Hide Microsoft 365 Copilot ads on the Settings 'Home' page",
+      "ToolTip": "This will turn off the Microsoft 365 Copilot ads that appear on the Settings 'Home' page.",
+      "ApplyText": "Disabling Microsoft 365 Copilot ads on the Settings 'Home' page",
+      "UndoLabel": "Show Microsoft 365 Copilot ads on the Settings 'Home' page",
+      "ApplyUndoText": "Enabling Microsoft 365 Copilot ads on the Settings 'Home' page"
     },
     "DisableSettingsHome": {
       "Label": "Hide Settings 'Home' page",
       "ToolTip": "Removes the 'Home' page from the Settings app.",
-      "ApplyText": "Disabling the Settings Home page",
+      "ApplyText": "Disabling the Settings 'Home' page",
       "UndoLabel": "Show Settings 'Home' page",
-      "ApplyUndoText": "Enabling the Settings Home page"
+      "ApplyUndoText": "Enabling the Settings 'Home' page"
     },
     "DisableEdgeAI": {
       "Label": "Disable AI features in Microsoft Edge",

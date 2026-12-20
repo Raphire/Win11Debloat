@@ -647,7 +647,7 @@
     {
       "FeatureId": "EnableNumLock",
       "Category": "System",
-      "RegistryBackupValues": [
+      "RegistryValues": [
         {
           "Path": "HKEY_CURRENT_USER\\Control Panel\\Keyboard",
           "Name": "InitialKeyboardIndicators"
@@ -666,7 +666,7 @@
     {
       "FeatureId": "DisableNumLock",
       "Category": "System",
-      "RegistryBackupValues": [
+      "RegistryValues": [
         {
           "Path": "HKEY_CURRENT_USER\\Control Panel\\Keyboard",
           "Name": "InitialKeyboardIndicators"

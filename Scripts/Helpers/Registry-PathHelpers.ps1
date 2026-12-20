@@ -1,14 +1,14 @@
-# Resolve catalog values without changing the declarations used by later runs.
+# Resolve the registry values shared by custom feature code and backup without changing the catalog.
 function Get-FeatureRegistryValues {
     param(
         [Parameter(Mandatory)]$Feature,
         [switch]$UseUserHive
     )
 
-    foreach ($value in $Feature.RegistryBackupValues) {
+    foreach ($value in $Feature.RegistryValues) {
         $path = [string]$value.Path
         if ($path -notmatch '^HKEY_[^\\]+\\.+' -or $value.Name -isnot [string]) {
-            throw "Invalid RegistryBackupValues entry for '$($Feature.FeatureId)'."
+            throw "Invalid RegistryValues entry for '$($Feature.FeatureId)'."
         }
         if ($UseUserHive) {
             # Split-RegistryPath maps Default to the mounted profile. .DEFAULT stays separate.

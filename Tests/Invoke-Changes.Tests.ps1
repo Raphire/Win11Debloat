@@ -457,7 +457,7 @@ Describe 'Invoke-AllChanges' {
         $script:Params = @{ CustomApply = $true }
         $script:UndoParams = @{}
         $script:Features.CustomApply = [PSCustomObject]@{
-            RegistryBackupValues = @(@{ Path = 'HKEY_CURRENT_USER\Software\Example'; Name = 'Value' })
+            RegistryValues = @(@{ Path = 'HKEY_CURRENT_USER\Software\Example'; Name = 'Value' })
         }
 
         Invoke-AllChanges

@@ -66,7 +66,7 @@ Describe 'Num Lock at startup' {
         $original = $script:Features.DisableNumLock
         $feature = [PSCustomObject]@{
             FeatureId = 'DisableNumLock'
-            RegistryBackupValues = @(@{ Path = 'HKEY_CURRENT_USER\Software\TestKeyboard'; Name = 'TestFlags' })
+            RegistryValues = @(@{ Path = 'HKEY_CURRENT_USER\Software\TestKeyboard'; Name = 'TestFlags' })
         }
         $script:root = [PSCustomObject]@{ TestFlags = '7' }
         $script:root | Add-Member ScriptMethod OpenSubKey { param($path) if ($path -eq 'Software\TestKeyboard') { $this } }

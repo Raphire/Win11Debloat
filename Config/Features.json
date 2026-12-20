@@ -66,6 +66,7 @@
     {
       "GroupId": "NumLock",
       "Category": "System",
+      "Priority": 5,
       "Values": [
         {
           "FeatureIds": [
@@ -377,6 +378,7 @@
     {
       "FeatureId": "DisableNotifications",
       "Category": "System",
+      "Priority": 1,
       "RegistryKey": "Disable_Notifications.reg",
       "RegistryUndoKey": "Enable_Notifications.reg",
       "MinVersion": null,
@@ -621,6 +623,7 @@
     {
       "FeatureId": "RevertContextMenu",
       "Category": "System",
+      "Priority": 2,
       "RegistryKey": "Disable_Show_More_Options_Context_Menu.reg",
       "RegistryUndoKey": "Enable_W11_Style_Context_Menu.reg",
       "MinVersion": 22000,
@@ -629,6 +632,7 @@
     {
       "FeatureId": "DisableMouseAcceleration",
       "Category": "System",
+      "Priority": 3,
       "RegistryKey": "Disable_Enhance_Pointer_Precision.reg",
       "RegistryUndoKey": "Enable_Enhance_Pointer_Precision.reg",
       "RequiresReboot": true,
@@ -638,6 +642,7 @@
     {
       "FeatureId": "DisableStickyKeys",
       "Category": "System",
+      "Priority": 4,
       "RegistryKey": "Disable_Sticky_Keys_Shortcut.reg",
       "RegistryUndoKey": "Enable_Sticky_Keys_Shortcut.reg",
       "RequiresReboot": true,

@@ -81,19 +81,19 @@ Describe 'Launcher archive verification flow' {
         $getScriptPath = Join-Path $PSScriptRoot '..\Scripts\Get.ps1'
         $archiveUrl = 'https://example.invalid/download/Win11Debloat.zip'
         $checksumsUrl = 'https://example.invalid/download/SHA256SUMS'
-        $zipballUrl = 'https://example.invalid/zipball'
     }
 
     BeforeEach {
         $originalTemp = $env:TEMP
         $env:TEMP = $TestDrive
         $archivePath = Join-Path $TestDrive 'win11debloat.zip'
+        # Remove the archive left by earlier tests
+        Remove-Item -LiteralPath $archivePath -Force -ErrorAction SilentlyContinue
 
         # Mock bodies read this table, so a test changes it instead of re-creating variables.
         $state = @{
             Release   = [pscustomobject]@{
-                zipball_url = $zipballUrl
-                assets      = @(
+                assets = @(
                     [pscustomobject]@{ name = 'Win11Debloat.zip'; browser_download_url = $archiveUrl }
                     [pscustomobject]@{ name = 'SHA256SUMS'; browser_download_url = $checksumsUrl }
                 )
@@ -143,7 +143,7 @@ Describe 'Launcher archive verification flow' {
         $global:LASTEXITCODE | Should -Be 1
         Test-Path -LiteralPath $archivePath | Should -BeFalse
         Should -Invoke Invoke-RestMethod -Times 1 -Exactly -ParameterFilter { $Uri -eq $checksumsUrl }
-        Should -Invoke Invoke-RestMethod -Times 0 -Exactly -ParameterFilter { $Uri -eq $archiveUrl -or $Uri -eq $zipballUrl }
+        Should -Invoke Invoke-RestMethod -Times 0 -Exactly -ParameterFilter { $Uri -eq $archiveUrl }
         Should -Invoke Expand-Archive -Times 0 -Exactly
         Should -Invoke Start-Process -Times 0 -Exactly
     }
@@ -158,25 +158,30 @@ Describe 'Launcher archive verification flow' {
         Should -Invoke Expand-Archive -Times 1 -Exactly
     }
 
-    It 'downloads the generated source archive when the release has no checksum asset' {
-        $state.Release.assets = @($state.Release.assets | Where-Object { $_.name -ne 'SHA256SUMS' })
+    It 'exits without downloading anything when the release has no <Missing> asset' -ForEach @(
+        @{ Missing = 'SHA256SUMS' }
+        @{ Missing = 'Win11Debloat.zip' }
+    ) {
+        $state.Release.assets = @($state.Release.assets | Where-Object { $_.name -ne $Missing })
+        $global:LASTEXITCODE = 0
         $ErrorActionPreference = 'Continue'
 
-        { & $getScriptPath *> $null } | Should -Throw '*reached extraction*'
+        & $getScriptPath *> $null
 
-        Should -Invoke Invoke-RestMethod -Times 1 -Exactly -ParameterFilter { $Uri -eq $zipballUrl }
+        $global:LASTEXITCODE | Should -Be 1
+        Test-Path -LiteralPath $archivePath | Should -BeFalse
         Should -Invoke Invoke-RestMethod -Times 0 -Exactly -ParameterFilter { $Uri -eq $checksumsUrl -or $Uri -eq $archiveUrl }
-        Should -Invoke Expand-Archive -Times 1 -Exactly
+        Should -Invoke Expand-Archive -Times 0 -Exactly
+        Should -Invoke Start-Process -Times 0 -Exactly
     }
 
-    It 'downloads the generated source archive when the release has no archive asset' {
-        $state.Release.assets = @($state.Release.assets | Where-Object { $_.name -ne 'Win11Debloat.zip' })
+    It 'downloads the master archive without a checksum for -Dev' {
         $ErrorActionPreference = 'Continue'
 
-        { & $getScriptPath *> $null } | Should -Throw '*reached extraction*'
+        { & $getScriptPath -Dev *> $null } | Should -Throw '*reached extraction*'
 
-        Should -Invoke Invoke-RestMethod -Times 1 -Exactly -ParameterFilter { $Uri -eq $zipballUrl }
-        Should -Invoke Invoke-RestMethod -Times 0 -Exactly -ParameterFilter { $Uri -eq $checksumsUrl -or $Uri -eq $archiveUrl }
+        Should -Invoke Invoke-RestMethod -Times 1 -Exactly -ParameterFilter { $Uri -like '*/archive/refs/heads/master.zip' }
+        Should -Invoke Invoke-RestMethod -Times 0 -Exactly -ParameterFilter { $Uri -match 'releases/latest$' -or $Uri -eq $checksumsUrl -or $Uri -eq $archiveUrl }
         Should -Invoke Expand-Archive -Times 1 -Exactly
     }
 }

@@ -50,7 +50,8 @@ function Invoke-SystemRestorePoint {
         try {
             $result = Invoke-NonBlocking -TimeoutSeconds 90 -ScriptBlock {
                 try {
-                    $recentRestorePoints = Get-ComputerRestorePoint | Where-Object { (Get-Date) - [System.Management.ManagementDateTimeConverter]::ToDateTime($_.CreationTime) -le (New-TimeSpan -Hours 24) }
+                    # Get-ComputerRestorePoint reports failures as non-terminating errors, -ErrorAction Stop ensures they reach the catch block
+                    $recentRestorePoints = Get-ComputerRestorePoint -ErrorAction Stop | Where-Object { (Get-Date) - [System.Management.ManagementDateTimeConverter]::ToDateTime($_.CreationTime) -le (New-TimeSpan -Hours 24) }
                 }
                 catch {
                     return [PSCustomObject]@{ Success = $false; Message = "Error: Unable to retrieve existing restore points: $_" }

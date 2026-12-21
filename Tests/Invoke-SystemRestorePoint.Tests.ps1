@@ -156,6 +156,35 @@ Describe 'Invoke-SystemRestorePoint' {
         $restorePointResult.Message | Should -BeLike 'Error: Unable to create restore point:*'
     }
 
+    It 'reports a failure when Get-ComputerRestorePoint writes a non-terminating error' {
+        $script:restorePointBlock = $null
+        $script:checkpointCalled = $false
+        Mock Invoke-NonBlocking {
+            param($ScriptBlock)
+            $script:restorePointBlock = $ScriptBlock
+            return [PSCustomObject]@{ Success = $true; Message = 'System restore point created successfully' }
+        }
+        function Get-ComputerRestorePoint {
+            [CmdletBinding()]
+            param()
+            Write-Error 'The restore points could not be retrieved.'
+        }
+        function Checkpoint-Computer {
+            [CmdletBinding()]
+            param($Description, $RestorePointType)
+            $script:checkpointCalled = $true
+        }
+
+        Invoke-SystemRestorePoint
+        # Invoke-NonBlocking runs the block in a new runspace, which uses the default error action preference
+        $ErrorActionPreference = 'Continue'
+        $restorePointResult = & $script:restorePointBlock
+
+        $restorePointResult.Success | Should -BeFalse
+        $restorePointResult.Message | Should -BeLike 'Error: Unable to retrieve existing restore points:*'
+        $script:checkpointCalled | Should -BeFalse
+    }
+
     It 'cancels when an interactive user declines enabling disabled System Restore' {
         Mock Get-ItemProperty { [PSCustomObject]@{ RPSessionInterval = 0 } }
         Mock Read-Host { 'n' }

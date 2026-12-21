@@ -167,6 +167,13 @@
       "UndoLabel": "启用开始菜单中的手机连接集成",
       "ApplyUndoText": "正在启用开始菜单中的手机连接移动设备集成"
     },
+    "HideStartUserInformation": {
+      "Label": "在开始菜单中隐藏你的名称和个人资料图片",
+      "ToolTip": "将开始菜单中的名称和个人资料图片替换为通用图标。单击后仍会显示你的帐户详细信息。",
+      "ApplyText": "正在隐藏开始菜单中的名称和个人资料图片",
+      "UndoLabel": "在开始菜单中显示你的名称和个人资料图片",
+      "ApplyUndoText": "正在显示开始菜单中的名称和个人资料图片"
+    },
     "DisableBing": {
       "Label": "禁用搜索中的必应网络搜索和 Copilot 集成",
       "ToolTip": "关闭 Windows 搜索中的必应网络搜索结果和 Copilot 集成。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",

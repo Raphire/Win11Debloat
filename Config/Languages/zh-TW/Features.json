@@ -167,6 +167,13 @@
       "UndoLabel": "啟用開始功能表中的手機連結整合",
       "ApplyUndoText": "正在啟用開始功能表中的手機連結行動裝置整合"
     },
+    "HideStartUserInformation": {
+      "Label": "在開始功能表中隱藏您的名稱和個人資料圖片",
+      "ToolTip": "將開始功能表中的名稱和個人資料圖片取代為通用圖示。按一下後仍會顯示您的帳戶詳細資料。",
+      "ApplyText": "正在隱藏開始功能表中的名稱和個人資料圖片",
+      "UndoLabel": "在開始功能表中顯示您的名稱和個人資料圖片",
+      "ApplyUndoText": "正在顯示開始功能表中的名稱和個人資料圖片"
+    },
     "DisableBing": {
       "Label": "停用搜尋中的 Bing 網頁搜尋與 Copilot 整合",
       "ToolTip": "這會關閉 Windows 搜尋體驗中的 Bing 網頁搜尋結果與 Copilot 整合。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",

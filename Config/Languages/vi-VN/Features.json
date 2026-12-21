@@ -160,6 +160,13 @@
       "UndoLabel": "Bật tích hợp Liên kết Điện thoại trong menu Bắt đầu",
       "ApplyUndoText": "Đang bật tích hợp thiết bị di động Liên kết Điện thoại trong menu Bắt đầu"
     },
+    "HideStartUserInformation": {
+      "Label": "Ẩn tên và ảnh hồ sơ của bạn trong menu Bắt đầu",
+      "ToolTip": "Thay thế tên và ảnh hồ sơ của bạn trong menu Bắt đầu bằng một biểu tượng chung. Thông tin tài khoản vẫn hiển thị khi bạn nhấp vào biểu tượng đó.",
+      "ApplyText": "Đang ẩn tên và ảnh hồ sơ của bạn trong menu Bắt đầu",
+      "UndoLabel": "Hiện tên và ảnh hồ sơ của bạn trong menu Bắt đầu",
+      "ApplyUndoText": "Đang hiện tên và ảnh hồ sơ của bạn trong menu Bắt đầu"
+    },
     "DisableBing": {
       "Label": "Tắt tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm",
       "ToolTip": "Tắt kết quả tìm kiếm web Bing và tích hợp Copilot trong công cụ tìm kiếm của Windows. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",

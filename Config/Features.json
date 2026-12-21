@@ -552,6 +552,14 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "HideStartUserInformation",
+      "Category": "Start Menu & Search",
+      "RegistryKey": "Hide_Start_User_Information.reg",
+      "RegistryUndoKey": "Show_Start_User_Information.reg",
+      "MinVersion": 26200,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableBing",
       "Category": "Start Menu & Search",
       "PresetCategoryIds": ["AI"],

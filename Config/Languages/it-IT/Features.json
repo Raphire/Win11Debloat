@@ -167,6 +167,13 @@
       "UndoLabel": "Abilita l'integrazione di Collegamento al telefono nel Menu Start",
       "ApplyUndoText": "Abilitazione dell'integrazione dei dispositivi mobili di Collegamento al telefono nel Menu Start"
     },
+    "HideStartUserInformation": {
+      "Label": "Nascondi il nome e l'immagine del profilo nel Menu Start",
+      "ToolTip": "Sostituisce il nome e l'immagine del profilo nel Menu Start con un'icona generica. I dettagli dell'account vengono comunque mostrati facendo clic su di essa.",
+      "ApplyText": "Nascondimento del nome e dell'immagine del profilo nel Menu Start",
+      "UndoLabel": "Mostra il nome e l'immagine del profilo nel Menu Start",
+      "ApplyUndoText": "Visualizzazione del nome e dell'immagine del profilo nel Menu Start"
+    },
     "DisableBing": {
       "Label": "Disabilita la ricerca web Bing e l'integrazione di Copilot nella ricerca",
       "ToolTip": "Disattiva i risultati della ricerca web Bing e l'integrazione di Copilot nell'esperienza di ricerca di Windows. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",

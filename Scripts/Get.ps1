@@ -147,8 +147,7 @@ function Test-FileHashMatch([string]$Path, [string]$ExpectedHash) {
     return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ieq $ExpectedHash
 }
 
-# Names of the release assets the archive is verified with. When a release does not publish both, the source archive
-# GitHub generates for the release is downloaded as before, without a checksum to compare it to.
+# Release assets used to verify the download
 $releaseArchiveName = 'Win11Debloat.zip'
 $releaseChecksumsName = 'SHA256SUMS'
 $expectedArchiveHash = $null
@@ -156,12 +155,12 @@ $expectedArchiveHash = $null
 # Download Win11Debloat from GitHub as a zip archive.
 try {
     if ($Dev) {
+        # Dev version has no published checksum and is not verified
         Write-Output "> Downloading development version of Win11Debloat..."
         $sourceUri = "https://github.com/Raphire/Win11Debloat/archive/refs/heads/master.zip"
     } else {
         Write-Output "> Downloading Win11Debloat..."
         $release = Invoke-RestMethod https://api.github.com/repos/Raphire/Win11Debloat/releases/latest
-        $sourceUri = $release.zipball_url
 
         $archiveAsset = @($release.assets | Where-Object { $_.name -ceq $releaseArchiveName }) | Select-Object -First 1
         $checksumsAsset = @($release.assets | Where-Object { $_.name -ceq $releaseChecksumsName }) | Select-Object -First 1
@@ -170,14 +169,23 @@ try {
             Invoke-RestMethod $checksumsAsset.browser_download_url -OutFile $checksumsPath
             $expectedArchiveHash = Get-ExpectedFileHash ([System.IO.File]::ReadAllText($checksumsPath)) $releaseArchiveName
             Remove-Item $checksumsPath -Force
-            if (-not $expectedArchiveHash) {
-                throw "$releaseChecksumsName does not list $releaseArchiveName."
+        }
+
+        # Exit if the release can't be verified
+        if (-not $expectedArchiveHash) {
+            if ($archiveAsset -and $checksumsAsset) {
+                Write-Host "The $releaseChecksumsName file published with the latest release does not list $releaseArchiveName, so the download cannot be verified." -ForegroundColor Red
             }
-            $sourceUri = $archiveAsset.browser_download_url
+            else {
+                Write-Host "The latest release does not publish both $releaseArchiveName and $releaseChecksumsName, so the download cannot be verified." -ForegroundColor Red
+            }
+            Write-Output ""
+            Write-Output "Press enter to exit..."
+            Read-Host | Out-Null
+            Exit 1
         }
-        else {
-            Write-Warning 'This release does not publish both Win11Debloat.zip and SHA256SUMS. Downloading the source archive without SHA-256 verification.'
-        }
+
+        $sourceUri = $archiveAsset.browser_download_url
     }
     Invoke-RestMethod $sourceUri -OutFile $tempArchivePath
 }
@@ -191,7 +199,7 @@ catch {
 }
 
 # Do not use an archive that differs from the checksum published with the release
-if ($expectedArchiveHash -and -not (Test-FileHashMatch $tempArchivePath $expectedArchiveHash)) {
+if (-not $Dev -and -not (Test-FileHashMatch $tempArchivePath $expectedArchiveHash)) {
     Remove-Item $tempArchivePath -Force
     Write-Host "The downloaded Win11Debloat archive does not match the SHA-256 checksum published with the release." -ForegroundColor Red
     Write-Output ""
@@ -218,7 +226,7 @@ Expand-Archive $tempArchivePath $tempWorkPath
 Remove-Item $tempArchivePath
 
 # Move files
-Get-ChildItem -Path (Join-Path $tempWorkPath '*Win11Debloat-*') -Recurse | Move-Item -Destination $tempWorkPath
+Get-ChildItem -Path (Join-Path $tempWorkPath 'Win11Debloat-*') -Recurse | Move-Item -Destination $tempWorkPath
 
 # Quote a value so it survives CommandLineToArgvW parsing in the child process: double any backslash run that
 # precedes a quote or the closing quote, and escape embedded quotes, before wrapping the value in quotes.

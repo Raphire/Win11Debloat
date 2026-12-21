@@ -88,6 +88,33 @@ Describe 'Invoke-SystemRestorePoint' {
         Should -Invoke Enable-ComputerRestore -Times 1 -Exactly -ParameterFilter { $Drive -eq $env:SystemDrive }
     }
 
+    It 'reports a failure when Enable-ComputerRestore writes a non-terminating error' {
+        $script:Silent = $true
+        $script:nonBlockingCalls = 0
+        Mock Get-ItemProperty { [PSCustomObject]@{ RPSessionInterval = 0 } }
+        Mock Invoke-NonBlocking {
+            param($ScriptBlock)
+            $script:nonBlockingCalls++
+            if ($script:nonBlockingCalls -eq 1) {
+                $script:enableRestoreBlock = $ScriptBlock
+                return $null
+            }
+            return [PSCustomObject]@{ Success = $true; Message = 'System restore point created successfully' }
+        }
+        function Enable-ComputerRestore {
+            [CmdletBinding()]
+            param($Drive)
+            Write-Error 'System Restore could not be enabled.'
+        }
+
+        Invoke-SystemRestorePoint
+        # Invoke-NonBlocking runs the block in a new runspace, which uses the default error action preference
+        $ErrorActionPreference = 'Continue'
+        $enableResult = & $script:enableRestoreBlock
+
+        $enableResult | Should -BeLike 'Error: Failed to enable System Restore:*'
+    }
+
     It 'creates only a MODIFY_SETTINGS restore point with the project description' {
         $script:restorePointBlock = $null
         Mock Invoke-NonBlocking {
@@ -104,6 +131,58 @@ Describe 'Invoke-SystemRestorePoint' {
         Should -Invoke Checkpoint-Computer -Times 1 -Exactly -ParameterFilter {
             $Description -eq 'Restore point created by Win11Debloat' -and $RestorePointType -eq 'MODIFY_SETTINGS'
         }
+    }
+
+    It 'reports a failure when Checkpoint-Computer writes a non-terminating error' {
+        $script:restorePointBlock = $null
+        Mock Invoke-NonBlocking {
+            param($ScriptBlock)
+            $script:restorePointBlock = $ScriptBlock
+            return [PSCustomObject]@{ Success = $true; Message = 'System restore point created successfully' }
+        }
+        Mock Get-ComputerRestorePoint { @() }
+        function Checkpoint-Computer {
+            [CmdletBinding()]
+            param($Description, $RestorePointType)
+            Write-Error 'The restore point could not be created.'
+        }
+
+        Invoke-SystemRestorePoint
+        # Invoke-NonBlocking runs the block in a new runspace, which uses the default error action preference
+        $ErrorActionPreference = 'Continue'
+        $restorePointResult = & $script:restorePointBlock
+
+        $restorePointResult.Success | Should -BeFalse
+        $restorePointResult.Message | Should -BeLike 'Error: Unable to create restore point:*'
+    }
+
+    It 'reports a failure when Get-ComputerRestorePoint writes a non-terminating error' {
+        $script:restorePointBlock = $null
+        $script:checkpointCalled = $false
+        Mock Invoke-NonBlocking {
+            param($ScriptBlock)
+            $script:restorePointBlock = $ScriptBlock
+            return [PSCustomObject]@{ Success = $true; Message = 'System restore point created successfully' }
+        }
+        function Get-ComputerRestorePoint {
+            [CmdletBinding()]
+            param()
+            Write-Error 'The restore points could not be retrieved.'
+        }
+        function Checkpoint-Computer {
+            [CmdletBinding()]
+            param($Description, $RestorePointType)
+            $script:checkpointCalled = $true
+        }
+
+        Invoke-SystemRestorePoint
+        # Invoke-NonBlocking runs the block in a new runspace, which uses the default error action preference
+        $ErrorActionPreference = 'Continue'
+        $restorePointResult = & $script:restorePointBlock
+
+        $restorePointResult.Success | Should -BeFalse
+        $restorePointResult.Message | Should -BeLike 'Error: Unable to retrieve existing restore points:*'
+        $script:checkpointCalled | Should -BeFalse
     }
 
     It 'cancels when an interactive user declines enabling disabled System Restore' {

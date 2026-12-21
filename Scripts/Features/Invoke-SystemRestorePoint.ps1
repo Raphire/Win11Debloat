@@ -23,7 +23,8 @@ function Invoke-SystemRestorePoint {
             try {
                 $enableResult = Invoke-NonBlocking -TimeoutSeconds 90 -ScriptBlock {
                     try {
-                        Enable-ComputerRestore -Drive "$env:SystemDrive"
+                        # Enable-ComputerRestore reports failures as non-terminating errors, -ErrorAction Stop ensures they reach the catch block
+                        Enable-ComputerRestore -Drive "$env:SystemDrive" -ErrorAction Stop
                         return $null
                     }
                     catch {
@@ -49,7 +50,8 @@ function Invoke-SystemRestorePoint {
         try {
             $result = Invoke-NonBlocking -TimeoutSeconds 90 -ScriptBlock {
                 try {
-                    $recentRestorePoints = Get-ComputerRestorePoint | Where-Object { (Get-Date) - [System.Management.ManagementDateTimeConverter]::ToDateTime($_.CreationTime) -le (New-TimeSpan -Hours 24) }
+                    # Get-ComputerRestorePoint reports failures as non-terminating errors, -ErrorAction Stop ensures they reach the catch block
+                    $recentRestorePoints = Get-ComputerRestorePoint -ErrorAction Stop | Where-Object { (Get-Date) - [System.Management.ManagementDateTimeConverter]::ToDateTime($_.CreationTime) -le (New-TimeSpan -Hours 24) }
                 }
                 catch {
                     return [PSCustomObject]@{ Success = $false; Message = "Error: Unable to retrieve existing restore points: $_" }
@@ -57,7 +59,8 @@ function Invoke-SystemRestorePoint {
 
                 if ($recentRestorePoints.Count -eq 0) {
                     try {
-                        Checkpoint-Computer -Description "Restore point created by Win11Debloat" -RestorePointType "MODIFY_SETTINGS"
+                        # Checkpoint-Computer reports failures as non-terminating errors, -ErrorAction Stop ensures they reach the catch block
+                        Checkpoint-Computer -Description "Restore point created by Win11Debloat" -RestorePointType "MODIFY_SETTINGS" -ErrorAction Stop
                         return [PSCustomObject]@{ Success = $true; Message = "System restore point created successfully" }
                     }
                     catch {

@@ -167,6 +167,13 @@
       "UndoLabel": "Habilitar integração do Vincular ao Celular no Menu Iniciar",
       "ApplyUndoText": "Habilitando a integração de dispositivos móveis do Vincular ao Celular no Menu Iniciar"
     },
+    "HideStartUserInformation": {
+      "Label": "Ocultar seu nome e foto de perfil no Menu Iniciar",
+      "ToolTip": "Isto substituirá seu nome e foto de perfil no Menu Iniciar por um ícone genérico. Os detalhes da sua conta continuam sendo exibidos ao clicar nele.",
+      "ApplyText": "Ocultando seu nome e foto de perfil no Menu Iniciar",
+      "UndoLabel": "Mostrar seu nome e foto de perfil no Menu Iniciar",
+      "ApplyUndoText": "Mostrando seu nome e foto de perfil no Menu Iniciar"
+    },
     "DisableBing": {
       "Label": "Desabilitar pesquisa web do Bing e integração do Copilot na pesquisa",
       "ToolTip": "Isto desabilitará os resultados da pesquisa web do Bing e a integração do Copilot na experiência de pesquisa do Windows. Esta funcionalidade usa políticas, que bloqueiam certas configurações.",

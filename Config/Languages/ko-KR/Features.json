@@ -167,6 +167,13 @@
       "UndoLabel": "시작 메뉴의 휴대폰과 연결 통합 사용",
       "ApplyUndoText": "시작 메뉴의 휴대폰과 연결 모바일 장치 통합 사용 설정 중"
     },
+    "HideStartUserInformation": {
+      "Label": "시작 메뉴에서 이름 및 프로필 사진 숨기기",
+      "ToolTip": "시작 메뉴의 이름과 프로필 사진을 일반 아이콘으로 바꿉니다. 클릭하면 계정 정보가 계속 표시됩니다.",
+      "ApplyText": "시작 메뉴에서 이름 및 프로필 사진을 숨기는 중",
+      "UndoLabel": "시작 메뉴에서 이름 및 프로필 사진 표시",
+      "ApplyUndoText": "시작 메뉴에서 이름 및 프로필 사진을 표시하는 중"
+    },
     "DisableBing": {
       "Label": "검색에서 Bing 웹 검색 및 Copilot 통합 사용 안 함",
       "ToolTip": "Windows 검색 환경에서 Bing 웹 검색 결과와 Copilot 통합을 끕니다. 이 기능은 정책을 사용하므로 일부 설정을 변경할 수 없게 됩니다.",

@@ -167,6 +167,13 @@
       "UndoLabel": "Smartphone-Link-Integration im Startmenü aktivieren",
       "ApplyUndoText": "Integration von Smartphone-Link für Mobilgeräte im Startmenü wird aktiviert"
     },
+    "HideStartUserInformation": {
+      "Label": "Namen und Profilbild im Startmenü ausblenden",
+      "ToolTip": "Hiermit werden Ihr Name und Ihr Profilbild im Startmenü durch ein allgemeines Symbol ersetzt. Ihre Kontodetails werden beim Anklicken weiterhin angezeigt.",
+      "ApplyText": "Name und Profilbild im Startmenü werden ausgeblendet",
+      "UndoLabel": "Namen und Profilbild im Startmenü anzeigen",
+      "ApplyUndoText": "Name und Profilbild im Startmenü werden angezeigt"
+    },
     "DisableBing": {
       "Label": "Bing-Websuche und Copilot-Integration in der Suche deaktivieren",
       "ToolTip": "Hiermit werden Bing-Websuchergebnisse und die Copilot-Integration in der Windows-Suche ausgeschaltet. Diese Funktion verwendet Richtlinien, wodurch bestimmte Einstellungen gesperrt werden.",

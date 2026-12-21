@@ -160,6 +160,13 @@
       "UndoLabel": "Telefon-kapcsolat integráció engedélyezése a Start menüben",
       "ApplyUndoText": "Telefon-kapcsolat mobilkészülék-integráció engedélyezése a Start menüben"
     },
+    "HideStartUserInformation": {
+      "Label": "Név és profilkép elrejtése a Start menüben",
+      "ToolTip": "A Start menüben a nevét és profilképét egy általános ikon váltja fel. A fiókadatok kattintásra továbbra is megjelennek.",
+      "ApplyText": "Név és profilkép elrejtése a Start menüben",
+      "UndoLabel": "Név és profilkép megjelenítése a Start menüben",
+      "ApplyUndoText": "Név és profilkép megjelenítése a Start menüben"
+    },
     "DisableBing": {
       "Label": "Bing webes keresés és Copilot-integráció letiltása a keresésben",
       "ToolTip": "Kikapcsolja a Bing webes keresési találatait és a Copilot-integrációt a Windows keresési felületén. Ez a funkció házirendeket használ, amelyek zárolnak bizonyos beállításokat.",

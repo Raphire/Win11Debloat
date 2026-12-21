@@ -167,6 +167,13 @@
       "UndoLabel": "Habilitar la integración de Enlace Móvil en el menú Inicio",
       "ApplyUndoText": "Habilitando la integración de dispositivos móviles de Enlace Móvil en el menú Inicio"
     },
+    "HideStartUserInformation": {
+      "Label": "Ocultar su nombre y foto de perfil en el menú Inicio",
+      "ToolTip": "Reemplaza su nombre y foto de perfil en el menú Inicio por un icono genérico. Los detalles de su cuenta se siguen mostrando al hacer clic en él.",
+      "ApplyText": "Ocultando su nombre y foto de perfil en el menú Inicio",
+      "UndoLabel": "Mostrar su nombre y foto de perfil en el menú Inicio",
+      "ApplyUndoText": "Mostrando su nombre y foto de perfil en el menú Inicio"
+    },
     "DisableBing": {
       "Label": "Deshabilitar la búsqueda web de Bing y la integración de Copilot en la búsqueda",
       "ToolTip": "Desactivará los resultados de búsqueda web de Bing y la integración de Copilot en la experiencia de búsqueda de Windows. Esta función usa directivas, que bloquearán determinados ajustes.",

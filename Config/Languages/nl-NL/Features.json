@@ -167,6 +167,13 @@
       "UndoLabel": "Telefoonkoppeling in het Startmenu inschakelen",
       "ApplyUndoText": "Telefoonkoppeling in het Startmenu inschakelen"
     },
+    "HideStartUserInformation": {
+      "Label": "Je naam en profielfoto in het Startmenu verbergen",
+      "ToolTip": "Vervangt je naam en profielfoto in het Startmenu door een algemeen pictogram. Je accountgegevens worden nog steeds getoond wanneer je erop klikt.",
+      "ApplyText": "Je naam en profielfoto in het Startmenu verbergen",
+      "UndoLabel": "Je naam en profielfoto in het Startmenu tonen",
+      "ApplyUndoText": "Je naam en profielfoto in het Startmenu tonen"
+    },
     "DisableBing": {
       "Label": "Bing en Copilot in Windows Zoeken uitschakelen",
       "ToolTip": "Schakelt Bing-webzoekresultaten en Copilot-integratie in Windows Zoeken uit. Dit gebeurt via beleidsinstellingen, waardoor je bepaalde instellingen niet meer zelf kunt wijzigen.",

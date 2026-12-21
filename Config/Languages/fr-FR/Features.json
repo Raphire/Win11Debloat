@@ -167,6 +167,13 @@
       "UndoLabel": "Activer l'intégration de Mobile connecté dans le menu Démarrer",
       "ApplyUndoText": "Activation de l'intégration de Mobile connecté (appareils mobiles) dans le menu Démarrer"
     },
+    "HideStartUserInformation": {
+      "Label": "Masquer votre nom et votre photo de profil dans le menu Démarrer",
+      "ToolTip": "Cela remplace votre nom et votre photo de profil dans le menu Démarrer par une icône générique. Les détails de votre compte restent affichés lorsque vous cliquez dessus.",
+      "ApplyText": "Masquage de votre nom et de votre photo de profil dans le menu Démarrer",
+      "UndoLabel": "Afficher votre nom et votre photo de profil dans le menu Démarrer",
+      "ApplyUndoText": "Affichage de votre nom et de votre photo de profil dans le menu Démarrer"
+    },
     "DisableBing": {
       "Label": "Désactiver la recherche web Bing et l'intégration de Copilot dans la recherche",
       "ToolTip": "Cela désactive les résultats de recherche web Bing et l'intégration de Copilot dans l'expérience de recherche Windows. Cette fonctionnalité utilise des stratégies qui verrouillent certains paramètres.",

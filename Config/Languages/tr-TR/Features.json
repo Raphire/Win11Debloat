@@ -167,6 +167,13 @@
       "UndoLabel": "Başlat menüsündeki Telefon Bağlantısı tümleştirmesini aç",
       "ApplyUndoText": "Başlat menüsündeki Telefon Bağlantısı mobil cihaz tümleştirmesi açılıyor"
     },
+    "HideStartUserInformation": {
+      "Label": "Başlat menüsünde adınızı ve profil resminizi gizle",
+      "ToolTip": "Başlat menüsündeki adınızı ve profil resminizi genel bir simgeyle değiştirir. Hesap bilgileriniz, simgeye tıkladığınızda görünmeye devam eder.",
+      "ApplyText": "Başlat menüsünde adınız ve profil resminiz gizleniyor",
+      "UndoLabel": "Başlat menüsünde adınızı ve profil resminizi göster",
+      "ApplyUndoText": "Başlat menüsünde adınız ve profil resminiz gösteriliyor"
+    },
     "DisableBing": {
       "Label": "Aramadaki Bing web aramasını ve Copilot tümleştirmesini kapat",
       "ToolTip": "Windows aramasındaki Bing web sonuçlarını ve Copilot tümleştirmesini kapatır. Bu ayar ilke aracılığıyla uygulanır ve Windows Ayarları'ndaki bazı seçenekleri kilitler.",

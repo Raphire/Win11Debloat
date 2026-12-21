@@ -173,7 +173,7 @@ try {
 
         # Exit if the release can't be verified
         if (-not $expectedArchiveHash) {
-            Write-Host "Unable to verify the download, the latest release does not publish a SHA-256 checksum for $releaseArchiveName." -ForegroundColor Red
+            Write-Host "Unable to verify the download, the latest release is missing required files." -ForegroundColor Red
             Write-Output ""
             Write-Output "Press enter to exit..."
             Read-Host | Out-Null

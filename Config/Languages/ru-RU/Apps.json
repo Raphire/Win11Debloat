@@ -175,6 +175,10 @@
     "FriendlyName": "Приложения Actipro (Code Writer)",
     "Description": "Приложения Actipro, включая редактор текста и кода Code Writer"
   },
+  "AdobeSystemsIncorporated.AdobeCreativeCloudExpress": {
+    "FriendlyName": "Adobe Express",
+    "Description": "Приложение Adobe для дизайна: создание публикаций для соцсетей, листовок и видео"
+  },
   "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
     "FriendlyName": "Adobe Express Photos",
     "Description": "Редактирование фотографий, удаление объектов и фона, добавление пометок на снимки экрана"
@@ -322,6 +326,10 @@
   "TuneInRadio": {
     "FriendlyName": "TuneIn Radio",
     "Description": "Прослушивание радио в прямом эфире, спорта, новостей и подкастов"
+  },
+  "5319275A.WhatsAppDesktop": {
+    "FriendlyName": "WhatsApp",
+    "Description": "Мессенджер от Meta с голосовыми и видеозвонками"
   },
   "WinZipUniversal": {
     "FriendlyName": "WinZip Universal",

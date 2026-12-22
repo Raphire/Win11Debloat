@@ -175,6 +175,10 @@
     "FriendlyName": "Actipro apps (Code Writer)",
     "Description": "Actipro apps, including the Code Writer text and code editor"
   },
+  "AdobeSystemsIncorporated.AdobeCreativeCloudExpress": {
+    "FriendlyName": "Adobe Express",
+    "Description": "Design app from Adobe for creating social media posts, flyers, and videos"
+  },
   "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
     "FriendlyName": "Adobe Express Photos",
     "Description": "Edit photos, remove objects and backgrounds, and annotate screenshots"
@@ -322,6 +326,10 @@
   "TuneInRadio": {
     "FriendlyName": "TuneIn Radio",
     "Description": "Stream live radio, sports, news, and podcasts"
+  },
+  "5319275A.WhatsAppDesktop": {
+    "FriendlyName": "WhatsApp",
+    "Description": "Messaging app from Meta with voice and video calling"
   },
   "WinZipUniversal": {
     "FriendlyName": "WinZip Universal",

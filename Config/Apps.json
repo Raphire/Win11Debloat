@@ -266,6 +266,12 @@
       "RemovalMethod": "Appx"
     },
     {
+      "AppId": "AdobeSystemsIncorporated.AdobeCreativeCloudExpress",
+      "SelectedByDefault": false,
+      "Recommendation": "optional",
+      "RemovalMethod": "Appx"
+    },
+    {
       "AppId": "AdobeSystemsIncorporated.AdobePhotoshopExpress",
       "SelectedByDefault": true,
       "Recommendation": "safe",
@@ -485,6 +491,12 @@
       "AppId": "TuneInRadio",
       "SelectedByDefault": true,
       "Recommendation": "safe",
+      "RemovalMethod": "Appx"
+    },
+    {
+      "AppId": "5319275A.WhatsAppDesktop",
+      "SelectedByDefault": false,
+      "Recommendation": "optional",
       "RemovalMethod": "Appx"
     },
     {

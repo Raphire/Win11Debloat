@@ -175,6 +175,10 @@
     "FriendlyName": "Actipro uygulamaları (Code Writer)",
     "Description": "Code Writer metin ve kod düzenleyicisi dahil Actipro uygulamaları"
   },
+  "AdobeSystemsIncorporated.AdobeCreativeCloudExpress": {
+    "FriendlyName": "Adobe Express",
+    "Description": "Adobe'nin sosyal medya gönderileri, el ilanları ve videolar oluşturmaya yönelik tasarım uygulaması"
+  },
   "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
     "FriendlyName": "Adobe Express Photos",
     "Description": "Fotoğraf düzenleme, nesne ve arka plan kaldırma, ekran görüntülerine açıklama ekleme uygulaması"

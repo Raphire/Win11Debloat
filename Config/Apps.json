@@ -266,6 +266,12 @@
       "RemovalMethod": "Appx"
     },
     {
+      "AppId": "AdobeSystemsIncorporated.AdobeCreativeCloudExpress",
+      "SelectedByDefault": false,
+      "Recommendation": "optional",
+      "RemovalMethod": "Appx"
+    },
+    {
       "AppId": "AdobeSystemsIncorporated.AdobePhotoshopExpress",
       "SelectedByDefault": true,
       "Recommendation": "safe",

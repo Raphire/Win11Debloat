@@ -175,6 +175,10 @@
     "FriendlyName": "App Actipro (Code Writer)",
     "Description": "App Actipro, incluso l'editor di testo e codice Code Writer"
   },
+  "AdobeSystemsIncorporated.AdobeCreativeCloudExpress": {
+    "FriendlyName": "Adobe Express",
+    "Description": "App di progettazione grafica di Adobe per creare post per i social media, volantini e video"
+  },
   "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
     "FriendlyName": "Adobe Express Photos",
     "Description": "Modifica foto, rimuovi oggetti e sfondi e annota screenshot"

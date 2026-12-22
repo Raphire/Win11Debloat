@@ -175,6 +175,10 @@
     "FriendlyName": "Actipro 應用程式 (Code Writer)",
     "Description": "Actipro 應用程式，包括文字與程式碼編輯器 Code Writer"
   },
+  "AdobeSystemsIncorporated.AdobeCreativeCloudExpress": {
+    "FriendlyName": "Adobe Express",
+    "Description": "Adobe 推出的設計應用程式，可製作社群媒體貼文、傳單和影片"
+  },
   "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
     "FriendlyName": "Adobe Express Photos",
     "Description": "編輯相片、移除物件和背景，並註解螢幕擷取畫面"

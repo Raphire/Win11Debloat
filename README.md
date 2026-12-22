@@ -86,6 +86,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 #### Privacy & Ads
 
 - Disable telemetry, diagnostic data, activity history, app-launch tracking & targeted ads.
+- Disable Microsoft Defender's automatic submission of suspicious files.
 - Disable tips, tricks, suggestions & ads across Windows and the lock screen.
 - Disable Windows location services, app location access and Find My Device location tracking.
 - Hide Microsoft 365 ads on the Settings 'Home' page, or hide the 'Home' page entirely.

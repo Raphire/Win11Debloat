@@ -27,6 +27,13 @@
       "UndoLabel": "Telemetrie, Tracking und personalisierte Werbung aktivieren",
       "ApplyUndoText": "Telemetrie und Diagnosedatenerfassung werden aktiviert"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Automatisches Senden verdächtiger Dateien durch Defender deaktivieren",
+      "ToolTip": "Hiermit wird die „Automatische Beispielübermittlung“ in Windows-Sicherheit deaktiviert. Microsoft Defender sendet dann keine verdächtigen Dateien mehr automatisch zur Analyse an Microsoft. Achtung: Dies verringert den Schutz durch Defender, da auch die Funktion „Bei erster Sichtung blockieren“ (Block at First Sight) deaktiviert wird, die neue Schadsoftware innerhalb von Sekunden blockiert. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
+      "ApplyText": "Automatisches Senden verdächtiger Dateien durch Defender wird deaktiviert (dadurch wird auch „Bei erster Sichtung blockieren“ deaktiviert)",
+      "UndoLabel": "Automatisches Senden verdächtiger Dateien durch Defender aktivieren",
+      "ApplyUndoText": "Automatisches Senden verdächtiger Dateien durch Defender wird wiederhergestellt"
+    },
     "DisableSuggestions": {
       "Label": "Tipps, Tricks und vorgeschlagene Inhalte in ganz Windows deaktivieren",
       "ToolTip": "Diese Einstellung entfernt viele störende Ablenkungen aus Windows. Dazu gehören Benachrichtigungen, Erinnerungen, Werbung und andere Unterbrechungen. Außerdem wird die automatische Installation vorgeschlagener Apps verhindert.",

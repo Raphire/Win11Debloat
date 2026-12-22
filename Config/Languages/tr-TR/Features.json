@@ -27,6 +27,13 @@
       "UndoLabel": "Telemetri, izleme ve hedefli reklamları aç",
       "ApplyUndoText": "Telemetri ve tanılama verisi toplama açılıyor"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Defender'ın otomatik şüpheli dosya gönderimini kapat",
+      "ToolTip": "Windows Güvenliği'ndeki \"Otomatik örnek gönderimi\" ayarını kapatır ve Microsoft Defender'ın şüpheli dosyaları incelenmek üzere Microsoft'a otomatik olarak göndermesini engeller. Uyarı: Yeni kötü amaçlı yazılımları saniyeler içinde engelleyen \"İlk görüşte engelleme\" (Block at First Sight) özelliğini de kapattığı için Defender'ın korumasını azaltır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ApplyText": "Defender'ın otomatik şüpheli dosya gönderimi kapatılıyor (\"İlk görüşte engelleme\" de kapatılır)",
+      "UndoLabel": "Defender'ın otomatik şüpheli dosya gönderimini aç",
+      "ApplyUndoText": "Defender'ın otomatik şüpheli dosya gönderimi geri yükleniyor"
+    },
     "DisableSuggestions": {
       "Label": "Windows genelindeki ipuçlarını, püf noktalarını ve önerilen içeriği kapat",
       "ToolTip": "Windows'taki birçok dikkat dağıtıcı öğeyi kaldırır. Bildirimler, anımsatıcılar, reklamlar ve diğer kesintiler buna dahildir. Önerilen uygulamaların kendiliğinden yüklenmesini de engeller.",

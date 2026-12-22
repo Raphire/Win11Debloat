@@ -27,6 +27,13 @@
       "UndoLabel": "Telemetrie, tracking en gerichte advertenties inschakelen",
       "ApplyUndoText": "Telemetrie en diagnostische gegevensverzameling inschakelen"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Automatisch verzenden van verdachte bestanden door Defender uitschakelen",
+      "ToolTip": "Schakelt 'Automatische verzending van voorbeelden' uit in Windows-beveiliging. Dit voorkomt dat Microsoft Defender verdachte bestanden automatisch ter analyse naar Microsoft verzendt. Let op: dit vermindert de bescherming van Defender, omdat ook 'Blokkeren bij eerste detectie' (Block at First Sight) wordt uitgeschakeld. Die functie blokkeert nieuwe malware binnen enkele seconden. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
+      "ApplyText": "Automatisch verzenden van verdachte bestanden door Defender uitschakelen (dit schakelt ook 'Blokkeren bij eerste detectie' uit)",
+      "UndoLabel": "Automatisch verzenden van verdachte bestanden door Defender inschakelen",
+      "ApplyUndoText": "Automatisch verzenden van verdachte bestanden door Defender herstellen"
+    },
     "DisableSuggestions": {
       "Label": "Tips en aanbevelingen in Windows uitschakelen",
       "ToolTip": "Verwijdert veel storende meldingen, herinneringen, advertenties en andere onderbrekingen uit Windows. Voorkomt ook dat aanbevolen apps automatisch worden geïnstalleerd.",

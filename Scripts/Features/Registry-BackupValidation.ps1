@@ -210,6 +210,11 @@ function Get-RegistryBackupValidationPlanMap {
         return @{}
     }
 
+    # Release 2026.12.09 included Defender sample submission in DisableTelemetry, so its backups may contain that value.
+    if (@($SelectedFeatureIds) + @($SelectedUndoFeatureIds) -contains 'DisableTelemetry') {
+        $SelectedFeatureIds = @($SelectedFeatureIds) + 'DisableDefenderSampleSubmission'
+    }
+
     $selectedRegistryFeatures = @(Get-SelectedRegistryFeaturesForBackupValidation -SelectedFeatureIds @($SelectedFeatureIds) -IsUndoFeature:$false -Errors $Errors)
     $undoRegistryFeatures = @(Get-SelectedRegistryFeaturesForBackupValidation -SelectedFeatureIds @($SelectedUndoFeatureIds) -IsUndoFeature:$true -Errors $Errors)
     $useSysprepRegFiles = ($Target -eq 'DefaultUserProfile') -or ($Target -like 'User:*')

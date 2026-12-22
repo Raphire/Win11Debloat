@@ -29,6 +29,42 @@ Describe 'Registry backup deletion permissions' {
         }
     }
 
+    It 'keeps Defender sample submission data from backups made when telemetry disabled it (target: <Target>, undo: <Undo>)' -ForEach @(
+        @{ Target = 'CurrentUser'; Undo = $false }
+        @{ Target = 'CurrentUser'; Undo = $true }
+        @{ Target = 'DefaultUserProfile'; Undo = $false }
+    ) {
+        $applyIds = @(if (-not $Undo) { 'DisableTelemetry' })
+        $undoIds = @(if ($Undo) { 'DisableTelemetry' })
+        $snapshot = [PSCustomObject]@{
+            Path = 'HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet'
+            Exists = $false; Values = @(); SubKeys = @()
+        }
+        $errors = New-Object 'System.Collections.Generic.List[string]'
+        $planMap = Get-RegistryBackupValidationPlanMap -SelectedFeatureIds $applyIds -SelectedUndoFeatureIds $undoIds -Target $Target -Errors $errors
+
+        $converted = @(ConvertTo-CompatibleRegistryKeySnapshots -RegistryKeys @($snapshot) -PlanMap $planMap)
+
+        $errors | Should -BeNullOrEmpty
+        $converted | Should -HaveCount 1
+        $converted[0].Values.Name | Should -Be 'SubmitSamplesConsent'
+        $converted[0].Values.Exists | Should -BeFalse
+        Test-RegistryBackupAgainstAllowList -RegistryKeys $converted -PlanMap $planMap | Should -BeNullOrEmpty
+    }
+
+    It 'only includes Defender sample submission in new backups when that feature is selected' {
+        $spynetPath = 'HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet'
+        $telemetry = @($script:Features['DisableTelemetry'])
+        $defender = @($script:Features['DisableDefenderSampleSubmission'])
+
+        foreach ($sysprep in $false, $true) {
+            (Get-RegistryBackupCapturePlans -SelectedRegistryFeatures $telemetry -UseSysprepRegFiles:$sysprep).Path | Should -Not -Contain $spynetPath
+            (Get-RegistryBackupCapturePlans -SelectedRegistryFeatures $defender -UseSysprepRegFiles:$sysprep).Path | Should -Contain $spynetPath
+        }
+        (Get-RegistryBackupCapturePlans -UndoRegistryFeatures $telemetry).Path | Should -Not -Contain $spynetPath
+        (Get-RegistryBackupCapturePlans -UndoRegistryFeatures $defender).Path | Should -Contain $spynetPath
+    }
+
     It 'skips retired Drag Tray data in an existing backup (undo: <Undo>, absent key: <Absent>)' -ForEach @(
         @{ Undo = $false; Absent = $false }
         @{ Undo = $true; Absent = $false }

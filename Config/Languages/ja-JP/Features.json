@@ -27,6 +27,13 @@
       "UndoLabel": "テレメトリ、追跡、ターゲット広告を有効にする",
       "ApplyUndoText": "テレメトリと診断データの収集を有効にしています"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Defender による不審なファイルの自動送信を無効にする",
+      "ToolTip": "Windows セキュリティの「自動サンプル送信」を無効にし、Microsoft Defender が不審なファイルを分析のために Microsoft へ自動的に送信しないようにします。警告: 新しいマルウェアを数秒以内にブロックする「初見時のブロック」(Block at First Sight) も無効になるため、Defender の保護機能が低下します。この機能はポリシーを使用するため、一部の設定が灰色で表示されたり、「組織によって管理されています」と表示されたりする場合があります。",
+      "ApplyText": "Defender による不審なファイルの自動送信を無効にしています (「初見時のブロック」も無効になります)",
+      "UndoLabel": "Defender による不審なファイルの自動送信を有効にする",
+      "ApplyUndoText": "Defender による不審なファイルの自動送信を元に戻しています"
+    },
     "DisableSuggestions": {
       "Label": "Windows 全体のヒント、おすすめコンテンツを無効にする",
       "ToolTip": "この設定は、Windows の煩わしい表示や割り込みを多数取り除きます。これには通知、リマインダー、広告などが含まれます。また、おすすめアプリの自動インストールも防止します。",

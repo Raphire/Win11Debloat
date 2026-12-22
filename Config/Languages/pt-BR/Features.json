@@ -27,6 +27,13 @@
       "UndoLabel": "Habilitar telemetria, rastreamento e anúncios direcionados",
       "ApplyUndoText": "Habilitando telemetria e coleta de dados de diagnóstico"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Desabilitar o envio automático de arquivos suspeitos pelo Defender",
+      "ToolTip": "Desabilita a opção 'Envio automático de amostra' na Segurança do Windows e impede que o Microsoft Defender envie automaticamente arquivos suspeitos à Microsoft para análise. Aviso: isso reduz a proteção do Defender, pois também desabilita o 'Bloqueio à primeira vista' (Block at First Sight), que bloqueia novos malwares em segundos. Esta funcionalidade usa políticas, então algumas configurações podem aparecer esmaecidas ou exibir \"Gerenciado pela sua organização\".",
+      "ApplyText": "Desabilitando o envio automático de arquivos suspeitos pelo Defender (isso também desabilita o 'Bloqueio à primeira vista')",
+      "UndoLabel": "Habilitar o envio automático de arquivos suspeitos pelo Defender",
+      "ApplyUndoText": "Restaurando o envio automático de arquivos suspeitos pelo Defender"
+    },
     "DisableSuggestions": {
       "Label": "Desabilitar dicas, truques e conteúdo sugerido em todo o Windows",
       "ToolTip": "Esta configuração remove muitas distrações irritantes do Windows, como notificações, lembretes, anúncios e outras interrupções. Também impede a instalação automática de apps sugeridos.",

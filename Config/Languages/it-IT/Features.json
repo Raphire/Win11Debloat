@@ -27,6 +27,13 @@
       "UndoLabel": "Abilita telemetria, tracciamento e annunci personalizzati",
       "ApplyUndoText": "Abilitazione della telemetria e della raccolta dei dati diagnostici"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Disabilita l'invio automatico di file sospetti da parte di Defender",
+      "ToolTip": "Disabilita l'opzione 'Invio automatico di file di esempio' in Sicurezza di Windows e impedisce a Microsoft Defender di inviare automaticamente a Microsoft i file sospetti per l'analisi. Attenzione: questa opzione riduce la protezione di Defender, perché disabilita anche il 'Blocco al primo rilevamento' (Block at First Sight), che blocca i nuovi malware in pochi secondi. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
+      "ApplyText": "Disabilitazione dell'invio automatico di file sospetti da parte di Defender (disabilita anche il 'Blocco al primo rilevamento')",
+      "UndoLabel": "Abilita l'invio automatico di file sospetti da parte di Defender",
+      "ApplyUndoText": "Ripristino dell'invio automatico di file sospetti da parte di Defender"
+    },
     "DisableSuggestions": {
       "Label": "Disabilita suggerimenti, consigli e contenuti suggeriti in Windows",
       "ToolTip": "Questa impostazione rimuove molte distrazioni fastidiose da Windows, come notifiche, promemoria, annunci e altre interruzioni. Impedisce inoltre l'installazione automatica delle app suggerite.",

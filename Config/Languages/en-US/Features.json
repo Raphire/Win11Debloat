@@ -27,6 +27,13 @@
       "UndoLabel": "Enable telemetry, tracking & targeted ads",
       "ApplyUndoText": "Enabling telemetry and diagnostic data collection"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Disable Defender's automatic submission of suspicious files",
+      "ToolTip": "This will disable 'Automatic sample submission' in Windows Security, stopping Microsoft Defender from automatically sending suspicious files to Microsoft for analysis. Warning: this reduces Defender's protection, as it also disables 'Block at First Sight', which blocks new malware within seconds. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
+      "ApplyText": "Disabling Defender's automatic submission of suspicious files (this also disables Block at First Sight)",
+      "UndoLabel": "Enable Defender's automatic submission of suspicious files",
+      "ApplyUndoText": "Restoring Defender's automatic submission of suspicious files"
+    },
     "DisableSuggestions": {
       "Label": "Disable tips, tricks & suggested content throughout Windows",
       "ToolTip": "This setting removes many annoying distractions from Windows. This includes things like notifications, reminders, ads and other interruptions. It also prevents automated installation of suggested apps.",

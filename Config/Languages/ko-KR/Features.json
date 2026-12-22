@@ -28,11 +28,11 @@
       "ApplyUndoText": "원격 분석 및 진단 데이터 수집 사용 설정 중"
     },
     "DisableDefenderSampleSubmission": {
-      "Label": "Microsoft Defender 자동 샘플 제출 사용 안 함",
-      "ToolTip": "Microsoft Defender가 의심스러운 파일을 분석용으로 Microsoft에 자동으로 보내지 않도록 합니다. 경고: 새로운 맬웨어를 몇 초 내에 차단하는 '처음 발견 시 차단'(Block at First Sight) 기능도 함께 꺼지므로 Defender의 보호 수준이 낮아집니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
-      "ApplyText": "Microsoft Defender 자동 샘플 제출 사용 안 함 설정 중('처음 발견 시 차단'도 함께 꺼짐)",
-      "UndoLabel": "Microsoft Defender 자동 샘플 제출 사용",
-      "ApplyUndoText": "Microsoft Defender 자동 샘플 제출 복원 중"
+      "Label": "Defender의 의심스러운 파일 자동 전송 사용 안 함",
+      "ToolTip": "Windows 보안에서 '자동 샘플 제출'을 끄고 Microsoft Defender가 의심스러운 파일을 분석용으로 Microsoft에 자동으로 보내지 않도록 합니다. 경고: 새로운 맬웨어를 몇 초 내에 차단하는 '처음 발견 시 차단'(Block at First Sight) 기능도 함께 꺼지므로 Defender의 보호 수준이 낮아집니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
+      "ApplyText": "Defender의 의심스러운 파일 자동 전송 사용 안 함 설정 중('처음 발견 시 차단'도 함께 꺼짐)",
+      "UndoLabel": "Defender의 의심스러운 파일 자동 전송 사용",
+      "ApplyUndoText": "Defender의 의심스러운 파일 자동 전송 복원 중"
     },
     "DisableSuggestions": {
       "Label": "Windows 전반의 팁, 요령 및 추천 콘텐츠 사용 안 함",

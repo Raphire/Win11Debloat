@@ -28,11 +28,11 @@
       "ApplyUndoText": "Activation de la télémétrie et de la collecte de données de diagnostic"
     },
     "DisableDefenderSampleSubmission": {
-      "Label": "Désactiver l'envoi automatique d'échantillons par Microsoft Defender",
-      "ToolTip": "Cela empêche Microsoft Defender d'envoyer automatiquement des fichiers suspects à Microsoft pour analyse. Attention : cela réduit la protection offerte par Defender, car le « Blocage dès la première détection » (Block at First Sight), qui bloque les nouveaux programmes malveillants en quelques secondes, est également désactivé. Cette fonctionnalité utilise des stratégies, certains paramètres peuvent donc apparaître grisés ou afficher « Géré par votre organisation ».",
-      "ApplyText": "Désactivation de l'envoi automatique d'échantillons par Microsoft Defender (désactive également le « Blocage dès la première détection »)",
-      "UndoLabel": "Activer l'envoi automatique d'échantillons par Microsoft Defender",
-      "ApplyUndoText": "Rétablissement de l'envoi automatique d'échantillons par Microsoft Defender"
+      "Label": "Désactiver l'envoi automatique de fichiers suspects par Defender",
+      "ToolTip": "Cela désactive l'option « Envoi automatique d'un échantillon » dans Sécurité Windows et empêche Microsoft Defender d'envoyer automatiquement des fichiers suspects à Microsoft pour analyse. Attention : cela réduit la protection offerte par Defender, car le « Blocage dès la première détection » (Block at First Sight), qui bloque les nouveaux programmes malveillants en quelques secondes, est également désactivé. Cette fonctionnalité utilise des stratégies, certains paramètres peuvent donc apparaître grisés ou afficher « Géré par votre organisation ».",
+      "ApplyText": "Désactivation de l'envoi automatique de fichiers suspects par Defender (désactive également le « Blocage dès la première détection »)",
+      "UndoLabel": "Activer l'envoi automatique de fichiers suspects par Defender",
+      "ApplyUndoText": "Rétablissement de l'envoi automatique de fichiers suspects par Defender"
     },
     "DisableSuggestions": {
       "Label": "Désactiver les conseils, astuces et contenus suggérés dans Windows",

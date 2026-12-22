@@ -28,11 +28,11 @@
       "ApplyUndoText": "Telemetria és diagnosztikai adatgyűjtés engedélyezése"
     },
     "DisableDefenderSampleSubmission": {
-      "Label": "A minták automatikus beküldésének letiltása a Microsoft Defenderben",
-      "ToolTip": "Megakadályozza, hogy a Microsoft Defender automatikusan elküldje a gyanús fájlokat a Microsoftnak elemzésre. Figyelem: ez csökkenti a Defender védelmét, mert letiltja a „Blokkolás első észleléskor” (Block at First Sight) funkciót is, amely másodperceken belül blokkolja az új kártevőket. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
-      "ApplyText": "A minták automatikus beküldésének letiltása a Microsoft Defenderben (ez a „Blokkolás első észleléskor” funkciót is letiltja)",
-      "UndoLabel": "A minták automatikus beküldésének engedélyezése a Microsoft Defenderben",
-      "ApplyUndoText": "A minták automatikus beküldésének visszaállítása a Microsoft Defenderben"
+      "Label": "A gyanús fájlok automatikus beküldésének letiltása a Defenderben",
+      "ToolTip": "Letiltja a „Minták automatikus beküldése” beállítást a Windows biztonság alkalmazásban. Ezzel megakadályozza, hogy a Microsoft Defender automatikusan elküldje a gyanús fájlokat a Microsoftnak elemzésre. Figyelem: ez csökkenti a Defender védelmét, mert letiltja a „Blokkolás első észleléskor” (Block at First Sight) funkciót is, amely másodperceken belül blokkolja az új kártevőket. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
+      "ApplyText": "A gyanús fájlok automatikus beküldésének letiltása a Defenderben (ez a „Blokkolás első észleléskor” funkciót is letiltja)",
+      "UndoLabel": "A gyanús fájlok automatikus beküldésének engedélyezése a Defenderben",
+      "ApplyUndoText": "A gyanús fájlok automatikus beküldésének visszaállítása a Defenderben"
     },
     "DisableSuggestions": {
       "Label": "Tippek, trükkök és javasolt tartalmak letiltása a Windows egészében",

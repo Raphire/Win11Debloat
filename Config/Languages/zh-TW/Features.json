@@ -28,11 +28,11 @@
       "ApplyUndoText": "正在啟用遙測與診斷資料收集"
     },
     "DisableDefenderSampleSubmission": {
-      "Label": "停用 Microsoft Defender 自動提交樣本",
-      "ToolTip": "這會阻止 Microsoft Defender 自動將可疑檔案傳送給 Microsoft 進行分析。警告：這會降低 Defender 的防護能力，因為「初次出現時封鎖」(Block at First Sight) 功能也會一併停用，而該功能可在數秒內封鎖新的惡意軟體。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
-      "ApplyText": "正在停用 Microsoft Defender 自動提交樣本（同時會停用「初次出現時封鎖」）",
-      "UndoLabel": "啟用 Microsoft Defender 自動提交樣本",
-      "ApplyUndoText": "正在還原 Microsoft Defender 自動提交樣本"
+      "Label": "停用 Microsoft Defender 自動傳送可疑檔案的功能",
+      "ToolTip": "停用 Windows 安全性中的「自動提交樣本」，阻止 Microsoft Defender 自動將可疑檔案傳送給 Microsoft 進行分析。警告：這會降低 Defender 的防護能力，因為「初次出現時封鎖」(Block at First Sight) 功能也會一併停用，而該功能可在數秒內封鎖新的惡意軟體。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ApplyText": "正在停用 Microsoft Defender 自動傳送可疑檔案的功能（同時會停用「初次出現時封鎖」）",
+      "UndoLabel": "啟用 Microsoft Defender 自動傳送可疑檔案的功能",
+      "ApplyUndoText": "正在還原 Microsoft Defender 自動傳送可疑檔案的功能"
     },
     "DisableSuggestions": {
       "Label": "停用 Windows 各處的提示、技巧與建議內容",

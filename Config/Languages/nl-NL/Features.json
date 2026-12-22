@@ -28,11 +28,11 @@
       "ApplyUndoText": "Telemetrie en diagnostische gegevensverzameling inschakelen"
     },
     "DisableDefenderSampleSubmission": {
-      "Label": "Automatische verzending van voorbeelden door Microsoft Defender uitschakelen",
-      "ToolTip": "Voorkomt dat Microsoft Defender verdachte bestanden automatisch ter analyse naar Microsoft verzendt. Let op: dit vermindert de bescherming van Defender, omdat ook 'Blokkeren bij eerste detectie' (Block at First Sight) wordt uitgeschakeld. Die functie blokkeert nieuwe malware binnen enkele seconden. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
-      "ApplyText": "Automatische verzending van voorbeelden door Microsoft Defender uitschakelen (dit schakelt ook 'Blokkeren bij eerste detectie' uit)",
-      "UndoLabel": "Automatische verzending van voorbeelden door Microsoft Defender inschakelen",
-      "ApplyUndoText": "Automatische verzending van voorbeelden door Microsoft Defender herstellen"
+      "Label": "Automatisch verzenden van verdachte bestanden door Defender uitschakelen",
+      "ToolTip": "Schakelt 'Automatische verzending van voorbeelden' uit in Windows-beveiliging. Dit voorkomt dat Microsoft Defender verdachte bestanden automatisch ter analyse naar Microsoft verzendt. Let op: dit vermindert de bescherming van Defender, omdat ook 'Blokkeren bij eerste detectie' (Block at First Sight) wordt uitgeschakeld. Die functie blokkeert nieuwe malware binnen enkele seconden. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
+      "ApplyText": "Automatisch verzenden van verdachte bestanden door Defender uitschakelen (dit schakelt ook 'Blokkeren bij eerste detectie' uit)",
+      "UndoLabel": "Automatisch verzenden van verdachte bestanden door Defender inschakelen",
+      "ApplyUndoText": "Automatisch verzenden van verdachte bestanden door Defender herstellen"
     },
     "DisableSuggestions": {
       "Label": "Tips en aanbevelingen in Windows uitschakelen",

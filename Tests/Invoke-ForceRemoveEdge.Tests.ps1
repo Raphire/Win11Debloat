@@ -131,7 +131,7 @@ Describe 'Invoke-ForceRemoveEdge' {
 
         Invoke-ForceRemoveEdge | Should -BeTrue
 
-        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*temporary Edge stub*locked*' }
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*temporary Edge stub*locked*' -and $WarningAction -eq 'Continue' }
         Get-TestEdgeUpdateKey | Should -BeNullOrEmpty
     }
 

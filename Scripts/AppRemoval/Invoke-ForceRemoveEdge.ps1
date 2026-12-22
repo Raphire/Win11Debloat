@@ -121,13 +121,14 @@ function Invoke-ForceRemoveEdge {
         return $false
     }
     finally {
+        # Cleanup warnings use -WarningAction Continue, so a caller's $WarningPreference = 'Stop' cannot abort the remaining cleanup
         $stubPath = if ($createdEdgeStub) { $edgeStub } elseif ($createdEdgeStubExe) { $edgeStubExe }
         if ($stubPath) {
             try {
                 Remove-Item -Path $stubPath -Force -Recurse -ErrorAction Stop
             }
             catch {
-                Write-Warning "Failed to remove temporary Edge stub '$stubPath': $($_.Exception.Message)"
+                Write-Warning "Failed to remove temporary Edge stub '$stubPath': $($_.Exception.Message)" -WarningAction Continue
             }
         }
 
@@ -139,7 +140,7 @@ function Invoke-ForceRemoveEdge {
             }
         }
         catch {
-            Write-Warning "Failed to remove temporary registry entry 'HKLM\$edgeUpdateKeyPath': $($_.Exception.Message)"
+            Write-Warning "Failed to remove temporary registry entry 'HKLM\$edgeUpdateKeyPath': $($_.Exception.Message)" -WarningAction Continue
         }
 
         if ($edgeUpdateKey) { $edgeUpdateKey.Dispose() }

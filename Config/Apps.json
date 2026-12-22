@@ -488,6 +488,12 @@
       "RemovalMethod": "Appx"
     },
     {
+      "AppId": "5319275A.WhatsAppDesktop",
+      "SelectedByDefault": false,
+      "Recommendation": "optional",
+      "RemovalMethod": "Appx"
+    },
+    {
       "AppId": "WinZipUniversal",
       "SelectedByDefault": true,
       "Recommendation": "safe",

@@ -323,6 +323,10 @@
     "FriendlyName": "TuneIn Radio",
     "Description": "ライブ ラジオ、スポーツ、ニュース、ポッドキャストを再生"
   },
+  "5319275A.WhatsAppDesktop": {
+    "FriendlyName": "WhatsApp",
+    "Description": "メッセージの送信や音声通話、ビデオ通話ができます"
+  },
   "WinZipUniversal": {
     "FriendlyName": "WinZip Universal",
     "Description": "ファイル圧縮・展開ユーティリティです (ユニバーサル Windows プラットフォーム版)"

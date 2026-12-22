@@ -323,6 +323,10 @@
     "FriendlyName": "TuneIn Radio",
     "Description": "실시간 라디오, 스포츠, 뉴스 및 팟캐스트 스트리밍"
   },
+  "5319275A.WhatsAppDesktop": {
+    "FriendlyName": "WhatsApp",
+    "Description": "메시지 전송 및 음성·영상 통화"
+  },
   "WinZipUniversal": {
     "FriendlyName": "WinZip Universal",
     "Description": "UWP 버전의 파일 압축 및 압축 풀기 유틸리티입니다."

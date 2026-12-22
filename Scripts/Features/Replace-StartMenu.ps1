@@ -131,6 +131,11 @@ function Replace-StartMenu {
         return $true
     }
 
+    if (Test-ProfilePathRedirected -Path $startMenuBinFile) {
+        Write-Warning "Skipped replacing Start Menu for user ${userName}: its Start Menu folder is redirected by a junction or symbolic link"
+        return $false
+    }
+
     $timestamp = Get-Date -Format 'yyyyMMdd_HHmmss'
     $backupFileName = "Win11Debloat-StartBackup-$timestamp.bak"
     $startMenuDir = Split-Path $startMenuBinFile -Parent
@@ -337,6 +342,16 @@ function Restore-StartMenuFromBackup {
             UserName = $userName
             Result = $false
             Message = Get-Translation -Key 'StartMenuNoBackupFoundForUser' -FormatArgs @($userName)
+        }
+    }
+
+    # The default backup lives next to start2.bin, so this also covers it. An explicitly
+    # chosen backup may lie outside any profile and is the administrator's own choice.
+    if (Test-ProfilePathRedirected -Path $StartMenuBinFile) {
+        return [PSCustomObject]@{
+            UserName = $userName
+            Result = $false
+            Message = Get-Translation -Key 'StartMenuRestoreFailedForUser' -FormatArgs @($userName, 'the Start Menu folder is redirected by a junction or symbolic link')
         }
     }
 

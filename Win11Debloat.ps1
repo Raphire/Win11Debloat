@@ -459,6 +459,7 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 . "$PSScriptRoot/Scripts/Helpers/Get-RegFileOperations.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Test-TargetUserName.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Get-UserDirectory.ps1"
+. "$PSScriptRoot/Scripts/Helpers/Test-ProfilePathRedirected.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Get-UserName.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Registry-PathHelpers.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Apply-RegistryRegFile.ps1"

@@ -23,6 +23,7 @@ BeforeAll {
         return $acl
     }
 
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Test-ProfilePathRedirected.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Set-StoreSearchSuggestions.ps1')
 }
 

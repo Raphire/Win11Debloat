@@ -81,6 +81,11 @@ function Set-StoreSearchSuggestionsDisabled {
         return $true
     }
 
+    if (Test-ProfilePathRedirected -Path $StoreAppsDatabase) {
+        Write-Warning "Skipped disabling Microsoft Store search suggestions for user ${userName}: its Store folder is redirected by a junction or symbolic link"
+        return $false
+    }
+
     try {
         # This file doesn't exist in EEA (No Store app suggestions).
         if (-not (Test-Path -Path $StoreAppsDatabase)) {
@@ -189,6 +194,11 @@ function Set-StoreSearchSuggestionsEnabled {
     if ($script:Params.ContainsKey("WhatIf")) {
         Write-Host "[WhatIf] Re-enable Microsoft Store search suggestions for user $userName by restoring access to ${StoreAppsDatabase}" -ForegroundColor Cyan
         return $true
+    }
+
+    if (Test-ProfilePathRedirected -Path $StoreAppsDatabase) {
+        Write-Warning "Skipped re-enabling Microsoft Store search suggestions for user ${userName}: its Store folder is redirected by a junction or symbolic link"
+        return $false
     }
 
     if (-not (Test-Path -Path $StoreAppsDatabase)) {

@@ -27,6 +27,13 @@
       "UndoLabel": "启用遥测、跟踪和个性化广告",
       "ApplyUndoText": "正在启用遥测和诊断数据收集"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "禁用 Microsoft Defender 自动提交样本",
+      "ToolTip": "阻止 Microsoft Defender 自动将可疑文件发送给 Microsoft 进行分析。警告：这会降低 Defender 的防护能力，因为“首次发现时阻止”(Block at First Sight) 功能也会被禁用，该功能可在数秒内阻止新的恶意软件。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ApplyText": "正在禁用 Microsoft Defender 自动提交样本（同时会禁用“首次发现时阻止”）",
+      "UndoLabel": "启用 Microsoft Defender 自动提交样本",
+      "ApplyUndoText": "正在恢复 Microsoft Defender 自动提交样本"
+    },
     "DisableSuggestions": {
       "Label": "禁用 Windows 中的提示、技巧和推荐内容",
       "ToolTip": "移除 Windows 中的多种干扰内容，包括通知、提醒、广告及其他干扰，同时阻止自动安装推荐应用。",

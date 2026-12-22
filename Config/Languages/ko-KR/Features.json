@@ -27,6 +27,13 @@
       "UndoLabel": "원격 분석, 추적 및 맞춤형 광고 사용",
       "ApplyUndoText": "원격 분석 및 진단 데이터 수집 사용 설정 중"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Microsoft Defender 자동 샘플 제출 사용 안 함",
+      "ToolTip": "Microsoft Defender가 의심스러운 파일을 분석용으로 Microsoft에 자동으로 보내지 않도록 합니다. 경고: 새로운 맬웨어를 몇 초 내에 차단하는 '처음 발견 시 차단'(Block at First Sight) 기능도 함께 꺼지므로 Defender의 보호 수준이 낮아집니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
+      "ApplyText": "Microsoft Defender 자동 샘플 제출 사용 안 함 설정 중('처음 발견 시 차단'도 함께 꺼짐)",
+      "UndoLabel": "Microsoft Defender 자동 샘플 제출 사용",
+      "ApplyUndoText": "Microsoft Defender 자동 샘플 제출 복원 중"
+    },
     "DisableSuggestions": {
       "Label": "Windows 전반의 팁, 요령 및 추천 콘텐츠 사용 안 함",
       "ToolTip": "이 설정은 Windows의 여러 가지 번거로운 방해 요소를 제거합니다. 알림, 미리 알림, 광고 및 기타 방해 요소가 포함됩니다. 또한 추천 앱이 자동으로 설치되는 것을 방지합니다.",

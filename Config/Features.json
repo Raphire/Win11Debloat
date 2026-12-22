@@ -377,9 +377,18 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableDefenderSampleSubmission",
+      "Category": "Privacy & Ads",
+      "Priority": 2,
+      "RegistryKey": "Disable_Defender_Sample_Submission.reg",
+      "RegistryUndoKey": "Enable_Defender_Sample_Submission.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableSuggestions",
       "Category": "Privacy & Ads",
-      "Priority": 4,
+      "Priority": 5,
       "RegistryKey": "Disable_Windows_Suggestions.reg",
       "RegistryUndoKey": "Enable_Windows_Suggestions.reg",
       "MinVersion": null,
@@ -397,7 +406,7 @@
     {
       "FeatureId": "DisableLocationServices",
       "Category": "Privacy & Ads",
-      "Priority": 2,
+      "Priority": 3,
       "RegistryKey": "Disable_Location_Services.reg",
       "RegistryUndoKey": "Enable_Location_Services.reg",
       "MinVersion": null,
@@ -406,7 +415,7 @@
     {
       "FeatureId": "DisableFindMyDevice",
       "Category": "Privacy & Ads",
-      "Priority": 3,
+      "Priority": 4,
       "RegistryKey": "Disable_Find_My_Device.reg",
       "RegistryUndoKey": "Enable_Find_My_Device.reg",
       "MinVersion": null,
@@ -415,7 +424,7 @@
     {
       "FeatureId": "DisableLockscreenTips",
       "Category": "Privacy & Ads",
-      "Priority": 5,
+      "Priority": 6,
       "RegistryKey": "Disable_Lockscreen_Tips.reg",
       "RegistryUndoKey": "Enable_Lockscreen_Tips.reg",
       "MinVersion": null,

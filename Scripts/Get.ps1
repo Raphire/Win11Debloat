@@ -27,6 +27,7 @@ param (
     [switch]$EnableWindowsSandbox,
     [switch]$EnableWindowsSubsystemForLinux,
     [switch]$DisableTelemetry,
+    [switch]$DisableDefenderSampleSubmission,
     [switch]$DisableFastStartup,
     [switch]$DisableEdgeStartup,
     [switch]$DisableStartupDelay,

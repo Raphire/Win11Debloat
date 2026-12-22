@@ -27,6 +27,13 @@
       "UndoLabel": "Bật dữ liệu chẩn đoán, theo dõi & quảng cáo mục tiêu",
       "ApplyUndoText": "Đang bật thu thập dữ liệu chẩn đoán"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Tắt tính năng tự động gửi mẫu của Microsoft Defender",
+      "ToolTip": "Ngăn Microsoft Defender tự động gửi các tệp đáng ngờ đến Microsoft để phân tích. Cảnh báo: việc này làm giảm khả năng bảo vệ của Defender vì cũng tắt 'Block at First Sight' (chặn ngay lần đầu phát hiện), tính năng chặn phần mềm độc hại mới chỉ trong vài giây. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
+      "ApplyText": "Đang tắt tính năng tự động gửi mẫu của Microsoft Defender (đồng thời tắt Block at First Sight)",
+      "UndoLabel": "Bật tính năng tự động gửi mẫu của Microsoft Defender",
+      "ApplyUndoText": "Đang khôi phục tính năng tự động gửi mẫu của Microsoft Defender"
+    },
     "DisableSuggestions": {
       "Label": "Tắt mẹo, thủ thuật & nội dung đề xuất trên toàn Windows",
       "ToolTip": "Thiết lập này loại bỏ nhiều nội dung gây phiền nhiễu trên Windows như thông báo, lời nhắc, quảng cáo và các gián đoạn khác, đồng thời ngăn tự động cài đặt các ứng dụng được đề xuất.",

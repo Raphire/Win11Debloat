@@ -27,6 +27,13 @@
       "UndoLabel": "Telemetria, követés és célzott hirdetések engedélyezése",
       "ApplyUndoText": "Telemetria és diagnosztikai adatgyűjtés engedélyezése"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "A minták automatikus beküldésének letiltása a Microsoft Defenderben",
+      "ToolTip": "Megakadályozza, hogy a Microsoft Defender automatikusan elküldje a gyanús fájlokat a Microsoftnak elemzésre. Figyelem: ez csökkenti a Defender védelmét, mert letiltja a „Blokkolás első észleléskor” (Block at First Sight) funkciót is, amely másodperceken belül blokkolja az új kártevőket. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
+      "ApplyText": "A minták automatikus beküldésének letiltása a Microsoft Defenderben (ez a „Blokkolás első észleléskor” funkciót is letiltja)",
+      "UndoLabel": "A minták automatikus beküldésének engedélyezése a Microsoft Defenderben",
+      "ApplyUndoText": "A minták automatikus beküldésének visszaállítása a Microsoft Defenderben"
+    },
     "DisableSuggestions": {
       "Label": "Tippek, trükkök és javasolt tartalmak letiltása a Windows egészében",
       "ToolTip": "Ez a beállítás számos zavaró elemet eltávolít a Windowsból, például értesítéseket, emlékeztetőket, hirdetéseket és egyéb megszakításokat. Megakadályozza az ajánlott alkalmazások automatikus telepítését is.",

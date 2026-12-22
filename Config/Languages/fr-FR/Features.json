@@ -27,6 +27,13 @@
       "UndoLabel": "Activer la télémétrie, le suivi et les publicités ciblées",
       "ApplyUndoText": "Activation de la télémétrie et de la collecte de données de diagnostic"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Désactiver l'envoi automatique d'échantillons par Microsoft Defender",
+      "ToolTip": "Cela empêche Microsoft Defender d'envoyer automatiquement des fichiers suspects à Microsoft pour analyse. Attention : cela réduit la protection offerte par Defender, car le « Blocage dès la première détection » (Block at First Sight), qui bloque les nouveaux programmes malveillants en quelques secondes, est également désactivé. Cette fonctionnalité utilise des stratégies, certains paramètres peuvent donc apparaître grisés ou afficher « Géré par votre organisation ».",
+      "ApplyText": "Désactivation de l'envoi automatique d'échantillons par Microsoft Defender (désactive également le « Blocage dès la première détection »)",
+      "UndoLabel": "Activer l'envoi automatique d'échantillons par Microsoft Defender",
+      "ApplyUndoText": "Rétablissement de l'envoi automatique d'échantillons par Microsoft Defender"
+    },
     "DisableSuggestions": {
       "Label": "Désactiver les conseils, astuces et contenus suggérés dans Windows",
       "ToolTip": "Ce paramètre supprime de nombreuses distractions gênantes dans Windows, notamment les notifications, les rappels, les publicités et autres interruptions. Il empêche également l'installation automatique des applications suggérées.",

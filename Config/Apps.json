@@ -1,989 +1,989 @@
 ﻿{
-  "Version": "1.1",
+  "Version": "2.0",
   "Apps": [
     {
       "AppId": "Clipchamp.Clipchamp",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.3DBuilder",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.549981C3F5F10",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.BingFinance",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.BingFoodAndDrink",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.BingHealthAndFitness",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.BingNews",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.BingSports",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.BingTranslator",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.BingTravel",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.BingWeather",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "XP9CXNGPPJ97XX",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "WinGet"
+      "RemovalFunction": "Remove-WinGetApp"
     },
     {
       "AppId": "Microsoft.Windows.AIHub",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": ["Microsoft.PCManager", "Microsoft.MicrosoftPCManager"],
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Getstarted",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Messaging",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Microsoft3DViewer",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.MicrosoftJournal",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.MicrosoftOfficeHub",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.MicrosoftPowerBIForWindows",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.MicrosoftSolitaireCollection",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.MicrosoftStickyNotes",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.MixedReality.Portal",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.NetworkSpeedTest",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Office.OneNote",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Office.Sway",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.OneConnect",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Print3D",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.PowerAutomateDesktop",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.SkypeApp",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Todos",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Windows.DevHome",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.WindowsAlarms",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.WindowsFeedbackHub",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.WindowsMaps",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.WindowsSoundRecorder",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.XboxApp",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.ZuneVideo",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "MicrosoftCorporationII.MicrosoftFamily",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "MicrosoftCorporationII.QuickAssist",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "MicrosoftTeams",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "MSTeams",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "ACGMediaPlayer",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "ActiproSoftwareLLC",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AdobeSystemsIncorporated.AdobeCreativeCloudExpress",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AdobeSystemsIncorporated.AdobePhotoshopExpress",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Amazon.com.Amazon",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AmazonVideo.PrimeVideo",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Asphalt8Airborne",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AutodeskSketchBook",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "CaesarsSlotsFreeCasino",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "COOKINGFEVER",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "CyberLinkMediaSuiteEssentials",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "DisneyMagicKingdoms",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Disney.37853FC22B2CE",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "DrawboardPDF",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Duolingo-LearnLanguagesforFree",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "FACEBOOK.FACEBOOK",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "FarmVille2CountryEscape",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Flipboard",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "HiddenCity",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "HULULLC.HULUPLUS",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "iHeartRadio",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Facebook.Instagram",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "king.com.BubbleWitch3Saga",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "king.com.CandyCrushSaga",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "king.com.CandyCrushSodaSaga",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "LinkedInforWindows",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "MarchofEmpires",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "4DF9E0F8.Netflix",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "NYTCrossword",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "OneCalendar",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "PandoraMediaInc",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "PhototasticCollage",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "PicsArt-PhotoStudio",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "PolarrPhotoEditorAcademicEdition",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "flaregamesGmbH.RoyalRevolt",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Sidia.LiveWallpaper",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SlingTV",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SpotifyAB.SpotifyMusic",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "BytedancePte.Ltd.TikTok",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "TuneInRadio",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "5319275A.WhatsAppDesktop",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "WinZipUniversal",
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.BingSearch",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": ["Microsoft.Edge", "XPFFTQ037JWMHS"],
       "SelectedByDefault": false,
       "Recommendation": "unsafe",
-      "RemovalMethod": "WinGet"
+      "RemovalFunction": "Remove-Edge"
     },
     {
       "AppId": "Microsoft.GamingApp",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.GetHelp",
       "SelectedByDefault": false,
       "Recommendation": "unsafe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.M365Companions",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.MSPaint",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.OneDrive",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "WinGet"
+      "RemovalFunction": "Remove-OneDrive"
     },
     {
       "AppId": "Microsoft.OutlookForWindows",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Paint",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.People",
       "SelectedByDefault": false,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "MicrosoftCorporationII.Windows365",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.RemoteDesktop",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.ScreenSketch",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.StartExperiencesApp",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.SurfaceHub",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Whiteboard",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Windows.Photos",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.WindowsCalculator",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.WindowsCamera",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.windowscommunicationsapps",
       "SelectedByDefault": false,
       "Recommendation": "safe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.WindowsNotepad",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.WindowsStore",
       "SelectedByDefault": false,
       "Recommendation": "unsafe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.WindowsTerminal",
       "SelectedByDefault": false,
       "Recommendation": "unsafe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.Xbox.TCUI",
       "SelectedByDefault": false,
       "Recommendation": "unsafe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.XboxGameOverlay",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.XboxGamingOverlay",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.XboxIdentityProvider",
       "SelectedByDefault": false,
       "Recommendation": "unsafe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.XboxSpeechToTextOverlay",
       "SelectedByDefault": false,
       "Recommendation": "unsafe",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.YourPhone",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.ZuneMusic",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "MicrosoftWindows.CrossDevice",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "MicrosoftWindows.Client.WebExperience",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "Microsoft.WidgetsPlatformRuntime",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.OMENCommandCenter",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AcerIncorporated.AcerCareCenterS",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "B9ECED6F.ASUSPCAssistant",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "B9ECED6F.Glidex",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "9426MICRO-STARINTERNATION.MSICenter",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCO.LTD.PCGallery",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCoLtd.SamsungFlux",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCoLtd.SamsungNotes",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "B9ECED6F.ScreenPadMaster",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCO.LTD.SamsungStudio",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCO.LTD.SamsungScreenRecording",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCO.LTD.Bixby",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCoLtd.MultiControl",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCoLtd.SecondScreen",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "SAMSUNGELECTRONICSCO.LTD.PENUP",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "9426MICRO-STARINTERNATION.BusinessCenter",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AcerIncorporated.AcerRegistration",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "E0469640.SmartAppearance",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "LGElectronics.LGMonitorApp",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPAIExperienceCenter",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPConnectedMusic",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPConnectedPhotopoweredbySnapfish",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPDesktopSupportUtilities",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPEasyClean",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPFileViewer",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPJumpStarts",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPPCHardwareDiagnosticsWindows",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPPowerManager",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPPrinterControl",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPPrivacySettings",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPQuickDrop",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPQuickTouch",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPRegistration",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPSupportAssistant",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPSureShieldAI",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPSystemInformation",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPWelcome",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.HPWorkWell",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "AD2F1837.myHP",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "E046963F.LenovoCompanion",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "LenovoCompanyLimited.LenovoVantageService",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "DellInc.DellSupportAssistforPCs",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "DellInc.DellDigitalDelivery",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     },
     {
       "AppId": "DellInc.DellMobileConnect",
       "SelectedByDefault": false,
       "Recommendation": "optional",
-      "RemovalMethod": "Appx"
+      "RemovalFunction": "Remove-AppxApp"
     }
   ],
   "Presets": [

@@ -1,15 +1,13 @@
 <#
     .SYNOPSIS
-        Applies a single feature/debloat operation.
+        Applies a single feature as declared in Features.json.
 
     .DESCRIPTION
-        Handles two categories of features:
-        - Registry-backed: imports the .reg file via Import-RegistryFile, then runs
-        any post-import side effects (e.g., removing companion app packages).
-        - Custom logic: app removal, Windows optional features, start menu
-        replacement, and other special-case features. Returns $true when the
-        feature completes successfully; otherwise writes a warning and returns
-        $false.
+        Runs the declared steps in order and stops at the first one that fails:
+        1. RegistryKey: imports the .reg file.
+        2. ApplyFunction: runs a function from Feature-Actions.ps1's allowlist.
+        3. RemoveApps: removes a fixed list of app packages.
+        Returns $true when every step succeeds; otherwise $false.
 #>
 function Invoke-FeatureApply {
     param(
@@ -18,122 +16,28 @@ function Invoke-FeatureApply {
     )
 
     try {
-        # Resolve feature metadata from Features.json
         $feature = $script:Features[$FeatureId]
         $applyText = Get-Translation -Key $FeatureId -Field 'ApplyText' -Section 'Features'
 
-    # ---- Registry-backed features: import .reg file, then handle additional tasks ----
-    if ($feature.RegistryKey) {
-        if (-not (Import-RegistryFile "> $applyText..." $feature.RegistryKey)) {
-            return $false
-        }
+        if ($feature.RegistryKey -or $feature.ApplyFunction -or $feature.RemoveApps) {
+            # Check the function first, so that a bad reference cannot leave the feature half applied.
+            if ($feature.ApplyFunction) { Assert-FeatureFunction $feature.ApplyFunction }
 
-        switch ($FeatureId) {
-            'DisableBing' {
-                # Also remove the app package for Bing search
-                return (Remove-SelectedApps @('Microsoft.BingSearch'))
+            if ($feature.RegistryKey) {
+                if (-not (Import-RegistryFile "> $applyText..." $feature.RegistryKey)) { return $false }
             }
-            'DisableCopilot' {
-                # Also remove the app packages for Copilot
-                return (Remove-SelectedApps @('Microsoft.Copilot', 'XP9CXNGPPJ97XX'))
-            }
-            'DisableTelemetry' {
-                # Also disable telemetry scheduled tasks
-                return (Disable-TelemetryScheduledTasks)
-            }
-        }
-        return $true
-    }
-
-    # ---- Custom features (no registry backing, or special handling required) ----
-    switch ($FeatureId) {
-        { $_ -in @('EnableNumLock', 'DisableNumLock') } {
-            Write-Host "> $applyText..."
-            return (Set-NumLockAtStartup -Feature $feature)
-        }
-        'RemoveApps' {
-            Write-Host "> $applyText for $(Get-FriendlyTargetUserName)..."
-            $appsList = Generate-AppsList
-
-            if ($appsList.Count -eq 0) {
-                Write-Host "No valid apps were selected for removal" -ForegroundColor Yellow
-                return $true
+            elseif (-not $feature.ApplyFunction) {
+                Write-FeatureHeader -FeatureId $FeatureId
             }
 
-            Write-Host "$($appsList.Count) apps selected for removal"
-            return (Remove-SelectedApps $appsList)
-        }
-        'RemoveGamingApps' {
-            $appsList = @('Microsoft.GamingApp', 'Microsoft.XboxGameOverlay', 'Microsoft.XboxGamingOverlay')
-            Write-Host "> $applyText..."
-            return (Remove-SelectedApps $appsList)
-        }
-        'RemoveHPApps' {
-            $appsList = @('AD2F1837.HPAIExperienceCenter', 'AD2F1837.HPJumpStarts', 'AD2F1837.HPPCHardwareDiagnosticsWindows', 'AD2F1837.HPPowerManager', 'AD2F1837.HPPrivacySettings', 'AD2F1837.HPSupportAssistant', 'AD2F1837.HPSureShieldAI', 'AD2F1837.HPSystemInformation', 'AD2F1837.HPQuickDrop', 'AD2F1837.HPWorkWell', 'AD2F1837.myHP', 'AD2F1837.HPDesktopSupportUtilities', 'AD2F1837.HPQuickTouch', 'AD2F1837.HPEasyClean', 'AD2F1837.HPConnectedMusic', 'AD2F1837.HPFileViewer', 'AD2F1837.HPRegistration', 'AD2F1837.HPWelcome', 'AD2F1837.HPConnectedPhotopoweredbySnapfish', 'AD2F1837.HPPrinterControl')
-            Write-Host "> $applyText..."
-            return (Remove-SelectedApps $appsList)
-        }
-        'ForceRemoveEdge' {
-            Write-Host "> $applyText..."
-            return (Invoke-ForceRemoveEdge)
-        }
-        'DisableWidgets' {
-            Write-Host "> $applyText..."
-            # Stop widgets related processes before removing the app packages to prevent potential issues
-            if (-not $script:Params.ContainsKey("WhatIf")) {
-                Get-Process *Widget* -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            if ($feature.ApplyFunction) {
+                # The result is the last value, so stray output cannot turn a failure into a success.
+                $succeeded = & $feature.ApplyFunction | Select-Object -Last 1
+                if (-not $succeeded) { return $false }
             }
-
-            return (Remove-SelectedApps @('Microsoft.StartExperiencesApp','MicrosoftWindows.Client.WebExperience','Microsoft.WidgetsPlatformRuntime'))
+            if ($feature.RemoveApps) { return (Remove-SelectedApps @($feature.RemoveApps)) }
+            return $true
         }
-        'EnableWindowsSandbox' {
-            Write-Host "> $applyText..."
-            return (Enable-WindowsFeature "Containers-DisposableClientVM")
-        }
-        'EnableWindowsSubsystemForLinux' {
-            Write-Host "> $applyText..."
-            if (-not (Enable-WindowsFeature "VirtualMachinePlatform")) { return $false }
-            return (Enable-WindowsFeature "Microsoft-Windows-Subsystem-Linux")
-        }
-        'ClearStart' {
-            Write-Host "> $applyText for user $(Get-UserName)..."
-            $startMenuBinFile = Get-StartMenuBinPathForUser -UserName (Get-UserName)
-            if (-not [string]::IsNullOrWhiteSpace($startMenuBinFile)) {
-                return (Replace-StartMenu -startMenuBinFile $startMenuBinFile)
-            }
-            Write-Warning "Unable to apply '$applyText': the Start menu path for user $(Get-UserName) could not be resolved."
-            return $false
-        }
-        'ReplaceStart' {
-            Write-Host "> $applyText for user $(Get-UserName)..."
-            $startMenuBinFile = Get-StartMenuBinPathForUser -UserName (Get-UserName)
-            if (-not [string]::IsNullOrWhiteSpace($startMenuBinFile)) {
-                return (Replace-StartMenu -startMenuBinFile $startMenuBinFile -startMenuTemplate $script:Params.Item("ReplaceStart"))
-            }
-            Write-Warning "Unable to apply '$applyText': the Start menu path for user $(Get-UserName) could not be resolved."
-            return $false
-        }
-        'ClearStartAllUsers' {
-            return (Replace-StartMenuForAllUsers)
-        }
-        'ReplaceStartAllUsers' {
-            return (Replace-StartMenuForAllUsers -startMenuTemplate $script:Params.Item("ReplaceStartAllUsers"))
-        }
-        'DisableStoreSearchSuggestions' {
-            if ($script:Params.ContainsKey("Sysprep")) {
-                Write-Host "> Disabling Microsoft Store search suggestions in the start menu for all users..."
-                return (Set-StoreSearchSuggestionsDisabledForAllUsers)
-            }
-
-            Write-Host "> Disabling Microsoft Store search suggestions for user $(Get-UserName)..."
-            $storeDb = Get-StoreAppsDatabasePathForUser -UserName (Get-UserName)
-            if ($storeDb) {
-                return (Set-StoreSearchSuggestionsDisabled -StoreAppsDatabase $storeDb)
-            }
-            Write-Warning "Unable to disable Microsoft Store search suggestions because the Store database for user $(Get-UserName) could not be resolved."
-            return $false
-        }
-    }
     }
     catch {
         Write-Warning "Failed to apply '$applyText': $($_.Exception.Message)"
@@ -147,12 +51,12 @@ function Invoke-FeatureApply {
 
 <#
     .SYNOPSIS
-        Undoes a single feature.
+        Undoes a single feature as declared in Features.json.
 
     .DESCRIPTION
-        Handles registry-backed undo imports and custom undo logic. Returns
-        $true when the requested undo succeeds; otherwise writes a warning and
-        returns $false.
+        Imports RegistryUndoKey, then runs UndoFunction. Apps removed through RemoveApps are not
+        reinstalled. Returns $true when the requested undo succeeds; otherwise writes a warning
+        and returns $false.
 #>
 function Invoke-FeatureUndo {
     param(
@@ -169,50 +73,18 @@ function Invoke-FeatureUndo {
     $undoText = Get-Translation -Key $FeatureId -Field 'ApplyUndoText' -Section 'Features'
 
     try {
-        # ---- Registry-backed features: import undo data, then handle additional tasks ----
-        if ($feature.RegistryUndoKey) {
-            if (-not (Import-RegistryFile "> $undoText" (Resolve-UndoRegFilePath $feature.RegistryUndoKey))) {
+        if ($feature.RegistryUndoKey -or $feature.UndoFunction) {
+            if ($feature.UndoFunction) { Assert-FeatureFunction $feature.UndoFunction }
+
+            if ($feature.RegistryUndoKey -and
+                -not (Import-RegistryFile "> $undoText" (Resolve-UndoRegFilePath $feature.RegistryUndoKey))) {
                 return $false
             }
 
-            switch ($FeatureId) {
-                'DisableTelemetry' {
-                    # Also re-enable telemetry scheduled tasks.
-                    return (Enable-TelemetryScheduledTasks)
-                }
-            }
-
+            if ($feature.UndoFunction) { return (& $feature.UndoFunction | Select-Object -Last 1) }
             return $true
         }
-
-        # ---- Custom undo features (no registry backing) ----
-        switch ($FeatureId) {
-            'DisableStoreSearchSuggestions' {
-                if ($script:Params.ContainsKey('Sysprep')) {
-                    Write-Host "> Re-enabling Microsoft Store search suggestions in the start menu for all users..."
-                    return (Set-StoreSearchSuggestionsEnabledForAllUsers)
-                }
-
-                Write-Host "> Re-enabling Microsoft Store search suggestions for user $(Get-UserName)..."
-                $storeDb = Get-StoreAppsDatabasePathForUser -UserName (Get-UserName)
-                if ($storeDb) {
-                    return (Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase $storeDb)
-                }
-                Write-Warning "Unable to re-enable Microsoft Store search suggestions because the Store database for user $(Get-UserName) could not be resolved."
-                return $false
-            }
-            'EnableWindowsSandbox' {
-                Write-Host "> $undoText..."
-                return (Disable-WindowsFeature 'Containers-DisposableClientVM')
-            }
-            'EnableWindowsSubsystemForLinux' {
-                Write-Host "> $undoText..."
-                if (-not (Disable-WindowsFeature 'Microsoft-Windows-Subsystem-Linux')) { return $false }
-                return (Disable-WindowsFeature 'VirtualMachinePlatform')
-            }
-        }
     }
-
     catch {
         Write-Warning "Failed to undo '$undoText': $($_.Exception.Message)"
         return $false

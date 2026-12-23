@@ -233,7 +233,7 @@ To add a new app that can be removed via Win11Debloat:
      "AppId": "AppPackageIdentifier",
      "SelectedByDefault": false,
      "Recommendation": "optional",
-     "RemovalMethod": "Appx"
+     "RemovalFunction": "Remove-AppxApp"
    }
    ```
 
@@ -248,9 +248,12 @@ To add a new app that can be removed via Win11Debloat:
      - `safe` — safe to remove for most users
      - `optional` — can be safely removed if the user doesn't need the app
      - `unsafe` — should only remove if the user knows what they are doing
-   - `RemovalMethod`: The method used to remove the app. One of:
-     - `Appx` — remove as a standard Appx package via `Remove-AppxPackage` (most apps)
-     - `WinGet` — remove via WinGet (`winget uninstall`). Use for non-Appx apps such as Microsoft Copilot.
+   - `RemovalFunction`: The PowerShell function that removes the app. One of:
+     - `Remove-AppxApp` — remove as a standard Appx package via `Remove-AppxPackage` (most apps)
+     - `Remove-WinGetApp` — remove via WinGet (`winget uninstall`). Use for non-Appx apps such as Microsoft Copilot.
+     - `Remove-OneDrive` and `Remove-Edge` — app-specific handling on top of `Remove-WinGetApp`
+
+     If an app needs its own handling, add a function to `Scripts/AppRemoval/` that takes `-app` and returns a `New-AppRemovalOutcome` result. Import its file in `Win11Debloat.ps1` and add its name to `Get-AppRemovalFunctionNames`.
 
 3. **Add the English Translation Entry**: Add a matching entry for your `AppId` to `Config/Languages/en-US/Apps.json` (see [Localizing UI Text](#localizing-ui-text)). Names and descriptions belong only in the language catalogs:
 
@@ -303,7 +306,9 @@ Windows Registry Editor Version 5.00
 
 #### 1b. Implement the Feature Logic
 
-If your feature requires more than just applying a registry file, add custom logic to the main script in the appropriate section. In most cases this will involve creating a new entry in the `Invoke-FeatureApply` function (in `Scripts/Features/Invoke-Changes.ps1`) for your new feature. If your feature also requires custom undo logic (beyond a simple registry file import), add a corresponding entry to the `Invoke-FeatureUndo` function in the same file.
+If your feature only imports registry files or removes a fixed list of apps, it needs no custom logic: declare `RegistryKey`, `RegistryUndoKey` and `RemoveApps` in `Features.json`.
+
+For anything else, add a named function to `Scripts/Features/Feature-Actions.ps1` and set it as the feature's `ApplyFunction`. If it also needs custom undo logic, add a second function and set it as `UndoFunction`. These functions take no parameters, write their own progress header, support `-WhatIf` through `$script:Params` and return `$true` on success. Only functions listed in `Get-FeatureFunctionNames` can be used.
 
 #### 2. Add Feature to Features.json
 
@@ -331,6 +336,9 @@ Add your feature to the `"Features"` array in `Config/Features.json`:
 - `Priority`: Optional. The priority value (int) is used to sort features within a category. If this field is omitted the feature will be sorted based on the order in the Features.json file.
 - `RegistryKey`: Filename of the registry file to apply (in Regfiles/ directory) or null if feature does not require registry changes.
 - `RegistryUndoKey`: Filename of the registry file to revert changes or null if feature does not require registry changes.
+- `ApplyFunction`: Optional. The function to run after `RegistryKey` is imported.
+- `RemoveApps`: Optional. An array of app IDs to remove, after `ApplyFunction` has run. Undoing the feature does not reinstall them.
+- `UndoFunction`: Optional. The function to run after `RegistryUndoKey` is imported.
 - `RequiresReboot`: Optional boolean. Set to `true` if the feature requires a system reboot to take effect.
 - `DisableWhenApplied`: Optional boolean. Set to `true` if the feature has no supported undo method.
 - `MinVersion`: Minimum Windows build version (e.g., "22000") or null.

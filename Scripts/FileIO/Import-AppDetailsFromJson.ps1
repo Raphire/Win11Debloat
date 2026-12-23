@@ -146,7 +146,6 @@ function Import-AppDetailsFromJson {
             Description = Get-Translation -Key $primaryAppId -Field 'Description' -Section 'Apps'
             SelectedByDefault = $appData.SelectedByDefault
             Recommendation = $appData.Recommendation
-            RemovalMethod = if ($appData.RemovalMethod -and $appData.RemovalMethod -eq 'WinGet') { 'WinGet' } else { 'Appx' }
         }
     }
 

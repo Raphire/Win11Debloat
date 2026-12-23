@@ -85,7 +85,11 @@ function Remove-SelectedApps {
 
         # Check once, after all removals, whether any of these apps are still installed.
         if ($unverifiedRemovals.Count -gt 0) {
-            $postRemovalList = if ($script:WingetInstalled) { Get-WingetInstalledApps -TimeOut 10 -NonBlocking } else { $null }
+            $postRemovalList = $null
+            if ($script:WingetInstalled) {
+                Write-Host "Verifying app removal via WinGet..."
+                $postRemovalList = Get-WingetInstalledApps -TimeOut 10 -NonBlocking
+            }
             $fallbackResults = @{}
 
             if ($null -eq $postRemovalList) {

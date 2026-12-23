@@ -274,6 +274,24 @@ Describe 'Remove-SelectedApps' {
         Should -Invoke Test-AppInWingetList -Times 1 -Exactly -ParameterFilter { $appId -eq 'One.App' }
     }
 
+    It 'announces the WinGet verification <Times> time(s) when <Case>' -ForEach @(
+        @{ Case = 'WinGet removed several apps'; Function = 'Remove-WinGetApp'; Installed = $true; Deferred = $false; Times = 1 }
+        @{ Case = 'only Appx apps were removed'; Function = 'Remove-AppxApp'; Installed = $true; Deferred = $false; Times = 0 }
+        @{ Case = 'every uninstall was deferred'; Function = 'Remove-WinGetApp'; Installed = $true; Deferred = $true; Times = 0 }
+        @{ Case = 'WinGet is not installed'; Function = 'Remove-WinGetApp'; Installed = $false; Deferred = $false; Times = 0 }
+    ) {
+        $script:WingetInstalled = $Installed
+        $script:removalFunction = $Function
+        $script:needsVerification = -not $Deferred
+        Mock Get-AppRemovalFunction { $script:removalFunction }
+        Mock Remove-WinGetApp { New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $script:needsVerification }
+
+        $null = Remove-SelectedApps -appsList @('One.App', 'Two.App')
+
+        Should -Invoke Write-Host -Times $Times -Exactly -ParameterFilter { $Object -eq 'Verifying app removal via WinGet...' }
+        Should -Invoke Get-WingetInstalledApps -Times $Times -Exactly
+    }
+
     It 'fails an app with an unsupported removal function and continues with the next one' {
         Mock Get-AppRemovalFunction { param($appId) if ($appId -eq 'Bad.App') { $null } else { 'Remove-AppxApp' } }
         Remove-SelectedApps -appsList @('Bad.App', 'Good.App') | Should -BeFalse

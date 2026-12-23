@@ -388,7 +388,7 @@
     "Description": "Permette di acquisire schermate, aggiungere annotazioni, salvarle e condividerle"
   },
   "Microsoft.StartExperiencesApp": {
-    "FriendlyName": "Start Experiences App (Widget)",
+    "FriendlyName": "Start Experiences App",
     "Description": "Questa app fornisce il feed personale dei Widget di Windows"
   },
   "Microsoft.SurfaceHub": {

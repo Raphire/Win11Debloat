@@ -463,26 +463,26 @@
       "ApplyUndoText": "正在设置为在所有任务栏上显示应用图标"
     },
     "ExplorerToHome": {
-      "Label": "将文件资源管理器的默认打开位置设为“主页”",
-      "ApplyText": "正在将文件资源管理器的默认打开位置设为“主页”"
+      "Label": "将文件资源管理器的默认打开位置设为“主文件夹”",
+      "ApplyText": "正在将文件资源管理器的默认打开位置设为“主文件夹”"
     },
     "ExplorerToThisPC": {
       "Label": "将文件资源管理器的默认打开位置设为“此电脑”",
       "ApplyText": "正在将文件资源管理器的默认打开位置设为“此电脑”",
-      "UndoLabel": "将文件资源管理器的默认打开位置设为“主页”",
-      "ApplyUndoText": "正在将文件资源管理器的默认打开位置设为“主页”"
+      "UndoLabel": "将文件资源管理器的默认打开位置设为“主文件夹”",
+      "ApplyUndoText": "正在将文件资源管理器的默认打开位置设为“主文件夹”"
     },
     "ExplorerToDownloads": {
       "Label": "将文件资源管理器的默认打开位置设为“下载”",
       "ApplyText": "正在将文件资源管理器的默认打开位置设为“下载”",
-      "UndoLabel": "将文件资源管理器的默认打开位置设为“主页”",
-      "ApplyUndoText": "正在将文件资源管理器的默认打开位置设为“主页”"
+      "UndoLabel": "将文件资源管理器的默认打开位置设为“主文件夹”",
+      "ApplyUndoText": "正在将文件资源管理器的默认打开位置设为“主文件夹”"
     },
     "ExplorerToOneDrive": {
       "Label": "将文件资源管理器的默认打开位置设为 OneDrive",
       "ApplyText": "正在将文件资源管理器的默认打开位置设为 OneDrive",
-      "UndoLabel": "将文件资源管理器的默认打开位置设为“主页”",
-      "ApplyUndoText": "正在将文件资源管理器的默认打开位置设为“主页”"
+      "UndoLabel": "将文件资源管理器的默认打开位置设为“主文件夹”",
+      "ApplyUndoText": "正在将文件资源管理器的默认打开位置设为“主文件夹”"
     },
     "ShowKnownFileExt": {
       "Label": "显示已知文件类型的扩展名",
@@ -506,11 +506,11 @@
       "ApplyUndoText": "正在显示文件资源管理器导航窗格中重复的可移动驱动器条目"
     },
     "HideHome": {
-      "Label": "隐藏导航窗格中的“主页”",
-      "ToolTip": "隐藏文件资源管理器导航窗格中的“主页”。警告：这可能导致快速访问链接无法更新，直到重启电脑或 Windows 资源管理器。",
-      "ApplyText": "正在隐藏文件资源管理器导航窗格中的“主页”",
-      "UndoLabel": "显示导航窗格中的“主页”",
-      "ApplyUndoText": "正在显示文件资源管理器导航窗格中的“主页”"
+      "Label": "隐藏导航窗格中的“主文件夹”",
+      "ToolTip": "隐藏文件资源管理器导航窗格中的“主文件夹”。警告：这可能导致快速访问链接无法更新，直到重启电脑或 Windows 资源管理器。",
+      "ApplyText": "正在隐藏文件资源管理器导航窗格中的“主文件夹”",
+      "UndoLabel": "显示导航窗格中的“主文件夹”",
+      "ApplyUndoText": "正在显示文件资源管理器导航窗格中的“主文件夹”"
     },
     "HideGallery": {
       "Label": "隐藏导航窗格中的“图库”",
@@ -769,7 +769,7 @@
       "Label": "打开文件资源管理器时显示",
       "ToolTip": "选择文件资源管理器的默认打开位置。",
       "Values": {
-        "ExplorerToHome": "主页（默认）",
+        "ExplorerToHome": "主文件夹（默认）",
         "ExplorerToThisPC": "此电脑",
         "ExplorerToDownloads": "下载",
         "ExplorerToOneDrive": "OneDrive"

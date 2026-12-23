@@ -388,7 +388,7 @@
     "Description": "用于截取、批注、保存和分享屏幕截图"
   },
   "Microsoft.StartExperiencesApp": {
-    "FriendlyName": "“开始体验”应用",
+    "FriendlyName": "Start Experiences App",
     "Description": "为 Windows 小组件的“我的资讯”提供支持"
   },
   "Microsoft.SurfaceHub": {

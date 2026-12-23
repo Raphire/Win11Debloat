@@ -463,26 +463,26 @@
       "ApplyUndoText": "App-pictogrammen op alle taakbalken tonen"
     },
     "ExplorerToHome": {
-      "Label": "Verkenner standaard openen in 'Start'",
-      "ApplyText": "Verkenner standaard laten openen in 'Start'"
+      "Label": "Verkenner standaard openen in 'Thuis'",
+      "ApplyText": "Verkenner standaard laten openen in 'Thuis'"
     },
     "ExplorerToThisPC": {
       "Label": "Verkenner standaard openen in 'Deze pc'",
       "ApplyText": "Verkenner standaard laten openen in 'Deze pc'",
-      "UndoLabel": "Verkenner standaard openen in 'Start'",
-      "ApplyUndoText": "Verkenner standaard laten openen in 'Start'"
+      "UndoLabel": "Verkenner standaard openen in 'Thuis'",
+      "ApplyUndoText": "Verkenner standaard laten openen in 'Thuis'"
     },
     "ExplorerToDownloads": {
       "Label": "Verkenner standaard openen in 'Downloads'",
       "ApplyText": "Verkenner standaard laten openen in 'Downloads'",
-      "UndoLabel": "Verkenner standaard openen in 'Start'",
-      "ApplyUndoText": "Verkenner standaard laten openen in 'Start'"
+      "UndoLabel": "Verkenner standaard openen in 'Thuis'",
+      "ApplyUndoText": "Verkenner standaard laten openen in 'Thuis'"
     },
     "ExplorerToOneDrive": {
       "Label": "Verkenner standaard openen in 'OneDrive'",
       "ApplyText": "Verkenner standaard laten openen in 'OneDrive'",
-      "UndoLabel": "Verkenner standaard openen in 'Start'",
-      "ApplyUndoText": "Verkenner standaard laten openen in 'Start'"
+      "UndoLabel": "Verkenner standaard openen in 'Thuis'",
+      "ApplyUndoText": "Verkenner standaard laten openen in 'Thuis'"
     },
     "ShowKnownFileExt": {
       "Label": "Bestandsextensies voor bekende bestandstypen tonen",
@@ -506,11 +506,11 @@
       "ApplyUndoText": "Dubbele vermeldingen van verwisselbare stations in het navigatievenster van Verkenner tonen"
     },
     "HideHome": {
-      "Label": "'Start' in het navigatievenster verbergen",
-      "ToolTip": "Verbergt de sectie 'Start' in het navigatievenster van Verkenner. Waarschuwing: dit kan ervoor zorgen dat snelkoppelingen in Snelle toegang niet worden bijgewerkt totdat je je pc of Verkenner opnieuw opstart.",
-      "ApplyText": "De sectie 'Start' in het navigatievenster van Verkenner verbergen",
-      "UndoLabel": "'Start' in het navigatievenster tonen",
-      "ApplyUndoText": "De sectie 'Start' in het navigatievenster van Verkenner tonen"
+      "Label": "'Thuis' in het navigatievenster verbergen",
+      "ToolTip": "Verbergt de sectie 'Thuis' in het navigatievenster van Verkenner. Waarschuwing: dit kan ervoor zorgen dat snelkoppelingen in Snelle toegang niet worden bijgewerkt totdat je je pc of Verkenner opnieuw opstart.",
+      "ApplyText": "De sectie 'Thuis' in het navigatievenster van Verkenner verbergen",
+      "UndoLabel": "'Thuis' in het navigatievenster tonen",
+      "ApplyUndoText": "De sectie 'Thuis' in het navigatievenster van Verkenner tonen"
     },
     "HideGallery": {
       "Label": "'Galerie' in het navigatievenster verbergen",
@@ -769,7 +769,7 @@
       "Label": "Startlocatie van Verkenner",
       "ToolTip": "Kies welke locatie Verkenner standaard opent.",
       "Values": {
-        "ExplorerToHome": "Start (standaard)",
+        "ExplorerToHome": "Thuis (standaard)",
         "ExplorerToThisPC": "Deze pc",
         "ExplorerToDownloads": "Downloads",
         "ExplorerToOneDrive": "OneDrive"

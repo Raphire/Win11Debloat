@@ -388,7 +388,7 @@
     "Description": "Capturez, annotez, enregistrez et partagez vos captures d'écran"
   },
   "Microsoft.StartExperiencesApp": {
-    "FriendlyName": "Application Start Experiences",
+    "FriendlyName": "Start Experiences App",
     "Description": "Cette application alimente les widgets Windows (Mon flux)"
   },
   "Microsoft.SurfaceHub": {

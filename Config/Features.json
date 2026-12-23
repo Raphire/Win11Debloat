@@ -1,5 +1,5 @@
 {
-  "Version": "1.0",
+  "Version": "2.0",
   "Categories": [
     {
       "CategoryId": "PrivacyAds",
@@ -332,6 +332,7 @@
       "Category": null,
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Remove-UserSelectedApps",
       "MinVersion": null,
       "MaxVersion": null
     },
@@ -348,6 +349,11 @@
       "Category": null,
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "RemoveApps": [
+        "Microsoft.GamingApp",
+        "Microsoft.XboxGameOverlay",
+        "Microsoft.XboxGamingOverlay"
+      ],
       "MinVersion": null,
       "MaxVersion": null
     },
@@ -356,6 +362,28 @@
       "Category": null,
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "RemoveApps": [
+        "AD2F1837.HPAIExperienceCenter",
+        "AD2F1837.HPJumpStarts",
+        "AD2F1837.HPPCHardwareDiagnosticsWindows",
+        "AD2F1837.HPPowerManager",
+        "AD2F1837.HPPrivacySettings",
+        "AD2F1837.HPSupportAssistant",
+        "AD2F1837.HPSureShieldAI",
+        "AD2F1837.HPSystemInformation",
+        "AD2F1837.HPQuickDrop",
+        "AD2F1837.HPWorkWell",
+        "AD2F1837.myHP",
+        "AD2F1837.HPDesktopSupportUtilities",
+        "AD2F1837.HPQuickTouch",
+        "AD2F1837.HPEasyClean",
+        "AD2F1837.HPConnectedMusic",
+        "AD2F1837.HPFileViewer",
+        "AD2F1837.HPRegistration",
+        "AD2F1837.HPWelcome",
+        "AD2F1837.HPConnectedPhotopoweredbySnapfish",
+        "AD2F1837.HPPrinterControl"
+      ],
       "MinVersion": null,
       "MaxVersion": null
     },
@@ -373,6 +401,8 @@
       "Priority": 1,
       "RegistryKey": "Disable_Telemetry.reg",
       "RegistryUndoKey": "Enable_Telemetry.reg",
+      "ApplyFunction": "Disable-TelemetryScheduledTasks",
+      "UndoFunction": "Enable-TelemetryScheduledTasks",
       "MinVersion": null,
       "MaxVersion": null
     },
@@ -469,6 +499,10 @@
       "Category": "AI",
       "RegistryKey": "Disable_Copilot.reg",
       "RegistryUndoKey": "Enable_Copilot.reg",
+      "RemoveApps": [
+        "Microsoft.Copilot",
+        "XP9CXNGPPJ97XX"
+      ],
       "MinVersion": 22621,
       "MaxVersion": null
     },
@@ -509,6 +543,7 @@
       "Category": "Start Menu & Search",
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Clear-StartMenu",
       "MinVersion": 22621,
       "MaxVersion": null
     },
@@ -517,6 +552,7 @@
       "Category": "Start Menu & Search",
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Replace-StartMenuForAllUsers",
       "MinVersion": 22621,
       "MaxVersion": null
     },
@@ -525,6 +561,7 @@
       "Category": null,
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Set-StartMenuTemplate",
       "MinVersion": 22621,
       "MaxVersion": null
     },
@@ -533,6 +570,7 @@
       "Category": null,
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Set-StartMenuTemplateForAllUsers",
       "MinVersion": 22621,
       "MaxVersion": null
     },
@@ -574,6 +612,9 @@
       "PresetCategoryIds": ["AI"],
       "RegistryKey": "Disable_Bing_Cortana_In_Search.reg",
       "RegistryUndoKey": "Enable_Bing_Cortana_In_Search.reg",
+      "RemoveApps": [
+        "Microsoft.BingSearch"
+      ],
       "MinVersion": null,
       "MaxVersion": null
     },
@@ -582,6 +623,8 @@
       "Category": "Start Menu & Search",
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Disable-StoreSearchSuggestions",
+      "UndoFunction": "Enable-StoreSearchSuggestions",
       "MinVersion": 22621,
       "MaxVersion": null
     },
@@ -698,6 +741,7 @@
       ],
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Enable-NumLockAtStartup",
       "RequiresReboot": true,
       "MinVersion": null,
       "MaxVersion": null
@@ -717,6 +761,7 @@
       ],
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Disable-NumLockAtStartup",
       "RequiresReboot": true,
       "MinVersion": null,
       "MaxVersion": null
@@ -837,6 +882,12 @@
       "Priority": 4,
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Stop-WidgetProcesses",
+      "RemoveApps": [
+        "Microsoft.StartExperiencesApp",
+        "MicrosoftWindows.Client.WebExperience",
+        "Microsoft.WidgetsPlatformRuntime"
+      ],
       "DisableWhenApplied": true,
       "MinVersion": null,
       "MaxVersion": null
@@ -1139,6 +1190,7 @@
       "Category": null,
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Remove-EdgeForcefully",
       "MinVersion": null,
       "MaxVersion": null
     },
@@ -1228,6 +1280,8 @@
       "Category": "Windows Features",
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Enable-WindowsSandbox",
+      "UndoFunction": "Disable-WindowsSandbox",
       "RequiresReboot": true,
       "MinVersion": 22483,
       "MaxVersion": null
@@ -1237,6 +1291,8 @@
       "Category": "Windows Features",
       "RegistryKey": null,
       "RegistryUndoKey": null,
+      "ApplyFunction": "Enable-WindowsSubsystemForLinux",
+      "UndoFunction": "Disable-WindowsSubsystemForLinux",
       "RequiresReboot": true,
       "MinVersion": 22000,
       "MaxVersion": null

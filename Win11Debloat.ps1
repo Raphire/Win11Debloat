@@ -324,6 +324,27 @@ if (-not ((Test-Path $script:DefaultSettingsFilePath) -and (Test-Path $script:Ap
     Exit 1
 }
 
+# Stop before making any changes if a catalog does not have the format that these scripts expect
+foreach ($catalog in @(
+    @{ Path = $script:FeaturesFilePath; Version = '2.0' }
+    @{ Path = $script:AppsListFilePath; Version = '2.0' }
+)) {
+    try {
+        $foundVersion = (Get-Content -Path $catalog.Path -Raw -Encoding UTF8 | ConvertFrom-Json).Version
+    }
+    catch {
+        $foundVersion = $null
+    }
+
+    # Require text, because PowerShell also treats values such as true and [] as a match
+    if ($foundVersion -isnot [string] -or $foundVersion -ne $catalog.Version) {
+        Write-Error "$(Split-Path $catalog.Path -Leaf) is not compatible with this version of Win11Debloat (expected version $($catalog.Version), found '$foundVersion'). Please download Win11Debloat again, or update your customized file to the new format."
+        Write-Output "Press any key to exit..."
+        $null = [System.Console]::ReadKey()
+        Exit 1
+    }
+}
+
 # Load feature info from file
 $script:Features = @{}
 try {
@@ -376,6 +397,8 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 # App removal functions
 . "$PSScriptRoot/Scripts/AppRemoval/Invoke-ForceRemoveEdge.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Remove-SelectedApps.ps1"
+. "$PSScriptRoot/Scripts/AppRemoval/Remove-OneDrive.ps1"
+. "$PSScriptRoot/Scripts/AppRemoval/Remove-Edge.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Get-WingetInstalledApps.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Test-AppInWingetList.ps1"
 
@@ -392,6 +415,7 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 # Features functions
 . "$PSScriptRoot/Scripts/Features/NumLock.ps1"
 . "$PSScriptRoot/Scripts/Features/Get-CurrentTweakState.ps1"
+. "$PSScriptRoot/Scripts/Features/Feature-Actions.ps1"
 . "$PSScriptRoot/Scripts/Features/Invoke-Changes.ps1"
 . "$PSScriptRoot/Scripts/Features/Invoke-SystemRestorePoint.ps1"
 . "$PSScriptRoot/Scripts/Features/Backup-RegistryFeatureSelection.ps1"

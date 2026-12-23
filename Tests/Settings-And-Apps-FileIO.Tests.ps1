@@ -167,20 +167,18 @@ Describe 'Import-AppDetailsFromJson' {
         Reset-InstalledAppxNameCache
 
         $script:AppsListFilePath = Join-Path $TestDrive 'Apps.json'
-        '{"Apps":[{"AppId":["One.App","Alias.App"],"FriendlyName":"One","SelectedByDefault":true,"RemovalMethod":"WinGet"},{"AppId":"Two.App","SelectedByDefault":false},{"AppId":"  ","SelectedByDefault":true}],"Presets":[{"Name":"Minimal","AppIds":["One.App"]}]}' |
+        '{"Apps":[{"AppId":["One.App","Alias.App"],"FriendlyName":"One","SelectedByDefault":true},{"AppId":"Two.App","SelectedByDefault":false},{"AppId":"  ","SelectedByDefault":true}],"Presets":[{"Name":"Minimal","AppIds":["One.App"]}]}' |
             Set-Content -LiteralPath $script:AppsListFilePath -Encoding UTF8
     }
 
-    It 'projects app metadata, defaults removal method, and honors initial checked state' {
+    It 'projects app metadata and honors initial checked state' {
         $apps = @(Import-AppDetailsFromJson -InitialCheckedFromJson)
 
         $apps | Should -HaveCount 2
         # 'One.App' has no en-US Apps.json entry, so Get-Translation falls back to the raw key.
         $apps[0].DisplayName | Should -Be 'One.App (One.App, Alias.App)'
         $apps[0].IsChecked | Should -BeTrue
-        $apps[0].RemovalMethod | Should -Be 'WinGet'
         $apps[1].FriendlyName | Should -Be 'Two.App'
-        $apps[1].RemovalMethod | Should -Be 'Appx'
         $apps[1].AppId -is [array] | Should -BeTrue
         @($apps[1].AppId) | Should -HaveCount 1
     }

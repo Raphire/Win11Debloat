@@ -13,10 +13,14 @@ BeforeAll {
 
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-AppDetailsFromJson.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Remove-SelectedApps.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Remove-OneDrive.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Remove-Edge.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Invoke-ForceRemoveEdge.ps1')
 }
 
 Describe 'Remove-SelectedApps' {
+    BeforeAll { $script:RealRemoveWinGetApp = (Get-Command Remove-WinGetApp).ScriptBlock }
+
     BeforeEach {
         $script:Params = @{}
         $script:CancelRequested = $false
@@ -26,9 +30,9 @@ Describe 'Remove-SelectedApps' {
         $script:AppRemovalFailures = 0
         $script:AppRemovalVerificationUnavailable = $false
         Mock Get-TargetUserForAppRemoval { 'AllUsers' }
-        Mock Get-AppRemovalMethod { 'Appx' }
-        Mock Remove-WinGetApp { $true }
-        Mock Remove-AppxApp { $true }
+        Mock Get-AppRemovalFunction { 'Remove-AppxApp' }
+        Mock Remove-WinGetApp { New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true }
+        Mock Remove-AppxApp { New-AppRemovalOutcome -AppId $app }
         Mock Test-AppInWingetList { $false }
         Mock Get-WingetInstalledApps { return ,@() }
         Mock Request-EdgeForceRemove {}
@@ -43,25 +47,25 @@ Describe 'Remove-SelectedApps' {
         Should -Invoke Write-Host -Times 2 -Exactly -ParameterFilter { $Object -like '*WhatIf*Remove App*' }
     }
 
-    It 'dispatches each app to its configured backend and target scope' {
-        Mock Get-AppRemovalMethod { param($appId) if ($appId -eq 'Winget.App') { 'WinGet' } else { 'Appx' } }
+    It 'dispatches each app to its configured removal function' {
+        Mock Get-AppRemovalFunction { param($appId) if ($appId -eq 'Winget.App') { 'Remove-WinGetApp' } else { 'Remove-AppxApp' } }
         Remove-SelectedApps -appsList @('Winget.App', 'Appx.App')
         Should -Invoke Remove-WinGetApp -Times 1 -Exactly -ParameterFilter { $app -eq 'Winget.App' }
-        Should -Invoke Remove-AppxApp -Times 1 -Exactly -ParameterFilter { $app -eq 'Appx.App' -and $targetUser -eq 'AllUsers' }
+        Should -Invoke Remove-AppxApp -Times 1 -Exactly -ParameterFilter { $app -eq 'Appx.App' }
     }
 
     It 'verifies WinGet removals against the fetched Winget list' {
-        Mock Get-AppRemovalMethod { 'WinGet' }
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
         Mock Get-WingetInstalledApps { return ,@([PSCustomObject]@{ Id = 'Other.App' }) }
         Remove-SelectedApps -appsList @('Winget.App')
         Should -Invoke Test-AppInWingetList -Times 1 -Exactly -ParameterFilter { $appId -eq 'Winget.App' -and $InstalledList[0].Id -eq 'Other.App' }
     }
 
     It 'skips immediate inventory verification for a deferred WinGet uninstall' {
-        Mock Get-AppRemovalMethod { 'WinGet' }
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
         Mock Remove-WinGetApp {
             $script:WingetDeferredRemovals[$app] = 'Alice'
-            return $true
+            return (New-AppRemovalOutcome -AppId $app)
         }
 
         Remove-SelectedApps -appsList @('Winget.App') | Should -BeTrue
@@ -70,10 +74,10 @@ Describe 'Remove-SelectedApps' {
     }
 
     It 'skips an already deferred app within a list and across removal calls' {
-        Mock Get-AppRemovalMethod { 'WinGet' }
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
         Mock Remove-WinGetApp {
             $script:WingetDeferredRemovals[$app] = 'Alice'
-            return $true
+            return (New-AppRemovalOutcome -AppId $app)
         }
 
         Remove-SelectedApps -appsList @('One.App', 'One.App') | Should -BeTrue
@@ -87,7 +91,7 @@ Describe 'Remove-SelectedApps' {
 
     It 'continues removing and verifying other apps while preserving deferrals' {
         $script:WingetDeferredRemovals = @{ 'One.App' = 'Alice'; 'Other.App' = 'Bob' }
-        Mock Get-AppRemovalMethod { 'WinGet' }
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
 
         Remove-SelectedApps -appsList @('One.App', 'New.App') | Should -BeTrue
 
@@ -105,7 +109,7 @@ Describe 'Remove-SelectedApps' {
     }
 
     It 'counts failed Appx removals and reports them' {
-        Mock Remove-AppxApp { $false }
+        Mock Remove-AppxApp { New-AppRemovalOutcome -AppId $app -Failed $true }
 
         Remove-SelectedApps -appsList @('One.App')
 
@@ -118,7 +122,7 @@ Describe 'Remove-SelectedApps' {
             # Invalidation must happen after removal, not just before the loop.
             $script:InstalledAppxNameCache.ContainsKey('One.App') | Should -BeTrue
             $script:CancelRequested = $true
-            return $true
+            return (New-AppRemovalOutcome -AppId $app)
         }
 
         Remove-SelectedApps -appsList @('One.App', 'Two.App') | Should -BeFalse
@@ -128,8 +132,8 @@ Describe 'Remove-SelectedApps' {
     }
 
     It 'counts a failed WinGet removal' {
-        Mock Get-AppRemovalMethod { 'WinGet' }
-        Mock Remove-WinGetApp { $false }
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
+        Mock Remove-WinGetApp { New-AppRemovalOutcome -AppId $app -Failed $true -NeedsWinGetVerification $true }
         Mock Test-AppInWingetList { $true }
         Mock Write-Host {}
 
@@ -139,9 +143,10 @@ Describe 'Remove-SelectedApps' {
         Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -eq 'Unable to uninstall One.App via WinGet' -and $ForegroundColor -eq 'Red' }
     }
 
-    It 'does not count a non-zero WinGet command when the app is absent after verification' {
-        Mock Get-AppRemovalMethod { 'WinGet' }
-        Mock Remove-WinGetApp { $false }
+    It 'does not count a failed WinGet command when the app is absent after verification' {
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
+        Mock Remove-WinGetApp { & $script:RealRemoveWinGetApp -app $app }
+        Mock Invoke-NonBlocking { throw 'winget failed' }
         Mock Test-AppInWingetList { $false }
 
         Remove-SelectedApps -appsList @('One.App') | Should -BeTrue
@@ -151,8 +156,8 @@ Describe 'Remove-SelectedApps' {
 
     It 'counts a failed WinGet scheduling result for a target user' {
         $script:Params = @{ User = 'Alice' }
-        Mock Get-AppRemovalMethod { 'WinGet' }
-        Mock Remove-WinGetApp { $false }
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
+        Mock Remove-WinGetApp { New-AppRemovalOutcome -AppId $app -Failed $true -NeedsWinGetVerification $true }
         Mock Test-AppInWingetList { $false }
 
         Remove-SelectedApps -appsList @('One.App') | Should -BeFalse
@@ -161,7 +166,7 @@ Describe 'Remove-SelectedApps' {
     }
 
     It 'counts a WinGet removal that remains installed after a successful command' {
-        Mock Get-AppRemovalMethod { 'WinGet' }
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
         Mock Test-AppInWingetList { $true }
 
         Remove-SelectedApps -appsList @('One.App')
@@ -170,7 +175,7 @@ Describe 'Remove-SelectedApps' {
     }
 
     It 'records an unavailable WinGet inventory as an unverified removal' {
-        Mock Get-AppRemovalMethod { 'WinGet' }
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
         Mock Get-WingetInstalledApps { $null }
 
         Remove-SelectedApps -appsList @('One.App')
@@ -180,41 +185,165 @@ Describe 'Remove-SelectedApps' {
     }
 
     It 'prompts for forced Edge removal at most once after failed winget removals' {
-        Mock Get-AppRemovalMethod { 'WinGet' }
+        Mock Get-AppRemovalFunction { 'Remove-Edge' }
         Mock Test-AppInWingetList { $true }
-        Remove-SelectedApps -appsList @('Microsoft.Edge', 'XPFFTQ037JWMHS')
+        Remove-SelectedApps -appsList @('Microsoft.Edge', 'XPFFTQ037JWMHS') | Should -BeFalse
         Should -Invoke Request-EdgeForceRemove -Times 1 -Exactly
+        Should -Invoke Get-WingetInstalledApps -Times 1 -Exactly
+        Should -Invoke Write-Host -Times 2 -Exactly -ParameterFilter { $Object -eq 'Unable to uninstall Microsoft Edge via WinGet' }
+        $script:AppRemovalFailures | Should -Be 2
+    }
+
+    It 'counts no failure for either Edge ID when forced removal succeeds' {
+        Mock Get-AppRemovalFunction { 'Remove-Edge' }
+        Mock Test-AppInWingetList { $true }
+        Mock Request-EdgeForceRemove { $true }
+        Remove-SelectedApps -appsList @('Microsoft.Edge', 'XPFFTQ037JWMHS') | Should -BeTrue
+        Should -Invoke Request-EdgeForceRemove -Times 1 -Exactly
+        $script:AppRemovalFailures | Should -Be 0
+    }
+
+    It 'does not offer forced Edge removal when <Case>' -ForEach @(
+        @{ Case = 'Edge is gone'; InventoryAvailable = $true; Failures = 0 }
+        @{ Case = 'the app list is unavailable'; InventoryAvailable = $false; Failures = 1 }
+    ) {
+        Mock Get-AppRemovalFunction { 'Remove-Edge' }
+        if (-not $InventoryAvailable) { Mock Get-WingetInstalledApps { $null } }
+        $null = Remove-SelectedApps -appsList @('Microsoft.Edge')
+        Should -Invoke Request-EdgeForceRemove -Times 0 -Exactly
+        $script:AppRemovalFailures | Should -Be $Failures
+    }
+
+    It 'verifies all WinGet-based removals with one query after the last removal' {
+        $script:calls = [System.Collections.Generic.List[string]]::new()
+        Mock Get-AppRemovalFunction { param($appId) @{ 'Microsoft.OneDrive' = 'Remove-OneDrive'; 'Microsoft.Edge' = 'Remove-Edge'; 'Winget.App' = 'Remove-WinGetApp' }[$appId] }
+        Mock Remove-WinGetApp { $script:calls.Add($app); New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true }
+        Mock Get-WingetInstalledApps { $script:calls.Add('inventory'); return ,@() }
+
+        Remove-SelectedApps -appsList @('Microsoft.OneDrive', 'Microsoft.Edge', 'Winget.App') | Should -BeTrue
+
+        $script:calls | Should -Be @('Microsoft.OneDrive', 'Microsoft.Edge', 'Winget.App', 'inventory')
+    }
+
+    It 'removes a repeated ID once, ignoring case and keeping the order' {
+        $script:removed = [System.Collections.Generic.List[string]]::new()
+        Mock Remove-AppxApp { $script:removed.Add($app); New-AppRemovalOutcome -AppId $app -Failed $true }
+
+        Remove-SelectedApps -appsList @('Two.App', 'One.App', 'two.app', 'Two.App') | Should -BeFalse
+
+        $script:removed | Should -Be @('Two.App', 'One.App')
+        $script:AppRemovalFailures | Should -Be 2
+    }
+
+    It 'does nothing for an empty selection' -ForEach @(
+        @{ Apps = $null }
+        @{ Apps = @() }
+    ) {
+        Remove-SelectedApps -appsList $Apps | Should -BeTrue
+        Should -Invoke Remove-AppxApp -Times 0 -Exactly
+        Should -Invoke Get-WingetInstalledApps -Times 0 -Exactly
+    }
+
+    It 'ignores stray output from the WinGet step of an Edge removal and continues' {
+        Mock Get-AppRemovalFunction { param($appId) if ($appId -eq 'Microsoft.Edge') { 'Remove-Edge' } else { 'Remove-AppxApp' } }
+        Mock Remove-WinGetApp { 'stray output'; New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true }
+        Mock Test-AppInWingetList { $true }
+        Mock Request-EdgeForceRemove { $true }
+
+        Remove-SelectedApps -appsList @('Microsoft.Edge', 'One.App') | Should -BeTrue
+
+        Should -Invoke Request-EdgeForceRemove -Times 1 -Exactly
+        Should -Invoke Remove-AppxApp -Times 1 -Exactly -ParameterFilter { $app -eq 'One.App' }
+    }
+
+    It 'treats a fallback that writes stray output before failing as failed' {
+        Mock Get-AppRemovalFunction { 'Remove-Edge' }
+        Mock Test-AppInWingetList { $true }
+        Mock Request-EdgeForceRemove { 'stray output'; $false }
+        Remove-SelectedApps -appsList @('Microsoft.Edge') | Should -BeFalse
+        $script:AppRemovalFailures | Should -Be 1
+    }
+
+    It 'ignores stray output from a removal function' {
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
+        Mock Remove-WinGetApp { 'stray output'; New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true }
+
+        Remove-SelectedApps -appsList @('One.App') | Should -BeTrue
+
+        Should -Invoke Test-AppInWingetList -Times 1 -Exactly
+        Should -Invoke Test-AppInWingetList -Times 1 -Exactly -ParameterFilter { $appId -eq 'One.App' }
+    }
+
+    It 'announces the WinGet verification <Times> time(s) when <Case>' -ForEach @(
+        @{ Case = 'WinGet removed several apps'; Function = 'Remove-WinGetApp'; Installed = $true; Deferred = $false; Times = 1 }
+        @{ Case = 'only Appx apps were removed'; Function = 'Remove-AppxApp'; Installed = $true; Deferred = $false; Times = 0 }
+        @{ Case = 'every uninstall was deferred'; Function = 'Remove-WinGetApp'; Installed = $true; Deferred = $true; Times = 0 }
+        @{ Case = 'WinGet is not installed'; Function = 'Remove-WinGetApp'; Installed = $false; Deferred = $false; Times = 0 }
+    ) {
+        $script:WingetInstalled = $Installed
+        $script:removalFunction = $Function
+        $script:needsVerification = -not $Deferred
+        Mock Get-AppRemovalFunction { $script:removalFunction }
+        Mock Remove-WinGetApp { New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $script:needsVerification }
+
+        $null = Remove-SelectedApps -appsList @('One.App', 'Two.App')
+
+        Should -Invoke Write-Host -Times $Times -Exactly -ParameterFilter { $Object -eq 'Verifying app removal via WinGet...' }
+        Should -Invoke Get-WingetInstalledApps -Times $Times -Exactly
+    }
+
+    It 'fails an app with an unsupported removal function and continues with the next one' {
+        Mock Get-AppRemovalFunction { param($appId) if ($appId -eq 'Bad.App') { $null } else { 'Remove-AppxApp' } }
+        Remove-SelectedApps -appsList @('Bad.App', 'Good.App') | Should -BeFalse
+        $script:AppRemovalFailures | Should -Be 1
+        Should -Invoke Remove-AppxApp -Times 1 -Exactly -ParameterFilter { $app -eq 'Good.App' }
     }
 }
 
-Describe 'Get-AppRemovalMethod' {
+Describe 'Get-AppRemovalFunction' {
     BeforeEach {
-        $script:AppRemovalMethodCache = $null
+        $script:AppRemovalFunctionCache = $null
         $script:AppsListFilePath = Join-Path $TestDrive 'Apps.json'
     }
 
     It 'caches aliases and skips malformed IDs' {
-        '{"Apps":[{"AppId":[" One.App ","Alias.App"],"RemovalMethod":"WinGet"},{"AppId":null},{"AppId":42},{"AppId":"Two.App"}]}' |
+        '{"Apps":[{"AppId":[" One.App ","Alias.App"],"RemovalFunction":"Remove-Edge"},{"AppId":null},{"AppId":42},{"AppId":"Two.App","RemovalFunction":"Remove-AppxApp"}]}' |
             Set-Content -LiteralPath $script:AppsListFilePath -Encoding UTF8
 
-        Get-AppRemovalMethod -appId 'One.App' | Should -Be 'WinGet'
-        Get-AppRemovalMethod -appId 'Alias.App' | Should -Be 'WinGet'
-        Get-AppRemovalMethod -appId 'Two.App' | Should -Be 'Appx'
-        Get-AppRemovalMethod -appId 'Unknown.App' | Should -Be 'Appx'
+        Get-AppRemovalFunction -appId 'One.App' | Should -Be 'Remove-Edge'
+        Get-AppRemovalFunction -appId 'Alias.App' | Should -Be 'Remove-Edge'
+        Get-AppRemovalFunction -appId 'Two.App' | Should -Be 'Remove-AppxApp'
+        Get-AppRemovalFunction -appId 'Unknown.App' | Should -Be 'Remove-AppxApp'
     }
 
     It 'resolves WinGet removal for non-ASCII IDs from BOM-less UTF-8 JSON' {
         $appId = 'Test.' + [char]0x00E9 + [char]0x4E2D + [char]0x0416
-        $json = @{ Apps = @(@{ AppId = $appId; RemovalMethod = 'WinGet' }) } | ConvertTo-Json -Depth 4
+        $json = @{ Apps = @(@{ AppId = $appId; RemovalFunction = 'Remove-WinGetApp' }) } | ConvertTo-Json -Depth 4
         [System.IO.File]::WriteAllText($script:AppsListFilePath, $json, [System.Text.UTF8Encoding]::new($false))
 
-        Get-AppRemovalMethod -appId $appId | Should -Be 'WinGet'
+        Get-AppRemovalFunction -appId $appId | Should -Be 'Remove-WinGetApp'
+    }
+
+    It 'rejects the RemovalFunction <Value>' -ForEach @(
+        @{ Value = '"Stop-Computer"' }
+        @{ Value = '"Remove-AppxApp; Stop-Computer"' }
+        @{ Value = '"Request-EdgeForceRemove"' }
+        @{ Value = '["Remove-AppxApp","Remove-Edge"]' }
+        @{ Value = 'null' }
+    ) {
+        '{"Apps":[{"AppId":"One.App","RemovalFunction":' + $Value + '}]}' |
+            Set-Content -LiteralPath $script:AppsListFilePath -Encoding UTF8
+        Mock Write-Warning {}
+
+        Get-AppRemovalFunction -appId 'One.App' | Should -BeNullOrEmpty
+
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*One.App*unsupported RemovalFunction*' }
     }
 
     It 'warns and defaults to Appx when the catalog is malformed' {
         'not json' | Set-Content -LiteralPath $script:AppsListFilePath
         Mock Write-Warning {}
-        Get-AppRemovalMethod -appId 'Unknown.App' | Should -Be 'Appx'
+        Get-AppRemovalFunction -appId 'Unknown.App' | Should -Be 'Remove-AppxApp'
         Should -Invoke Write-Warning -Times 1 -Exactly
     }
 }
@@ -233,7 +362,9 @@ Describe 'Remove-WinGetApp' {
 
     It 'reports unavailable winget without invoking or scheduling removal' {
         $script:WingetInstalled = $false
-        Remove-WinGetApp -app 'One.App' | Should -BeFalse
+        $outcome = Remove-WinGetApp -app 'One.App'
+        $outcome.Failed | Should -BeTrue
+        $outcome.NeedsWinGetVerification | Should -BeTrue
         Should -Invoke Invoke-NonBlocking -Times 0 -Exactly
         Should -Invoke Set-RunOnceWingetTask -Times 0 -Exactly
     }
@@ -244,10 +375,12 @@ Describe 'Remove-WinGetApp' {
         @{ Params = @{ Sysprep = $true }; Scheduled = 1 }
     ) {
         $script:Params = $Params
-        Remove-WinGetApp -app 'One.App'
+        $outcome = Remove-WinGetApp -app 'One.App'
         Should -Invoke Invoke-NonBlocking -Times 1 -Exactly -ParameterFilter { $ArgumentList -eq 'One.App' }
         Should -Invoke Set-RunOnceWingetTask -Times $Scheduled -Exactly -ParameterFilter { $appId -eq 'One.App' }
         $script:WingetDeferredRemovals.ContainsKey('One.App') | Should -Be ([bool]$Scheduled)
+        $outcome.Failed | Should -BeFalse
+        $outcome.NeedsWinGetVerification | Should -Be (-not $Scheduled)
     }
 
     It 'limits a foreground winget uninstall to two minutes' {
@@ -269,7 +402,9 @@ Describe 'Remove-WinGetApp' {
         Mock Get-TargetUserForAppRemoval { 'CurrentUser' }
         Mock Invoke-NonBlocking { [PSCustomObject]@{ ExitCode = -1978335107; Output = @('localized WinGet error') } }
 
-        Remove-WinGetApp -app 'One.App' | Should -BeTrue
+        $outcome = Remove-WinGetApp -app 'One.App'
+        $outcome.Failed | Should -BeFalse
+        $outcome.NeedsWinGetVerification | Should -BeFalse
 
         Should -Invoke Set-RunOnceWingetTask -Times 1 -Exactly -ParameterFilter {
             $appId -eq 'One.App'
@@ -281,14 +416,16 @@ Describe 'Remove-WinGetApp' {
         $script:Params = @{ User = 'Alice' }
         Mock Invoke-NonBlocking { throw 'Operation timed out after 120 seconds' }
 
-        Remove-WinGetApp -app 'One.App' | Should -BeFalse
+        $outcome = Remove-WinGetApp -app 'One.App'
+        $outcome.Failed | Should -BeTrue
+        $outcome.NeedsWinGetVerification | Should -BeFalse
         Should -Invoke Set-RunOnceWingetTask -Times 1 -Exactly
         Should -Invoke Write-Error -Times 1 -Exactly -ParameterFilter {
             $Message -like 'WinGet uninstall for One.App did not complete within 120 seconds:*Operation timed out after 120 seconds*'
         }
     }
 
-    It 'returns true and logs WinGet output regardless of exit code' -ForEach @(
+    It 'needs verification and logs WinGet output regardless of exit code' -ForEach @(
         @{ ExitCode = 0; Output = 'Successfully uninstalled One.App' }
         @{ ExitCode = 1; Output = 'Package was not found' }
         @{ ExitCode = -1978335212; Output = 'No installed package found matching input criteria.' }
@@ -298,18 +435,22 @@ Describe 'Remove-WinGetApp' {
         Mock Invoke-NonBlocking { [PSCustomObject]@{ ExitCode = $script:expectedExitCode; Output = @($script:expectedOutput) } }
         Mock Write-Verbose {}
 
-        Remove-WinGetApp -app 'One.App' | Should -BeTrue
+        $outcome = Remove-WinGetApp -app 'One.App'
+        $outcome.Failed | Should -BeFalse
+        $outcome.NeedsWinGetVerification | Should -BeTrue
 
         Should -Invoke Write-Verbose -Times 1 -Exactly -ParameterFilter { $Message -eq $script:expectedOutput }
         Should -Invoke Write-Verbose -Times 1 -Exactly -ParameterFilter { $Message -eq "WinGet uninstall for One.App returned exit code $script:expectedExitCode." }
     }
 
-    It 'returns the RunOnce scheduling result for a target user' {
+    It 'reports failed RunOnce scheduling for a target user' {
         $script:Params = @{ User = 'Alice' }
         Mock Invoke-NonBlocking { [PSCustomObject]@{ ExitCode = 1; Output = @() } }
         Mock Set-RunOnceWingetTask { $false }
 
-        Remove-WinGetApp -app 'One.App' | Should -BeFalse
+        $outcome = Remove-WinGetApp -app 'One.App'
+        $outcome.Failed | Should -BeTrue
+        $outcome.NeedsWinGetVerification | Should -BeTrue
         $script:WingetDeferredRemovals.ContainsKey('One.App') | Should -BeFalse
     }
 
@@ -384,26 +525,50 @@ Describe 'Remove-AppxApp' {
         }
     }
 
-    It 'returns false when package discovery reports a non-terminating error' {
+    It 'refuses the app ID "<AppId>" without starting a removal' -ForEach @(
+        @{ AppId = '' }
+        @{ AppId = '  ' }
+        @{ AppId = '*' }
+        @{ AppId = 'Microsoft.*' }
+        @{ AppId = 'One.Ap?' }
+        @{ AppId = '[a-z]' }
+    ) {
+        Mock Write-Error {}
+
+        (Remove-AppxApp -app $AppId -targetUser 'AllUsers').Failed | Should -BeTrue
+
+        Should -Invoke Invoke-NonBlocking -Times 0 -Exactly
+        Should -Invoke Write-Error -Times 1 -Exactly -ParameterFilter { $Message -like '*blank or contains wildcard characters*' }
+    }
+
+    It 'defaults to the selected app-removal target and never needs WinGet verification' {
+        Mock Get-TargetUserForAppRemoval { 'CurrentUser' }
+        $outcome = Remove-AppxApp -app 'One.App'
+        $outcome.Failed | Should -BeFalse
+        $outcome.NeedsWinGetVerification | Should -BeFalse
+        Should -Invoke Invoke-NonBlocking -Times 1 -Exactly -ParameterFilter { @($ArgumentList)[1] -eq 'CurrentUser' }
+    }
+
+    It 'reports failure when package discovery reports a non-terminating error' {
         Mock Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) & $ScriptBlock @ArgumentList }
         Mock Get-AppxPackage { Write-Error 'access denied' }
 
-        Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser' 2>$null | Should -BeFalse
+        (Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser' 2>$null).Failed | Should -BeTrue
     }
 
-    It 'returns false when package removal reports a non-terminating error' {
+    It 'reports failure when package removal reports a non-terminating error' {
         Mock Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) & $ScriptBlock @ArgumentList }
         Mock Get-AppxPackage { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
         Mock Remove-AppxPackage { Write-Error 'access denied' }
 
-        Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser' 2>$null | Should -BeFalse
+        (Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser' 2>$null).Failed | Should -BeTrue
     }
 
-    It 'returns false and reports a terminating Appx failure' {
+    It 'reports a terminating Appx failure' {
         Mock Invoke-NonBlocking { throw 'access denied' }
         Mock Write-Error {}
 
-        Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser' | Should -BeFalse
+        (Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser').Failed | Should -BeTrue
         Should -Invoke Write-Error -Times 1 -Exactly -ParameterFilter {
             $Message -like '*Unable to remove One.App via Appx*access denied*'
         }
@@ -435,7 +600,7 @@ Describe 'Remove-AppxApp' {
 
         $output = @(Remove-AppxApp -app 'One.App' -targetUser 'AllUsers' 2>&1)
 
-        $output[-1] | Should -Be $Expected
+        $output[-1].Failed | Should -Be (-not $Expected)
         @($output | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] }).Count | Should -Be $(if ($Expected) { 0 } else { 1 })
         Should -Invoke Write-Host -Times $(if ($Expected) { 1 } else { 0 }) -Exactly -ParameterFilter {
             $Object -eq 'Windows 10 Appx removal reported error 0x80070002 for One.App_1.0, but the removal succeeded.'
@@ -452,7 +617,7 @@ Describe 'Remove-AppxApp' {
         $output = @(Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser' 2>&1)
 
         $output | Should -HaveCount 1
-        $output[0] | Should -BeTrue
+        $output[0].Failed | Should -BeFalse
     }
 
     It 'verifies <Operation> removal for <Target> when the query reports <State>' -ForEach @(
@@ -498,7 +663,7 @@ Describe 'Remove-AppxApp' {
         }
         $output = @(Remove-AppxApp -app 'One.App' -targetUser $targetUser 2>&1)
 
-        $output[-1] | Should -Be ($State -eq 'Absent')
+        $output[-1].Failed | Should -Be ($State -ne 'Absent')
         $errors = @($output | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] })
         $errors.Count | Should -Be $(if ($State -eq 'Absent') { 0 } else { 1 })
         if ($errors.Count) { $errors[0].ToString() | Should -Match '0x80070002' }
@@ -531,7 +696,7 @@ Describe 'Remove-AppxApp' {
 
         $output = @(Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser' 2>&1)
 
-        $output[-1] | Should -BeFalse
+        $output[-1].Failed | Should -BeTrue
         @($output | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] }) | Should -HaveCount 1
     }
 
@@ -575,7 +740,7 @@ Describe 'Remove-AppxApp' {
                 $workerPowerShell.Streams.Error[0].ToString() | Should -Match '0x80070002'
                 $script:appxWorkerResult = $output[-1]
                 Mock Invoke-NonBlocking { $script:appxWorkerResult }
-                Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser' | Should -BeFalse
+                (Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser').Failed | Should -BeTrue
                 Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter {
                     $Message -like '*Unable to verify removal of One.App_1.0*Verification failed*'
                 }
@@ -584,7 +749,7 @@ Describe 'Remove-AppxApp' {
                 # Replay the actual worker result through the caller, where transcription runs.
                 $script:appxWorkerResult = $output[-1]
                 Mock Invoke-NonBlocking { $script:appxWorkerResult }
-                Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser' | Should -BeTrue
+                (Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser').Failed | Should -BeFalse
                 Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter {
                     $Object -eq 'Windows 10 Appx removal reported error 0x80070002 for One.App_1.0, but the removal succeeded.'
                 }
@@ -614,39 +779,6 @@ Describe 'Set-RunOnceWingetTask' {
             param($Operation)
             $script:runOnceOperation = $Operation
         }
-    }
-
-    It 'prevents OneDrive setup and schedules removal in <Profile>' -ForEach @(
-        @{ Profile = 'Default'; Options = @{ Sysprep = $true } }
-        @{ Profile = 'Alice'; Options = @{ User = 'Alice' } }
-    ) {
-        $script:Params = $Options
-        Set-RunOnceWingetTask -appId 'Microsoft.OneDrive' | Should -BeTrue
-        Should -Invoke Invoke-WithTargetUserHive -Times 1 -Exactly -ParameterFilter { $TargetUserName -eq $Profile }
-        Should -Invoke Invoke-RegistryOperation -Times 1 -Exactly -ParameterFilter {
-            $Operation.OperationType -eq 'DeleteValue' -and $Operation.ValueName -eq 'OneDriveSetup' -and
-            $Operation.KeyPath -eq 'HKEY_USERS\Default\SOFTWARE\Microsoft\Windows\CurrentVersion\Run'
-        }
-        Should -Invoke Invoke-RegistryOperation -Times 1 -Exactly -ParameterFilter {
-            $Operation.OperationType -eq 'SetValue' -and $Operation.ValueName -eq 'Uninstall_Microsoft.OneDrive' -and
-            $Operation.KeyPath -like '*\RunOnce'
-        }
-    }
-
-    It 'attempts both operations for all OneDrive targets when <Failure> fails' -ForEach @(
-        @{ Failure = 'DeleteValue' }
-        @{ Failure = 'SetValue' }
-    ) {
-        Mock Get-RunOnceWingetTargetUserNames {
-            [PSCustomObject]@{ UserNames = @('Alice', 'Default'); Success = $true }
-        }
-        Mock Invoke-RegistryOperation { throw 'access denied' } -ParameterFilter { $Operation.OperationType -eq $Failure }
-        Mock Write-Error {}
-
-        Set-RunOnceWingetTask -appId 'Microsoft.OneDrive' -Target ([PSCustomObject]@{ AllUsers = $true }) | Should -BeFalse
-        Should -Invoke Invoke-RegistryOperation -Times 2 -Exactly -ParameterFilter { $Operation.OperationType -eq 'DeleteValue' }
-        Should -Invoke Invoke-RegistryOperation -Times 2 -Exactly -ParameterFilter { $Operation.OperationType -eq 'SetValue' }
-        Should -Invoke Write-Error -Times 2 -Exactly -ParameterFilter { $Message -like '*access denied*' }
     }
 
     It 'writes a direct WinGet command with shell metacharacters kept as literals' {
@@ -746,6 +878,88 @@ Describe 'Set-RunOnceWingetTask' {
     }
 }
 
+Describe 'Remove-OneDrive' {
+    BeforeEach {
+        $script:Params = @{}
+        $script:WingetInstalled = $true
+        $script:WingetDeferredRemovals = @{}
+        $script:operations = [System.Collections.Generic.List[string]]::new()
+        Mock Invoke-NonBlocking { [PSCustomObject]@{ ExitCode = 0; Output = @() } }
+        Mock Get-RunOnceWingetTargetUserNames {
+            [PSCustomObject]@{ UserNames = @('Alice', 'Default'); Success = $true }
+        }
+        Mock Invoke-WithTargetUserHive {
+            param($TargetUserName, $ScriptBlock, $ArgumentObject)
+            $script:hiveUser = $TargetUserName
+            & $ScriptBlock $ArgumentObject
+        }
+        Mock Invoke-RegistryOperation {
+            $key = $Operation.KeyPath.Replace('HKEY_USERS\Default\SOFTWARE\Microsoft\Windows\CurrentVersion\', '')
+            $script:operations.Add("$script:hiveUser $($Operation.OperationType) $key\$($Operation.ValueName)")
+        }
+        Mock Write-Host {}
+        Mock Write-Error {}
+    }
+
+    It 'leaves startup entries alone and needs verification when the uninstall is not deferred' {
+        $outcome = Remove-OneDrive -app 'Microsoft.OneDrive'
+
+        $outcome.NeedsWinGetVerification | Should -BeTrue
+        $script:operations | Should -HaveCount 0
+    }
+
+    It 'removes the setup entry and schedules removal in the same profile for <Profile>' -ForEach @(
+        @{ Profile = 'Default'; Options = @{ Sysprep = $true } }
+        @{ Profile = 'Alice'; Options = @{ User = 'Alice' } }
+    ) {
+        $script:Params = $Options
+
+        $outcome = Remove-OneDrive -app 'Microsoft.OneDrive'
+
+        $outcome.Failed | Should -BeFalse
+        $outcome.NeedsWinGetVerification | Should -BeFalse
+        Should -Invoke Invoke-WithTargetUserHive -Times 1 -Exactly
+        $script:operations | Should -Be @(
+            "$Profile DeleteValue Run\OneDriveSetup"
+            "$Profile SetValue RunOnce\Uninstall_Microsoft.OneDrive"
+        )
+    }
+
+    It 'prepares every profile when WinGet blocks the user-scope uninstall for all users' {
+        Mock Invoke-NonBlocking { [PSCustomObject]@{ ExitCode = -1978335107; Output = @() } }
+
+        (Remove-OneDrive -app 'Microsoft.OneDrive').Failed | Should -BeFalse
+
+        $script:operations | Should -Be @(
+            'Alice DeleteValue Run\OneDriveSetup'
+            'Alice SetValue RunOnce\Uninstall_Microsoft.OneDrive'
+            'Default DeleteValue Run\OneDriveSetup'
+            'Default SetValue RunOnce\Uninstall_Microsoft.OneDrive'
+        )
+    }
+
+    It 'attempts both operations for every profile and reports failure when <Failure> fails' -ForEach @(
+        @{ Failure = 'DeleteValue' }
+        @{ Failure = 'SetValue' }
+    ) {
+        Mock Invoke-NonBlocking { [PSCustomObject]@{ ExitCode = -1978335107; Output = @() } }
+        Mock Invoke-RegistryOperation { throw 'access denied' } -ParameterFilter { $Operation.OperationType -eq $Failure }
+
+        (Remove-OneDrive -app 'Microsoft.OneDrive').Failed | Should -BeTrue
+
+        $script:WingetDeferredRemovals.ContainsKey('Microsoft.OneDrive') | Should -BeFalse
+        Should -Invoke Invoke-RegistryOperation -Times 2 -Exactly -ParameterFilter { $Operation.OperationType -eq 'DeleteValue' }
+        Should -Invoke Invoke-RegistryOperation -Times 2 -Exactly -ParameterFilter { $Operation.OperationType -eq 'SetValue' }
+        Should -Invoke Write-Error -Times 2 -Exactly -ParameterFilter { $Message -like "*Microsoft.OneDrive*$Failure*access denied*" }
+    }
+
+    It 'does not touch the setup entry when another app is deferred' {
+        $script:Params = @{ User = 'Alice' }
+        $null = Remove-Edge -app 'Microsoft.Edge'
+        $script:operations | Should -Be @('Alice SetValue RunOnce\Uninstall_Microsoft.Edge')
+    }
+}
+
 Describe 'AllUsers deferred WinGet profile enumeration' {
     BeforeEach {
         $script:Params = @{}
@@ -763,7 +977,7 @@ Describe 'AllUsers deferred WinGet profile enumeration' {
         Mock Test-Path { $true }
         Mock Write-Warning {}
         Mock Write-Host {}
-        Mock Get-AppRemovalMethod { 'WinGet' }
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
         Mock Invoke-NonBlocking { [PSCustomObject]@{ ExitCode = -1978335107; Output = @() } }
         Mock Invoke-WithTargetUserHive {}
         Mock Get-WingetInstalledApps { return ,@() }
@@ -772,6 +986,7 @@ Describe 'AllUsers deferred WinGet profile enumeration' {
 
     It 'defers both Edge IDs after successful Sysprep scheduling without immediate verification or a force-removal prompt' {
         $script:Params = @{ Sysprep = $true; AppRemovalTarget = 'AllUsers' }
+        Mock Get-AppRemovalFunction { 'Remove-Edge' }
         Mock Invoke-NonBlocking { [PSCustomObject]@{ ExitCode = 1; Output = @() } }
         Mock Set-RunOnceWingetTask { $true }
         Mock Request-EdgeForceRemove {}

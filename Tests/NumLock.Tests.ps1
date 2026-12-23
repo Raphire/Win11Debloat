@@ -3,6 +3,7 @@ BeforeAll {
     . "$PSScriptRoot\..\Scripts\Helpers\Registry-PathHelpers.ps1"
     . "$PSScriptRoot\..\Scripts\Features\NumLock.ps1"
     . "$PSScriptRoot\..\Scripts\Features\Get-CurrentTweakState.ps1"
+    . "$PSScriptRoot\..\Scripts\Features\Feature-Actions.ps1"
     . "$PSScriptRoot\..\Scripts\Features\Invoke-Changes.ps1"
     . "$PSScriptRoot\..\Scripts\Helpers\Get-RegFileOperations.ps1"
     . "$PSScriptRoot\..\Scripts\Features\Backup-RegistryState.ps1"
@@ -66,6 +67,7 @@ Describe 'Num Lock at startup' {
         $original = $script:Features.DisableNumLock
         $feature = [PSCustomObject]@{
             FeatureId = 'DisableNumLock'
+            ApplyFunction = 'Disable-NumLockAtStartup'
             RegistryValues = @(@{ Path = 'HKEY_CURRENT_USER\Software\TestKeyboard'; Name = 'TestFlags' })
         }
         $script:root = [PSCustomObject]@{ TestFlags = '7' }

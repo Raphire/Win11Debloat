@@ -114,6 +114,55 @@ Describe 'Invoke-ForceRemoveEdge' {
         Get-TestEdgeUpdateKey | Should -BeNullOrEmpty
     }
 
+    It 'treats uninstaller exit code <ExitCode> as success and removes the leftovers' -ForEach @(
+        @{ ExitCode = 0 }
+        @{ ExitCode = 19 }
+        @{ ExitCode = 29 }
+    ) {
+        Set-TestUninstaller
+        $shortcut = Join-Path $env:PUBLIC 'Desktop\Microsoft Edge.lnk'
+        New-Item -Path $shortcut -ItemType File -Force | Out-Null
+        Mock Invoke-NonBlocking { $ExitCode }
+
+        Invoke-ForceRemoveEdge | Should -BeTrue
+
+        Test-Path -Path $shortcut | Should -BeFalse
+        Should -Invoke Remove-EdgeAutostartValue -Times 4 -Exactly
+        Should -Invoke Write-Warning -Times 0 -Exactly
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -eq 'Microsoft Edge was uninstalled' }
+        Should -Invoke Write-Host -Times 0 -Exactly -ParameterFilter { $Object -like '*restart*' }
+    }
+
+    It 'keeps leftovers on uninstaller exit code <ExitCode>' -ForEach @(
+        @{ ExitCode = 20 }
+        @{ ExitCode = 21 }
+        @{ ExitCode = 93 }
+    ) {
+        Set-TestUninstaller
+        $shortcut = Join-Path $env:PUBLIC 'Desktop\Microsoft Edge.lnk'
+        New-Item -Path $shortcut -ItemType File -Force | Out-Null
+        Mock Invoke-NonBlocking { $ExitCode }
+
+        Invoke-ForceRemoveEdge | Should -BeFalse
+
+        Test-Path -Path $shortcut | Should -BeTrue
+        Should -Invoke Remove-EdgeAutostartValue -Times 0 -Exactly
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -eq "Microsoft Edge uninstaller failed with exit code $ExitCode." }
+    }
+
+    It 'reports failure even if the uninstaller already removed its registry entry' {
+        Set-TestUninstaller
+        Mock Invoke-NonBlocking {
+            [Microsoft.Win32.Registry]::CurrentUser.DeleteSubKeyTree("$script:testSubKey\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge", $true)
+            return 93
+        }
+
+        Invoke-ForceRemoveEdge | Should -BeFalse
+
+        Should -Invoke Remove-EdgeAutostartValue -Times 0 -Exactly
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*exit code 93*' }
+    }
+
     It 'cleans up the temporary state when an exception is thrown' {
         Set-TestUninstaller
         Mock Invoke-NonBlocking { throw 'boom' }

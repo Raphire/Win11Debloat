@@ -61,7 +61,9 @@ function Invoke-ForceRemoveEdge {
             $process = Start-Process cmd.exe "/c $cmd" -WindowStyle Hidden -Wait -PassThru
             return $process.ExitCode
         } -ArgumentList $uninstallString
-        if ($exitCode -ne 0) {
+
+        # Chromium reports 19 for a successful uninstall and 29 when a restart is required.
+        if ($exitCode -notin 0, 19, 29) {
             Write-Warning "Microsoft Edge uninstaller failed with exit code $exitCode."
             return $false
         }

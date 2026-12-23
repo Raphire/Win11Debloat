@@ -141,7 +141,7 @@ function Update-MainWindowHomeContentPosition {
     if ($HomeContentPanel) {
         $availableHeight = $Window.ActualHeight - 32  # subtract title bar height
         if ($availableHeight -gt 0) {
-            $topMargin = ($availableHeight - 584) * 0.5
+            $topMargin = [Math]::Max(0, ($availableHeight - 624) * 0.5)
             $HomeContentPanel.Margin = [System.Windows.Thickness]::new(0, $topMargin, 0, 0)
         }
     }

@@ -388,7 +388,7 @@
     "Description": "擷取、註釋、儲存及分享螢幕擷取畫面"
   },
   "Microsoft.StartExperiencesApp": {
-    "FriendlyName": "開始體驗應用程式",
+    "FriendlyName": "Start Experiences App",
     "Description": "此應用程式提供 Windows 小工具的「我的摘要」功能"
   },
   "Microsoft.SurfaceHub": {

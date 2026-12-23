@@ -388,7 +388,7 @@
     "Description": "Создание снимков экрана, добавление пометок, сохранение и отправка"
   },
   "Microsoft.StartExperiencesApp": {
-    "FriendlyName": "Приложение Start Experiences",
+    "FriendlyName": "Start Experiences App",
     "Description": "Это приложение обеспечивает работу ленты My Feed в мини-приложениях Windows"
   },
   "Microsoft.SurfaceHub": {

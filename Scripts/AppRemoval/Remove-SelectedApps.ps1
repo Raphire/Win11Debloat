@@ -561,6 +561,7 @@ function Get-RunOnceWingetTargetUserNames {
     Writes through Invoke-WithTargetUserHive,
     which handles hive loading and HKEY_USERS\Default → SID remapping.
     Used instead of static .reg files to avoid file dependency for each WinGet app.
+    For OneDrive, also removes the startup entry that installs it at sign-in.
 
     Invokes winget.exe directly with a quoted app ID, without a shell wrapper.
     Escapes embedded quotes and trailing backslashes for native argument parsing,
@@ -605,7 +606,17 @@ function Set-RunOnceWingetTask {
         return $false
     }
 
-    $operation = [PSCustomObject]@{
+    $operations = @()
+    # Prevent Windows from automatically installing OneDrive at first sign-in.
+    if ($appId -eq 'Microsoft.OneDrive') {
+        $operations += [PSCustomObject]@{
+            KeyPath       = 'HKEY_USERS\Default\SOFTWARE\Microsoft\Windows\CurrentVersion\Run'
+            ValueName     = 'OneDriveSetup'
+            OperationType = 'DeleteValue'
+        }
+    }
+
+    $operations += [PSCustomObject]@{
         KeyPath       = 'HKEY_USERS\Default\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce'
         ValueName     = $taskName
         ValueType     = 'String'
@@ -616,12 +627,21 @@ function Set-RunOnceWingetTask {
     foreach ($targetUserName in $targetUserNames) {
         try {
             Invoke-WithTargetUserHive -TargetUserName $targetUserName -ScriptBlock {
-                param($op)
-                Invoke-RegistryOperation -Operation $op -RegFilePath '<dynamic>'
-            } -ArgumentObject $operation
+                param($ops)
+                $failures = @()
+                foreach ($op in $ops) {
+                    try {
+                        Invoke-RegistryOperation -Operation $op -RegFilePath '<dynamic>'
+                    }
+                    catch {
+                        $failures += "$($op.OperationType) '$($op.ValueName)': $_"
+                    }
+                }
+                if ($failures.Count) { throw ($failures -join '; ') }
+            } -ArgumentObject $operations
         }
         catch {
-            Write-Error "Failed to schedule uninstall task for $($appId) for '$targetUserName': $_"
+            Write-Error "Failed to prepare deferred uninstall of $($appId) for '$targetUserName': $_"
             $allSucceeded = $false
         }
     }

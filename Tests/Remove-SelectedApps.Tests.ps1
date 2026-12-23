@@ -616,6 +616,39 @@ Describe 'Set-RunOnceWingetTask' {
         }
     }
 
+    It 'prevents OneDrive setup and schedules removal in <Profile>' -ForEach @(
+        @{ Profile = 'Default'; Options = @{ Sysprep = $true } }
+        @{ Profile = 'Alice'; Options = @{ User = 'Alice' } }
+    ) {
+        $script:Params = $Options
+        Set-RunOnceWingetTask -appId 'Microsoft.OneDrive' | Should -BeTrue
+        Should -Invoke Invoke-WithTargetUserHive -Times 1 -Exactly -ParameterFilter { $TargetUserName -eq $Profile }
+        Should -Invoke Invoke-RegistryOperation -Times 1 -Exactly -ParameterFilter {
+            $Operation.OperationType -eq 'DeleteValue' -and $Operation.ValueName -eq 'OneDriveSetup' -and
+            $Operation.KeyPath -eq 'HKEY_USERS\Default\SOFTWARE\Microsoft\Windows\CurrentVersion\Run'
+        }
+        Should -Invoke Invoke-RegistryOperation -Times 1 -Exactly -ParameterFilter {
+            $Operation.OperationType -eq 'SetValue' -and $Operation.ValueName -eq 'Uninstall_Microsoft.OneDrive' -and
+            $Operation.KeyPath -like '*\RunOnce'
+        }
+    }
+
+    It 'attempts both operations for all OneDrive targets when <Failure> fails' -ForEach @(
+        @{ Failure = 'DeleteValue' }
+        @{ Failure = 'SetValue' }
+    ) {
+        Mock Get-RunOnceWingetTargetUserNames {
+            [PSCustomObject]@{ UserNames = @('Alice', 'Default'); Success = $true }
+        }
+        Mock Invoke-RegistryOperation { throw 'access denied' } -ParameterFilter { $Operation.OperationType -eq $Failure }
+        Mock Write-Error {}
+
+        Set-RunOnceWingetTask -appId 'Microsoft.OneDrive' -Target ([PSCustomObject]@{ AllUsers = $true }) | Should -BeFalse
+        Should -Invoke Invoke-RegistryOperation -Times 2 -Exactly -ParameterFilter { $Operation.OperationType -eq 'DeleteValue' }
+        Should -Invoke Invoke-RegistryOperation -Times 2 -Exactly -ParameterFilter { $Operation.OperationType -eq 'SetValue' }
+        Should -Invoke Write-Error -Times 2 -Exactly -ParameterFilter { $Message -like '*access denied*' }
+    }
+
     It 'writes a direct WinGet command with shell metacharacters kept as literals' {
         Set-RunOnceWingetTask -appId "Vendor.App&'Test"
         Should -Invoke Invoke-WithTargetUserHive -Times 1 -Exactly -ParameterFilter { $TargetUserName -eq 'Alice' }
@@ -665,6 +698,7 @@ Describe 'Set-RunOnceWingetTask' {
 
     It 'keeps a typical command within the RunOnce limit' {
         Set-RunOnceWingetTask -appId 'Microsoft.Edge' | Should -BeTrue
+        Should -Invoke Invoke-RegistryOperation -Times 1 -Exactly
         $script:runOnceOperation.ValueData.Length | Should -Be 93
     }
 

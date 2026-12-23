@@ -456,22 +456,37 @@
                 <TabItem Header="%LANG:HomeTabHeader%" x:Name="HomeTab">
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <StackPanel x:Name="HomeContentPanel" HorizontalAlignment="Center" VerticalAlignment="Top">
-                            <!-- Logo -->
-                            <Viewbox Width="250" Height="250" Margin="0,0,0,16" HorizontalAlignment="Center">
-                                <Grid Width="250" Height="250">
-                                    <!-- Windows logo style icon -->
-                                    <Path x:Name="LogoFallback" Data="M0,0 L80,0 L80,80 L0,80 Z M90,0 L170,0 L170,80 L90,80 Z M0,90 L80,90 L80,170 L0,170 Z M90,90 L170,90 L170,170 L90,170 Z" 
-                                        Fill="{DynamicResource ButtonBgColor}" Stretch="Uniform" Margin="10"/>
-                                    <!-- Sparkle effects -->
-                                    <Canvas HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="80" Height="80" Margin="0,0,2,2">
-                                        <Path Canvas.Left="12" Canvas.Top="32" Data="M12,0 L14,10 L24,12 L14,14 L12,24 L10,14 L0,12 L10,10 Z" 
-                                              Fill="{DynamicResource AppAccentColor}" Width="60" Height="60" Stretch="Uniform"/>
-                                        <Path Canvas.Left="0" Canvas.Top="0" Data="M6,0 L7,5 L12,6 L7,7 L6,12 L5,7 L0,6 L5,5 Z" 
-                                              Fill="{DynamicResource AppAccentColor}" Width="40" Height="40" Stretch="Uniform"/>
-                                        <Path Canvas.Left="55" Canvas.Top="16" Data="M4,0 L5,3 L8,4 L5,5 L4,8 L3,5 L0,4 L3,3 Z" 
-                                              Fill="{DynamicResource AppAccentColor}" Width="25" Height="25" Stretch="Uniform"/>
-                                    </Canvas>
-                                </Grid>
+                            <!-- Logo: vector shapes, since WPF cannot load SVG files.
+                                 The canvas is sized to the panes so that they are centered; the stars overflow it. -->
+                            <Viewbox Width="270" Height="270" Margin="0,0,0,36" HorizontalAlignment="Center">
+                                <Canvas Width="45" Height="45">
+                                    <!-- Window panes -->
+                                    <Path Data="M3,1 H19 A2,2 0 0 1 21,3 V19 A2,2 0 0 1 19,21 H3 A2,2 0 0 1 1,19 V3 A2,2 0 0 1 3,1 Z M26,1 H42 A2,2 0 0 1 44,3 V19 A2,2 0 0 1 42,21 H26 A2,2 0 0 1 24,19 V3 A2,2 0 0 1 26,1 Z M3,24 H19 A2,2 0 0 1 21,26 V42 A2,2 0 0 1 19,44 H3 A2,2 0 0 1 1,42 V26 A2,2 0 0 1 3,24 Z M26,24 H42 A2,2 0 0 1 44,26 V42 A2,2 0 0 1 42,44 H26 A2,2 0 0 1 24,42 V26 A2,2 0 0 1 26,24 Z">
+                                        <Path.Fill>
+                                            <LinearGradientBrush MappingMode="Absolute" StartPoint="6,1" EndPoint="31,44">
+                                                <GradientStop Offset="0" Color="#32C5FF"/>
+                                                <GradientStop Offset="0.55" Color="#078AFA"/>
+                                                <GradientStop Offset="1" Color="#0059D9"/>
+                                            </LinearGradientBrush>
+                                        </Path.Fill>
+                                    </Path>
+                                    <!-- Stars -->
+                                    <Path Data="F1 M14.3188 3.0687C14.9375 10.6625 15.8375 11.5625 23.4312 12.1812A1.0688 1.0688 0 0 1 23.4312 14.3188C15.8375 14.9375 14.9375 15.8375 14.3188 23.4312A1.0688 1.0688 0 0 1 12.1812 23.4312C11.5625 15.8375 10.6625 14.9375 3.0687 14.3188A1.0688 1.0688 0 0 1 3.0687 12.1812C10.6625 11.5625 11.5625 10.6625 12.1812 3.0687A1.0688 1.0688 0 0 1 14.3188 3.0687ZM26.2838 18.0337C26.7375 23.6025 27.3975 24.2625 32.9662 24.7162A0.7838 0.7838 0 0 1 32.9662 26.2838C27.3975 26.7375 26.7375 27.3975 26.2838 32.9662A0.7838 0.7838 0 0 1 24.7162 32.9662C24.2625 27.3975 23.6025 26.7375 18.0337 26.2838A0.7838 0.7838 0 0 1 18.0337 24.7162C23.6025 24.2625 24.2625 23.6025 24.7162 18.0337A0.7838 0.7838 0 0 1 26.2838 18.0337ZM10.4275 26.8025C10.675 29.84 11.035 30.2 14.0725 30.4475A0.4275 0.4275 0 0 1 14.0725 31.3025C11.035 31.55 10.675 31.91 10.4275 34.9475A0.4275 0.4275 0 0 1 9.5725 34.9475C9.325 31.91 8.965 31.55 5.9275 31.3025A0.4275 0.4275 0 0 1 5.9275 30.4475C8.965 30.2 9.325 29.84 9.5725 26.8025A0.4275 0.4275 0 0 1 10.4275 26.8025Z">
+                                        <Path.RenderTransform>
+                                            <MatrixTransform Matrix="-0.8,0,0,-0.8,52,52"/>
+                                        </Path.RenderTransform>
+                                        <Path.Fill>
+                                            <LinearGradientBrush StartPoint="0.2,0" EndPoint="0.8,1">
+                                                <GradientStop Offset="0" Color="#FFDF36"/>
+                                                <GradientStop Offset="1" Color="#FFAC00"/>
+                                            </LinearGradientBrush>
+                                        </Path.Fill>
+                                        <Path.Effect>
+                                            <!-- WPF treats the shadow color as linear light; #BC7E00 renders as #803500 -->
+                                            <DropShadowEffect ShadowDepth="0" BlurRadius="3" Color="#BC7E00" Opacity="0.45"/>
+                                        </Path.Effect>
+                                    </Path>
+                                </Canvas>
                             </Viewbox>
                             
                             <!-- Title -->

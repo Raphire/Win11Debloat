@@ -244,6 +244,18 @@ Describe 'Remove-SelectedApps' {
         Should -Invoke Get-WingetInstalledApps -Times 0 -Exactly
     }
 
+    It 'ignores stray output from the WinGet step of an Edge removal and continues' {
+        Mock Get-AppRemovalFunction { param($appId) if ($appId -eq 'Microsoft.Edge') { 'Remove-Edge' } else { 'Remove-AppxApp' } }
+        Mock Remove-WinGetApp { 'stray output'; New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true }
+        Mock Test-AppInWingetList { $true }
+        Mock Request-EdgeForceRemove { $true }
+
+        Remove-SelectedApps -appsList @('Microsoft.Edge', 'One.App') | Should -BeTrue
+
+        Should -Invoke Request-EdgeForceRemove -Times 1 -Exactly
+        Should -Invoke Remove-AppxApp -Times 1 -Exactly -ParameterFilter { $app -eq 'One.App' }
+    }
+
     It 'treats a fallback that writes stray output before failing as failed' {
         Mock Get-AppRemovalFunction { 'Remove-Edge' }
         Mock Test-AppInWingetList { $true }

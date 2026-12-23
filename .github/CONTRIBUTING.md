@@ -209,6 +209,8 @@ Avoid these common mistakes when contributing:
 
 9. **Missing Translation Entry**: A new Feature, Category, UI Group, or App needs a matching entry in `Config/Languages/en-US/` (see [Localizing UI Text](#localizing-ui-text)). Without one, the GUI silently falls back to displaying the raw `FeatureId`/`CategoryId`/`GroupId`/`AppId` instead of your `Label`/`ToolTip`/`FriendlyName`/`Description` text.
 
+10. **Catalog Version**: Only change `Version` in `Config/Apps.json` or `Config/Features.json` when the file format changes, not when adding entries. Update the expected version in `Win11Debloat.ps1` at the same time, otherwise the script will not start.
+
 ## Implementing New Features
 
 ### Adding Support for a New App

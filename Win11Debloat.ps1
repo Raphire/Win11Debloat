@@ -336,8 +336,9 @@ foreach ($catalog in @(
         $foundVersion = $null
     }
 
-    if ($foundVersion -ne $catalog.Version) {
-        Write-Error "$(Split-Path $catalog.Path -Leaf) is not compatible with this version of Win11Debloat (expected version $($catalog.Version), found '$foundVersion'). Please download Win11Debloat again."
+    # Require text, because PowerShell also treats values such as true and [] as a match
+    if ($foundVersion -isnot [string] -or $foundVersion -ne $catalog.Version) {
+        Write-Error "$(Split-Path $catalog.Path -Leaf) is not compatible with this version of Win11Debloat (expected version $($catalog.Version), found '$foundVersion'). Please download Win11Debloat again, or update your customized file to the new format."
         Write-Output "Press any key to exit..."
         $null = [System.Console]::ReadKey()
         Exit 1

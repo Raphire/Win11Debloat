@@ -15,7 +15,8 @@
 function Remove-Edge {
     param([string]$app)
 
-    $outcome = Remove-WinGetApp -app $app
+    # The outcome is the last value, so stray output cannot get in the way of changing it.
+    $outcome = Remove-WinGetApp -app $app | Select-Object -Last 1
     $outcome.DisplayName = 'Microsoft Edge'
     $outcome.FallbackFunction = 'Request-EdgeForceRemove'
     return $outcome

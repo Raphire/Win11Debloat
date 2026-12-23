@@ -49,6 +49,9 @@ Describe 'Catalog version check at startup' {
             @{ File = $file; Case = 'has an old version'; Content = '{"Version":"1.1"}' }
             @{ File = $file; Case = 'has no version'; Content = '{}' }
             @{ File = $file; Case = 'is not valid JSON'; Content = 'not json' }
+            @{ File = $file; Case = 'has true as its version'; Content = '{"Version":true}' }
+            @{ File = $file; Case = 'has an empty list as its version'; Content = '{"Version":[]}' }
+            @{ File = $file; Case = 'has a list as its version'; Content = '{"Version":["2.0"]}' }
         }
     ) {
         $Content | Set-Content -LiteralPath (Join-Path $TestDrive $File)

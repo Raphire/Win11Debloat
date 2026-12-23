@@ -15,37 +15,39 @@ function Invoke-FeatureApply {
         [string]$FeatureId
     )
 
+    $feature = $script:Features[$FeatureId]
+    if (-not $feature.RegistryKey -and -not $feature.ApplyFunction -and -not $feature.RemoveApps) {
+        Write-Warning "Unknown feature '$FeatureId' could not be applied."
+        return $false
+    }
+
+    $applyText = Get-Translation -Key $FeatureId -Field 'ApplyText' -Section 'Features'
+
     try {
-        $feature = $script:Features[$FeatureId]
-        $applyText = Get-Translation -Key $FeatureId -Field 'ApplyText' -Section 'Features'
+        # Check the function first, so that a bad reference cannot leave the feature half applied.
+        if ($feature.ApplyFunction) { Assert-FeatureFunction $feature.ApplyFunction }
 
-        if ($feature.RegistryKey -or $feature.ApplyFunction -or $feature.RemoveApps) {
-            # Check the function first, so that a bad reference cannot leave the feature half applied.
-            if ($feature.ApplyFunction) { Assert-FeatureFunction $feature.ApplyFunction }
-
-            if ($feature.RegistryKey) {
-                if (-not (Import-RegistryFile "> $applyText..." $feature.RegistryKey)) { return $false }
-            }
-            elseif (-not $feature.ApplyFunction) {
-                Write-FeatureHeader -FeatureId $FeatureId
-            }
-
-            if ($feature.ApplyFunction) {
-                # The result is the last value, so stray output cannot turn a failure into a success.
-                $succeeded = & $feature.ApplyFunction | Select-Object -Last 1
-                if (-not $succeeded) { return $false }
-            }
-            if ($feature.RemoveApps) { return (Remove-SelectedApps @($feature.RemoveApps)) }
-            return $true
+        if ($feature.RegistryKey) {
+            if (-not (Import-RegistryFile "> $applyText..." $feature.RegistryKey)) { return $false }
         }
+        elseif (-not $feature.ApplyFunction) {
+            # Registry imports and apply functions write their own header.
+            Write-FeatureHeader -FeatureId $FeatureId
+        }
+
+        if ($feature.ApplyFunction) {
+            # The result is the last value, so stray output cannot turn a failure into a success.
+            $succeeded = & $feature.ApplyFunction | Select-Object -Last 1
+            if (-not $succeeded) { return $false }
+        }
+
+        if ($feature.RemoveApps) { return (Remove-SelectedApps @($feature.RemoveApps)) }
+        return $true
     }
     catch {
         Write-Warning "Failed to apply '$applyText': $($_.Exception.Message)"
         return $false
     }
-
-    Write-Warning "Unknown feature '$FeatureId' could not be applied."
-    return $false
 }
 
 
@@ -70,28 +72,29 @@ function Invoke-FeatureUndo {
         return $false
     }
 
+    if (-not $feature.RegistryUndoKey -and -not $feature.UndoFunction) {
+        Write-Warning "Feature '$FeatureId' does not support undo."
+        return $false
+    }
+
     $undoText = Get-Translation -Key $FeatureId -Field 'ApplyUndoText' -Section 'Features'
 
     try {
-        if ($feature.RegistryUndoKey -or $feature.UndoFunction) {
-            if ($feature.UndoFunction) { Assert-FeatureFunction $feature.UndoFunction }
+        # Check the function first, so that a bad reference cannot leave the feature half undone.
+        if ($feature.UndoFunction) { Assert-FeatureFunction $feature.UndoFunction }
 
-            if ($feature.RegistryUndoKey -and
-                -not (Import-RegistryFile "> $undoText" (Resolve-UndoRegFilePath $feature.RegistryUndoKey))) {
-                return $false
-            }
-
-            if ($feature.UndoFunction) { return (& $feature.UndoFunction | Select-Object -Last 1) }
-            return $true
+        if ($feature.RegistryUndoKey) {
+            $undoFile = Resolve-UndoRegFilePath $feature.RegistryUndoKey
+            if (-not (Import-RegistryFile "> $undoText" $undoFile)) { return $false }
         }
+
+        if ($feature.UndoFunction) { return (& $feature.UndoFunction | Select-Object -Last 1) }
+        return $true
     }
     catch {
         Write-Warning "Failed to undo '$undoText': $($_.Exception.Message)"
         return $false
     }
-
-    Write-Warning "Feature '$FeatureId' does not support undo."
-    return $false
 }
 
 

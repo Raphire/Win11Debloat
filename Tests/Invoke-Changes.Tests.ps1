@@ -23,6 +23,7 @@ BeforeAll {
 
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-LanguageFile.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Windows-BuildHelpers.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Get-PrimaryAppId.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-RebootFeatureLabels.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Feature-Actions.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Invoke-Changes.ps1')
@@ -331,6 +332,7 @@ Describe 'Invoke-FeatureApply' {
 
 Describe 'Invoke-ApplyFeatures' {
     BeforeEach {
+        $script:CompletedFeatures = [ordered]@{}
         $script:CancelRequested = $false
         $script:Features = @{
             One = [PSCustomObject]@{ ApplyText = 'Apply one' }
@@ -360,6 +362,27 @@ Describe 'Invoke-ApplyFeatures' {
         $script:progressCalls | Should -HaveCount 0
     }
 
+    It 'does not count an interrupted application as a failed feature' {
+        $script:FeatureFailures = 0
+        Mock Invoke-FeatureApply { $script:CancelRequested = $true; $false }
+
+        Invoke-ApplyFeatures -FeatureIds @('One', 'Two') -StartStep 1 -TotalSteps 2
+
+        $script:FeatureFailures | Should -Be 0
+        Should -Invoke Invoke-FeatureApply -Times 1 -Exactly
+    }
+
+    It 'does not count a failed app removal as a failed feature too' {
+        $script:FeatureFailures = 0
+        $script:AppRemovalFailures = 0
+        Mock Invoke-FeatureApply { $script:AppRemovalFailures++; $false }
+
+        Invoke-ApplyFeatures -FeatureIds @('One') -StartStep 1 -TotalSteps 1
+
+        $script:FeatureFailures | Should -Be 0
+        $script:AppRemovalFailures | Should -Be 1
+    }
+
     It 'counts a failed feature application and continues with later features' {
         $script:FeatureFailures = 0
         Mock Invoke-FeatureApply {
@@ -370,12 +393,15 @@ Describe 'Invoke-ApplyFeatures' {
         Invoke-ApplyFeatures -FeatureIds @('One', 'Two') -StartStep 1 -TotalSteps 2
 
         $script:FeatureFailures | Should -Be 1
+        $script:CompletedFeatures.Contains('One') | Should -BeFalse
+        $script:CompletedFeatures['Two'] | Should -Be 'Label'
         Should -Invoke Invoke-FeatureApply -Times 2 -Exactly
     }
 }
 
 Describe 'Invoke-UndoFeatures' {
     BeforeEach {
+        $script:CompletedFeatures = [ordered]@{}
         $script:CancelRequested = $false
         $script:ApplyProgressCallback = $null
         $script:Features = @{
@@ -392,6 +418,7 @@ Describe 'Invoke-UndoFeatures' {
         Invoke-UndoFeatures -FeatureIds @('RegistryUndo') -StartStep 1 -TotalSteps 1
 
         Should -Invoke Invoke-FeatureUndo -Times 1 -Exactly -ParameterFilter { $FeatureId -eq 'RegistryUndo' }
+        $script:CompletedFeatures['RegistryUndo'] | Should -Be 'UndoLabel'
     }
 
     It 'handles unknown and custom features without attempting a registry import' {
@@ -403,12 +430,24 @@ Describe 'Invoke-UndoFeatures' {
 
     It 'counts one failure when a feature undo fails' {
         $script:FeatureFailures = 0
+        $script:CompletedFeatures['RegistryUndo'] = 'Label'
         Mock Invoke-FeatureUndo { $false }
 
         Invoke-UndoFeatures -FeatureIds @('RegistryUndo') -StartStep 1 -TotalSteps 1
 
         $script:FeatureFailures | Should -Be 1
+        $script:CompletedFeatures['RegistryUndo'] | Should -Be 'Label'
         Should -Invoke Invoke-FeatureUndo -Times 1 -Exactly
+    }
+
+    It 'does not count an interrupted undo as a failed feature' {
+        $script:FeatureFailures = 0
+        Mock Invoke-FeatureUndo { $script:CancelRequested = $true; $false }
+
+        Invoke-UndoFeatures -FeatureIds @('RegistryUndo') -StartStep 1 -TotalSteps 1
+
+        $script:FeatureFailures | Should -Be 0
+        $script:CompletedFeatures.Count | Should -Be 0
     }
 
     It 'stops before undoing when cancellation is requested' {
@@ -524,6 +563,7 @@ Describe 'Invoke-FeatureUndo' {
 
 Describe 'Invoke-AllChanges' {
     BeforeEach {
+        $script:AppRemovalAliases = $null
         $script:Params = @{ RegistryApply = $true; CustomApply = $true }
         $script:UndoParams = @{ RegistryUndo = $true }
         $script:ControlParams = @('WhatIf', 'Silent', 'User', 'Sysprep')
@@ -598,11 +638,15 @@ Describe 'Invoke-AllChanges' {
         Should -Invoke Invoke-UndoFeatures -Times 0 -Exactly
     }
 
-    It 'does not enter the undo phase when cancellation occurs during apply' {
-        Mock Invoke-ApplyFeatures { $script:CancelRequested = $true }
+    It 'reports earlier app failures but skips undo when cancelled during apply' {
+        Mock Invoke-ApplyFeatures {
+            $script:AppRemovalIssues['One.App'] = 'Failed'
+            $script:CancelRequested = $true
+        }
         Invoke-AllChanges
         Should -Invoke Invoke-ApplyFeatures -Times 1 -Exactly
         Should -Invoke Invoke-UndoFeatures -Times 0 -Exactly
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*One.App*' }
     }
 
     It 'rejects SYSTEM execution without an explicit user target' {
@@ -642,24 +686,59 @@ Describe 'Invoke-AllChanges' {
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -match '1 feature change\(s\) failed\.' }
     }
 
-    It 'reports app removal failures after all requested work completes' {
+    It 'lists each app once and counts only failures when the <First> Edge ID is processed first' -ForEach @(
+        @{ First = 'failed'; Issues = [ordered]@{ 'XPFFTQ037JWMHS' = 'Failed'; 'Microsoft.Edge' = 'Unverified'; 'XP9CXNGPPJ97XX' = 'Failed'; 'Other.App' = 'Unverified' } }
+        @{ First = 'unverified'; Issues = [ordered]@{ 'Microsoft.Edge' = 'Unverified'; 'XPFFTQ037JWMHS' = 'Failed'; 'XP9CXNGPPJ97XX' = 'Failed'; 'Other.App' = 'Unverified' } }
+    ) {
         $script:Params = @{ CustomApply = $true }
         $script:UndoParams = @{}
-        Mock Invoke-ApplyFeatures { $script:AppRemovalFailures = 2 }
+        $script:issues = $Issues
+        Mock Invoke-ApplyFeatures {
+            $script:AppRemovalAliases = @{ 'XPFFTQ037JWMHS' = 'Microsoft.Edge' }
+            $script:AppRemovalFailures = 4
+            $script:AppRemovalIssues = $script:issues
+        }
+        Mock Get-Translation { 'Microsoft Copilot' } -ParameterFilter { $Key -eq 'XP9CXNGPPJ97XX' }
 
         Invoke-AllChanges
 
-        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -match '2 app removal\(s\) failed' }
+        $script:AppRemovalFailures | Should -Be 2
+        $script:AppRemovalVerificationUnavailable | Should -BeTrue
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter {
+            $Message -eq "2 app removal(s) failed:`n  - Microsoft.Edge`n  - Microsoft Copilot"
+        }
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter {
+            $Message -eq "Unable to verify removal of the following apps:`n  - Other.App"
+        }
+    }
+
+    It 'suppresses an unverified alias of a deferred app but retains a real failure' {
+        $script:Params = @{ CustomApply = $true }
+        $script:UndoParams = @{}
+        Mock Invoke-ApplyFeatures {
+            $script:AppRemovalAliases = @{ 'XPFFTQ037JWMHS' = 'Microsoft.Edge' }
+            $script:WingetDeferredRemovals = @{ 'Microsoft.Edge' = 'Alice'; 'Microsoft.OneDrive' = 'Alice' }
+            $script:AppRemovalIssues = @{ 'XPFFTQ037JWMHS' = 'Unverified'; 'Microsoft.OneDrive' = 'Failed' }
+        }
+
+        Invoke-AllChanges
+
+        $script:AppRemovalFailures | Should -Be 1
+        $script:AppRemovalVerificationUnavailable | Should -BeFalse
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*Microsoft.OneDrive*' }
     }
 
     It 'warns when app removals could not be verified' {
         $script:Params = @{ CustomApply = $true }
         $script:UndoParams = @{}
-        Mock Invoke-ApplyFeatures { $script:AppRemovalVerificationUnavailable = $true }
+        Mock Invoke-ApplyFeatures { $script:AppRemovalIssues['One.App'] = 'Unverified' }
 
         Invoke-AllChanges
 
-        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -eq 'Unable to verify if all apps were uninstalled successfully.' }
+        $script:AppRemovalFailures | Should -Be 0
+        $script:AppRemovalVerificationUnavailable | Should -BeTrue
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like 'Unable to verify*One.App' }
+        Should -Invoke Write-Warning -Times 0 -Exactly -ParameterFilter { $Message -like '*app removal(s) failed*' }
     }
 
 }
@@ -743,7 +822,8 @@ Describe 'Invoke-AllChanges build gate' {
         $warnings | Should -HaveCount 0
     }
 
-    It 'drops skipped features from the parameters so that they are not part of the reboot advice' {
+    It 'drops skipped features from the parameters and leaves them out of the reboot advice' {
+        Mock Invoke-ApplyFeatures { foreach ($id in $FeatureIds) { $script:CompletedFeatures[$id] = 'Label' } }
         Mock Get-CurrentWindowsBuild { 19045 }
         Mock Get-Translation { $Key }
         $script:Features['Modern'] | Add-Member -NotePropertyName RequiresReboot -NotePropertyValue $true

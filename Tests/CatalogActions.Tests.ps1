@@ -6,6 +6,7 @@ BeforeAll {
     $script:Features = @((Get-CatalogJson 'Features.json').Features)
     $script:Apps = @((Get-CatalogJson 'Apps.json').Apps)
 
+    . (Join-Path $repoRoot 'Scripts\AppRemoval\Get-PrimaryAppId.ps1')
     . (Join-Path $repoRoot 'Scripts\AppRemoval\Remove-SelectedApps.ps1')
     . (Join-Path $repoRoot 'Scripts\Features\Feature-Actions.ps1')
     . (Join-Path $repoRoot 'Scripts\Features\Get-CurrentTweakState.ps1')
@@ -133,5 +134,15 @@ Describe 'Apps.json removal functions' {
         $script:AppRemovalFunctionCache = $null
         $script:AppsListFilePath = Join-Path $repoRoot 'Config\Apps.json'
         Get-AppRemovalFunction -appId $AppId | Should -Be $Expected
+    }
+
+    It 'reports every app that DisableCopilot removes as Microsoft Copilot' {
+        $script:AppRemovalFunctionCache = $null
+        $script:AppsListFilePath = Join-Path $repoRoot 'Config\Apps.json'
+        $null = Get-AppRemovalFunction -appId 'Microsoft.Copilot'
+
+        foreach ($id in ($script:Features | Where-Object FeatureId -eq 'DisableCopilot').RemoveApps) {
+            Get-PrimaryAppId $id | Should -Be 'XP9CXNGPPJ97XX' -Because $id
+        }
     }
 }

@@ -37,12 +37,12 @@ function Remove-SelectedApps {
         return $true
     }
 
-    $failuresBefore = $script:AppRemovalFailures
     $appCount = @($appsList).Count
     $appIndex = 0
 
     $unverifiedRemovals = @()
-    $unverifiedFailures = @{}
+    $batchIssues = @{}
+    if ($null -eq $script:AppRemovalIssues) { $script:AppRemovalIssues = @{} }
     if (-not $script:WingetDeferredRemovals) { $script:WingetDeferredRemovals = @{} }
 
     try {
@@ -61,21 +61,24 @@ function Remove-SelectedApps {
             }
 
             Write-Host "Removing $app"
+            # Only replace an earlier result when the retry actually starts.
+            $script:AppRemovalIssues.Remove($app)
+            $batchIssues[$app] = 'Failed'
 
             $removalFunction = Get-AppRemovalFunction $app
-            if (-not $removalFunction) {
-                $script:AppRemovalFailures++
-                continue
-            }
+            if (-not $removalFunction) { continue }
 
             # The outcome is the last value, so stray output from the function is ignored.
             $outcome = & $removalFunction -app $app | Select-Object -Last 1
+            if (-not $outcome) { continue }
             if ($outcome.NeedsWinGetVerification) {
                 $unverifiedRemovals += $outcome
-                if ($outcome.Failed) { $unverifiedFailures[$app] = $true }
+                if (-not $outcome.Failed -and -not $outcome.CommandFailed) {
+                    $batchIssues[$app] = 'Unverified'
+                }
             }
-            elseif (-not $outcome -or $outcome.Failed) {
-                $script:AppRemovalFailures++
+            elseif (-not $outcome.Failed) {
+                $batchIssues.Remove($app)
             }
         }
 
@@ -92,36 +95,34 @@ function Remove-SelectedApps {
             }
             $fallbackResults = @{}
 
-            if ($null -eq $postRemovalList) {
-                $script:AppRemovalVerificationUnavailable = $true
-                foreach ($removal in $unverifiedRemovals) {
-                    $unverifiedFailures[$removal.AppId] = $true
-                }
-            }
-            else {
+            # Without an inventory the command results above stand.
+            if ($null -ne $postRemovalList) {
                 foreach ($removal in $unverifiedRemovals) {
                     if (-not (Test-AppInWingetList -appId $removal.AppId -InstalledList $postRemovalList)) {
+                        if (-not $removal.Failed) { $batchIssues.Remove($removal.AppId) }
                         continue
                     }
 
+                    $batchIssues[$removal.AppId] = 'Failed'
                     Write-Host "Unable to uninstall $($removal.DisplayName) via WinGet" -ForegroundColor Red
 
                     # Package IDs of the same app share a fallback, so run it only once.
                     $fallback = $removal.FallbackFunction
                     if ($fallback) {
                         if (-not $fallbackResults.ContainsKey($fallback)) { $fallbackResults[$fallback] = & $fallback | Select-Object -Last 1 }
-                        if ($fallbackResults[$fallback]) { continue }
+                        if ($fallbackResults[$fallback] -and -not $removal.Failed) { $batchIssues.Remove($removal.AppId) }
                     }
-                    $unverifiedFailures[$removal.AppId] = $true
                 }
             }
         }
 
-        $script:AppRemovalFailures += $unverifiedFailures.Count
-
-        return ($script:AppRemovalFailures -eq $failuresBefore)
+        return ($batchIssues.Count -eq 0)
     }
     finally {
+        # Preserve completed work even if a later command or verification throws.
+        foreach ($id in $batchIssues.Keys) { $script:AppRemovalIssues[$id] = $batchIssues[$id] }
+        $script:AppRemovalFailures += $batchIssues.Count
+
         # The installed-package list is cached for the session, and an app that was
         # just removed is no longer installed. This runs for every exit path,
         # including a cancellation that happens after some apps were removed, so the
@@ -143,6 +144,9 @@ function Remove-SelectedApps {
     .PARAMETER NeedsWinGetVerification
     Remove-SelectedApps must check the WinGet app list before treating the app as removed.
 
+    .PARAMETER CommandFailed
+    The command reported an error that matters only if verification is unavailable.
+
     .OUTPUTS
     PSCustomObject. A removal function may also set DisplayName, the name used when the app is
     still installed, and FallbackFunction, a function to run in that case. The fallback returns
@@ -152,13 +156,15 @@ function New-AppRemovalOutcome {
     param(
         [string]$AppId,
         [bool]$Failed,
-        [bool]$NeedsWinGetVerification
+        [bool]$NeedsWinGetVerification,
+        [bool]$CommandFailed
     )
 
     return [PSCustomObject]@{
         AppId = $AppId
         Failed = $Failed
         NeedsWinGetVerification = $NeedsWinGetVerification
+        CommandFailed = $CommandFailed
         DisplayName = $AppId
         FallbackFunction = $null
     }
@@ -265,7 +271,9 @@ function Remove-WinGetApp {
 
     $failed = -not $scheduleSucceeded -or ($targetsOtherProfile -and -not $uninstallCommandSucceeded)
     $deferred = $script:WingetDeferredRemovals -and $script:WingetDeferredRemovals.ContainsKey($app)
-    return (New-AppRemovalOutcome -AppId $app -Failed $failed -NeedsWinGetVerification (-not $deferred))
+    # "No installed package found" can also mean the Store source was unavailable.
+    $commandFailed = -not $uninstallCommandSucceeded -or $exitCode -notin @(0, -1978335212)
+    return (New-AppRemovalOutcome -AppId $app -Failed $failed -NeedsWinGetVerification (-not $deferred) -CommandFailed $commandFailed)
 }
 
 <#
@@ -463,15 +471,20 @@ function Get-AppRemovalFunction {
 
     if (-not $script:AppRemovalFunctionCache) {
         $script:AppRemovalFunctionCache = @{}
+        # DisableCopilot also removes the older Copilot package, which is not in Apps.json. Report both as one app.
+        $script:AppRemovalAliases = @{ 'Microsoft.Copilot' = 'XP9CXNGPPJ97XX' }
         try {
             if (Test-Path $script:AppsListFilePath) {
                 $appsJson = Get-Content -Path $script:AppsListFilePath -Raw -Encoding UTF8 | ConvertFrom-Json
                 foreach ($appData in $appsJson.Apps) {
+                    $primaryId = $null
                     foreach ($id in @($appData.AppId)) {
                         if ($id -isnot [string]) { continue }
                         $normalizedId = $id.Trim()
                         if (-not [string]::IsNullOrWhiteSpace($normalizedId)) {
                             $script:AppRemovalFunctionCache[$normalizedId] = [string]$appData.RemovalFunction
+                            if (-not $primaryId) { $primaryId = $normalizedId }
+                            else { $script:AppRemovalAliases[$normalizedId] = $primaryId }
                         }
                     }
                 }

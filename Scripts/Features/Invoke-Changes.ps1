@@ -152,7 +152,10 @@ function Invoke-ApplyFeatures {
         # Compare app-removal failure counts so a feature that only fails due to
         # app removal isn't also double-reported as a feature failure.
         $appRemovalFailuresBefore = $script:AppRemovalFailures
-        if ((-not (Invoke-FeatureApply -FeatureId $featureId)) -and ($script:AppRemovalFailures -eq $appRemovalFailuresBefore)) {
+        $applied = Invoke-FeatureApply -FeatureId $featureId
+        if ($applied) { $script:CompletedFeatures[$featureId] = 'Label' }
+        if ($script:CancelRequested) { return }
+        if (-not $applied -and $script:AppRemovalFailures -eq $appRemovalFailuresBefore) {
             $script:FeatureFailures++
         }
         Write-Host ""
@@ -192,7 +195,10 @@ function Invoke-UndoFeatures {
             & $script:ApplyProgressCallback $step $TotalSteps $undoText
         }
 
-        if (-not (Invoke-FeatureUndo -FeatureId $featureId)) {
+        if (Invoke-FeatureUndo -FeatureId $featureId) {
+            $script:CompletedFeatures[$featureId] = 'UndoLabel'
+        }
+        elseif (-not $script:CancelRequested) {
             $script:FeatureFailures++
         }
         Write-Host ""
@@ -216,6 +222,9 @@ function Invoke-UndoFeatures {
         (used by the GUI modal). Cancellation is checked between each step.
 #>
 function Invoke-AllChanges {
+    # Keep the last successful action per feature for the reboot notice.
+    $script:CompletedFeatures = [ordered]@{}
+    $script:WingetDeferredRemovals = @{}
     if ($script:CancelRequested) { return }
 
     # Guard: prevent running as SYSTEM account without explicit target user
@@ -225,9 +234,9 @@ function Invoke-AllChanges {
     }
 
     $script:AppRemovalFailures = 0
+    $script:AppRemovalIssues = @{}
     $script:FeatureFailures = 0
     $script:AppRemovalVerificationUnavailable = $false
-    $script:WingetDeferredRemovals = @{}
 
     # ---- Gather work items ----
     $applyIds = @()
@@ -249,7 +258,7 @@ function Invoke-AllChanges {
         if ($feature.MaxVersion) { $range += "build $($feature.MaxVersion) or older" }
         Write-Warning "Skipping ${id}: it is only supported on Windows $($range -join ' and '), this system runs build $currentBuild."
 
-        # Also drop it from the parameters, so that later steps (such as the reboot advice) only see what was applied
+        # Also drop it from the parameters, so that later steps do not treat it as selected
         [void]$script:Params.Remove($id)
     }
     $applyIds = @($applyIds | Where-Object { $unsupportedIds -notcontains $_ })
@@ -338,12 +347,10 @@ function Invoke-AllChanges {
         $step += $applyIds.Count
     }
 
-    if ($script:CancelRequested) { return }
-
     # ================================================================
     # Phase 4: Undo features
     # ================================================================
-    if ($undoIds.Count -gt 0) {
+    if (-not $script:CancelRequested -and $undoIds.Count -gt 0) {
         Invoke-UndoFeatures -FeatureIds $undoIds -StartStep ($step + 1) -TotalSteps $totalSteps
         $step += $undoIds.Count
     }
@@ -351,21 +358,41 @@ function Invoke-AllChanges {
     # ================================================================
     # Final: Report failures
     # ================================================================
-    if ($script:AppRemovalFailures -gt 0) {
+    # During apply the counter tracks failed attempts. Report each app only once,
+    # keeping a failure if another package ID for the same app was unverified.
+    $issues = @{}
+    foreach ($id in $script:AppRemovalIssues.Keys) {
+        $primaryId = Get-PrimaryAppId $id
+        if ($issues[$primaryId] -ne 'Failed') { $issues[$primaryId] = $script:AppRemovalIssues[$id] }
+    }
+    foreach ($id in $script:WingetDeferredRemovals.Keys) {
+        $primaryId = Get-PrimaryAppId $id
+        if ($issues[$primaryId] -eq 'Unverified') { $issues.Remove($primaryId) }
+    }
+
+    $script:AppRemovalFailures = @($issues.Values -eq 'Failed').Count
+    $script:AppRemovalVerificationUnavailable = $issues.Values -contains 'Unverified'
+    foreach ($status in 'Failed', 'Unverified') {
+        $appIds = @($issues.Keys | Where-Object { $issues[$_] -eq $status } | Sort-Object)
+        if (-not $appIds.Count) { continue }
+
+        $heading = if ($status -eq 'Failed') {
+            "$($appIds.Count) app removal(s) failed:"
+        }
+        else {
+            "Unable to verify removal of the following apps:"
+        }
+        $lines = foreach ($appId in $appIds) {
+            "  - $(Get-Translation -Key $appId -Field 'FriendlyName' -Section 'Apps')"
+        }
         Write-Host ""
-        Write-Warning "$($script:AppRemovalFailures) app removal(s) failed. See output above for details."
+        Write-Warning (@($heading) + $lines -join "`n")
     }
 
     if ($script:FeatureFailures -gt 0) {
         Write-Host ""
         Write-Warning "$($script:FeatureFailures) feature change(s) failed. See output above for details."
     }
-
-    if ($script:AppRemovalVerificationUnavailable) {
-        Write-Host ""
-        Write-Warning "Unable to verify if all apps were uninstalled successfully."
-    }
-
 }
 
 <#

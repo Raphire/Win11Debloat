@@ -1,29 +1,14 @@
 <#
     .SYNOPSIS
-    Resolves display labels for selected features that require reboot.
-
-    .DESCRIPTION
-    Combines parameter keys from both forward and undo selections, removes duplicates,
-    and returns the feature label that should be shown to users. Undo selections use
-    UndoLabel.
+    Resolves the apply or undo label for each completed change requiring a reboot.
 #>
 function Get-RebootFeatureLabels {
-    $rebootFeatureLabels = [System.Collections.Generic.List[string]]::new()
-    $candidateParamKeys = (@($script:Params.Keys) + @($script:UndoParams.Keys)) | Select-Object -Unique
-
-    foreach ($paramKey in $candidateParamKeys) {
-        if ($script:Features.ContainsKey($paramKey) -and $script:Features[$paramKey].RequiresReboot -eq $true) {
-            $isUndo = $script:UndoParams.ContainsKey($paramKey)
-            $labelField = if ($isUndo) { 'UndoLabel' } else { 'Label' }
-            $displayLabel = Get-Translation -Key $paramKey -Field $labelField -Section 'Features'
-
-            if (-not [string]::IsNullOrWhiteSpace([string]$displayLabel)) {
-                [void]$rebootFeatureLabels.Add([string]$displayLabel)
-            }
-        }
+    if ($script:Params.ContainsKey('WhatIf')) { return }
+    foreach ($id in $script:CompletedFeatures.Keys) {
+        if ($script:Features[$id].RequiresReboot -ne $true) { continue }
+        $label = Get-Translation -Key $id -Field $script:CompletedFeatures[$id] -Section 'Features'
+        if (-not [string]::IsNullOrWhiteSpace($label)) { $label }
     }
-
-    return $rebootFeatureLabels
 }
 
 <#
@@ -33,15 +18,8 @@ function Get-RebootFeatureLabels {
 function Get-DeferredAppRemovalLabels {
     if (-not $script:WingetDeferredRemovals -or $script:WingetDeferredRemovals.Count -eq 0) { return }
 
-    $catalog = Import-JsonFile -filePath $script:AppsListFilePath
-    $primaryIds = @{}
-    foreach ($app in $catalog.Apps) {
-        $ids = @($app.AppId)
-        foreach ($id in $ids) { $primaryIds[$id] = $ids[0] }
-    }
-
     $deferredPrimaryIds = foreach ($appId in $script:WingetDeferredRemovals.Keys) {
-        if ($primaryIds.ContainsKey($appId)) { $primaryIds[$appId] } else { $appId }
+        Get-PrimaryAppId $appId
     }
     foreach ($appId in @($deferredPrimaryIds | Sort-Object -Unique)) {
         Get-Translation -Key $appId -Field 'FriendlyName' -Section 'Apps'

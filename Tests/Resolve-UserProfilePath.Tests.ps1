@@ -94,11 +94,14 @@ Describe 'Test-ModernStandbySupport' {
 
     It 'does not restart Explorer for WhatIf or an explicit skip' {
         Mock Stop-Process {}
+        Mock Get-RebootFeatureLabels { 'Test feature' }
         $script:Params = @{ WhatIf = $true }
         Invoke-RestartExplorer
+        Should -Invoke Get-RebootFeatureLabels -Times 0 -Exactly
         $script:Params = @{ SkipExplorerRestart = $true }
         Invoke-RestartExplorer
 
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -like '*Test feature*requires a reboot*' }
         Should -Invoke Stop-Process -Times 0 -Exactly
     }
 

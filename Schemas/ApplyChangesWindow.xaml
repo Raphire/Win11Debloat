@@ -126,7 +126,6 @@
                             Style="{DynamicResource ModalTitleStyle}"/>
 
                     <TextBlock x:Name="ApplyCompletionMessage"
-                            Text="%LANG:ApplyCompletionMessageDefault%"
                             TextWrapping="Wrap"
                             Style="{DynamicResource ModalSubtextStyle}"/>
                 </StackPanel>
@@ -139,20 +138,23 @@
                         BorderThickness="0,1,0,1"
                         Padding="24,12,24,14">
                     <StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                            <TextBlock Text="&#xE7BA;"
+                        <DockPanel>
+                            <TextBlock Text="&#xE72C;"
                                        FontFamily="{DynamicResource AppIconFontFamily}"
                                        FontSize="14"
-                                       Foreground="#e8912d"
+                                       Foreground="{DynamicResource ButtonBgColor}"
                                        VerticalAlignment="Center"
                                        Margin="0,0,8,0"/>
-                            <TextBlock Text="%LANG:ApplyRebootRequiredHeader%"
+                            <TextBlock x:Name="ApplyRebootHeader" Text="%LANG:ApplyRebootRequiredHeader%"
+                                       TextWrapping="Wrap"
                                        FontSize="13"
                                        FontWeight="SemiBold"
                                        Foreground="{DynamicResource AppFgColor}"
                                        VerticalAlignment="Center"/>
-                        </StackPanel>
-                        <StackPanel x:Name="ApplyRebootList" Margin="22,0,0,0"/>
+                        </DockPanel>
+                        <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel x:Name="ApplyRebootList" Margin="22,6,0,0"/>
+                        </ScrollViewer>
                     </StackPanel>
                 </Border>
 

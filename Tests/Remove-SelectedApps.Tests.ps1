@@ -28,7 +28,7 @@ Describe 'Remove-SelectedApps' {
         $script:WingetInstalled = $true
         $script:WingetDeferredRemovals = @{}
         $script:AppRemovalFailures = 0
-        $script:AppRemovalVerificationUnavailable = $false
+        $script:AppRemovalIssues = @{}
         Mock Get-TargetUserForAppRemoval { 'AllUsers' }
         Mock Get-AppRemovalFunction { 'Remove-AppxApp' }
         Mock Remove-WinGetApp { New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true }
@@ -143,15 +143,18 @@ Describe 'Remove-SelectedApps' {
         Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -eq 'Unable to uninstall One.App via WinGet' -and $ForegroundColor -eq 'Red' }
     }
 
-    It 'does not count a failed WinGet command when the app is absent after verification' {
+    It 'does not report an app that is gone after the WinGet command <Case>' -ForEach @(
+        @{ Case = 'throws'; Command = { throw 'winget failed' } }
+        @{ Case = 'returns an error'; Command = { [PSCustomObject]@{ ExitCode = -1978335184; Output = @() } } }
+    ) {
         Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
         Mock Remove-WinGetApp { & $script:RealRemoveWinGetApp -app $app }
-        Mock Invoke-NonBlocking { throw 'winget failed' }
-        Mock Test-AppInWingetList { $false }
+        Mock Invoke-NonBlocking $Command
 
         Remove-SelectedApps -appsList @('One.App') | Should -BeTrue
 
         $script:AppRemovalFailures | Should -Be 0
+        $script:AppRemovalIssues.Count | Should -Be 0
     }
 
     It 'counts a failed WinGet scheduling result for a target user' {
@@ -172,16 +175,54 @@ Describe 'Remove-SelectedApps' {
         Remove-SelectedApps -appsList @('One.App')
 
         $script:AppRemovalFailures | Should -Be 1
+        $script:AppRemovalIssues['One.App'] | Should -Be 'Failed'
     }
 
-    It 'records an unavailable WinGet inventory as an unverified removal' {
+    It 'records <Status> without an inventory when the WinGet command <Case>' -ForEach @(
+        @{ Case = 'succeeds'; Command = { [PSCustomObject]@{ ExitCode = 0; Output = @() } }; Status = 'Unverified' }
+        @{ Case = 'finds no installed package'; Command = { [PSCustomObject]@{ ExitCode = -1978335212; Output = @() } }; Status = 'Unverified' }
+        @{ Case = 'returns an error'; Command = { [PSCustomObject]@{ ExitCode = -1978335184; Output = @() } }; Status = 'Failed' }
+        @{ Case = 'times out'; Command = { throw 'Operation timed out after 120 seconds' }; Status = 'Failed' }
+    ) {
         Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
+        Mock Remove-WinGetApp { & $script:RealRemoveWinGetApp -app $app }
+        Mock Invoke-NonBlocking $Command
         Mock Get-WingetInstalledApps { $null }
+        Mock Write-Error {}
 
-        Remove-SelectedApps -appsList @('One.App')
+        Remove-SelectedApps -appsList @('One.App') | Should -BeFalse
 
-        $script:AppRemovalVerificationUnavailable | Should -BeTrue
+        $script:AppRemovalIssues['One.App'] | Should -Be $Status
         Should -Invoke Test-AppInWingetList -Times 0 -Exactly
+    }
+
+    It 'clears successful Appx retries without losing failures from other batches' {
+        Mock Remove-AppxApp { New-AppRemovalOutcome -AppId $app -Failed $true }
+        Remove-SelectedApps @('One.App', 'Two.App') | Should -BeFalse
+        Mock Remove-AppxApp { New-AppRemovalOutcome -AppId $app }
+        Remove-SelectedApps @('Two.App') | Should -BeTrue
+        $script:AppRemovalIssues.Count | Should -Be 1
+        $script:AppRemovalIssues['One.App'] | Should -Be 'Failed'
+    }
+
+    It 'retains earlier failures and records the app that threw' {
+        Mock Remove-AppxApp {
+            if ($app -eq 'Two.App') { throw 'Interrupted' }
+            New-AppRemovalOutcome -AppId $app -Failed $true
+        }
+        { Remove-SelectedApps @('One.App', 'Two.App', 'Three.App') } | Should -Throw '*Interrupted*'
+        $script:AppRemovalIssues['One.App'] | Should -Be 'Failed'
+        $script:AppRemovalIssues['Two.App'] | Should -Be 'Failed'
+        $script:AppRemovalFailures | Should -Be 2
+        $script:AppRemovalIssues.ContainsKey('Three.App') | Should -BeFalse
+    }
+
+    It 'records a confirmed Edge failure even if its fallback throws' {
+        Mock Get-AppRemovalFunction { 'Remove-Edge' }
+        Mock Test-AppInWingetList { $true }
+        Mock Request-EdgeForceRemove { throw 'No prompt available' }
+        { Remove-SelectedApps @('Microsoft.Edge') } | Should -Throw '*No prompt available*'
+        $script:AppRemovalIssues['Microsoft.Edge'] | Should -Be 'Failed'
     }
 
     It 'prompts for forced Edge removal at most once after failed winget removals' {
@@ -312,6 +353,7 @@ Describe 'Get-AppRemovalFunction' {
 
         Get-AppRemovalFunction -appId 'One.App' | Should -Be 'Remove-Edge'
         Get-AppRemovalFunction -appId 'Alias.App' | Should -Be 'Remove-Edge'
+        $script:AppRemovalAliases['Alias.App'] | Should -Be 'One.App'
         Get-AppRemovalFunction -appId 'Two.App' | Should -Be 'Remove-AppxApp'
         Get-AppRemovalFunction -appId 'Unknown.App' | Should -Be 'Remove-AppxApp'
     }

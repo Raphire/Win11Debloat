@@ -396,6 +396,7 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 
 # App removal functions
 . "$PSScriptRoot/Scripts/AppRemoval/Invoke-ForceRemoveEdge.ps1"
+. "$PSScriptRoot/Scripts/AppRemoval/Get-PrimaryAppId.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Remove-SelectedApps.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Remove-OneDrive.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Remove-Edge.ps1"

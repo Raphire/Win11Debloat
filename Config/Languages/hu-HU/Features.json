@@ -95,6 +95,13 @@
       "UndoLabel": "Hirdetések, javaslatok és hírcsatorna engedélyezése a Microsoft Edge-ben",
       "ApplyUndoText": "Hirdetések, javaslatok és az MSN hírcsatorna engedélyezése a Microsoft Edge-ben"
     },
+    "DisableBackgroundApps": {
+      "Label": "Microsoft Store-alkalmazások háttértevékenységének letiltása",
+      "ToolTip": "Megakadályozza, hogy a Microsoft Store-alkalmazások a háttérben fussanak. A hagyományos asztali programokat ez nem érinti. Az olyan alkalmazások, mint a Posta, a Naptár és az üzenetküldő alkalmazások, leállíthatják a szinkronizálást vagy az értesítések megjelenítését. Az alkalmazásonkénti háttérbeállítások rejtve maradnak, amíg ez a beállítás engedélyezve van.",
+      "ApplyText": "Microsoft Store-alkalmazások háttértevékenységének letiltása",
+      "UndoLabel": "Microsoft Store-alkalmazások háttértevékenységének engedélyezése",
+      "ApplyUndoText": "Microsoft Store-alkalmazások háttértevékenységének engedélyezése"
+    },
     "DisableCopilot": {
       "Label": "Microsoft Copilot letiltása",
       "ToolTip": "Letiltja és eltávolítja a Microsoft Copilotot, a Windows beépített MI-asszisztensét.",

@@ -95,6 +95,13 @@
       "UndoLabel": "Microsoft Edge의 광고, 추천 및 뉴스 피드 사용",
       "ApplyUndoText": "Microsoft Edge의 광고, 추천 및 MSN 뉴스 피드 사용 설정 중"
     },
+    "DisableBackgroundApps": {
+      "Label": "Microsoft Store 앱의 백그라운드 활동 사용 안 함",
+      "ToolTip": "Microsoft Store 앱이 백그라운드에서 실행되지 않도록 합니다. 기존 데스크톱 프로그램에는 영향을 주지 않습니다. 메일, 일정, 메시징 앱 같은 앱의 동기화나 알림 표시가 중지될 수 있습니다. 이 옵션이 켜져 있는 동안에는 앱별 백그라운드 설정이 숨겨집니다.",
+      "ApplyText": "Microsoft Store 앱의 백그라운드 활동 사용 안 함 설정 중",
+      "UndoLabel": "Microsoft Store 앱의 백그라운드 활동 사용",
+      "ApplyUndoText": "Microsoft Store 앱의 백그라운드 활동 사용 설정 중"
+    },
     "DisableCopilot": {
       "Label": "Microsoft Copilot 사용 안 함",
       "ToolTip": "Windows에 기본 제공되는 AI 도우미인 Microsoft Copilot을 사용하지 않도록 설정하고 제거합니다.",

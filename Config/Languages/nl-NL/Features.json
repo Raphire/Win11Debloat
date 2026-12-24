@@ -95,6 +95,13 @@
       "UndoLabel": "Advertenties, aanbevelingen en nieuwsfeed in Microsoft Edge inschakelen",
       "ApplyUndoText": "Advertenties, aanbevelingen en de MSN-nieuwsfeed in Microsoft Edge inschakelen"
     },
+    "DisableBackgroundApps": {
+      "Label": "Achtergrondactiviteit voor Microsoft Store-apps uitschakelen",
+      "ToolTip": "Voorkomt dat Microsoft Store-apps op de achtergrond worden uitgevoerd. Traditionele desktopprogramma's worden niet beïnvloed. Apps zoals Mail, Agenda en berichtenapps kunnen stoppen met synchroniseren of het weergeven van meldingen. Achtergrondinstellingen per app worden verborgen zolang deze optie is ingeschakeld.",
+      "ApplyText": "Achtergrondactiviteit voor Microsoft Store-apps uitschakelen",
+      "UndoLabel": "Achtergrondactiviteit voor Microsoft Store-apps inschakelen",
+      "ApplyUndoText": "Achtergrondactiviteit voor Microsoft Store-apps inschakelen"
+    },
     "DisableCopilot": {
       "Label": "Microsoft Copilot uitschakelen",
       "ToolTip": "Schakelt Microsoft Copilot, de ingebouwde AI-assistent van Windows, uit en verwijdert deze.",

@@ -95,6 +95,13 @@
       "UndoLabel": "Abilita annunci, suggerimenti e feed di notizie in Microsoft Edge",
       "ApplyUndoText": "Abilitazione di annunci, suggerimenti e feed di notizie MSN in Microsoft Edge"
     },
+    "DisableBackgroundApps": {
+      "Label": "Disabilita l'attività in background delle app di Microsoft Store",
+      "ToolTip": "Impedisce alle app di Microsoft Store di essere eseguite in background. I programmi desktop tradizionali non sono interessati. App come Posta, Calendario e le app di messaggistica potrebbero smettere di sincronizzarsi o di mostrare notifiche. Le impostazioni in background delle singole app vengono nascoste finché questa opzione è attiva.",
+      "ApplyText": "Disabilitazione dell'attività in background delle app di Microsoft Store",
+      "UndoLabel": "Abilita l'attività in background delle app di Microsoft Store",
+      "ApplyUndoText": "Abilitazione dell'attività in background delle app di Microsoft Store"
+    },
     "DisableCopilot": {
       "Label": "Disabilita Microsoft Copilot",
       "ToolTip": "Disabilita e disinstalla Microsoft Copilot, l'assistente IA integrato in Windows.",

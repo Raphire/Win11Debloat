@@ -97,7 +97,7 @@
     },
     "DisableBackgroundApps": {
       "Label": "Tắt hoạt động nền của ứng dụng Microsoft Store",
-      "ToolTip": "Ngăn ứng dụng Microsoft Store chạy trong nền. Các chương trình máy tính truyền thống không bị ảnh hưởng. Các ứng dụng như Thư, Lịch và ứng dụng nhắn tin có thể ngừng đồng bộ hoặc ngừng hiển thị thông báo. Cài đặt nền của từng ứng dụng sẽ bị ẩn khi tùy chọn này được bật.",
+      "ToolTip": "Ngăn ứng dụng Microsoft Store chạy trong nền. Các chương trình dành cho máy tính để bàn truyền thống không bị ảnh hưởng. Các ứng dụng như Liên kết Điện thoại và ứng dụng nhắn tin có thể ngừng đồng bộ hoặc ngừng hiển thị thông báo. Cài đặt nền của từng ứng dụng có thể không khả dụng khi tùy chọn này được bật.",
       "ApplyText": "Đang tắt hoạt động nền của ứng dụng Microsoft Store",
       "UndoLabel": "Bật hoạt động nền của ứng dụng Microsoft Store",
       "ApplyUndoText": "Đang bật hoạt động nền của ứng dụng Microsoft Store"

@@ -97,7 +97,7 @@
     },
     "DisableBackgroundApps": {
       "Label": "Disabilita l'attività in background delle app di Microsoft Store",
-      "ToolTip": "Impedisce alle app di Microsoft Store di essere eseguite in background. I programmi desktop tradizionali non sono interessati. App come Posta, Calendario e le app di messaggistica potrebbero smettere di sincronizzarsi o di mostrare notifiche. Le impostazioni in background delle singole app vengono nascoste finché questa opzione è attiva.",
+      "ToolTip": "Impedisce alle app di Microsoft Store di essere eseguite in background. I programmi desktop tradizionali non sono interessati. App come Collegamento al telefono e le app di messaggistica potrebbero smettere di sincronizzarsi o di mostrare notifiche. Le impostazioni in background delle singole app potrebbero non essere disponibili finché questa opzione è attiva.",
       "ApplyText": "Disabilitazione dell'attività in background delle app di Microsoft Store",
       "UndoLabel": "Abilita l'attività in background delle app di Microsoft Store",
       "ApplyUndoText": "Abilitazione dell'attività in background delle app di Microsoft Store"

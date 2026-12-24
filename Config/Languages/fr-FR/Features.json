@@ -97,7 +97,7 @@
     },
     "DisableBackgroundApps": {
       "Label": "Désactiver l'activité en arrière-plan des applications du Microsoft Store",
-      "ToolTip": "Empêche les applications du Microsoft Store de s'exécuter en arrière-plan. Les programmes de bureau traditionnels ne sont pas concernés. Les applications comme Courrier, Calendrier et les applications de messagerie peuvent cesser de se synchroniser ou d'afficher des notifications. Les paramètres d'arrière-plan de chaque application sont masqués tant que cette option est activée.",
+      "ToolTip": "Empêche les applications du Microsoft Store de s'exécuter en arrière-plan. Les programmes de bureau traditionnels ne sont pas concernés. Les applications comme Mobile connecté et les applications de messagerie peuvent cesser de se synchroniser ou d'afficher des notifications. Les paramètres d'arrière-plan de chaque application peuvent être indisponibles tant que cette option est activée.",
       "ApplyText": "Désactivation de l'activité en arrière-plan des applications du Microsoft Store",
       "UndoLabel": "Activer l'activité en arrière-plan des applications du Microsoft Store",
       "ApplyUndoText": "Activation de l'activité en arrière-plan des applications du Microsoft Store"

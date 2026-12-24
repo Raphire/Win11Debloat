@@ -97,7 +97,7 @@
     },
     "DisableBackgroundApps": {
       "Label": "Microsoft Store-alkalmazások háttértevékenységének letiltása",
-      "ToolTip": "Megakadályozza, hogy a Microsoft Store-alkalmazások a háttérben fussanak. A hagyományos asztali programokat ez nem érinti. Az olyan alkalmazások, mint a Posta, a Naptár és az üzenetküldő alkalmazások, leállíthatják a szinkronizálást vagy az értesítések megjelenítését. Az alkalmazásonkénti háttérbeállítások rejtve maradnak, amíg ez a beállítás engedélyezve van.",
+      "ToolTip": "Megakadályozza, hogy a Microsoft Store-alkalmazások a háttérben fussanak. A hagyományos asztali programokat ez nem érinti. Előfordulhat, hogy az olyan alkalmazások, mint a Telefon-kapcsolat és az üzenetküldő alkalmazások, nem szinkronizálnak, vagy nem jelenítenek meg értesítéseket. Az alkalmazásonkénti háttérbeállítások nem feltétlenül érhetők el, amíg ez a beállítás engedélyezve van.",
       "ApplyText": "Microsoft Store-alkalmazások háttértevékenységének letiltása",
       "UndoLabel": "Microsoft Store-alkalmazások háttértevékenységének engedélyezése",
       "ApplyUndoText": "Microsoft Store-alkalmazások háttértevékenységének engedélyezése"

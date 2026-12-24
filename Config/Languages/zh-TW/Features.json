@@ -97,7 +97,7 @@
     },
     "DisableBackgroundApps": {
       "Label": "停用 Microsoft Store 應用程式的背景活動",
-      "ToolTip": "防止 Microsoft Store 應用程式在背景執行。傳統桌面程式不受影響。郵件、行事曆和訊息應用程式等可能會停止同步或不再顯示通知。啟用此選項時，各應用程式的背景設定將會隱藏。",
+      "ToolTip": "防止 Microsoft Store 應用程式在背景執行。傳統桌面程式不受影響。手機連結和訊息應用程式等可能會停止同步或不再顯示通知。啟用此選項時，各應用程式的背景設定可能無法使用。",
       "ApplyText": "正在停用 Microsoft Store 應用程式的背景活動",
       "UndoLabel": "啟用 Microsoft Store 應用程式的背景活動",
       "ApplyUndoText": "正在啟用 Microsoft Store 應用程式的背景活動"

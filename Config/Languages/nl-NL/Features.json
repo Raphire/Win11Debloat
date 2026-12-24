@@ -97,7 +97,7 @@
     },
     "DisableBackgroundApps": {
       "Label": "Achtergrondactiviteit voor Microsoft Store-apps uitschakelen",
-      "ToolTip": "Voorkomt dat Microsoft Store-apps op de achtergrond worden uitgevoerd. Traditionele desktopprogramma's worden niet beïnvloed. Apps zoals Mail, Agenda en berichtenapps kunnen stoppen met synchroniseren of het weergeven van meldingen. Achtergrondinstellingen per app worden verborgen zolang deze optie is ingeschakeld.",
+      "ToolTip": "Voorkomt dat Microsoft Store-apps op de achtergrond worden uitgevoerd. Traditionele desktopprogramma's worden niet beïnvloed. Apps zoals Telefoonkoppeling en berichtenapps kunnen stoppen met synchroniseren of het weergeven van meldingen. Achtergrondinstellingen per app zijn mogelijk niet beschikbaar zolang deze optie is ingeschakeld.",
       "ApplyText": "Achtergrondactiviteit voor Microsoft Store-apps uitschakelen",
       "UndoLabel": "Achtergrondactiviteit voor Microsoft Store-apps inschakelen",
       "ApplyUndoText": "Achtergrondactiviteit voor Microsoft Store-apps inschakelen"

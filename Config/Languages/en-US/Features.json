@@ -97,7 +97,7 @@
     },
     "DisableBackgroundApps": {
       "Label": "Disable background activity for Microsoft Store apps",
-      "ToolTip": "Stops Microsoft Store apps from running in the background. Traditional desktop programs are not affected. Apps such as Mail, Calendar and messaging apps may stop syncing or showing notifications. Per-app background settings are hidden while this is enabled.",
+      "ToolTip": "Stops Microsoft Store apps from running in the background. Traditional desktop programs are not affected. Apps such as Phone Link and messaging apps may stop syncing or showing notifications. Per-app background settings may be unavailable while this is enabled.",
       "ApplyText": "Disabling background activity for Microsoft Store apps",
       "UndoLabel": "Enable background activity for Microsoft Store apps",
       "ApplyUndoText": "Enabling background activity for Microsoft Store apps"

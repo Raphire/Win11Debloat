@@ -97,7 +97,7 @@
     },
     "DisableBackgroundApps": {
       "Label": "禁用 Microsoft Store 应用的后台活动",
-      "ToolTip": "阻止 Microsoft Store 应用在后台运行。传统桌面程序不受影响。邮件、日历和消息类应用等可能会停止同步或不再显示通知。启用此选项后，各应用的后台设置将被隐藏。",
+      "ToolTip": "阻止 Microsoft Store 应用在后台运行。传统桌面程序不受影响。手机连接和消息类应用等可能会停止同步或不再显示通知。启用此选项后，各应用的后台设置可能不可用。",
       "ApplyText": "正在禁用 Microsoft Store 应用的后台活动",
       "UndoLabel": "启用 Microsoft Store 应用的后台活动",
       "ApplyUndoText": "正在启用 Microsoft Store 应用的后台活动"

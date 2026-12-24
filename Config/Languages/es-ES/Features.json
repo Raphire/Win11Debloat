@@ -97,7 +97,7 @@
     },
     "DisableBackgroundApps": {
       "Label": "Deshabilitar la actividad en segundo plano de las aplicaciones de Microsoft Store",
-      "ToolTip": "Impide que las aplicaciones de Microsoft Store se ejecuten en segundo plano. Los programas de escritorio tradicionales no se ven afectados. Aplicaciones como Correo, Calendario y las de mensajería pueden dejar de sincronizarse o de mostrar notificaciones. La configuración de segundo plano de cada aplicación se oculta mientras esta opción esté habilitada.",
+      "ToolTip": "Impide que las aplicaciones de Microsoft Store se ejecuten en segundo plano. Los programas de escritorio tradicionales no se ven afectados. Aplicaciones como Enlace Móvil y las de mensajería pueden dejar de sincronizarse o de mostrar notificaciones. Es posible que la configuración de segundo plano de cada aplicación no esté disponible mientras esta opción esté habilitada.",
       "ApplyText": "Deshabilitando la actividad en segundo plano de las aplicaciones de Microsoft Store",
       "UndoLabel": "Habilitar la actividad en segundo plano de las aplicaciones de Microsoft Store",
       "ApplyUndoText": "Habilitando la actividad en segundo plano de las aplicaciones de Microsoft Store"

@@ -500,7 +500,7 @@
       "RegistryKey": "Disable_Background_Apps.reg",
       "RegistryUndoKey": "Enable_Background_Apps.reg",
       "MinVersion": null,
-      "MaxVersion": 21999
+      "MaxVersion": null
     },
     {
       "FeatureId": "DisableCopilot",

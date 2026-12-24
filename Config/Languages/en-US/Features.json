@@ -97,7 +97,7 @@
     },
     "DisableBackgroundApps": {
       "Label": "Disable background apps",
-      "ToolTip": "Prevents Microsoft Store (UWP) apps from running in the background on Windows 10, which can help reduce background resource usage and battery drain.",
+      "ToolTip": "Stops Microsoft Store apps from running in the background. Apps such as Mail, Calendar and messaging apps may stop syncing or showing notifications. Per-app background settings are hidden while this is enabled.",
       "ApplyText": "Disabling background apps",
       "UndoLabel": "Enable background apps",
       "ApplyUndoText": "Enabling background apps"

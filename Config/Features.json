@@ -495,6 +495,14 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableBackgroundApps",
+      "Category": "System",
+      "RegistryKey": "Disable_Background_Apps.reg",
+      "RegistryUndoKey": "Enable_Background_Apps.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableCopilot",
       "Category": "AI",
       "RegistryKey": "Disable_Copilot.reg",

@@ -95,6 +95,13 @@
       "UndoLabel": "Activer les publicités, suggestions et le fil d'actualités dans Microsoft Edge",
       "ApplyUndoText": "Activation des publicités, des suggestions et du fil d'actualités MSN dans Microsoft Edge"
     },
+    "DisableBackgroundApps": {
+      "Label": "Désactiver l'activité en arrière-plan des applications du Microsoft Store",
+      "ToolTip": "Empêche les applications du Microsoft Store de s'exécuter en arrière-plan. Les programmes de bureau traditionnels ne sont pas concernés. Les applications comme Mobile connecté et les applications de messagerie peuvent cesser de se synchroniser ou d'afficher des notifications. Les paramètres d'arrière-plan de chaque application peuvent être indisponibles tant que cette option est activée.",
+      "ApplyText": "Désactivation de l'activité en arrière-plan des applications du Microsoft Store",
+      "UndoLabel": "Activer l'activité en arrière-plan des applications du Microsoft Store",
+      "ApplyUndoText": "Activation de l'activité en arrière-plan des applications du Microsoft Store"
+    },
     "DisableCopilot": {
       "Label": "Désactiver Microsoft Copilot",
       "ToolTip": "Cela désactive et désinstalle Microsoft Copilot, l'assistant IA intégré à Windows.",

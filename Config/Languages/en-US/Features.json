@@ -95,6 +95,13 @@
       "UndoLabel": "Enable ads, suggestions and newsfeed in Microsoft Edge",
       "ApplyUndoText": "Enabling ads, suggestions and the MSN news feed in Microsoft Edge"
     },
+    "DisableBackgroundApps": {
+      "Label": "Disable background activity for Microsoft Store apps",
+      "ToolTip": "Stops Microsoft Store apps from running in the background. Traditional desktop programs are not affected. Apps such as Phone Link and messaging apps may stop syncing or showing notifications. Per-app background settings may be unavailable while this is enabled.",
+      "ApplyText": "Disabling background activity for Microsoft Store apps",
+      "UndoLabel": "Enable background activity for Microsoft Store apps",
+      "ApplyUndoText": "Enabling background activity for Microsoft Store apps"
+    },
     "DisableCopilot": {
       "Label": "Disable Microsoft Copilot",
       "ToolTip": "This will disable and uninstall Microsoft Copilot, Windows' built-in AI assistant.",

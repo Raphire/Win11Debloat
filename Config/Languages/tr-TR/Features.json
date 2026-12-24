@@ -95,6 +95,13 @@
       "UndoLabel": "Microsoft Edge'deki reklamları, önerileri ve haber akışını aç",
       "ApplyUndoText": "Microsoft Edge'deki reklamlar, öneriler ve MSN haber akışı açılıyor"
     },
+    "DisableBackgroundApps": {
+      "Label": "Microsoft Store uygulamalarının arka plan etkinliğini kapat",
+      "ToolTip": "Microsoft Store uygulamalarının arka planda çalışmasını engeller. Geleneksel masaüstü programları etkilenmez. Telefon Bağlantısı ve mesajlaşma uygulamaları gibi uygulamalarda eşitleme veya bildirimler durabilir. Bu seçenek açıkken uygulama başına arka plan ayarları kullanılamayabilir.",
+      "ApplyText": "Microsoft Store uygulamalarının arka plan etkinliği kapatılıyor",
+      "UndoLabel": "Microsoft Store uygulamalarının arka plan etkinliğini aç",
+      "ApplyUndoText": "Microsoft Store uygulamalarının arka plan etkinliği açılıyor"
+    },
     "DisableCopilot": {
       "Label": "Microsoft Copilot'u kapat",
       "ToolTip": "Windows'un yerleşik yapay zeka asistanı Microsoft Copilot'u kapatır ve kaldırır.",

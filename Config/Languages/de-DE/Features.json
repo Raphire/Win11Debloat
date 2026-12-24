@@ -95,6 +95,13 @@
       "UndoLabel": "Werbung, Vorschläge und Newsfeed in Microsoft Edge aktivieren",
       "ApplyUndoText": "Werbung, Vorschläge und MSN-Newsfeed in Microsoft Edge werden aktiviert"
     },
+    "DisableBackgroundApps": {
+      "Label": "Hintergrundaktivität für Microsoft Store-Apps deaktivieren",
+      "ToolTip": "Verhindert, dass Microsoft Store-Apps im Hintergrund ausgeführt werden. Herkömmliche Desktopprogramme sind nicht betroffen. Apps wie Smartphone-Link und Messaging-Apps werden möglicherweise nicht mehr synchronisiert oder zeigen keine Benachrichtigungen mehr an. Die Hintergrundeinstellungen der einzelnen Apps sind möglicherweise nicht verfügbar, solange diese Option aktiviert ist.",
+      "ApplyText": "Hintergrundaktivität für Microsoft Store-Apps wird deaktiviert",
+      "UndoLabel": "Hintergrundaktivität für Microsoft Store-Apps aktivieren",
+      "ApplyUndoText": "Hintergrundaktivität für Microsoft Store-Apps wird aktiviert"
+    },
     "DisableCopilot": {
       "Label": "Microsoft Copilot deaktivieren",
       "ToolTip": "Hiermit wird Microsoft Copilot, der integrierte KI-Assistent von Windows, deaktiviert und deinstalliert.",

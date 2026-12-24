@@ -95,6 +95,13 @@
       "UndoLabel": "Microsoft Edge の広告、おすすめ、ニュース フィードを有効にする",
       "ApplyUndoText": "Microsoft Edge の広告、おすすめ、MSN ニュース フィードを有効にしています"
     },
+    "DisableBackgroundApps": {
+      "Label": "Microsoft Store アプリのバックグラウンド アクティビティを無効にする",
+      "ToolTip": "Microsoft Store アプリがバックグラウンドで実行されないようにします。従来のデスクトップ プログラムには影響しません。スマートフォン連携やメッセージング アプリなどで、同期や通知の表示が停止する場合があります。この設定が有効な間は、アプリごとのバックグラウンド設定を利用できない場合があります。",
+      "ApplyText": "Microsoft Store アプリのバックグラウンド アクティビティを無効にしています",
+      "UndoLabel": "Microsoft Store アプリのバックグラウンド アクティビティを有効にする",
+      "ApplyUndoText": "Microsoft Store アプリのバックグラウンド アクティビティを有効にしています"
+    },
     "DisableCopilot": {
       "Label": "Microsoft Copilot を無効にする",
       "ToolTip": "Windows に組み込まれている AI アシスタントである Microsoft Copilot を無効化し、アンインストールします。",

@@ -265,6 +265,13 @@
       "UndoLabel": "Abilita la scorciatoia da tastiera Tasti permanenti (5 volte Shift)",
       "ApplyUndoText": "Abilitazione della scorciatoia da tastiera Tasti permanenti"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "Disattiva l'aggiunta di layout di tastiera da altri dispositivi sulla rete",
+      "ToolTip": "Windows può aggiungere automaticamente layout di tastiera usati su altri dispositivi nelle reti a cui ti connetti, ad esempio durante sessioni Desktop remoto. Spesso questi layout non vengono visualizzati in Impostazioni e possono essere difficili da rimuovere. Questa impostazione impedisce a Windows di aggiungerli. I layout esistenti non vengono rimossi; è necessario un riavvio.",
+      "ApplyText": "Disattivazione dell'aggiunta di layout di tastiera da altri dispositivi sulla rete",
+      "UndoLabel": "Consenti l'aggiunta di layout di tastiera da altri dispositivi sulla rete",
+      "ApplyUndoText": "Autorizzazione dell'aggiunta di layout di tastiera da altri dispositivi sulla rete"
+    },
     "EnableNumLock": {
       "Label": "Attiva Bloc Num all’avvio",
       "ApplyText": "Attivazione di Bloc Num all’avvio"

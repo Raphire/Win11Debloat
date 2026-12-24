@@ -265,6 +265,13 @@
       "UndoLabel": "啟用相黏鍵鍵盤快速鍵 (連按 5 次 Shift)",
       "ApplyUndoText": "正在啟用相黏鍵鍵盤快速鍵"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "禁止從網路上的其他裝置新增鍵盤配置",
+      "ToolTip": "Windows 可能會自動新增您所連線網路上其他裝置正在使用的鍵盤配置 (例如在遠端桌面工作階段期間)。這些配置通常不會顯示在「設定」中，因此可能難以移除。此設定會防止 Windows 新增這些配置。現有配置不會被移除，且需要重新啟動。",
+      "ApplyText": "正在禁止從網路上的其他裝置新增鍵盤配置",
+      "UndoLabel": "允許從網路上的其他裝置新增鍵盤配置",
+      "ApplyUndoText": "正在允許從網路上的其他裝置新增鍵盤配置"
+    },
     "EnableNumLock": {
       "Label": "啟動時開啟 Num Lock",
       "ApplyText": "正在設定啟動時開啟 Num Lock"

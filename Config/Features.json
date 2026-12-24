@@ -727,6 +727,16 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableRemoteKeyboardLayout",
+      "Category": "Keyboard & Mouse",
+      "Priority": 3,
+      "RegistryKey": "Disable_Remote_Keyboard_Layout.reg",
+      "RegistryUndoKey": "Enable_Remote_Keyboard_Layout.reg",
+      "RequiresReboot": true,
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "EnableNumLock",
       "Category": "System",
       "RegistryValues": [

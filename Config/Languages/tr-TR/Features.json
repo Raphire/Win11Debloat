@@ -265,6 +265,13 @@
       "UndoLabel": "Yapışkan Tuşlar kısayolunu aç (5 kez Shift)",
       "ApplyUndoText": "Yapışkan Tuşlar kısayolu açılıyor"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "Ağdaki diğer cihazlardan klavye düzeni eklemeyi kapat",
+      "ToolTip": "Windows, bağlandığınız ağlardaki diğer cihazlarda kullanılan klavye düzenlerini otomatik olarak ekleyebilir (örneğin Uzak Masaüstü oturumları sırasında). Bu düzenler genellikle Ayarlar'da görünmez, bu da bunları kaldırmayı zorlaştırır. Bu ayar Windows'un bunları eklemesini engeller. Mevcut düzenler kaldırılmaz ve yeniden başlatma gerekir.",
+      "ApplyText": "Ağdaki diğer cihazlardan klavye düzeni ekleme kapatılıyor",
+      "UndoLabel": "Ağdaki diğer cihazlardan klavye düzeni eklemeye izin ver",
+      "ApplyUndoText": "Ağdaki diğer cihazlardan klavye düzeni eklemeye izin veriliyor"
+    },
     "EnableNumLock": {
       "Label": "Başlangıçta Num Lock’u aç",
       "ApplyText": "Başlangıçta Num Lock etkinleştiriliyor"

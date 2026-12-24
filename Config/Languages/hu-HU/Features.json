@@ -265,6 +265,13 @@
       "UndoLabel": "Beragadó billentyűk billentyűparancsának engedélyezése (5x Shift)",
       "ApplyUndoText": "Beragadó billentyűk billentyűparancsának engedélyezése"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "A hálózat más eszközeiről származó billentyűzetkiosztások hozzáadásának letiltása",
+      "ToolTip": "A Windows automatikusan hozzáadhat olyan billentyűzetkiosztásokat, amelyeket az Ön által csatlakoztatott hálózatok más eszközein használnak, például távoli asztali munkamenetek során. Ezek a kiosztások gyakran nem jelennek meg a Gépházban, ezért nehéz lehet eltávolítani őket. Ez a beállítás megakadályozza, hogy a Windows hozzáadja őket. A meglévő kiosztások nem törlődnek, és újraindítás szükséges.",
+      "ApplyText": "A hálózat más eszközeiről származó billentyűzetkiosztások hozzáadásának letiltása",
+      "UndoLabel": "A hálózat más eszközeiről származó billentyűzetkiosztások hozzáadásának engedélyezése",
+      "ApplyUndoText": "A hálózat más eszközeiről származó billentyűzetkiosztások hozzáadásának engedélyezése"
+    },
     "EnableNumLock": {
       "Label": "Num Lock bekapcsolása indításkor",
       "ApplyText": "A Num Lock bekapcsolása indításkor"

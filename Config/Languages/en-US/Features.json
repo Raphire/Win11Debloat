@@ -265,6 +265,13 @@
       "UndoLabel": "Enable Sticky Keys keyboard shortcut (5x shift)",
       "ApplyUndoText": "Enabling the Sticky Keys keyboard shortcut"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "Disable adding keyboard layouts from other devices on the network",
+      "ToolTip": "Windows can automatically add keyboard layouts that are used on other devices on networks you connect to, such as during Remote Desktop sessions. These layouts often do not appear in Settings, so they can be hard to remove. This setting prevents Windows from adding them. Existing layouts are not removed, and a restart is required.",
+      "ApplyText": "Disabling keyboard layouts from other devices on the network",
+      "UndoLabel": "Allow adding keyboard layouts from other devices on the network",
+      "ApplyUndoText": "Allowing keyboard layouts from other devices on the network"
+    },
     "EnableNumLock": {
       "Label": "Enable Num Lock at startup",
       "ApplyText": "Enabling Num Lock at startup"

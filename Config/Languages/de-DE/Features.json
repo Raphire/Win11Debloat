@@ -265,6 +265,13 @@
       "UndoLabel": "Tastenkombination für Einrastfunktion aktivieren (5-mal Umschalt)",
       "ApplyUndoText": "Tastenkombination für Einrastfunktion wird aktiviert"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "Hinzufügen von Tastaturlayouts von anderen Geräten im Netzwerk deaktivieren",
+      "ToolTip": "Windows kann Tastaturlayouts, die auf anderen Geräten in Netzwerken verwendet werden, mit denen Sie sich verbinden, automatisch hinzufügen, zum Beispiel während Remotedesktop-Sitzungen. Diese Layouts werden in den Einstellungen oft nicht angezeigt und lassen sich daher nur schwer entfernen. Mit dieser Einstellung wird verhindert, dass Windows sie hinzufügt. Vorhandene Layouts werden nicht entfernt, und ein Neustart ist erforderlich.",
+      "ApplyText": "Hinzufügen von Tastaturlayouts von anderen Geräten im Netzwerk wird deaktiviert",
+      "UndoLabel": "Hinzufügen von Tastaturlayouts von anderen Geräten im Netzwerk zulassen",
+      "ApplyUndoText": "Hinzufügen von Tastaturlayouts von anderen Geräten im Netzwerk wird zugelassen"
+    },
     "EnableNumLock": {
       "Label": "Num-Lock beim Start aktivieren",
       "ApplyText": "Num-Lock wird beim Start aktiviert"

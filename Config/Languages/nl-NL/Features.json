@@ -265,6 +265,13 @@
       "UndoLabel": "De sneltoets voor Plaktoetsen inschakelen (5x Shift)",
       "ApplyUndoText": "De sneltoets voor Plaktoetsen inschakelen"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "Toevoegen van toetsenbordindelingen van andere apparaten op het netwerk uitschakelen",
+      "ToolTip": "Windows kan automatisch toetsenbordindelingen toevoegen die worden gebruikt op andere apparaten in netwerken waarmee je verbindt, bijvoorbeeld tijdens een sessie voor Extern bureaublad. Deze indelingen worden vaak niet weergegeven in Instellingen, waardoor ze moeilijk te verwijderen zijn. Met deze instelling voorkom je dat Windows ze toevoegt. Bestaande indelingen worden niet verwijderd en je moet opnieuw opstarten.",
+      "ApplyText": "Toevoegen van toetsenbordindelingen van andere apparaten op het netwerk uitschakelen",
+      "UndoLabel": "Toevoegen van toetsenbordindelingen van andere apparaten op het netwerk toestaan",
+      "ApplyUndoText": "Toevoegen van toetsenbordindelingen van andere apparaten op het netwerk toestaan"
+    },
     "EnableNumLock": {
       "Label": "Num Lock inschakelen bij het opstarten",
       "ApplyText": "Num Lock inschakelen bij het opstarten"

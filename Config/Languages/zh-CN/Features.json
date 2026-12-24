@@ -265,6 +265,13 @@
       "UndoLabel": "启用粘滞键快捷键（连按 5 次 Shift）",
       "ApplyUndoText": "正在启用粘滞键快捷键"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "禁止从网络上的其他设备添加键盘布局",
+      "ToolTip": "Windows 可能会自动添加你所连接网络上的其他设备正在使用的键盘布局（例如在远程桌面会话期间）。这些布局通常不会显示在“设置”中，因此可能难以删除。此设置会阻止 Windows 添加这些布局。现有布局不会被删除，且需要重启。",
+      "ApplyText": "正在禁止从网络上的其他设备添加键盘布局",
+      "UndoLabel": "允许从网络上的其他设备添加键盘布局",
+      "ApplyUndoText": "正在允许从网络上的其他设备添加键盘布局"
+    },
     "EnableNumLock": {
       "Label": "启动时开启 Num Lock",
       "ApplyText": "正在设置启动时开启 Num Lock"

@@ -265,6 +265,13 @@
       "UndoLabel": "Habilitar el método abreviado de teclado de Teclas especiales (Mayús 5 veces)",
       "ApplyUndoText": "Habilitando el método abreviado de teclado de Teclas especiales"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "Deshabilitar la adición de distribuciones de teclado de otros dispositivos en la red",
+      "ToolTip": "Windows puede agregar automáticamente distribuciones de teclado que se usan en otros dispositivos de las redes a las que se conecta, por ejemplo, durante sesiones de Escritorio remoto. Estas distribuciones suelen no aparecer en Configuración, por lo que pueden ser difíciles de quitar. Esta configuración impide que Windows las agregue. Las distribuciones existentes no se quitan y es necesario reiniciar.",
+      "ApplyText": "Deshabilitando la adición de distribuciones de teclado de otros dispositivos en la red",
+      "UndoLabel": "Permitir la adición de distribuciones de teclado de otros dispositivos en la red",
+      "ApplyUndoText": "Permitiendo la adición de distribuciones de teclado de otros dispositivos en la red"
+    },
     "EnableNumLock": {
       "Label": "Activar Bloq Num al iniciar",
       "ApplyText": "Activando Bloq Num al iniciar"

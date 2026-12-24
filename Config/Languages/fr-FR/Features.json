@@ -265,6 +265,13 @@
       "UndoLabel": "Activer le raccourci clavier Touches rémanentes (5 appuis sur Maj)",
       "ApplyUndoText": "Activation du raccourci clavier Touches rémanentes"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "Désactiver l'ajout de dispositions de clavier provenant d'autres appareils sur le réseau",
+      "ToolTip": "Windows peut ajouter automatiquement des dispositions de clavier utilisées sur d'autres appareils des réseaux auxquels vous vous connectez, par exemple lors de sessions Bureau à distance. Ces dispositions n'apparaissent souvent pas dans Paramètres, ce qui peut les rendre difficiles à supprimer. Ce paramètre empêche Windows de les ajouter. Les dispositions existantes ne sont pas supprimées et un redémarrage est nécessaire.",
+      "ApplyText": "Désactivation de l'ajout de dispositions de clavier provenant d'autres appareils sur le réseau",
+      "UndoLabel": "Autoriser l'ajout de dispositions de clavier provenant d'autres appareils sur le réseau",
+      "ApplyUndoText": "Autorisation de l'ajout de dispositions de clavier provenant d'autres appareils sur le réseau"
+    },
     "EnableNumLock": {
       "Label": "Activer le verrouillage numérique au démarrage",
       "ApplyText": "Activation du verrouillage numérique au démarrage"

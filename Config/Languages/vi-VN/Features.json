@@ -265,6 +265,13 @@
       "UndoLabel": "Bật phím tắt Phím Dính (nhấn Shift 5 lần)",
       "ApplyUndoText": "Đang bật phím tắt Phím Dính"
     },
+    "DisableRemoteKeyboardLayout": {
+      "Label": "Tắt tính năng thêm bố cục bàn phím từ các thiết bị khác trên mạng",
+      "ToolTip": "Windows có thể tự động thêm các bố cục bàn phím đang được sử dụng trên các thiết bị khác trong mạng mà bạn kết nối, chẳng hạn như trong phiên Kết nối Máy tính Từ xa. Những bố cục này thường không xuất hiện trong Cài đặt nên có thể khó xóa. Cài đặt này ngăn Windows thêm chúng. Các bố cục hiện có không bị xóa và cần khởi động lại.",
+      "ApplyText": "Đang tắt tính năng thêm bố cục bàn phím từ các thiết bị khác trên mạng",
+      "UndoLabel": "Cho phép thêm bố cục bàn phím từ các thiết bị khác trên mạng",
+      "ApplyUndoText": "Đang cho phép thêm bố cục bàn phím từ các thiết bị khác trên mạng"
+    },
     "EnableNumLock": {
       "Label": "Bật Num Lock khi khởi động",
       "ApplyText": "Đang bật Num Lock khi khởi động"

@@ -118,6 +118,7 @@ Below is an overview of the key features and functionality offered by Win11Deblo
 
 - Turn off Enhance Pointer Precision (mouse acceleration).
 - Disable the Sticky Keys keyboard shortcut.
+- Prevent Windows from adding keyboard layouts found on other devices on the network.
 - Enable or disable Num Lock at startup, including on the sign-in screen.
 
 #### Windows Update

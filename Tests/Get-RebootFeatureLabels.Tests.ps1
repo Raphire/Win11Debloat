@@ -128,6 +128,7 @@ Describe 'Get-RebootFeatureLabels' {
     }
 
     It 'returns no labels when no changes completed' {
+        $script:Params = @{ ApplyFeature = $true }
         $script:CompletedFeatures = @{}
 
         @(Get-RebootFeatureLabels).Count | Should -Be 0

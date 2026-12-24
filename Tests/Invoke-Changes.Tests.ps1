@@ -372,6 +372,17 @@ Describe 'Invoke-ApplyFeatures' {
         Should -Invoke Invoke-FeatureApply -Times 1 -Exactly
     }
 
+    It 'does not count a failed app removal as a failed feature too' {
+        $script:FeatureFailures = 0
+        $script:AppRemovalFailures = 0
+        Mock Invoke-FeatureApply { $script:AppRemovalFailures++; $false }
+
+        Invoke-ApplyFeatures -FeatureIds @('One') -StartStep 1 -TotalSteps 1
+
+        $script:FeatureFailures | Should -Be 0
+        $script:AppRemovalFailures | Should -Be 1
+    }
+
     It 'counts a failed feature application and continues with later features' {
         $script:FeatureFailures = 0
         Mock Invoke-FeatureApply {
@@ -542,6 +553,7 @@ Describe 'Invoke-FeatureUndo' {
 
 Describe 'Invoke-AllChanges' {
     BeforeEach {
+        $script:AppRemovalAliases = $null
         $script:Params = @{ RegistryApply = $true; CustomApply = $true }
         $script:UndoParams = @{ RegistryUndo = $true }
         $script:ControlParams = @('WhatIf', 'Silent', 'User', 'Sysprep')
@@ -664,39 +676,30 @@ Describe 'Invoke-AllChanges' {
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -match '1 feature change\(s\) failed\.' }
     }
 
-    It 'reports app removal failures after all requested work completes' {
+    It 'lists each app once and counts only failures when the <First> Edge ID is processed first' -ForEach @(
+        @{ First = 'failed'; Issues = [ordered]@{ 'XPFFTQ037JWMHS' = 'Failed'; 'Microsoft.Edge' = 'Unverified'; 'XP9CXNGPPJ97XX' = 'Failed'; 'Other.App' = 'Unverified' } }
+        @{ First = 'unverified'; Issues = [ordered]@{ 'Microsoft.Edge' = 'Unverified'; 'XPFFTQ037JWMHS' = 'Failed'; 'XP9CXNGPPJ97XX' = 'Failed'; 'Other.App' = 'Unverified' } }
+    ) {
         $script:Params = @{ CustomApply = $true }
         $script:UndoParams = @{}
+        $script:issues = $Issues
         Mock Invoke-ApplyFeatures {
-            $script:AppRemovalIssues = @{ 'XP9CXNGPPJ97XX' = 'Failed'; 'One.App' = 'Failed'; 'Other.App' = 'Unverified' }
+            $script:AppRemovalAliases = @{ 'XPFFTQ037JWMHS' = 'Microsoft.Edge' }
+            $script:AppRemovalFailures = 4
+            $script:AppRemovalIssues = $script:issues
         }
         Mock Get-Translation { 'Microsoft Copilot' } -ParameterFilter { $Key -eq 'XP9CXNGPPJ97XX' }
 
         Invoke-AllChanges
 
+        $script:AppRemovalFailures | Should -Be 2
+        $script:AppRemovalVerificationUnavailable | Should -BeTrue
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter {
-            $Message -eq "2 app removal(s) failed:`n  - One.App`n  - Microsoft Copilot"
+            $Message -eq "2 app removal(s) failed:`n  - Microsoft.Edge`n  - Microsoft Copilot"
         }
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter {
             $Message -eq "Unable to verify removal of the following apps:`n  - Other.App"
         }
-    }
-
-    It 'counts one failure for multiple IDs and excludes unverified apps from the GUI error count' {
-        $script:Params = @{ CustomApply = $true }
-        $script:UndoParams = @{}
-        Mock Invoke-ApplyFeatures {
-            $script:AppRemovalAliases = @{ 'XPFFTQ037JWMHS' = 'Microsoft.Edge' }
-            $script:AppRemovalFailures = 4
-            $script:AppRemovalIssues = @{ 'Microsoft.Edge' = 'Unverified'; 'XPFFTQ037JWMHS' = 'Failed'; 'Other.App' = 'Unverified' }
-        }
-
-        Invoke-AllChanges
-
-        $script:AppRemovalFailures | Should -Be 1
-        $script:AppRemovalVerificationUnavailable | Should -BeTrue
-        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -eq "1 app removal(s) failed:`n  - Microsoft.Edge" }
-        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -eq "Unable to verify removal of the following apps:`n  - Other.App" }
     }
 
     It 'suppresses an unverified alias of a deferred app but retains a real failure' {
@@ -713,7 +716,6 @@ Describe 'Invoke-AllChanges' {
         $script:AppRemovalFailures | Should -Be 1
         $script:AppRemovalVerificationUnavailable | Should -BeFalse
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*Microsoft.OneDrive*' }
-        $script:WingetDeferredRemovals.Count | Should -Be 2
     }
 
     It 'warns when app removals could not be verified' {

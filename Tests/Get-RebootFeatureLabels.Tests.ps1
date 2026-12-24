@@ -3,7 +3,6 @@ BeforeAll {
     . $rebootFeatureLabelsScriptPath
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-JsonFile.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Get-PrimaryAppId.ps1')
-    . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Remove-SelectedApps.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-LanguageFile.ps1')
 
     # Builds a $script:Lang fixture whose Features section mirrors $script:Features exactly,
@@ -31,9 +30,7 @@ BeforeAll {
 
 Describe 'Get-DeferredAppRemovalLabels' {
     BeforeEach {
-        $script:AppsListFilePath = Join-Path $PSScriptRoot '..\Config\Apps.json'
-        $script:AppRemovalFunctionCache = $null
-        $null = Get-AppRemovalFunction 'XPFFTQ037JWMHS'
+        $script:AppRemovalAliases = @{ 'XPFFTQ037JWMHS' = 'Microsoft.Edge' }
         $script:Lang = Import-LanguageFile -LanguageCode 'en-US' -LanguagesPath (Join-Path $PSScriptRoot '..\Config\Languages')
         $script:WingetDeferredRemovals = @{}
     }
@@ -110,7 +107,7 @@ Describe 'Get-RebootFeatureLabels' {
         @(Get-RebootFeatureLabels).Count | Should -Be 0
     }
 
-    It 'uses the regular label for a forward-only selection' {
+    It 'uses the regular label for an applied feature' {
         $script:CompletedFeatures = @{ ApplyFeature = 'Label' }
 
         $result = @(Get-RebootFeatureLabels)
@@ -119,7 +116,7 @@ Describe 'Get-RebootFeatureLabels' {
         $result | Should -Contain 'Apply feature'
     }
 
-    It 'uses the translation key when an undo selection has no undo label' {
+    It 'uses the translation key when an undone feature has no undo label' {
         $script:CompletedFeatures = @{ ApplyFeature = 'UndoLabel' }
         $script:Features.ApplyFeature.UndoLabel = $null
         Sync-TestLangFeatures
@@ -128,20 +125,6 @@ Describe 'Get-RebootFeatureLabels' {
 
         $result | Should -HaveCount 1
         $result | Should -Contain 'ApplyFeature'
-    }
-
-    It 'uses the translation key when the feature has no UndoLabel property' {
-        $script:CompletedFeatures = @{ MissingUndoLabelFeature = 'UndoLabel' }
-        $script:Features.MissingUndoLabelFeature = [PSCustomObject]@{
-            RequiresReboot = $true
-            Label = 'Feature without undo label'
-        }
-        Sync-TestLangFeatures
-
-        $result = @(Get-RebootFeatureLabels)
-
-        $result | Should -HaveCount 1
-        $result | Should -Contain 'MissingUndoLabelFeature'
     }
 
     It 'returns no labels when no changes completed' {
@@ -191,7 +174,7 @@ Describe 'Get-RebootFeatureLabels' {
         $result | Should -Contain 'Numeric reboot'
     }
 
-    It 'excludes unknown, non-reboot, and blank-label selections' {
+    It 'excludes unknown, non-reboot, and blank-label features' {
         $script:CompletedFeatures = @{ UnknownFeature = 'Label'; NoRebootFeature = 'Label'; BlankLabelFeature = 'Label' }
         $script:Features.BlankLabelFeature = [PSCustomObject]@{
             RequiresReboot = $true

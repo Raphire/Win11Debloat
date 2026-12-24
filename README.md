@@ -2,190 +2,117 @@
 
 [![GitHub Release](https://img.shields.io/github/v/release/Raphire/Win11Debloat?style=for-the-badge&label=Latest%20release)](https://github.com/Raphire/Win11Debloat/releases/latest)
 [![Join the Discussion](https://img.shields.io/badge/Join-the%20Discussion-2D9F2D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Raphire/Win11Debloat/discussions)
-[![Static Badge](https://img.shields.io/badge/Documentation-_?style=for-the-badge&logo=bookstack&color=grey)](https://github.com/Raphire/Win11Debloat/wiki/)
+[![Documentation](https://img.shields.io/badge/Documentation-_?style=for-the-badge&logo=bookstack&color=grey)](https://github.com/Raphire/Win11Debloat/wiki/)
 
- Win11Debloat is a lightweight, easy to use PowerShell script that allows you to quickly declutter and customize your Windows experience, no installation required! You can use it to remove pre-installed apps, disable telemetry, remove intrusive interface elements and much more. No need to painstakingly go through all the settings yourself or remove apps one by one. Win11Debloat makes the process quick and easy!
+Win11Debloat is a lightweight, easy-to-use PowerShell script that helps you declutter and customize Windows 10 and 11. Remove preinstalled apps, disable telemetry, get rid of ads and suggestions, and much more. Quickly apply the recommended settings in **Default Mode** or choose exactly which changes to make in **Custom Mode**. You can review your selection before applying any changes. No installation required!
 
-The script also includes many features that system administrators and power users will enjoy. Such as a powerful command-line interface, support for Windows Audit mode and the ability to make changes to other Windows users. You can also easily export & import your preferred settings, allowing you to quickly apply the same settings on all your systems. Please refer to our [wiki](https://github.com/Raphire/Win11Debloat/wiki) for more details.
+For power users and system administrators, Win11Debloat offers a command-line interface, support for Windows Audit Mode and the ability to apply changes to other user accounts. You can also export and import your settings to easily apply the same configuration across multiple PCs. See our [wiki](https://github.com/Raphire/Win11Debloat/wiki) for more information.
 
 ![Win11Debloat Menu](/Assets/Images/menu.png)
 
-#### Did this script help you? Please consider buying me a cup of coffee to support my work
+## Getting Started
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/M4M5C6UPC)
+> [!WARNING]
+> While Win11Debloat is designed to be safe and reliable, some changes may affect Windows functionality. Always review your selected changes and use the script at your own risk.
 
-## Usage
+### Quick Start
 
-> [!Warning]
-> Great care went into making sure this script does not unintentionally break any OS functionality, but use at your own risk! If you run into any issues, please report them [here](https://github.com/Raphire/Win11Debloat/issues).
-
-### Quick method
-
-Download & run the script automatically via PowerShell.
-
-1. Open PowerShell or Terminal.
-2. Copy and paste the command below into PowerShell:
+Open PowerShell or a PowerShell tab in Windows Terminal and run the following command:
 
 ```PowerShell
-& ([scriptblock]::Create((irm "https://debloat.raphi.re/")))
+irm https://debloat.raphi.re/ | iex
 ```
 
-3. Wait for the script to automatically download and launch Win11Debloat.
-4. Carefully read through and follow the on-screen instructions.
+Once Win11Debloat opens, follow the on-screen instructions.
 
-This method supports command-line parameters to customize the behaviour of the script. Please click [here](https://github.com/Raphire/Win11Debloat/wiki/Command%E2%80%90line-Interface#parameters) for more information.
+> [!TIP]
+> Win11Debloat supports [command-line parameters](https://github.com/Raphire/Win11Debloat/wiki/Command%E2%80%90line-Interface) to customize how the script runs.
 
-### Traditional method
+### Alternative Methods
 
 <details>
-  <summary>Manually download & run the script.</summary><br/>
+  <summary>Download and run Win11Debloat manually</summary>
 
-  1. [Download the latest version of the script](https://github.com/Raphire/Win11Debloat/releases/latest), and extract the .ZIP file to your desired location.
-  2. Navigate to the Win11Debloat folder
-  3. Double click the `Run.bat` file to start the script. NOTE: If the console window immediately closes and nothing happens, try the advanced method below.
-  4. Accept the Windows UAC prompt to run the script as administrator, this is required for the script to function.
-  5. Carefully read through and follow the on-screen instructions.
+  1. Download `Win11Debloat.zip` from the [latest release](https://github.com/Raphire/Win11Debloat/releases/latest) and extract its contents.
+
+  2. Open the extracted folder and double-click `Run.bat`.
+
+  3. Accept the Windows prompt to run as administrator and follow the on-screen instructions.
+
+  If the console closes immediately, try the advanced method below.
 </details>
 
-### Advanced method
-
 <details>
-  <summary>Manually download the script & run the script via PowerShell. Recommended for advanced users.</summary><br/>
+  <summary>Run the downloaded script in PowerShell (Advanced)</summary>
 
-  1. [Download the latest version of the script](https://github.com/Raphire/Win11Debloat/releases/latest), and extract the .ZIP file to your desired location.
-  2. Open PowerShell or Terminal as an administrator.
-  3. Temporarily enable PowerShell execution by entering the following command:
+  1. Download `Win11Debloat.zip` from the [latest release](https://github.com/Raphire/Win11Debloat/releases/latest) and extract its contents.
 
-  ```PowerShell
-  Set-ExecutionPolicy Bypass -Scope Process -Force
-  ```
+  2. Open Windows PowerShell 5.1 as an administrator.
 
-  4. In PowerShell, navigate to the directory where the files were extracted. Example: `cd c:\Win11Debloat`
-  5. Now run the script by entering the following command:
+  3. Allow scripts to run for the current PowerShell session:
 
-  ```PowerShell
-  .\Win11Debloat.ps1
-  ```
+     ```PowerShell
+     Set-ExecutionPolicy Bypass -Scope Process -Force
+     ```
 
-  6. Carefully read through and follow the on-screen instructions.
+  4. Navigate to the extracted folder, for example `cd C:\Win11Debloat`.
 
-  This method supports command-line parameters to customize the behaviour of the script. Please click [here](https://github.com/Raphire/Win11Debloat/wiki/Command%E2%80%90line-Interface#parameters) for more information.
+  5. Run the script and follow the on-screen instructions:
+
+     ```PowerShell
+     .\Win11Debloat.ps1
+     ```
 </details>
 
 ## Features
 
-Below is an overview of the key features and functionality offered by Win11Debloat. You can visit the [the wiki](https://github.com/Raphire/Win11Debloat/wiki) for more details.
+> [!NOTE]
+> You can undo most changes in Win11Debloat and reinstall most removed apps through the Microsoft Store. Automatic registry backups and optional system restore points offer additional protection. See [Reverting Changes](https://github.com/Raphire/Win11Debloat/wiki/Reverting-Changes) for details.
 
-> [!Tip]
-> All of the changes made by Win11Debloat can easily be reverted and almost all of the apps can be reinstalled through the Microsoft Store. You can visit [the wiki](https://github.com/Raphire/Win11Debloat/wiki/Reverting-Changes) for more information on reverting changes.
+### App Removal
 
-#### App Removal
+- Remove [preinstalled apps](https://github.com/Raphire/Win11Debloat/wiki/App-Removal) from Microsoft and third parties.
+- Remove bloatware preinstalled by PC manufacturers.
+- Choose individual apps or use a preset.
+- Remove apps for the current user or all users.
 
-- Remove a wide variety of preinstalled apps. Click [here](https://github.com/Raphire/Win11Debloat/wiki/App-Removal) for more info.
+### Windows Tweaks
 
-#### Privacy & Ads
+- Disable telemetry, tracking and targeted advertising.
+- Remove ads, suggestions and promotional content throughout Windows.
+- Disable Copilot, Recall and other AI features in Windows and supported applications.
+- Disable unwanted features in Edge, Chrome and Brave.
+- Configure Windows Update and automatic restarts.
+- Prevent Windows from automatically installing manufacturer and device companion apps.
+- Adjust Windows notifications, startup behavior and more.
 
-- Disable telemetry, diagnostic data, activity history, app-launch tracking & targeted ads.
-- Disable Microsoft Defender's automatic submission of suspicious files.
-- Disable tips, tricks, suggestions & ads across Windows and the lock screen.
-- Disable Windows location services, app location access and Find My Device location tracking.
-- Hide Microsoft 365 ads on the Settings 'Home' page, or hide the 'Home' page entirely.
+### Personalization
 
-#### AI Features
+- Customize the Start menu, taskbar and Windows Search.
+- Customize how File Explorer looks and works.
+- Change the Windows theme and visual effects.
+- Customize how Windows handles multitasking and window snapping.
 
-- Disable & remove Microsoft Copilot and Windows Recall.
-- Prevent AI service (WSAIFabricSvc) from starting automatically.
-- Disable AI Features in Paint and Notepad.
+### Automation & Deployment
 
-#### Browsers
+- Export your settings and import them on another PC.
+- Automate setup with the [command-line interface](https://github.com/Raphire/Win11Debloat/wiki/Command%E2%80%90line-Interface).
+- Apply changes to [another user](https://github.com/Raphire/Win11Debloat/wiki/Advanced-Features#running-as-another-user) or set defaults for new users with [Sysprep mode](https://github.com/Raphire/Win11Debloat/wiki/Advanced-Features#sysprep-mode) on Windows 11.
 
-- Disable AI Features in Microsoft Edge and Google Chrome.
-- Disable ads, suggestions and the newsfeed in Microsoft Edge.
-- Prevent Microsoft Edge from starting in the background at sign-in by disabling startup boost and background mode.
-- Disable bloat in Brave browser (AI, Crypto, News, etc.)
+See the [feature guide](https://github.com/Raphire/Win11Debloat/wiki/Features) for more options and details.
 
-#### System
+## Support the Project
 
-- Restore the old Windows 10 style context menu.
-- Disable Storage Sense automatic disk cleanup.
-- Disable the delay before startup apps run after signing in.
-- Disable fast startup to ensure a full shutdown.
-- Disable the lock screen and go straight to the sign-in screen.
-- Disable BitLocker automatic device encryption.
-- Disable network connectivity during Modern Standby to reduce battery drain.
+If Win11Debloat helped you, please consider buying me a cup of coffee to support my work.
 
-#### Keyboard & Mouse
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/M4M5C6UPC)
 
-- Turn off Enhance Pointer Precision (mouse acceleration).
-- Disable the Sticky Keys keyboard shortcut.
-- Enable or disable Num Lock at startup, including on the sign-in screen.
+## Community & Contributions
 
-#### Windows Update
-
-- Prevent Windows from getting updates as soon as they're available.
-- Prevent automatic restarts after updates while signed in.
-- Disable driver updates through Windows Update.
-- Disable sharing of downloaded updates with other PCs, also known as Delivery Optimization.
-- Prevent automatic installation of device companion apps and PC manufacturer software, like LG Monitor App, Alienware Command Center, Armoury Crate, Lenovo Vantage and more.
-
-#### Appearance
-
-- Enable dark mode for system and apps.
-- Disable transparency, animations and visual effects.
-- Hide the 'Learn about this picture' shortcut for desktop spotlight, or disable the Windows spotlight background option entirely.
-
-#### Start Menu & Search
-
-- Customize the start menu by removing pinned apps, hiding recommendations, and customizing the 'All Apps' section.
-- Disable the Phone Link mobile devices integration in the start menu.
-- Hide the user name and account picture in the start menu.
-- Disable Bing web search & Copilot integration and Microsoft Store app suggestions in Windows search.
-- Optimize Windows search memory usage by disabling WebView2-based rendering.
-
-#### Taskbar
-
-- Change taskbar alignment.
-- Customize or hide taskbar buttons like the search bar, taskview and more.
-- Disable widgets on the taskbar & lock screen.
-- Enable the 'End Task' option in the taskbar right click menu to quickly force-close apps.
-- Enable the 'Last Active Click' behavior in the taskbar app area. This allows you to repeatedly click on an application's icon in the taskbar to switch focus between the open windows of that application.
-- Customize how app buttons are shown on the taskbar.
-
-#### File Explorer
-
-- Change the default location that File Explorer opens to.
-- Show file extensions for known file types.
-- Show hidden files, folders and drives.
-- Disable File Explorer preloading to reduce memory use when no windows are open.
-- Hide the Home, Gallery or OneDrive section from the File Explorer navigation pane.
-- Hide duplicate removable drive entries from the File Explorer navigation pane, so only the entry under 'This PC' remains.
-- Add all common folders (Desktop, Downloads, etc.) back to 'This PC' in File Explorer.
-- Change drive letter position or visibility in File Explorer.
-
-#### Multitasking
-
-- Disable window snapping.
-- Disable Snap Assist and Snap Layout suggestions when dragging or snapping windows.
-- Change whether tabs are shown when snapping windows or pressing Alt+Tab.
-
-#### Windows Features
-
-- Enable Windows Sandbox, a lightweight desktop environment for safely running applications in isolation.
-- Enable Windows Subsystem for Linux which allows you to run a Linux environment directly on Windows.
-
-#### Gaming
-
-- Disable Xbox Game Bar integration & game/screen recording. This also disables `ms-gamingoverlay`/`ms-gamebar` popups if you uninstall the Xbox Game Bar.
-
-#### Advanced Features
-
-- Ability to [apply changes to a different user](https://github.com/Raphire/Win11Debloat/wiki/Advanced-Features#running-as-another-user), instead of the currently logged in user.
-- [Sysprep mode](https://github.com/Raphire/Win11Debloat/wiki/Advanced-Features#sysprep-mode) to apply changes to the Windows Default user profile. Which ensures, all new users will have the changes automatically applied to them.
-
-## Contributing
-
-We welcome contributions of all kinds! Please see our [Contributing Guidelines](https://github.com/Raphire/Win11Debloat/blob/master/.github/CONTRIBUTING.md) for detailed instructions on how to get started and best practices for contributing.
+- **Need help?** Take a look at our [FAQ](https://github.com/Raphire/Win11Debloat/wiki#frequently-asked-questions) or ask a question in [Discussions](https://github.com/Raphire/Win11Debloat/discussions).
+- **Found a bug?** Help us improve Win11Debloat by [opening an issue](https://github.com/Raphire/Win11Debloat/issues).
+- **Want to contribute?** We welcome contributions of all kinds! See our [Contributing Guidelines](https://github.com/Raphire/Win11Debloat/blob/master/.github/CONTRIBUTING.md) to get started.
 
 ## License
 
-Win11Debloat is licensed under the MIT license. See the LICENSE file for more information.
+Win11Debloat is licensed under the MIT license. See the [LICENSE](LICENSE) file for more information.

@@ -137,10 +137,24 @@ function Show-ApplyModal {
             $script:ApplyInProgressPanel.Visibility = 'Collapsed'
             $script:ApplyCompletionPanel.Visibility = 'Visible'
             
+            $rebootItems = @()
+            $showGeneralReboot = -not $script:CancelRequested -and -not $InvokeRestartExplorer
+            if ($showGeneralReboot) {
+                $applyWindow.FindName('ApplyRebootHeader').Text = Get-Translation -Key 'ApplyRebootGeneral'
+            } elseif (-not $script:CancelRequested) {
+                $rebootItems = @(
+                    Get-RebootFeatureLabels
+                    foreach ($appName in Get-DeferredAppRemovalLabels) {
+                        Get-Translation -Key 'ApplyRebootRequiredWingetDeferred' -FormatArgs @($appName)
+                    }
+                )
+            }
+            $showReboot = $showGeneralReboot -or $rebootItems.Count -gt 0
+
             if ($script:CancelRequested) {
                 Write-Warning "Script execution was cancelled by the user. Any remaining changes were not applied."
 
-                $script:ApplyCompletionIconEl.Text = [char]0xE7BA
+                $script:ApplyCompletionIconEl.Text = [char]0xEA39
                 $script:ApplyCompletionIconEl.Foreground = [System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.ColorConverter]::ConvertFromString("#e8912d"))
                 $script:ApplyCompletionTitleEl.Text = Get-Translation -Key 'ApplyCompletionTitleCancelled'
                 $script:ApplyCompletionMessageEl.Text = Get-Translation -Key 'ApplyCompletionMessageCancelled'
@@ -151,53 +165,40 @@ function Show-ApplyModal {
 
                 $script:ApplyCompletionIconEl.Text = [char]0xE7BA
                 $script:ApplyCompletionIconEl.Foreground = [System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.ColorConverter]::ConvertFromString("#e8912d"))
-                if ($failureCount -eq 0 -and $appRemovalVerificationUnavailable) {
-                    $script:ApplyCompletionTitleEl.Text = Get-Translation -Key 'ApplyCompletionTitleSuccess'
-                    $script:ApplyCompletionMessageEl.Text = Get-Translation -Key 'ApplyCompletionMessageVerificationUnavailable'
-                }
-                else {
-                    $script:ApplyCompletionTitleEl.Text = Get-Translation -Key 'ApplyCompletionTitleErrors'
-                    $script:ApplyCompletionMessageEl.Text = Get-Translation -Key 'ApplyCompletionMessageFailures' -Count $failureCount -FormatArgs @($failureCount)
-                }
+                $titleKey = if ($failureCount -gt 0) { 'ApplyCompletionTitleErrors' } else { 'ApplyCompletionTitleWarnings' }
+                $script:ApplyCompletionTitleEl.Text = Get-Translation -Key $titleKey
+                $messages = @(
+                    if ($failureCount -gt 0) {
+                        Get-Translation -Key 'ApplyCompletionMessageFailures' -Count $failureCount -FormatArgs @($failureCount)
+                    }
+                    if ($appRemovalVerificationUnavailable) {
+                        Get-Translation -Key 'ApplyCompletionMessageVerificationUnavailable'
+                    }
+                    Get-Translation -Key 'ApplyCompletionMessageDetails'
+                )
+                $script:ApplyCompletionMessageEl.Text = $messages -join ' '
             } else {
                 Write-Host "All changes have been applied successfully!"
-
                 $script:ApplyCompletionTitleEl.Text = Get-Translation -Key 'ApplyCompletionTitleSuccess'
-
-                # Show completion message with reboot instructions if any applied features require reboot
-                if ($InvokeRestartExplorer) {
-                    $rebootFeatures = Get-RebootFeatureLabels
-
-                    if ($rebootFeatures.Count -gt 0) {
-                        foreach ($featureName in $rebootFeatures) {
-                            $tb = [System.Windows.Controls.TextBlock]::new()
-                            $tb.Text = "$([char]0x2022) $featureName"
-                            $tb.FontSize = 12
-                            $tb.SetResourceReference([System.Windows.Controls.TextBlock]::ForegroundProperty, "AppFgColor")
-                            $tb.Opacity = 0.85
-                            $tb.Margin = [System.Windows.Thickness]::new(0, 2, 0, 0)
-                            $applyRebootList.Children.Add($tb) | Out-Null
-                        }
-                        $applyRebootPanel.Visibility = 'Visible'
-                    }
-                    else {
-                        $script:ApplyCompletionMessageEl.Text = Get-Translation -Key 'ApplyCompletionMessageReady'
-                    }
+                if ($showReboot) {
+                    $script:ApplyCompletionMessageEl.Text = Get-Translation -Key 'ApplyCompletionMessageThanks'
+                }
+                else {
+                    $script:ApplyCompletionMessageEl.Text = Get-Translation -Key 'ApplyCompletionMessageReady'
                 }
             }
-            if ($script:WingetDeferredRemovals -and $script:WingetDeferredRemovals.Count -gt 0) {
-                foreach ($appName in @(Get-DeferredAppRemovalLabels)) {
-                    $tb = [System.Windows.Controls.TextBlock]::new()
-                    $label = Get-Translation -Key 'ApplyRebootRequiredWingetDeferred' -FormatArgs @($appName)
-                    $tb.Text = "$([char]0x2022) $label"
-                    $tb.FontSize = 12
-                    $tb.SetResourceReference([System.Windows.Controls.TextBlock]::ForegroundProperty, "AppFgColor")
-                    $tb.Opacity = 0.85
-                    $tb.Margin = [System.Windows.Thickness]::new(0, 2, 0, 0)
-                    $applyRebootList.Children.Add($tb) | Out-Null
-                }
-                $applyRebootPanel.Visibility = 'Visible'
+
+            foreach ($label in $rebootItems) {
+                $tb = [System.Windows.Controls.TextBlock]::new()
+                $tb.Text = "$([char]0x2022) $label"
+                $tb.TextWrapping = 'Wrap'
+                $tb.FontSize = 12
+                $tb.SetResourceReference([System.Windows.Controls.TextBlock]::ForegroundProperty, "AppFgColor")
+                $tb.Opacity = 0.85
+                $tb.Margin = [System.Windows.Thickness]::new(0, 2, 0, 0)
+                $applyRebootList.Children.Add($tb) | Out-Null
             }
+            if ($showReboot) { $applyRebootPanel.Visibility = 'Visible' }
 
             $applyWindow.Dispatcher.Invoke([System.Windows.Threading.DispatcherPriority]::Render, [action]{})
         }
@@ -205,9 +206,10 @@ function Show-ApplyModal {
             Write-Host "Error: $($_.Exception.Message)"
             $script:ApplyInProgressPanel.Visibility = 'Collapsed'
             $script:ApplyCompletionPanel.Visibility = 'Visible'
+            $script:ApplyCompletionMessageEl.Visibility = 'Visible'
             $script:ApplyCompletionIconEl.Text = [char]0xEA39
             $script:ApplyCompletionIconEl.Foreground = [System.Windows.Media.SolidColorBrush]::new([System.Windows.Media.ColorConverter]::ConvertFromString("#c42b1c"))
-            $script:ApplyCompletionTitleEl.Text = Get-Translation -Key 'ApplyCompletionTitleError'
+            $script:ApplyCompletionTitleEl.Text = Get-Translation -Key 'ApplyCompletionTitleFailed'
             $script:ApplyCompletionMessageEl.Text = Get-Translation -Key 'ApplyCompletionMessageError' -FormatArgs @($_.Exception.Message)
 
             # Set error state to change Kofi button to report link

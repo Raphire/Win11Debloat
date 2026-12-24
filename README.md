@@ -20,7 +20,7 @@ For power users and system administrators, Win11Debloat offers a command-line in
 Open PowerShell or a PowerShell tab in Windows Terminal and run the following command:
 
 ```PowerShell
-irm https://debloat.raphi.re/ | iex
+irm "https://debloat.raphi.re" | iex
 ```
 
 Once Win11Debloat opens, follow the on-screen instructions.

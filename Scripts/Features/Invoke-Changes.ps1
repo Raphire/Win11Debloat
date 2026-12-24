@@ -198,7 +198,7 @@ function Invoke-UndoFeatures {
         if (Invoke-FeatureUndo -FeatureId $featureId) {
             $script:CompletedFeatures[$featureId] = 'UndoLabel'
         }
-        else {
+        elseif (-not $script:CancelRequested) {
             $script:FeatureFailures++
         }
         Write-Host ""

@@ -440,6 +440,16 @@ Describe 'Invoke-UndoFeatures' {
         Should -Invoke Invoke-FeatureUndo -Times 1 -Exactly
     }
 
+    It 'does not count an interrupted undo as a failed feature' {
+        $script:FeatureFailures = 0
+        Mock Invoke-FeatureUndo { $script:CancelRequested = $true; $false }
+
+        Invoke-UndoFeatures -FeatureIds @('RegistryUndo') -StartStep 1 -TotalSteps 1
+
+        $script:FeatureFailures | Should -Be 0
+        $script:CompletedFeatures.Count | Should -Be 0
+    }
+
     It 'stops before undoing when cancellation is requested' {
         $script:CancelRequested = $true
 

@@ -471,7 +471,8 @@ function Get-AppRemovalFunction {
 
     if (-not $script:AppRemovalFunctionCache) {
         $script:AppRemovalFunctionCache = @{}
-        $script:AppRemovalAliases = @{}
+        # DisableCopilot also removes the older Copilot package, which is not in Apps.json. Report both as one app.
+        $script:AppRemovalAliases = @{ 'Microsoft.Copilot' = 'XP9CXNGPPJ97XX' }
         try {
             if (Test-Path $script:AppsListFilePath) {
                 $appsJson = Get-Content -Path $script:AppsListFilePath -Raw -Encoding UTF8 | ConvertFrom-Json

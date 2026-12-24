@@ -96,11 +96,11 @@
       "ApplyUndoText": "Enabling ads, suggestions and the MSN news feed in Microsoft Edge"
     },
     "DisableBackgroundApps": {
-      "Label": "Disable background apps",
-      "ToolTip": "Stops Microsoft Store apps from running in the background. Apps such as Mail, Calendar and messaging apps may stop syncing or showing notifications. Per-app background settings are hidden while this is enabled.",
-      "ApplyText": "Disabling background apps",
-      "UndoLabel": "Enable background apps",
-      "ApplyUndoText": "Enabling background apps"
+      "Label": "Disable background activity for Microsoft Store apps",
+      "ToolTip": "Stops Microsoft Store apps from running in the background. Traditional desktop programs are not affected. Apps such as Mail, Calendar and messaging apps may stop syncing or showing notifications. Per-app background settings are hidden while this is enabled.",
+      "ApplyText": "Disabling background activity for Microsoft Store apps",
+      "UndoLabel": "Enable background activity for Microsoft Store apps",
+      "ApplyUndoText": "Enabling background activity for Microsoft Store apps"
     },
     "DisableCopilot": {
       "Label": "Disable Microsoft Copilot",

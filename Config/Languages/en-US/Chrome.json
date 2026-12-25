@@ -316,7 +316,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex must be a supported numeric value (0, 1, or 2).",
   "ConfigScopeRequiresCurrentUserTarget": "App removal scope 'Current user only' (AppRemovalScopeIndex 1) requires the deployment target 'Current User' (UserSelectionIndex 0).",
   "ConfigScopeRequiresOtherUserTarget": "App removal scope 'Target user only' (AppRemovalScopeIndex 2) requires the deployment target 'Other User' (UserSelectionIndex 1).",
-  "ConfigScopeRequiresOtherUsername": "App removal scope 'Target user only' (AppRemovalScopeIndex 2) requires an 'OtherUsername' value.",
+  "ConfigOtherUserRequiresUsername": "Deployment target 'Other User' (UserSelectionIndex 1) requires an 'OtherUsername' value.",
 
   "UsernameValidationEmpty": "Please enter a username",
   "UsernameValidationOwnUsername": "Cannot enter your own username, use 'Current User' option instead",

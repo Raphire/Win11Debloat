@@ -295,7 +295,7 @@
   "ConfigInvalidUserSelectionIndex": "A UserSelectionIndex értékének támogatott numerikus értéknek kell lennie (0, 1 vagy 2).",
   "ConfigScopeRequiresCurrentUserTarget": "A 'Csak a jelenlegi felhasználó' alkalmazás-eltávolítási hatókör (AppRemovalScopeIndex 1) megköveteli a 'Jelenlegi felhasználó' üzembe helyezési célt (UserSelectionIndex 0).",
   "ConfigScopeRequiresOtherUserTarget": "A 'Csak a célfelhasználó' alkalmazás-eltávolítási hatókör (AppRemovalScopeIndex 2) megköveteli a 'Másik felhasználó' üzembe helyezési célt (UserSelectionIndex 1).",
-  "ConfigScopeRequiresOtherUsername": "A 'Csak a célfelhasználó' alkalmazás-eltávolítási hatókör (AppRemovalScopeIndex 2) megkövetel egy 'OtherUsername' értéket.",
+  "ConfigOtherUserRequiresUsername": "A 'Másik felhasználó' üzembe helyezési cél (UserSelectionIndex 1) megkövetel egy 'OtherUsername' értéket.",
   "UsernameValidationEmpty": "Adjon meg felhasználónevet",
   "UsernameValidationOwnUsername": "Nem adhatja meg a saját felhasználónevét, használja helyette a 'Jelenlegi felhasználó' lehetőséget",
   "UsernameValidationNotFound": "A felhasználó nem található, adjon meg érvényes felhasználónevet",

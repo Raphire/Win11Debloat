@@ -289,7 +289,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex 必须为支持的数值（0、1 或 2）。",
   "ConfigScopeRequiresCurrentUserTarget": "卸载范围“仅当前用户”（AppRemovalScopeIndex 1）要求部署目标为“当前用户”（UserSelectionIndex 0）。",
   "ConfigScopeRequiresOtherUserTarget": "卸载范围“仅目标用户”（AppRemovalScopeIndex 2）要求部署目标为“其他用户”（UserSelectionIndex 1）。",
-  "ConfigScopeRequiresOtherUsername": "卸载范围“仅目标用户”（AppRemovalScopeIndex 2）要求提供 OtherUsername 值。",
+  "ConfigOtherUserRequiresUsername": "部署目标“其他用户”（UserSelectionIndex 1）要求提供 OtherUsername 值。",
   "UsernameValidationEmpty": "请输入用户名",
   "UsernameValidationOwnUsername": "不能输入自己的用户名，请选择“当前用户”",
   "UsernameValidationNotFound": "未找到用户，请输入有效的用户名",

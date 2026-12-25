@@ -295,7 +295,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex moet 0, 1 of 2 zijn.",
   "ConfigScopeRequiresCurrentUserTarget": "Als je apps alleen voor de huidige gebruiker wilt verwijderen (AppRemovalScopeIndex 1), moet je ook de wijzigingen toepassen op 'Huidige gebruiker' (UserSelectionIndex 0).",
   "ConfigScopeRequiresOtherUserTarget": "Als je apps alleen voor de geselecteerde gebruiker wilt verwijderen (AppRemovalScopeIndex 2), moet je ook de wijzigingen toepassen op 'Andere gebruiker' (UserSelectionIndex 1).",
-  "ConfigScopeRequiresOtherUsername": "Als je apps alleen voor de geselecteerde gebruiker wilt verwijderen (AppRemovalScopeIndex 2), moet je een gebruikersnaam opgeven bij 'OtherUsername'.",
+  "ConfigOtherUserRequiresUsername": "Als je de wijzigingen wilt toepassen op 'Andere gebruiker' (UserSelectionIndex 1), moet je een gebruikersnaam opgeven bij 'OtherUsername'.",
   "UsernameValidationEmpty": "Voer een gebruikersnaam in",
   "UsernameValidationOwnUsername": "Dit is je eigen gebruikersnaam. Kies hiervoor de optie 'Huidige gebruiker'",
   "UsernameValidationNotFound": "Gebruiker niet gevonden. Voer een geldige gebruikersnaam in.",

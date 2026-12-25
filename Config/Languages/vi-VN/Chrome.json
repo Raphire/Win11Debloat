@@ -310,7 +310,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex phải là giá trị số được hỗ trợ (0, 1 hoặc 2).",
   "ConfigScopeRequiresCurrentUserTarget": "Phạm vi gỡ ứng dụng 'Chỉ người dùng hiện tại' (AppRemovalScopeIndex 1) yêu cầu đối tượng triển khai là 'Người dùng hiện tại' (UserSelectionIndex 0).",
   "ConfigScopeRequiresOtherUserTarget": "Phạm vi gỡ ứng dụng 'Chỉ người dùng mục tiêu' (AppRemovalScopeIndex 2) yêu cầu đối tượng triển khai là 'Người dùng khác' (UserSelectionIndex 1).",
-  "ConfigScopeRequiresOtherUsername": "Phạm vi gỡ ứng dụng 'Chỉ người dùng mục tiêu' (AppRemovalScopeIndex 2) yêu cầu giá trị 'OtherUsername'.",
+  "ConfigOtherUserRequiresUsername": "Đối tượng triển khai 'Người dùng khác' (UserSelectionIndex 1) yêu cầu giá trị 'OtherUsername'.",
 
   "UsernameValidationEmpty": "Hãy nhập tên người dùng",
   "UsernameValidationOwnUsername": "Không thể nhập tên người dùng của chính bạn; hãy dùng tùy chọn 'Người dùng hiện tại'",

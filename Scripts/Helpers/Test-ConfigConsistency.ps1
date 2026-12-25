@@ -44,9 +44,12 @@ function Test-ConfigConsistency {
             return Get-Translation -Key 'ConfigEntriesMustHaveNameAndValue' -FormatArgs @($categoryName)
         }
         foreach ($setting in @($category)) {
+            if (-not $setting) {
+                return Get-Translation -Key 'ConfigEntriesMustHaveNameAndValue' -FormatArgs @($categoryName)
+            }
             $hasName = if ($setting -is [System.Collections.IDictionary]) { $setting.Contains('Name') } else { $null -ne $setting.PSObject.Properties['Name'] }
             $hasValue = if ($setting -is [System.Collections.IDictionary]) { $setting.Contains('Value') } else { $null -ne $setting.PSObject.Properties['Value'] }
-            if (-not $setting -or -not $hasName -or -not $hasValue -or $setting.Name -isnot [string] -or [string]::IsNullOrWhiteSpace($setting.Name)) {
+            if (-not $hasName -or -not $hasValue -or $setting.Name -isnot [string] -or [string]::IsNullOrWhiteSpace($setting.Name)) {
                 return Get-Translation -Key 'ConfigEntriesMustHaveNameAndValue' -FormatArgs @($categoryName)
             }
         }
@@ -62,16 +65,17 @@ function Test-ConfigConsistency {
     $hasScope = $lookup.ContainsKey('AppRemovalScopeIndex')
     $hasUser = $lookup.ContainsKey('UserSelectionIndex')
 
+    # A list such as [1] reads as the text "1", but fails later when the import converts it to a number
     $scopeIndex = $null
     if ($hasScope) {
-        if (-not [int]::TryParse("$($lookup['AppRemovalScopeIndex'])", [ref]$scopeIndex) -or $scopeIndex -notin @(0, 1, 2)) {
+        if ($lookup['AppRemovalScopeIndex'] -is [array] -or -not [int]::TryParse("$($lookup['AppRemovalScopeIndex'])", [ref]$scopeIndex) -or $scopeIndex -notin @(0, 1, 2)) {
             return Get-Translation -Key 'ConfigInvalidAppRemovalScopeIndex'
         }
     }
 
     $userIndex = $null
     if ($hasUser) {
-        if (-not [int]::TryParse("$($lookup['UserSelectionIndex'])", [ref]$userIndex) -or $userIndex -notin @(0, 1, 2)) {
+        if ($lookup['UserSelectionIndex'] -is [array] -or -not [int]::TryParse("$($lookup['UserSelectionIndex'])", [ref]$userIndex) -or $userIndex -notin @(0, 1, 2)) {
             return Get-Translation -Key 'ConfigInvalidUserSelectionIndex'
         }
     }
@@ -88,8 +92,15 @@ function Test-ConfigConsistency {
         if (-not $hasUser -or $userIndex -ne 1) {
             return Get-Translation -Key 'ConfigScopeRequiresOtherUserTarget'
         }
-        if (-not $lookup.ContainsKey('OtherUsername') -or [string]::IsNullOrWhiteSpace("$($lookup['OtherUsername'])")) {
-            return Get-Translation -Key 'ConfigScopeRequiresOtherUsername'
+    }
+
+    # Without a name, the changes would be applied to the account that runs the script instead.
+    # Only text or a number is a name, a list or true would be turned into a made-up one.
+    if ($userIndex -eq 1) {
+        $otherUsername = $lookup['OtherUsername']
+        $isName = $otherUsername -is [string] -or ($otherUsername -is [ValueType] -and $otherUsername -isnot [bool])
+        if (-not $isName -or [string]::IsNullOrWhiteSpace("$otherUsername")) {
+            return Get-Translation -Key 'ConfigOtherUserRequiresUsername'
         }
     }
 

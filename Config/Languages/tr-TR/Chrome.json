@@ -316,7 +316,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex değeri 0, 1 veya 2 olmalıdır.",
   "ConfigScopeRequiresCurrentUserTarget": "'Yalnızca geçerli kullanıcı' uygulama kaldırma kapsamı (AppRemovalScopeIndex 1), dağıtım hedefinin 'Geçerli kullanıcı' (UserSelectionIndex 0) olmasını gerektirir.",
   "ConfigScopeRequiresOtherUserTarget": "'Yalnızca hedef kullanıcı' uygulama kaldırma kapsamı (AppRemovalScopeIndex 2), dağıtım hedefinin 'Başka kullanıcı' (UserSelectionIndex 1) olmasını gerektirir.",
-  "ConfigScopeRequiresOtherUsername": "'Yalnızca hedef kullanıcı' uygulama kaldırma kapsamı (AppRemovalScopeIndex 2) bir OtherUsername değeri gerektirir.",
+  "ConfigOtherUserRequiresUsername": "'Başka kullanıcı' dağıtım hedefi (UserSelectionIndex 1) bir OtherUsername değeri gerektirir.",
 
   "UsernameValidationEmpty": "Bir kullanıcı adı girin.",
   "UsernameValidationOwnUsername": "Kendi kullanıcı hesabınız için 'Geçerli kullanıcı' seçeneğini kullanın.",

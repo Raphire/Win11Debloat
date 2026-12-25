@@ -374,6 +374,10 @@ function Set-ImportedApplications {
 <#
     .SYNOPSIS
         Applies imported tweak settings to their mapped UI controls.
+
+    .DESCRIPTION
+        Turns off "Detect applied tweaks" first, as Default Mode does. While it is on, unticking the checkbox of
+        an applied tweak queues an undo, so every applied checkbox tweak that is not in the file would be undone.
 #>
 function Set-ImportedTweakSettings {
     param (
@@ -381,6 +385,11 @@ function Set-ImportedTweakSettings {
         [hashtable]$UiControlMappings,
         [array]$TweakSettings
     )
+
+    $showAppliedTweaksCheckBox = $Owner.FindName('ShowCurrentlyAppliedTweaksCheckBox')
+    if ($showAppliedTweaksCheckBox) {
+        $showAppliedTweaksCheckBox.IsChecked = $false
+    }
 
     $settingsJson = [PSCustomObject]@{ Settings = @($TweakSettings) }
     Apply-SettingsToUiControls -window $Owner -settingsJson $settingsJson -uiControlMappings $UiControlMappings
@@ -463,6 +472,13 @@ function Export-Configuration {
     $categories = Show-ImportExportConfigWindow -Owner $Owner -UsesDarkMode $UsesDarkMode -Title (Get-Translation -Key 'ImportExportExportTitle') -Prompt (Get-Translation -Key 'ImportExportExportPrompt') -DisabledCategories $disabledCategories -CategoryDetails $categoryDetails -ActionLabel (Get-Translation -Key 'ImportExportExportActionLabel')
     if (-not $categories) {
         Write-Host 'Export canceled.'
+        return
+    }
+
+    # The import refuses a config that targets another user without naming one
+    if ($categories -contains 'Deployment Settings' -and $UserSelectionCombo.SelectedIndex -eq 1 -and [string]::IsNullOrWhiteSpace($OtherUsernameTextBox.Text)) {
+        Write-Host 'Export canceled, no username was entered for the other user.'
+        Show-MessageBox -Message (Get-Translation -Key 'UsernameValidationEmpty') -Title (Get-Translation -Key 'InvalidUsernameTitle') -Button 'OK' -Icon 'Warning' | Out-Null
         return
     }
 
@@ -580,14 +596,15 @@ function Import-Configuration {
             & $OnAppsImported
         }
     }
+    # Changing the user selection resets all tweaks, so deployment settings must be applied before the tweaks
+    if ($categories -contains 'Deployment Settings' -and $config.Deployment) {
+        Write-Host 'Importing deployment settings.'
+        Set-ImportedDeploymentSettings -Owner $Owner -UserSelectionCombo $UserSelectionCombo -OtherUsernameTextBox $OtherUsernameTextBox -DeploymentSettings @($config.Deployment)
+    }
     if ($categories -contains 'System Tweaks' -and $config.Tweaks) {
         $tweakCount = @($config.Tweaks).Count
         Write-Host "Importing $tweakCount tweak(s)."
         Set-ImportedTweakSettings -Owner $Owner -UiControlMappings $UiControlMappings -TweakSettings @($config.Tweaks)
-    }
-    if ($categories -contains 'Deployment Settings' -and $config.Deployment) {
-        Write-Host 'Importing deployment settings.'
-        Set-ImportedDeploymentSettings -Owner $Owner -UserSelectionCombo $UserSelectionCombo -OtherUsernameTextBox $OtherUsernameTextBox -DeploymentSettings @($config.Deployment)
     }
 
     Write-Host 'Configuration imported successfully.'

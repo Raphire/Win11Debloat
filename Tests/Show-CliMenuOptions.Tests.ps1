@@ -129,6 +129,18 @@ Describe 'Show-CliMenuOptions' {
         Should -Invoke Read-Host -Times 0 -Exactly
     }
 
+    It 'names the app removal scope for the selected apps: <Expected>' -ForEach @(
+        @{ Target = $null; Expected = 'all users' }
+        @{ Target = 'CurrentUser'; Expected = 'the current user' }
+    ) {
+        if ($Target) { $script:Params['AppRemovalTarget'] = $Target }
+        $script:Silent = $true
+
+        Show-CliAppRemoval
+
+        Should -Invoke Write-Output -Times 1 -Exactly -ParameterFilter { $InputObject -eq "You have selected 2 apps for removal for $Expected" }
+    }
+
     It 'loads saved settings without prompting in silent mode' {
         $script:Silent = $true
 

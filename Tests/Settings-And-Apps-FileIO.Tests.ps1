@@ -191,6 +191,17 @@ Describe 'Saving and replaying the last used settings' {
         }
     }
 
+    It 'includes a saved switch in the GUI tweak preset' {
+        Add-Type -AssemblyName PresentationFramework
+        $window = [System.Windows.Markup.XamlReader]::Parse('<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"><CheckBox x:Name="BingCheckBox"/></Window>')
+        $script:UiControlMappings = @{ BingCheckBox = @{ Type = 'feature'; FeatureId = 'DisableBing' } }
+        Save-TestRun -Run @{ DisableBing = [switch]$true }
+
+        $preset = Get-TweakPresetControlMap -Window $window -SettingsJson (Import-JsonFile -filePath $script:SavedSettingsFilePath -expectedVersion '1.0')
+
+        $preset['BingCheckBox'].DesiredValue | Should -BeTrue
+    }
+
     It 'saves the default app list as app IDs' {
         $script:AppsListFilePath = Join-Path $TestDrive 'DefaultApps.json'
         '{"Apps":[{"AppId":"One.App","SelectedByDefault":true},{"AppId":["Two.App","Two.Alias"],"SelectedByDefault":true},{"AppId":"Other.App","SelectedByDefault":false}]}' |

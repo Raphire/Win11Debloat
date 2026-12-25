@@ -7,7 +7,7 @@ function Show-CliAppRemoval {
     $result = Show-AppSelectionWindow
 
     if ($result -eq $true) {
-        Write-Output "You have selected $($script:SelectedApps.Count) apps for removal"
+        Write-Output "You have selected $($script:SelectedApps.Count) apps for removal for $(Get-FriendlyTargetUserName)"
         Add-Parameter 'RemoveApps'
         Add-Parameter 'Apps' ($script:SelectedApps -join ',')
 

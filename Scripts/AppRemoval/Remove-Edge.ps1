@@ -15,6 +15,12 @@
 function Remove-Edge {
     param([string]$app)
 
+    # Edge is then removed and reported by that option, so it is not removed or reported here as well.
+    if ($script:Params.ContainsKey('ForceRemoveEdge')) {
+        Write-Host "Skipping WinGet for $app because -ForceRemoveEdge is used."
+        return (New-AppRemovalOutcome -AppId $app)
+    }
+
     # The outcome is the last value, so stray output cannot get in the way of changing it.
     $outcome = Remove-WinGetApp -app $app | Select-Object -Last 1
     $outcome.DisplayName = 'Microsoft Edge'
@@ -24,13 +30,14 @@ function Remove-Edge {
 
 <#
     .SYNOPSIS
-    Prompts the user to forcefully remove Microsoft Edge when winget cannot uninstall it.
+    Offers to forcefully remove Microsoft Edge when winget cannot uninstall it.
 
     .DESCRIPTION
     Only invoked after it has been confirmed that Edge is still present
     following all winget uninstall attempts. In GUI mode, displays a
     warning message box; in CLI mode, prompts via Read-Host. On
     confirmation, performs a force-remove of the Edge package.
+    A silent CLI run is never prompted and only gets a warning.
 
     .OUTPUTS
     System.Boolean. $true when Edge is forcefully removed; otherwise $false.
@@ -42,6 +49,9 @@ function Request-EdgeForceRemove {
             Write-Host ""
             return (Invoke-ForceRemoveEdge)
         }
+    }
+    elseif ($Silent) {
+        Write-Warning "Microsoft Edge was not removed. Use -ForceRemoveEdge to forcefully uninstall it, this is NOT RECOMMENDED."
     }
     elseif ($(Read-Host -Prompt "Would you like to forcefully uninstall Microsoft Edge? NOT RECOMMENDED! (y/n)") -eq 'y') {
         Write-Host ""

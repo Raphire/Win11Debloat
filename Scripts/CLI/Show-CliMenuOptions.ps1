@@ -20,6 +20,12 @@ function Show-CliMenuOptions {
 
         $Mode = Read-Host $ModeSelectionMessage
 
+        # Pressing enter returns empty text, nothing at all means that there is no input and the menu would loop forever
+        if ($null -eq $Mode) {
+            Write-Host "Unable to read any input, no changes were made" -ForegroundColor Red
+            Wait-ForKeyPress -ExitCode 1
+        }
+
         if (($Mode -eq '3') -and -not (Test-Path $script:SavedSettingsFilePath)) {
             $Mode = $null
         }

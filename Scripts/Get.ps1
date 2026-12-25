@@ -119,8 +119,10 @@ param (
 # Check if current PowerShell environment is limited by security policies
 if ($ExecutionContext.SessionState.LanguageMode -ne "FullLanguage") {
     Write-Error "Win11Debloat is unable to run on your system, PowerShell execution is restricted by security policies"
-    Write-Output "Press any key to exit..."
-    $null = [System.Console]::ReadKey()
+    if (-not $Silent) {
+        Write-Output "Press enter to exit..."
+        Read-Host | Out-Null
+    }
     Exit 1
 }
 
@@ -150,16 +152,18 @@ function Test-FileHashMatch([string]$Path, [string]$ExpectedHash) {
     return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ieq $ExpectedHash
 }
 
-# Show an error, wait for enter and exit
+# Show an error, wait for enter unless the run is silent, and exit
 function Exit-WithError([string]$Message, [System.Management.Automation.ErrorRecord]$ErrorRecord) {
     Write-Host $Message -ForegroundColor Red
     if ($ErrorRecord) {
         Write-Error -ErrorRecord $ErrorRecord -ErrorAction Continue
     }
-    Write-Output ""
-    Write-Output "Press enter to exit..."
-    # Read-Host throws in a non-interactive session, which would skip the exit
-    try { Read-Host | Out-Null } catch {}
+    if (-not $Silent) {
+        Write-Output ""
+        Write-Output "Press enter to exit..."
+        # Read-Host throws in a non-interactive session, which would skip the exit
+        try { Read-Host | Out-Null } catch {}
+    }
     Exit 1
 }
 
@@ -270,7 +274,12 @@ function Get-LauncherArgumentList([System.Collections.IDictionary]$BoundParamete
             }
         }
         else {
-            "-$($entry.Key) $(Format-LauncherArg ([string]$entry.Value))"
+            $value = [string]$entry.Value
+            # The elevated process starts in another folder, so a relative path would no longer be found
+            if ($value -and $entry.Key -in 'Config', 'LogPath', 'ReplaceStart', 'ReplaceStartAllUsers') {
+                $value = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($value)
+            }
+            "-$($entry.Key) $(Format-LauncherArg $value)"
         }
     }
 }
@@ -299,7 +308,7 @@ $debloatScriptPath = Join-Path $tempWorkPath 'Win11Debloat.ps1'
 $exitCode = 0
 $debloatProcess = $null
 try {
-    $debloatProcess = Start-Process powershell.exe -WindowStyle $windowStyle -PassThru -ArgumentList "-executionpolicy bypass -File `"$debloatScriptPath`" $arguments" -Verb RunAs -ErrorAction Stop
+    $debloatProcess = Start-Process powershell.exe -WindowStyle $windowStyle -PassThru -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$debloatScriptPath`" $arguments" -Verb RunAs -ErrorAction Stop
 }
 catch {
     $exitCode = 1

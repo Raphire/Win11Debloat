@@ -24,6 +24,6 @@ function Show-CliAppRemoval {
     }
     else {
         Write-Host "Selection was cancelled, no apps have been removed" -ForegroundColor Red
-        Write-Output ""
+        Wait-ForKeyPress -ExitCode 3
     }
 }

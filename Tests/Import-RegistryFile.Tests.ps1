@@ -40,6 +40,18 @@ Describe 'Import-RegistryFile' {
         Should -Invoke Invoke-NonBlocking -Times 0 -Exactly
     }
 
+    It 'previews the changes for <Target> without loading a hive' -ForEach @(
+        @{ Target = 'another user'; Extra = @{ User = 'Alice' } }
+        @{ Target = 'Sysprep'; Extra = @{ Sysprep = $true } }
+    ) {
+        $script:Params = @{ WhatIf = $true } + $Extra
+
+        Import-RegistryFile -message 'Apply' -path 'feature.reg' | Should -BeTrue
+
+        Should -Invoke Invoke-WithTargetUserHive -Times 0 -Exactly
+        Should -Invoke Invoke-RegistryOperationsFromRegFile -Times 1 -Exactly -ParameterFilter { $RegFilePath -eq $script:regPath }
+    }
+
     It 'uses the PowerShell writer for an already-loaded target-user hive' {
         $script:Params = @{ User = 'Alice' }
         Mock Invoke-WithTargetUserHive {

@@ -26,17 +26,18 @@ Describe 'CLI language routing' {
             $_ -is [System.Management.Automation.Language.IfStatementAst] -and
             $_.Extent.Text -match '\$null = Show-MainWindow'
         }
-        $script:LanguageRouting = [scriptblock]::Create($routing.Extent.Text)
+        $script:LanguageRouting = [scriptblock]::Create($routing.Extent.Text.Replace('[System.Console]::ReadKey()', '$null'))
     }
 
     BeforeEach {
         $script:UiPreferencesFilePath = "$TestDrive/preferences.json"
         Save-UiPreferences -Preferences @{ Theme = 'Dark'; Language = 'nl-NL' }
         $script:Params = @{ CLI = $true }
-        $controlParamsCount = 1
+        $usePreset = $false
+        $selectChanges = $true
         $launchInCLI = $true
         $CLI = $true
-        $Silent = $true
+        $Silent = $false
         $Language = 'pt-BR'
         $RunDefaults = $false
         $RunDefaultsLite = $false

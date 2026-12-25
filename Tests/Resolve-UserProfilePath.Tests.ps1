@@ -8,7 +8,6 @@ BeforeAll {
 
     function powercfg { $script:PowerCfgOutput }
     function Wait-ForKeyPress {}
-    function Get-RebootFeatureLabels { @() }
 }
 
 Describe 'Resolve-UserProfilePath helper fallbacks' {
@@ -92,16 +91,22 @@ Describe 'Test-ModernStandbySupport' {
         Test-ModernStandbySupport | Should -BeTrue
     }
 
+    It 'assumes support without waiting for a key when powercfg fails' {
+        Mock powercfg { throw 'powercfg failed' }
+
+        Test-ModernStandbySupport | Should -BeTrue
+
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -like '*powercfg command failed' }
+        Should -Invoke Write-Host -Times 0 -Exactly -ParameterFilter { $Object -like 'Press any key*' }
+    }
+
     It 'does not restart Explorer for WhatIf or an explicit skip' {
         Mock Stop-Process {}
-        Mock Get-RebootFeatureLabels { 'Test feature' }
         $script:Params = @{ WhatIf = $true }
         Invoke-RestartExplorer
-        Should -Invoke Get-RebootFeatureLabels -Times 0 -Exactly
         $script:Params = @{ SkipExplorerRestart = $true }
         Invoke-RestartExplorer
 
-        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -like '*Test feature*requires a reboot*' }
         Should -Invoke Stop-Process -Times 0 -Exactly
     }
 
@@ -114,14 +119,12 @@ Describe 'Test-ModernStandbySupport' {
         $skipParam.Aliases | Should -Contain 'NoRestartExplorer'
     }
 
-    It 'restarts Explorer when allowed and reports reboot-required features' {
+    It 'restarts Explorer when allowed' {
         Mock Stop-Process {}
-        Mock Get-RebootFeatureLabels { @('Disable telemetry') }
 
         Invoke-RestartExplorer
 
         Should -Invoke Stop-Process -Times 1 -Exactly -ParameterFilter { $processName -eq 'Explorer' -and $Force }
-        Should -Invoke Get-RebootFeatureLabels -Times 1 -Exactly
     }
 }
 

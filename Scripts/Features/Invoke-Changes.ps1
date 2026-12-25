@@ -356,8 +356,12 @@ function Invoke-AllChanges {
     }
 
     # ================================================================
-    # Final: Report failures
+    # Final: Report required reboots and failures
     # ================================================================
+    foreach ($displayLabel in Get-RebootFeatureLabels) {
+        Write-Host "Warning: '$displayLabel' requires a reboot to take full effect" -ForegroundColor Yellow
+    }
+
     # During apply the counter tracks failed attempts. Report each app only once,
     # keeping a failure if another package ID for the same app was unverified.
     $issues = @{}

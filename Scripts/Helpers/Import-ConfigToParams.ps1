@@ -51,6 +51,10 @@ function Get-ConfigDeploymentFlag {
 <#
     .SYNOPSIS
         Imports valid application, tweak, and deployment selections from a configuration JSON file into active parameters.
+
+    .DESCRIPTION
+        Warns about tweaks that this PC does not support. Throws when the file cannot be used, or when it targets
+        another user than the -User or -Sysprep parameter that is already active.
 #>
 function Import-ConfigToParams {
     param (
@@ -104,6 +108,7 @@ function Import-ConfigToParams {
     }
 
     if ($configJson.Tweaks) {
+        $unsupportedTweaks = @()
         foreach ($setting in @($configJson.Tweaks)) {
             if (-not $setting -or -not $setting.Name -or $setting.Value -ne $true) {
                 continue
@@ -115,11 +120,16 @@ function Import-ConfigToParams {
             }
 
             if (-not (Test-FeatureSupportedOnBuild -Feature $feature -Build $CurrentBuild) -or ($feature.FeatureId -eq 'DisableModernStandbyNetworking' -and (-not $script:ModernStandbySupported))) {
+                $unsupportedTweaks += $setting.Name
                 continue
             }
 
             Add-Parameter $setting.Name $true
             $importedItems++
+        }
+
+        if ($unsupportedTweaks.Count -gt 0) {
+            Write-Warning "Skipping tweaks from the config file that are not supported on this version of Windows or this device: $($unsupportedTweaks -join ', ')"
         }
     }
 
@@ -150,6 +160,17 @@ function Import-ConfigToParams {
         if ($deploymentFlags['RestartExplorer'] -eq $false) {
             Add-Parameter 'SkipExplorerRestart'
             $importedItems++
+        }
+
+        # The current user is the default in every exported config, so it only conflicts when the app removal is limited to that user
+        $configTarget = switch ([int]$deploymentLookup['UserSelectionIndex']) {
+            0 { if ([int]$deploymentLookup['AppRemovalScopeIndex'] -eq 1 -and $script:Params.ContainsKey('RemoveApps')) { 'the current user' } }
+            1 { "user '$("$($deploymentLookup['OtherUsername'])".Trim())'" }
+            2 { 'the Default profile (Sysprep)' }
+        }
+        $passedTarget = if ($script:Params.ContainsKey('Sysprep')) { 'the Default profile (Sysprep)' } elseif ($script:Params.ContainsKey('User')) { "user '$($script:Params['User'].Trim())'" }
+        if ($configTarget -and $passedTarget -and $configTarget -ne $passedTarget) {
+            throw "The config file targets $configTarget, but the command line targets $passedTarget. Remove the -User or -Sysprep parameter, or change the target in the config file: $resolvedConfigPath"
         }
 
         if ($deploymentLookup.ContainsKey('UserSelectionIndex')) {

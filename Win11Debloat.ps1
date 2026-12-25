@@ -675,7 +675,7 @@ if ($usePreset -or $selectChanges) {
     }
     else {
         if ($launchInCLI) {
-            # A silent run can not select anything, so it ends below without making any changes
+            # A silent run can not select anything, so it ends below because there is nothing to apply
             $Mode = if (-not $Silent) { Show-CliMenuOptions }
         }
         else {
@@ -732,19 +732,6 @@ if ($script:Params.ContainsKey('Apps') -and -not $script:Params.ContainsKey('Rem
     Write-Warning "-Apps is ignored, because it only has an effect together with -RemoveApps."
 }
 
-# If nothing but control parameters and an unused app list is left then no modifications/changes were selected
-#  or added by the user, and the script can exit without making any changes.
-$notChanges = $script:ControlParams + 'Apps'
-if (-not ($script:Params.Keys | Where-Object { $notChanges -notcontains $_ })) {
-    if ($Silent) {
-        Write-Host "Nothing to do, no changes were selected." -ForegroundColor Red
-        Wait-ForKeyPress -ExitCode 1
-    }
-
-    Write-Output "The script completed without making any changes."
-    Wait-ForKeyPress
-}
-
 # Execute all selected/provided parameters using the consolidated function
 # (This also handles restore point creation if requested)
 try {
@@ -755,16 +742,21 @@ catch {
     Wait-ForKeyPress -ExitCode 1
 }
 
-# Exit codes: 0 = completed, 1 = could not run or nothing to do, 2 = one or more changes failed, 3 = cancelled by the user
+# Exit codes: 0 = completed, 1 = could not run or nothing to apply, 2 = one or more changes failed, 3 = cancelled by the user
 if ($script:CancelRequested) {
     Write-Warning "Script execution was cancelled by the user. Any remaining changes were not applied."
     Wait-ForKeyPress -ExitCode 3
 }
 
-# Restart Explorer process unless running in Sysprep or User context, or if only a restore point was created.
-# Invoke-AllChanges has removed the features that this Windows version does not support.
-$notApplied = $notChanges + 'CreateRestorePoint'
-if (-not ($script:Params.ContainsKey("Sysprep") -or $script:Params.ContainsKey("User")) -and ($script:Params.Keys | Where-Object { $notApplied -notcontains $_ })) {
+# Invoke-AllChanges has removed the parameters that it had nothing to apply for, such as features that this Windows version does not support
+$changes = @($script:Params.Keys | Where-Object { $_ -ne 'Apps' -and $script:ControlParams -notcontains $_ })
+if ($changes.Count -eq 0) {
+    Write-Output "The script completed without making any changes."
+    Wait-ForKeyPress -ExitCode 1
+}
+
+# Restart Explorer process unless running in Sysprep or User context, or if only a restore point was created
+if (-not ($script:Params.ContainsKey("Sysprep") -or $script:Params.ContainsKey("User")) -and ($changes -ne 'CreateRestorePoint')) {
     Invoke-RestartExplorer
 }
 

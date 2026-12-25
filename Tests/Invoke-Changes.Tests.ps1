@@ -155,6 +155,21 @@ Describe 'Invoke-FeatureApply' {
         Should -Invoke Remove-SelectedApps -Times 0 -Exactly
     }
 
+    It 'keeps RemoveApps selected only when there is an app to remove (<Count> apps)' -ForEach @(
+        @{ Count = 0; Apps = @() }
+        @{ Count = 1; Apps = @('One.App') }
+    ) {
+        # $PSBoundParameters is a generic dictionary whose Remove() returns a Boolean, unlike Hashtable.Remove()
+        $script:Params = [System.Collections.Generic.Dictionary[string, object]]::new()
+        $script:Params['RemoveApps'] = $true
+        Mock Generate-AppsList { $Apps }
+
+        $result = @(Invoke-FeatureApply -FeatureId 'RemoveApps')
+
+        $result | Should -Be @($true)
+        $script:Params.ContainsKey('RemoveApps') | Should -Be ($Count -gt 0)
+    }
+
     It 'passes a non-empty generated selection to app removal' {
         Mock Generate-AppsList { @('One.App', 'Two.App') }
 

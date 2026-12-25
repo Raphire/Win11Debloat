@@ -66,6 +66,8 @@ function Remove-UserSelectedApps {
 
     if ($appsList.Count -eq 0) {
         Write-Host "No valid apps were selected for removal" -ForegroundColor Yellow
+        # Later steps must not treat this as an applied change
+        [void]$script:Params.Remove('RemoveApps')
         return $true
     }
 

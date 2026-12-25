@@ -287,7 +287,7 @@ $script:Features.NewerTweak.MinVersion = 26200
     }
 
     Context 'Silent runs' {
-        It 'reports that there is nothing to do with only <Name>' -ForEach @(
+        It 'exits with 1 without a prompt when only <Name> is passed' -ForEach @(
             @{ Name = '-CLI'; Arguments = @{ CLI = $true } }
             @{ Name = '-User'; Arguments = @{ User = 'bob' } }
             @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true } }
@@ -298,8 +298,8 @@ $script:Features.NewerTweak.MinVersion = 26200
             $run = Invoke-Main ($Arguments + @{ Silent = $true })
 
             $run.ExitCode | Should -Be 1
-            $run.Calls | Should -HaveCount 0
-            $run.Text | Should -BeLike '*Nothing to do*'
+            @($run.Calls) -notlike 'apply *' | Should -HaveCount 0
+            $run.Text | Should -BeLike '*without making any changes*'
         }
 
         It 'does not pause for -Verbose or missing WinGet' {
@@ -358,6 +358,18 @@ $script:Features.NewerTweak.MinVersion = 26200
             @{ Case = 'the user cancelled'; Behavior = @{ Cancelled = $true }; ExitCode = 3 }
         ) {
             (Invoke-Main @{ DisableTelemetry = $true; Silent = $true } $Behavior).ExitCode | Should -Be $ExitCode
+        }
+
+        It 'exits with 1 and does not restart Explorer when nothing was left to apply (silent: <Silent>)' -ForEach @(@{ Silent = $false }, @{ Silent = $true }) {
+            $run = Invoke-Main @{ DisableTelemetry = $true; Silent = $Silent } @{ Unsupported = 'DisableTelemetry' }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -Not -Contain 'explorer'
+            $run.Text | Should -BeLike '*without making any changes*'
+        }
+
+        It 'exits with 0 when only a part of the changes could be applied' {
+            (Invoke-Main @{ DisableTelemetry = $true; DisableWidgets = $true; Silent = $true } @{ Unsupported = 'DisableWidgets' }).ExitCode | Should -Be 0
         }
 
         It 'exits with 3 when the app selection in the menu is cancelled' {
@@ -432,7 +444,7 @@ $script:Features.NewerTweak.MinVersion = 26200
             $run = Invoke-Main @{ Config = $config; Silent = $true }
 
             $run.ExitCode | Should -Be 1
-            $run.Calls | Should -HaveCount 0
+            $run.Calls | Should -Be 'apply '
         }
     }
 
@@ -450,8 +462,8 @@ $script:Features.NewerTweak.MinVersion = 26200
         It 'warns that -Apps needs -RemoveApps' {
             $run = Invoke-Main @{ Apps = 'One.App' }
 
-            $run.ExitCode | Should -Be 0
-            $run.Calls | Should -Be 'key'
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -Be 'apply Apps', 'key'
             $run.Text | Should -BeLike '*-Apps is ignored*-RemoveApps*without making any changes*'
         }
 
@@ -459,11 +471,8 @@ $script:Features.NewerTweak.MinVersion = 26200
             (Invoke-Main @{ Apps = 'One.App'; RemoveApps = $true; Silent = $true }).Text | Should -Not -BeLike '*-Apps is ignored*'
         }
 
-        It 'does not restart Explorer when <Case>' -ForEach @(
-            @{ Case = 'this version of Windows supports none of the tweaks'; Arguments = @{}; Behavior = @{ Unsupported = 'DisableTelemetry' } }
-            @{ Case = 'another user is targeted'; Arguments = @{ User = 'bob' }; Behavior = @{} }
-        ) {
-            $run = Invoke-Main ($Arguments + @{ DisableTelemetry = $true; Silent = $true }) $Behavior
+        It 'does not restart Explorer when another user is targeted' {
+            $run = Invoke-Main @{ User = 'bob'; DisableTelemetry = $true; Silent = $true }
 
             $run.Calls | Should -Be 'apply DisableTelemetry'
         }

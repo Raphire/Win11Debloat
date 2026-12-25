@@ -2,7 +2,6 @@ BeforeAll {
     function Test-StoreSearchSuggestionsDisabledForAllUsers { $false }
     function Test-StoreSearchSuggestionsDisabled { param($StoreAppsDatabase) $false }
     function Get-StoreAppsDatabasePathForUser { param($UserName) 'store.db' }
-    function Get-UserName { 'Alice' }
     function Test-WindowsOptionalFeatureEnabled { param($FeatureName) $false }
     function Get-RegFileOperations { param($regFilePath) @() }
     function Split-RegistryPath { param($path) $null }
@@ -18,6 +17,7 @@ BeforeAll {
         return $key
     }
 
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-TargetProfileName.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Get-CurrentTweakState.ps1')
 }
 
@@ -53,7 +53,6 @@ Describe 'Test-FeatureApplied - special features' {
         Mock Test-StoreSearchSuggestionsDisabledForAllUsers { $true }
         Mock Test-StoreSearchSuggestionsDisabled { $true }
         Mock Get-StoreAppsDatabasePathForUser { 'store.db' }
-        Mock Get-UserName { 'Alice' }
         Mock Test-WindowsOptionalFeatureEnabled { $true }
     }
 
@@ -75,6 +74,15 @@ Describe 'Test-FeatureApplied - special features' {
         Test-FeatureApplied -FeatureId 'DisableStoreSearchSuggestions' | Should -BeTrue
         Should -Invoke Test-StoreSearchSuggestionsDisabledForAllUsers -Times $AllUsersCalls -Exactly
         Should -Invoke Test-StoreSearchSuggestionsDisabled -Times $UserCalls -Exactly -ParameterFilter { $StoreAppsDatabase -eq 'store.db' }
+    }
+
+    It 'checks the Store database of <Case>' -ForEach @(
+        @{ Case = 'the running user without passing a name'; Params = @{}; Expected = '' }
+        @{ Case = 'the user passed with -User'; Params = @{ User = 'Bob' }; Expected = 'Bob' }
+    ) {
+        $script:Params = $Params
+        Test-FeatureApplied -FeatureId 'DisableStoreSearchSuggestions' | Should -BeTrue
+        Should -Invoke Get-StoreAppsDatabasePathForUser -Times 1 -Exactly -ParameterFilter { "$UserName" -eq $Expected }
     }
 
     It 'checks the expected optional feature for Windows Sandbox' {

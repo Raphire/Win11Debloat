@@ -333,6 +333,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] Se restauraría el menú Inicio del usuario {0}.",
   "StartMenuRestoredForUser": "Se ha restaurado el menú Inicio del usuario {0}.",
   "StartMenuRestoreFailedForUser": "No se ha podido restaurar el menú Inicio del usuario {0}. {1}",
+  "StartMenuBackupNotVerifiedForUser": "No se ha podido restaurar el menú Inicio del usuario {0}. No se ha podido verificar el archivo de copia de seguridad.",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] Se quitaría start2.bin del perfil de usuario predeterminado.",
   "StartMenuRemovedDefaultProfile": "Se ha quitado start2.bin del perfil de usuario predeterminado.",
   "StartMenuRemoveFailedDefaultProfile": "No se ha podido quitar start2.bin del perfil de usuario predeterminado. {0}",

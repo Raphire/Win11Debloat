@@ -359,6 +359,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] Đã khôi phục menu Bắt đầu cho người dùng {0}.",
   "StartMenuRestoredForUser": "Đã khôi phục menu Bắt đầu cho người dùng {0}.",
   "StartMenuRestoreFailedForUser": "Không thể khôi phục menu Bắt đầu cho người dùng {0}. {1}",
+  "StartMenuBackupNotVerifiedForUser": "Không thể khôi phục menu Bắt đầu cho người dùng {0}. Không thể xác minh tệp sao lưu.",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] Đã xóa start2.bin cho hồ sơ người dùng mặc định.",
   "StartMenuRemovedDefaultProfile": "Đã xóa start2.bin cho hồ sơ người dùng mặc định.",
   "StartMenuRemoveFailedDefaultProfile": "Không thể xóa start2.bin cho hồ sơ người dùng mặc định. {0}",

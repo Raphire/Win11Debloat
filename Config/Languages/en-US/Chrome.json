@@ -365,6 +365,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] Restored start menu for user {0}.",
   "StartMenuRestoredForUser": "Restored start menu for user {0}.",
   "StartMenuRestoreFailedForUser": "Failed to restore start menu for user {0}. {1}",
+  "StartMenuBackupNotVerifiedForUser": "Failed to restore start menu for user {0}. The backup file could not be verified.",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] Removed start2.bin for the default user profile.",
   "StartMenuRemovedDefaultProfile": "Removed start2.bin for the default user profile.",
   "StartMenuRemoveFailedDefaultProfile": "Failed to remove start2.bin for the default user profile. {0}",

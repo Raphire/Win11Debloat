@@ -283,7 +283,7 @@ function Test-FeatureApplied {
                 return (Test-StoreSearchSuggestionsDisabledForAllUsers)
             }
 
-            $storeDbPath = Get-StoreAppsDatabasePathForUser -UserName (Get-UserName)
+            $storeDbPath = Get-StoreAppsDatabasePathForUser -UserName (Get-TargetProfileName)
 
             return (Test-StoreSearchSuggestionsDisabled -StoreAppsDatabase $storeDbPath)
         }

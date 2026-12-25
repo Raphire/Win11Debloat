@@ -327,6 +327,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] 사용자 {0}의 시작 메뉴를 복원했습니다.",
   "StartMenuRestoredForUser": "사용자 {0}의 시작 메뉴를 복원했습니다.",
   "StartMenuRestoreFailedForUser": "사용자 {0}의 시작 메뉴를 복원하지 못했습니다. {1}",
+  "StartMenuBackupNotVerifiedForUser": "사용자 {0}의 시작 메뉴를 복원하지 못했습니다. 백업 파일을 확인할 수 없습니다.",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] 기본 사용자 프로필의 start2.bin을 제거했습니다.",
   "StartMenuRemovedDefaultProfile": "기본 사용자 프로필의 start2.bin을 제거했습니다.",
   "StartMenuRemoveFailedDefaultProfile": "기본 사용자 프로필의 start2.bin을 제거하지 못했습니다. {0}",

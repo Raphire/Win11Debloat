@@ -340,6 +340,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] Startmenu teruggezet voor gebruiker {0}.",
   "StartMenuRestoredForUser": "Startmenu teruggezet voor gebruiker {0}.",
   "StartMenuRestoreFailedForUser": "Startmenu terugzetten mislukt voor gebruiker {0}. {1}",
+  "StartMenuBackupNotVerifiedForUser": "Startmenu terugzetten mislukt voor gebruiker {0}. Het back-upbestand kon niet worden geverifieerd.",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] start2.bin verwijderd uit het standaardgebruikersprofiel.",
   "StartMenuRemovedDefaultProfile": "start2.bin verwijderd uit het standaardgebruikersprofiel.",
   "StartMenuRemoveFailedDefaultProfile": "start2.bin verwijderen uit het standaardgebruikersprofiel mislukt. {0}",

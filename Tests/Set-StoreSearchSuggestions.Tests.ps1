@@ -57,18 +57,18 @@ Describe 'Store-search suggestion all-user operations' {
         Should -Invoke Set-StoreSearchSuggestionsEnabled -Times 1 -Exactly -ParameterFilter { $StoreAppsDatabase -match 'Users\\Default\\' }
     }
 
-    It 'does not add a Default profile disable operation when its Store database path cannot be resolved' {
-        Mock Get-StoreAppsDatabasePathForUser { $null }
+    It 'updates the other profiles and throws on disable when the Default profile cannot be resolved' {
+        Mock Get-StoreAppsDatabasePathForUser { throw 'Unable to find user directory path for user Default' }
 
-        Set-StoreSearchSuggestionsDisabledForAllUsers
+        { Set-StoreSearchSuggestionsDisabledForAllUsers } | Should -Throw '*for user Default'
 
         Should -Invoke Set-StoreSearchSuggestionsDisabled -Times 2 -Exactly
     }
 
-    It 'does not add a Default profile enable operation when its Store database path cannot be resolved' {
-        Mock Get-StoreAppsDatabasePathForUser { $null }
+    It 'updates the other profiles and throws on enable when the Default profile cannot be resolved' {
+        Mock Get-StoreAppsDatabasePathForUser { throw 'Unable to find user directory path for user Default' }
 
-        Set-StoreSearchSuggestionsEnabledForAllUsers
+        { Set-StoreSearchSuggestionsEnabledForAllUsers } | Should -Throw '*for user Default'
 
         Should -Invoke Set-StoreSearchSuggestionsEnabled -Times 2 -Exactly
     }
@@ -78,15 +78,6 @@ Describe 'Store-search suggestion all-user operations' {
 
         Set-StoreSearchSuggestionsDisabledForAllUsers | Should -BeFalse
         Should -Invoke Set-StoreSearchSuggestionsDisabled -Times 3 -Exactly
-    }
-
-    It 'returns false when no target profile can be resolved' {
-        Mock Get-ChildItem { @() }
-        Mock Get-StoreAppsDatabasePathForUser { $null }
-        Mock Write-Warning {}
-
-        Set-StoreSearchSuggestionsDisabledForAllUsers | Should -BeFalse
-        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -match 'no target user profiles' }
     }
 
 }

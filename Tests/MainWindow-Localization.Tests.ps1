@@ -162,7 +162,7 @@ Describe 'Language changes on existing controls' {
         $selectedItem = $group.SelectedItem
         $script:SelectionChanges = 0
         $group.Add_SelectionChanged({ $script:SelectionChanges++ })
-        $before = @(Get-PendingTweakActions -Window $window -ShowAppliedTweaksMode $true | ForEach-Object { "$($_.Action):$($_.FeatureId)" } | Sort-Object)
+        $before = @(Get-PendingTweakActions -Window $window | ForEach-Object { "$($_.Action):$($_.FeatureId)" } | Sort-Object)
 
         foreach ($language in @('nl-NL', 'pt-BR', 'en-US')) {
             $script:Lang = Import-LanguageFile -LanguageCode $language
@@ -176,7 +176,7 @@ Describe 'Language changes on existing controls' {
             [object]::ReferenceEquals($group.SelectedItem, $selectedItem) | Should -BeTrue
             $group.SelectedIndex | Should -Be 2
             $selectedItem.Content | Should -Be (Get-GroupValueTranslation -GroupId 'SearchIcon' -FeatureId $script:UiControlMappings['Group_SearchIconCombo'].Values[1].FeatureIds[0])
-            @(Get-PendingTweakActions -Window $window -ShowAppliedTweaksMode $true | ForEach-Object { "$($_.Action):$($_.FeatureId)" } | Sort-Object) | Should -Be $before
+            @(Get-PendingTweakActions -Window $window | ForEach-Object { "$($_.Action):$($_.FeatureId)" } | Sort-Object) | Should -Be $before
             $script:FeatureLabelLookup['DisableTelemetry'] | Should -Be $checkbox.Content
             foreach ($category in $script:CategoryLanguageControls) {
                 $category.Header.Text | Should -Be (Get-Translation -Key $category.CategoryId -Field 'Label' -Section 'Categories')

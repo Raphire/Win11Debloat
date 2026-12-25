@@ -126,6 +126,27 @@ Describe 'Set-ImportedDeploymentSettings' {
     }
 }
 
+Describe 'Set-ImportedApplications' {
+    It 'selects an app with several IDs when the file holds <Name>' -ForEach @(
+        @{ Name = 'the joined IDs of the current export'; AppIds = 'Other.App', 'Microsoft.Edge, XPFFTQ037JWMHS' }
+        @{ Name = 'only one of its IDs'; AppIds = 'Other.App', 'Microsoft.Edge' }
+        @{ Name = 'its IDs separately'; AppIds = 'Other.App', 'Microsoft.Edge', 'XPFFTQ037JWMHS' }
+    ) {
+        $appsPanel = [System.Windows.Controls.StackPanel]::new()
+        foreach ($ids in @(, @('Microsoft.Edge', 'XPFFTQ037JWMHS')), @(, @('Other.App')), @(, @('Unlisted.App'))) {
+            $app = [System.Windows.Controls.CheckBox]::new()
+            $app.Tag = $ids[0] -join ', '
+            $app | Add-Member -NotePropertyName AppIds -NotePropertyValue $ids[0]
+            $app.IsChecked = $app.Tag -eq 'Unlisted.App'
+            $appsPanel.Children.Add($app) | Out-Null
+        }
+
+        Set-ImportedApplications -AppsPanel $appsPanel -AppIds $AppIds
+
+        @($appsPanel.Children | ForEach-Object { $_.IsChecked }) | Should -Be @($true, $true, $false)
+    }
+}
+
 Describe 'Get-DeploymentCategoryDetailString' {
     BeforeEach {
         $warnings = [System.Collections.Generic.List[string]]::new()
@@ -224,8 +245,7 @@ Describe 'Import-Configuration in the main window' {
         }
 
         function Get-PendingActionNames {
-            $detectTweaks = $ShowCurrentlyAppliedTweaksCheckBox.IsChecked -eq $true
-            return @(Get-PendingTweakActions -Window $window -ShowAppliedTweaksMode $detectTweaks | ForEach-Object { "$($_.Action):$($_.FeatureId)" } | Sort-Object)
+            return @(Get-PendingTweakActions -Window $window | ForEach-Object { "$($_.Action):$($_.FeatureId)" } | Sort-Object)
         }
 
         function New-DeploymentConfig {
@@ -249,6 +269,7 @@ Describe 'Import-Configuration in the main window' {
         }
 
         Mock Show-MessageBox { }
+        Mock Write-Warning { }
         Mock Show-ImportExportConfigWindow { $script:PickedCategories }
         Mock New-Object -ParameterFilter { $TypeName -eq 'Microsoft.Win32.OpenFileDialog' } -MockWith {
             [PSCustomObject]@{ Title = ''; Filter = ''; DefaultExt = ''; FileName = $script:ImportPath } |
@@ -302,6 +323,66 @@ Describe 'Import-Configuration in the main window' {
         $searchCombo.SelectedIndex | Should -Be 1
         Get-PendingActionNames | Should -Be @('Apply:DisableBing', 'Apply:HideSearchTb')
         Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter { $Message -eq 'ImportExportImportSuccessMessage' }
+    }
+
+    It 'leaves checkboxes that are locked by a parameter as they are' {
+        foreach ($name in 'RegistryBackupCheckBox', 'RestartExplorerCheckBox') {
+            $window.FindName($name).IsChecked = $false
+            $window.FindName($name).IsEnabled = $false
+        }
+
+        Import-TestConfig -Categories 'Deployment Settings' -Config @{
+            Deployment = @(@{ Name = 'SkipRegistryBackup'; Value = $false }, @{ Name = 'RestartExplorer'; Value = $true })
+        }
+
+        $window.FindName('RegistryBackupCheckBox').IsChecked | Should -BeFalse
+        $window.FindName('RestartExplorerCheckBox').IsChecked | Should -BeFalse
+    }
+
+    Context 'when the current user is hidden, as when running as SYSTEM' {
+        BeforeEach {
+            $userSelectionCombo.Items[0].Visibility = 'Collapsed'
+            $userSelectionCombo.SelectedIndex = 1
+        }
+
+        It 'stops before changing anything when the deployment settings are for the current user' {
+            Import-TestConfig -Categories 'System Tweaks', 'Deployment Settings' -Config @{
+                Tweaks     = @(@{ Name = 'DisableBing'; Value = $true })
+                Deployment = @(@{ Name = 'UserSelectionIndex'; Value = 0 }, @{ Name = 'AppRemovalScopeIndex'; Value = 1 })
+            }
+
+            $userSelectionCombo.SelectedIndex | Should -Be 1
+            $appRemovalScopeCombo.SelectedIndex | Should -Be 0
+            Get-PendingActionNames | Should -BeNullOrEmpty
+            Should -Invoke Show-MessageBox -Times 1 -Exactly
+            Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter {
+                $Icon -eq 'Warning' -and $Message -eq 'ImportExportCurrentUserUnavailableMessage ImportExportCategoryDeploymentSettings'
+            }
+        }
+
+        It 'imports <Name>' -ForEach @(
+            @{ Name = 'the other settings of that file'; Categories = @('System Tweaks'); UserIndex = 0 }
+            @{ Name = 'deployment settings for another user'; Categories = 'System Tweaks', 'Deployment Settings'; UserIndex = 1 }
+            @{ Name = 'deployment settings for Sysprep'; Categories = 'System Tweaks', 'Deployment Settings'; UserIndex = 2 }
+        ) {
+            Import-TestConfig -Categories $Categories -Config @{
+                Tweaks     = @(@{ Name = 'DisableBing'; Value = $true })
+                Deployment = New-DeploymentConfig -UserIndex $UserIndex
+            }
+
+            $expectedIndex = if ($UserIndex -eq 0) { 1 } else { $UserIndex }
+            $userSelectionCombo.SelectedIndex | Should -Be $expectedIndex
+            Get-PendingActionNames | Should -Be @('Apply:DisableBing')
+            Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter { $Message -eq 'ImportExportImportSuccessMessage' }
+        }
+    }
+    It 'imports the target user removal scope together with the other user' {
+        Import-TestConfig -Categories 'Deployment Settings' -Config @{
+            Deployment = @(@{ Name = 'UserSelectionIndex'; Value = 1 }, @{ Name = 'OtherUsername'; Value = 'jdoe' }, @{ Name = 'AppRemovalScopeIndex'; Value = 2 })
+        }
+
+        $userSelectionCombo.SelectedIndex | Should -Be 1
+        $appRemovalScopeCombo.SelectedIndex | Should -Be 2
     }
 
     It 'queues no undo when only tweaks are imported' {
@@ -403,6 +484,23 @@ Describe 'Export-Configuration username check' {
 
         Should -Invoke Save-ToFile -Times 0 -Exactly
         Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter { $Message -eq 'UsernameValidationEmpty' }
+    }
+
+    It 'counts <Count> selected tweak(s) correctly' -ForEach @(@{ Count = 0 }, @{ Count = 1 }, @{ Count = 2 }) {
+        $script:PickedCategories = $null
+        foreach ($name in 'TweakOne', 'TweakTwo') {
+            $checkBox = [System.Windows.Controls.CheckBox]::new()
+            $checkBox.IsChecked = $exportArguments.UiControlMappings.Count -lt $Count
+            $controls.Window.RegisterName($name, $checkBox)
+            $exportArguments.UiControlMappings[$name] = @{ Type = 'feature'; FeatureId = $name }
+        }
+        $expected = if ($Count) { "ImportExportTweaksSelected $Count" } else { 'ImportExportNoTweaksSelected' }
+
+        Export-Configuration @exportArguments
+
+        Should -Invoke Show-ImportExportConfigWindow -Times 1 -Exactly -ParameterFilter {
+            $CategoryDetails['System Tweaks'] -eq $expected -and ($DisabledCategories -contains 'System Tweaks') -eq ($Count -eq 0)
+        }
     }
 
     It 'exports without a username when deployment settings are not included' {

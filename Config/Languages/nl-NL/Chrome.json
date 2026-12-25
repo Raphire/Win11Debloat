@@ -225,6 +225,7 @@
   "ImportExportReadFailedMessage": "Configuratiebestand lezen mislukt",
   "ImportExportInvalidConfigMessage": "Ongeldig configuratiebestand: {0}",
   "ImportExportImportSuccessMessage": "De configuratie is geïmporteerd.",
+  "ImportExportCurrentUserUnavailableMessage": "Deze configuratie is bedoeld voor de huidige gebruiker, en die is niet beschikbaar als je het script als SYSTEM uitvoert. Vink '{0}' uit om alleen de rest te importeren.",
   "ImportExportDeployUserCurrentUser": "Gebruiker: huidige gebruiker",
   "ImportExportDeployUserOther": "Gebruiker: {0}",
   "ImportExportDeployUserOtherFallback": "Andere gebruiker",

@@ -225,6 +225,7 @@
   "ImportExportReadFailedMessage": "Fehler beim Lesen der Konfigurationsdatei",
   "ImportExportInvalidConfigMessage": "Ungültige Konfigurationsdatei: {0}",
   "ImportExportImportSuccessMessage": "Konfiguration erfolgreich importiert.",
+  "ImportExportCurrentUserUnavailableMessage": "Diese Konfiguration ist für den aktuellen Benutzer bestimmt, der beim Ausführen als SYSTEM nicht verfügbar ist. Entfernen Sie das Häkchen bei „{0}“, um nur die anderen Einstellungen zu importieren.",
   "ImportExportDeployUserCurrentUser": "Benutzer: Aktueller Benutzer",
   "ImportExportDeployUserOther": "Benutzer: {0}",
   "ImportExportDeployUserOtherFallback": "Anderer Benutzer",

@@ -237,6 +237,7 @@
   "ImportExportReadFailedMessage": "構成ファイルの読み込みに失敗しました",
   "ImportExportInvalidConfigMessage": "無効な構成ファイル: {0}",
   "ImportExportImportSuccessMessage": "構成が正常にインポートされました。",
+  "ImportExportCurrentUserUnavailableMessage": "この構成は現在のユーザー用ですが、SYSTEM として実行している場合、現在のユーザーは選択できません。他の設定のみをインポートするには、「{0}」のチェックを外してください。",
   "ImportExportDeployUserCurrentUser": "ユーザー: 現在のユーザー",
   "ImportExportDeployUserOther": "ユーザー: {0}",
   "ImportExportDeployUserOtherFallback": "別のユーザー",

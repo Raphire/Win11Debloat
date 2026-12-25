@@ -225,6 +225,7 @@
   "ImportExportReadFailedMessage": "Nem sikerült beolvasni a konfigurációs fájlt",
   "ImportExportInvalidConfigMessage": "Érvénytelen konfigurációs fájl: {0}",
   "ImportExportImportSuccessMessage": "A konfiguráció sikeresen importálva.",
+  "ImportExportCurrentUserUnavailableMessage": "Ez a konfiguráció a jelenlegi felhasználóhoz készült, aki SYSTEM-ként futtatva nem érhető el. Szüntesse meg a(z) '{0}' jelölését, ha csak a többi beállítást szeretné importálni.",
   "ImportExportDeployUserCurrentUser": "Felhasználó: Jelenlegi felhasználó",
   "ImportExportDeployUserOther": "Felhasználó: {0}",
   "ImportExportDeployUserOtherFallback": "Másik felhasználó",

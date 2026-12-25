@@ -237,6 +237,7 @@
   "ImportExportReadFailedMessage": "Không thể đọc tệp cấu hình",
   "ImportExportInvalidConfigMessage": "Tệp cấu hình không hợp lệ: {0}",
   "ImportExportImportSuccessMessage": "Đã nhập cấu hình thành công.",
+  "ImportExportCurrentUserUnavailableMessage": "Cấu hình này dành cho người dùng hiện tại, tùy chọn này không khả dụng khi chạy bằng SYSTEM. Bỏ chọn '{0}' để chỉ nhập các thiết lập khác.",
   "ImportExportDeployUserCurrentUser": "Người dùng: Người dùng hiện tại",
   "ImportExportDeployUserOther": "Người dùng: {0}",
   "ImportExportDeployUserOtherFallback": "Người dùng khác",

@@ -223,6 +223,7 @@
   "ImportExportReadFailedMessage": "读取配置文件失败",
   "ImportExportInvalidConfigMessage": "配置文件无效：{0}",
   "ImportExportImportSuccessMessage": "配置已成功导入。",
+  "ImportExportCurrentUserUnavailableMessage": "此配置针对当前用户，但以 SYSTEM 身份运行时无法选择当前用户。取消勾选“{0}”即可仅导入其他设置。",
   "ImportExportDeployUserCurrentUser": "用户：当前用户",
   "ImportExportDeployUserOther": "用户：{0}",
   "ImportExportDeployUserOtherFallback": "其他用户",

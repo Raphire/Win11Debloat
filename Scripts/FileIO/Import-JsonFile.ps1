@@ -9,7 +9,7 @@ function Import-JsonFile {
         [switch]$optionalFile
     )
     
-    if (-not (Test-Path $filePath)) {
+    if (-not (Test-Path -LiteralPath $filePath)) {
         if (-not $optionalFile) {
             Write-Error "File not found: $filePath"
         }
@@ -17,7 +17,7 @@ function Import-JsonFile {
     }
     
     try {
-        $jsonContent = Get-Content -Path $filePath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $jsonContent = Get-Content -LiteralPath $filePath -Raw -Encoding UTF8 | ConvertFrom-Json
         
         # Validate version if specified
         if ($expectedVersion -and $jsonContent.Version -and $jsonContent.Version -ne $expectedVersion) {

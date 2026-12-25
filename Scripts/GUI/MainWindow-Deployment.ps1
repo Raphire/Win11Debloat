@@ -10,8 +10,7 @@
 #>
 function Get-PendingTweakActions {
     param(
-        [System.Windows.Window]$Window,
-        [bool]$ShowAppliedTweaksMode
+        [System.Windows.Window]$Window
     )
 
     $actions = New-Object System.Collections.Generic.List[object]
@@ -26,16 +25,8 @@ function Get-PendingTweakActions {
         $mapping = $script:UiControlMappings[$mappingKey]
 
         if ($control -is [System.Windows.Controls.CheckBox] -and $mapping.Type -eq 'feature') {
-            $wasApplied = $false
-            if ($ShowAppliedTweaksMode -and $null -ne $control.PSObject.Properties['SystemState']) {
-                $wasApplied = [bool]$control.SystemState
-            }
-            elseif ($null -ne $control.PSObject.Properties['InitialState']) {
-                $wasApplied = [bool]$control.InitialState
-            }
-            elseif ($null -ne $control.PSObject.Properties['SystemState']) {
-                $wasApplied = [bool]$control.SystemState
-            }
+            # Set by Reset-TweaksToSystemState, which runs whenever "Detect applied tweaks" changes
+            $wasApplied = [bool]$control.InitialState
             $isNowChecked = $control.IsChecked -eq $true
 
             if (-not $wasApplied -and $isNowChecked) {
@@ -54,19 +45,8 @@ function Get-PendingTweakActions {
             }
         }
         elseif ($control -is [System.Windows.Controls.ComboBox] -and $mapping.Type -eq 'group') {
-            $wasIndex = 0
-            if ($ShowAppliedTweaksMode -and $null -ne $control.PSObject.Properties['SystemIndex']) {
-                $wasIndex = [int]$control.SystemIndex
-            }
-            elseif ($null -ne $control.PSObject.Properties['InitialIndex']) {
-                $wasIndex = [int]$control.InitialIndex
-            }
-            elseif ($null -ne $control.PSObject.Properties['SystemIndex']) {
-                $wasIndex = [int]$control.SystemIndex
-            }
             $isNowIndex = $control.SelectedIndex
-
-            if ($wasIndex -eq $isNowIndex) { continue }
+            if ([int]$control.InitialIndex -eq $isNowIndex) { continue }
 
             if ($isNowIndex -gt 0 -and $isNowIndex -le $mapping.Values.Count) {
                 $selectedValue = $mapping.Values[$isNowIndex - 1]
@@ -88,22 +68,16 @@ function Get-PendingTweakActions {
     .SYNOPSIS
         Builds the plain-text list of pending changes: apps to remove and tweaks to apply or undo.
 
-    .PARAMETER ShowCurrentlyAppliedTweaksCheckBox
-        When checked, pending tweak actions are computed against the system's live applied
-        state instead of the controls' initial values.
-
     .OUTPUTS
         System.String[]. One line per pending change, or an empty array if nothing is selected.
 #>
 function New-Overview {
     param(
         [System.Windows.Window]$Window,
-        [System.Windows.Controls.StackPanel]$AppsPanel,
-        $ShowCurrentlyAppliedTweaksCheckBox
+        [System.Windows.Controls.StackPanel]$AppsPanel
     )
 
     $changesList = @()
-    $showAppliedTweaksMode = ($ShowCurrentlyAppliedTweaksCheckBox -and $ShowCurrentlyAppliedTweaksCheckBox.IsChecked -eq $true)
 
     # Collect selected apps
     $selectedAppsCount = 0
@@ -116,7 +90,7 @@ function New-Overview {
         $changesList += Get-Translation -Key 'DeployChangeRemoveApps' -Count $selectedAppsCount -FormatArgs @($selectedAppsCount)
     }
 
-    foreach ($tweakAction in @(Get-PendingTweakActions -Window $Window -ShowAppliedTweaksMode:$showAppliedTweaksMode)) {
+    foreach ($tweakAction in @(Get-PendingTweakActions -Window $Window)) {
         $changesList += $tweakAction.Label
     }
 
@@ -131,11 +105,10 @@ function New-Overview {
 function Invoke-ShowChangesOverview {
     param(
         [System.Windows.Window]$Window,
-        [System.Windows.Controls.StackPanel]$AppsPanel,
-        $ShowCurrentlyAppliedTweaksCheckBox
+        [System.Windows.Controls.StackPanel]$AppsPanel
     )
 
-    $changesList = New-Overview -Window $Window -AppsPanel $AppsPanel -ShowCurrentlyAppliedTweaksCheckBox $ShowCurrentlyAppliedTweaksCheckBox
+    $changesList = New-Overview -Window $Window -AppsPanel $AppsPanel
 
     if ($changesList.Count -eq 0) {
         Show-MessageBox -Message (Get-Translation -Key 'DeployNoChangesSelectedMessage') -Title (Get-Translation -Key 'DeploySelectedChangesTitle') -Button 'OK' -Icon 'Information'
@@ -299,7 +272,8 @@ function Invoke-ApplyTweakPresetMap {
     try {
         foreach ($target in $PresetMap.Values) {
             $control = $target.Control
-            if (-not $control) { continue }
+            # An applied tweak that cannot be undone is locked
+            if (-not $control -or -not $control.IsEnabled) { continue }
 
             if ($target.ControlType -eq 'CheckBox') {
                 $control.IsChecked = $Check

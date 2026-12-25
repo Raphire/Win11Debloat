@@ -223,6 +223,7 @@
   "ImportExportReadFailedMessage": "無法讀取設定檔",
   "ImportExportInvalidConfigMessage": "設定檔無效：{0}",
   "ImportExportImportSuccessMessage": "設定已成功匯入。",
+  "ImportExportCurrentUserUnavailableMessage": "此設定適用於目前使用者，但以 SYSTEM 身分執行時無法選取目前使用者。取消勾選「{0}」即可僅匯入其他設定。",
   "ImportExportDeployUserCurrentUser": "使用者：目前使用者",
   "ImportExportDeployUserOther": "使用者：{0}",
   "ImportExportDeployUserOtherFallback": "其他使用者",

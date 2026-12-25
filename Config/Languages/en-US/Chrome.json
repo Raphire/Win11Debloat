@@ -239,6 +239,7 @@
   "ImportExportReadFailedMessage": "Failed to read configuration file",
   "ImportExportInvalidConfigMessage": "Invalid configuration file: {0}",
   "ImportExportImportSuccessMessage": "Configuration imported successfully.",
+  "ImportExportCurrentUserUnavailableMessage": "This configuration is for the current user, which is not available when running as SYSTEM. Uncheck '{0}' to import only the other settings.",
   "ImportExportDeployUserCurrentUser": "User: Current User",
   "ImportExportDeployUserOther": "User: {0}",
   "ImportExportDeployUserOtherFallback": "Other User",

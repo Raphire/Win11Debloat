@@ -29,6 +29,15 @@ Describe 'Save-ToFile' {
         (Get-Content -LiteralPath $path -Raw | ConvertFrom-Json).Setting | Should -BeTrue
     }
 
+    It 'writes a file with brackets in its name that can be read back' {
+        $path = Join-Path $TestDrive 'cfg [1].json'
+
+        Save-ToFile -Config @{ Version = '1.0'; Setting = $true } -FilePath $path | Should -BeTrue
+
+        Test-Path -LiteralPath $path | Should -BeTrue
+        (Import-JsonFile -filePath $path -expectedVersion '1.0').Setting | Should -BeTrue
+    }
+
     It 'reports the write error and returns false when persistence fails' {
         Mock Set-Content { throw [System.IO.IOException]::new('Disk is full') }
         Mock Write-Error {}

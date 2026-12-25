@@ -45,6 +45,9 @@ function Remove-SelectedApps {
     if ($null -eq $script:AppRemovalIssues) { $script:AppRemovalIssues = @{} }
     if (-not $script:WingetDeferredRemovals) { $script:WingetDeferredRemovals = @{} }
 
+    # Most apps in a long list are usually not installed. Look up all packages once, so Remove-AppxApp can skip those.
+    $script:AppxRemovalPackageNames = if ($appCount -gt 5) { Get-AppxRemovalPackageNames } else { $null }
+
     try {
         Foreach ($app in $appsList) {
             if ($script:CancelRequested) { return $false }
@@ -128,6 +131,37 @@ function Remove-SelectedApps {
         # including a cancellation that happens after some apps were removed, so the
         # next apps-tab refresh enumerates again instead of listing the removed app.
         Reset-InstalledAppxNameCache
+        $script:AppxRemovalPackageNames = $null
+    }
+}
+
+<#
+    .SYNOPSIS
+    Lists the packages that Remove-AppxApp would find for the selected app-removal target.
+
+    .OUTPUTS
+    System.String[]. Installed package names and, for all users, provisioned package names.
+    $null when a lookup failed, so that no app is skipped.
+#>
+function Get-AppxRemovalPackageNames {
+    try {
+        return (Invoke-NonBlocking -ScriptBlock {
+            param($target)
+            $getPackageParams = @{ ErrorAction = 'Stop' }
+            if ($target -eq 'AllUsers') {
+                $getPackageParams.AllUsers = $true
+                (Get-AppxProvisionedPackage -Online -ErrorAction Stop).PackageName
+            }
+            elseif ($target -ne 'CurrentUser') {
+                $userAccount = New-Object System.Security.Principal.NTAccount($target)
+                $getPackageParams.User = $userAccount.Translate([System.Security.Principal.SecurityIdentifier]).Value
+            }
+            (Get-AppxPackage @getPackageParams).Name
+        } -ArgumentList (Get-TargetUserForAppRemoval))
+    }
+    catch {
+        Write-Verbose "Unable to look up all packages at once, checking each app separately: $_"
+        return $null
     }
 }
 
@@ -325,6 +359,10 @@ function Remove-AppxApp {
     }
 
     $appPattern = '*' + $app + '*'
+    if ($script:AppxRemovalPackageNames -and -not ($script:AppxRemovalPackageNames -like $appPattern)) {
+        return (New-AppRemovalOutcome -AppId $app)
+    }
+
     $isWindows10 = $script:WinVersion -ge 10240 -and $script:WinVersion -lt 22000
 
     try {

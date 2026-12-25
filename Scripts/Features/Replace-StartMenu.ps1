@@ -20,7 +20,7 @@
     Replace-StartMenuForAllUsers -startMenuTemplate "C:\CustomLayout.bin"
 
     .OUTPUTS
-    System.Boolean. $true when all resolved profiles are updated or the change is previewed; otherwise $false.
+    System.Boolean. $true when all resolved profiles are updated or the change is previewed; otherwise $false. Throws when the Default profile cannot be found.
 #>
 function Replace-StartMenuForAllUsers {
     param (
@@ -194,6 +194,7 @@ function Replace-StartMenu {
     Resolves the path to the start2.bin file for the specified username.
     When no username is provided or the value is empty, falls back to
     the current user's local app data path via $env:LOCALAPPDATA.
+    Throws when the profile of the specified user cannot be found.
 
     .PARAMETER UserName
     The target username. Pass an empty string or omit to resolve for the current user.

@@ -243,6 +243,7 @@ function Set-StoreSearchSuggestionsEnabled {
     Resolves the path to the Microsoft Store app database (store.db) for the
     specified username. When no username is provided or the value is empty,
     falls back to the current user's local app data path via $env:LOCALAPPDATA.
+    Throws when the profile of the specified user cannot be found.
 
     .PARAMETER UserName
     The target username. Pass an empty string or omit to resolve for the current user.

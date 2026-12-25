@@ -233,6 +233,7 @@ function Show-ApplyModal {
         finally {
             $script:ApplyProgressCallback = $null
             $script:ApplySubStepCallback = $null
+            $applyCancelBtn.IsEnabled = $true
         }
     }) | Out-Null
     
@@ -250,12 +251,16 @@ function Show-ApplyModal {
     })
 
     $applyCancelBtn.Add_Click({
-        if ($script:ApplyCompletionPanel.Visibility -eq 'Visible') {
-            # Completion state - just close
-            $applyWindow.Close()
-        } else {
-            # In-progress state - request cancellation
+        $applyWindow.Close()
+    })
+
+    # While changes are running (the callback is set), closing the window in any way, such as Alt+F4,
+    # only requests cancellation. Otherwise the changes would continue without a visible window.
+    $applyWindow.Add_Closing({
+        if ($script:ApplyProgressCallback) {
+            $_.Cancel = $true
             $script:CancelRequested = $true
+            $applyCancelBtn.IsEnabled = $false
         }
     })
     

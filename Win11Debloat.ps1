@@ -647,6 +647,9 @@ if (-not $script:WingetInstalled -and -not $Silent -and ($launchInCLI -or -not $
     $null = [System.Console]::ReadKey()
 }
 
+# Only the menu sets a mode, so do not use a variable with this name from the session that started the script
+$Mode = $null
+
 # Change script execution based on provided parameters or user input
 if ($usePreset -or $selectChanges) {
     if ($RunDefaults -or $RunDefaultsLite) {

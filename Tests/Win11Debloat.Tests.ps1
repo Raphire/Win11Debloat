@@ -309,8 +309,20 @@ $script:Features.NewerTweak.MinVersion = 26200
             $run.Calls | Should -Be 'apply DisableTelemetry', 'explorer'
         }
 
-        It 'still opens the GUI for -Silent alone' {
-            (Invoke-Main @{ Silent = $true }).Calls | Should -Be 'gui'
+        It 'still opens the GUI for <Name>' -ForEach @(
+            @{ Name = '-Silent alone'; Arguments = @{} }
+            @{ Name = '-Silent with only another control parameter'; Arguments = @{ LogPath = 'C:\logs' } }
+        ) {
+            (Invoke-Main ($Arguments + @{ Silent = $true })).Calls | Should -Be 'gui'
+        }
+
+        It 'ignores a $Mode variable from the session' {
+            $Mode = '1'
+
+            $run = Invoke-Main @{ Config = (New-Config $telemetry ''); Silent = $true }
+
+            $run.ExitCode | Should -Be 0
+            $run.Calls | Should -Be 'apply DisableTelemetry', 'explorer'
         }
 
         It 'does not fall back to the menu when the GUI fails' {
@@ -346,6 +358,14 @@ $script:Features.NewerTweak.MinVersion = 26200
             @{ Case = 'the user cancelled'; Behavior = @{ Cancelled = $true }; ExitCode = 3 }
         ) {
             (Invoke-Main @{ DisableTelemetry = $true; Silent = $true } $Behavior).ExitCode | Should -Be $ExitCode
+        }
+
+        It 'exits with 3 when the app selection in the menu is cancelled' {
+            $run = Invoke-Main @{ CLI = $true } @{} '2'
+
+            $run.ExitCode | Should -Be 3
+            $run.Calls | Should -Be 'read', 'key'
+            $run.Text | Should -BeLike '*Selection was cancelled*'
         }
 
         It 'shows an error that stops the changes and exits with 1' {

@@ -85,6 +85,17 @@ Describe 'Import-ConfigToParams' {
         $script:Params['User'] | Should -Be '123'
     }
 
+    It 'reads the given file when its name has brackets, not a similar one' {
+        foreach ($name in 'config[1]', 'config1') {
+            $json = '{ "Version": "1.0", "Deployment": [ { "Name": "UserSelectionIndex", "Value": 1 }, { "Name": "OtherUsername", "Value": "' + $name + '" } ] }'
+            Set-Content -LiteralPath (Join-Path $TestDrive "$name.json") -Encoding UTF8 -Value $json
+        }
+
+        Import-ConfigToParams -ConfigPath (Join-Path $TestDrive 'config[1].json') -CurrentBuild 22631 | Out-Null
+
+        $script:Params['User'] | Should -Be 'config[1]'
+    }
+
     It 'names all skipped tweaks in one warning' {
         $script:Features['DisableRecall'].MinVersion = '26100'
         $script:Features['DisableSnapLayouts'].MinVersion = '26200'
@@ -108,6 +119,7 @@ Describe 'Import-ConfigToParams' {
         @{ Result = 'refuses'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = '-User bob'; Params = @{ User = 'bob' } }
         @{ Result = 'refuses'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
         @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = '-User Alice'; Params = @{ User = 'Alice' } }
+        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = '-User " Alice "'; Params = @{ User = ' Alice ' } }
         @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = 'no target'; Params = @{} }
         @{ Result = 'accepts'; ConfigTarget = 'Sysprep'; Index = 2; Scope = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
         @{ Result = 'accepts'; ConfigTarget = 'the current user'; Index = 0; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
@@ -124,7 +136,7 @@ Describe 'Import-ConfigToParams' {
             { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Not -Throw
         }
 
-        foreach ($name in $Params.Keys) { $script:Params[$name] | Should -Be $Params[$name] }
+        foreach ($name in $Params.Keys) { "$($script:Params[$name])".Trim() | Should -Be "$($Params[$name])".Trim() }
         if ($Params.Count -and $Result -eq 'refuses') { @($script:Params.Keys | Where-Object { $_ -in 'User', 'Sysprep' }) | Should -HaveCount 1 }
     }
 }

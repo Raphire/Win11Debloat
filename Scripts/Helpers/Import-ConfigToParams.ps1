@@ -168,7 +168,7 @@ function Import-ConfigToParams {
             1 { "user '$("$($deploymentLookup['OtherUsername'])".Trim())'" }
             2 { 'the Default profile (Sysprep)' }
         }
-        $passedTarget = if ($script:Params.ContainsKey('Sysprep')) { 'the Default profile (Sysprep)' } elseif ($script:Params.ContainsKey('User')) { "user '$($script:Params['User'])'" }
+        $passedTarget = if ($script:Params.ContainsKey('Sysprep')) { 'the Default profile (Sysprep)' } elseif ($script:Params.ContainsKey('User')) { "user '$($script:Params['User'].Trim())'" }
         if ($configTarget -and $passedTarget -and $configTarget -ne $passedTarget) {
             throw "The config file targets $configTarget, but the command line targets $passedTarget. Remove the -User or -Sysprep parameter, or change the target in the config file: $resolvedConfigPath"
         }

@@ -239,6 +239,7 @@
   "ImportExportReadFailedMessage": "Yapılandırma dosyası okunamadı",
   "ImportExportInvalidConfigMessage": "Geçersiz yapılandırma dosyası: {0}",
   "ImportExportImportSuccessMessage": "Yapılandırma içe aktarıldı.",
+  "ImportExportCurrentUserUnavailableMessage": "Bu yapılandırma geçerli kullanıcı içindir ve geçerli kullanıcı, SYSTEM olarak çalıştırıldığında kullanılamaz. Yalnızca diğer ayarları içe aktarmak için '{0}' seçeneğinin işaretini kaldırın.",
   "ImportExportDeployUserCurrentUser": "Kullanıcı: Geçerli kullanıcı",
   "ImportExportDeployUserOther": "Kullanıcı: {0}",
   "ImportExportDeployUserOtherFallback": "Başka kullanıcı",

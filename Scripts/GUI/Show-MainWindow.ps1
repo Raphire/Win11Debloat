@@ -666,7 +666,7 @@ function Invoke-MainWindowSession {
     # ---- Review Changes link ----
     $reviewChangesBtn.Add_Click({
         Hide-Bubble
-        Invoke-ShowChangesOverview -Window $window -AppsPanel $appsPanel -ShowCurrentlyAppliedTweaksCheckBox $ShowCurrentlyAppliedTweaksCheckBox
+        Invoke-ShowChangesOverview -Window $window -AppsPanel $appsPanel
     })
 
     # ---- Apply Changes button ----
@@ -675,7 +675,6 @@ function Invoke-MainWindowSession {
 
         Hide-Bubble -Immediate
 
-        $showAppliedTweaksMode = ($ShowCurrentlyAppliedTweaksCheckBox -and $ShowCurrentlyAppliedTweaksCheckBox.IsChecked -eq $true)
         $selectedForwardFeatureIds = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
 
         # App Removal - collect selected apps
@@ -703,7 +702,7 @@ function Invoke-MainWindowSession {
         }
 
         # Apply dynamic tweaks
-        foreach ($tweakAction in @(Get-PendingTweakActions -Window $window -ShowAppliedTweaksMode:$showAppliedTweaksMode)) {
+        foreach ($tweakAction in @(Get-PendingTweakActions -Window $window)) {
             if ($tweakAction.Action -eq 'Apply') {
                 Add-Parameter $tweakAction.FeatureId
                 $null = $selectedForwardFeatureIds.Add([string]$tweakAction.FeatureId)

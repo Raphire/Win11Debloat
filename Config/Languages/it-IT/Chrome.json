@@ -225,6 +225,7 @@
   "ImportExportReadFailedMessage": "Impossibile leggere il file di configurazione",
   "ImportExportInvalidConfigMessage": "File di configurazione non valido: {0}",
   "ImportExportImportSuccessMessage": "Configurazione importata correttamente.",
+  "ImportExportCurrentUserUnavailableMessage": "Questa configurazione è per l'utente corrente, che non è disponibile durante l'esecuzione come SYSTEM. Deseleziona '{0}' per importare solo le altre impostazioni.",
   "ImportExportDeployUserCurrentUser": "Utente: Utente corrente",
   "ImportExportDeployUserOther": "Utente: {0}",
   "ImportExportDeployUserOtherFallback": "Altro utente",

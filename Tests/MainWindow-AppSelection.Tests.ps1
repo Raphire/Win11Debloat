@@ -144,10 +144,28 @@ Describe 'Get-PendingTweakActions' {
             UndoTelemetry = [PSCustomObject]@{ Type = 'feature'; FeatureId = 'DisableTelemetry' }
         }
 
-        $actions = @(Get-PendingTweakActions -Window $window -ShowAppliedTweaksMode:$false | Sort-Object Action)
+        $actions = @(Get-PendingTweakActions -Window $window | Sort-Object Action)
 
         $actions.Action | Should -Be @('Apply', 'Undo')
         $actions.Label | Should -Be @('Disable telemetry', 'Enable telemetry')
+    }
+
+    It 'keeps the box checked and queues no undo when a preset is switched on and off over an applied tweak that cannot be undone' {
+        Mock Update-TweakPresetStates { }
+        $window = New-TestWindow
+        $checkBox = New-Object System.Windows.Controls.CheckBox
+        $checkBox | Add-Member -NotePropertyMembers @{ SystemState = $true; DisableWhenApplied = $true }
+        $window.RegisterName('WidgetsCheckBox', $checkBox)
+        $script:UiControlMappings = @{ WidgetsCheckBox = [PSCustomObject]@{ Type = 'feature'; FeatureId = 'DisableWidgets'; CategoryId = 'Taskbar' } }
+        Reset-TweaksToSystemState -Window $window -LoadSystemState $true
+        $checkBox.IsEnabled | Should -BeFalse
+
+        $preset = Get-CategoryTweakPresetMap -Window $window -CategoryId 'Taskbar'
+        Invoke-ApplyTweakPresetMap -PresetMap $preset -Check $true
+        Invoke-ApplyTweakPresetMap -PresetMap $preset -Check $false
+
+        $checkBox.IsChecked | Should -BeTrue
+        Get-PendingTweakActions -Window $window | Should -BeNullOrEmpty
     }
 
     It 'builds a category preset map for visible mapped controls' {

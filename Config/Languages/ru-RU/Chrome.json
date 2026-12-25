@@ -229,6 +229,7 @@
   "ImportExportReadFailedMessage": "Не удалось прочитать файл конфигурации",
   "ImportExportInvalidConfigMessage": "Недопустимый файл конфигурации: {0}",
   "ImportExportImportSuccessMessage": "Конфигурация успешно импортирована.",
+  "ImportExportCurrentUserUnavailableMessage": "Эта конфигурация предназначена для текущего пользователя, который недоступен при запуске от имени SYSTEM. Снимите флажок «{0}», чтобы импортировать только остальные параметры.",
   "ImportExportDeployUserCurrentUser": "Пользователь: текущий пользователь",
   "ImportExportDeployUserOther": "Пользователь: {0}",
   "ImportExportDeployUserOtherFallback": "Другой пользователь",

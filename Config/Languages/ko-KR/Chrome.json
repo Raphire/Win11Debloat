@@ -223,6 +223,7 @@
   "ImportExportReadFailedMessage": "구성 파일을 읽지 못했습니다",
   "ImportExportInvalidConfigMessage": "잘못된 구성 파일: {0}",
   "ImportExportImportSuccessMessage": "구성을 가져왔습니다.",
+  "ImportExportCurrentUserUnavailableMessage": "이 구성은 현재 사용자용이지만 SYSTEM으로 실행 중일 때는 현재 사용자를 선택할 수 없습니다. 다른 설정만 가져오려면 '{0}'의 체크를 해제하세요.",
   "ImportExportDeployUserCurrentUser": "사용자: 현재 사용자",
   "ImportExportDeployUserOther": "사용자: {0}",
   "ImportExportDeployUserOtherFallback": "다른 사용자",

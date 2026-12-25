@@ -204,6 +204,33 @@ Describe 'Registry backup deletion permissions' {
         $undoErrors | Should -BeNullOrEmpty
     }
 
+    It 'only restores the Brave policies that DisableBraveBloat sets from an undo backup' {
+        $path = 'HKEY_LOCAL_MACHINE\Software\Policies\BraveSoftware\Brave'
+        $backup = [PSCustomObject]@{
+            Version = '1.0'; BackupType = 'RegistryState'; Target = 'DefaultUserProfile'
+            SelectedFeatures = @(); SelectedUndoFeatures = @('DisableBraveBloat')
+            RegistryKeys = @([PSCustomObject]@{
+                Path = $path; Exists = $true
+                Values = @(
+                    [PSCustomObject]@{ Name = 'BraveVPNDisabled'; Exists = $true; Kind = 'DWord'; Data = 1 }
+                    [PSCustomObject]@{ Name = 'HomepageLocation'; Exists = $true; Kind = 'String'; Data = 'https://example.com' }
+                )
+                SubKeys = @([PSCustomObject]@{
+                    Path = "$path\ExtensionInstallForcelist"; Exists = $true; SubKeys = @()
+                    Values = @([PSCustomObject]@{ Name = '1'; Exists = $true; Kind = 'String'; Data = 'extension' })
+                })
+            })
+        }
+
+        $normalized = ConvertTo-NormalizedRegistryBackup -Backup $backup
+
+        $normalized.RegistryKeys | Should -HaveCount 1
+        $normalized.RegistryKeys[0].Values.Name | Should -Be 'BraveVPNDisabled'
+        $normalized.RegistryKeys[0].SubKeys | Should -BeNullOrEmpty
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*HomepageLocation*' }
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*ExtensionInstallForcelist*' }
+    }
+
     It 'uses <Target> registry paths for deletion validation' -ForEach @(
         @{ Target = 'DefaultUserProfile' }
         @{ Target = 'User:Alice' }

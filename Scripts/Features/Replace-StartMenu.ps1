@@ -476,9 +476,9 @@ function Restore-StartMenuFromBackup {
     $movedAside = $false
     try {
         if (Test-Path -LiteralPath $StartMenuBinFile) {
-            # The name is predictable, and moving to a linked folder would put the file inside that folder
-            if (Test-ProfilePathRedirected -Path $currentBinBackup) {
-                throw 'the safety copy of the current layout would be written to a junction or symbolic link'
+            # Moving would overwrite an earlier safety copy, or put the file inside a folder or linked folder
+            if (Test-Path -LiteralPath $currentBinBackup) {
+                throw "The safety copy $restoreBackupFileName already exists."
             }
             Move-Item -LiteralPath $StartMenuBinFile -Destination $currentBinBackup -Force -ErrorAction Stop
             $movedAside = $true

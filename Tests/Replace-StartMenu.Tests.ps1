@@ -94,6 +94,29 @@ Describe 'Get-StartMenuUserNameFromPath' {
         @(Get-ChildItem -LiteralPath $testDirectory).Count | Should -Be 2
     }
 
+    It 'changes nothing when a <Case> already has the name of the safety copy' -ForEach @(
+        @{ Case = 'file'; ItemType = 'File' }
+        @{ Case = 'folder'; ItemType = 'Directory' }
+    ) {
+        $script:Params = @{}
+        Mock Get-Date { '20260103_120000' } -ParameterFilter { $Format }
+        $testDirectory = Join-Path $TestDrive "Users\Taken$Case\AppData\Local\LocalState"
+        New-Item -ItemType Directory -Path $testDirectory -Force | Out-Null
+        $startMenuFile = Join-Path $testDirectory 'start2.bin'
+        $safetyCopy = Join-Path $testDirectory 'Win11Debloat-StartRestore-20260103_120000.bak'
+        Set-Content -LiteralPath $startMenuFile -Value 'current'
+        Set-Content -LiteralPath (Join-Path $testDirectory 'Win11Debloat-StartBackup-20260101_120000.bak') -Value 'backup'
+        New-Item -ItemType $ItemType -Path $safetyCopy | Out-Null
+
+        $result = Restore-StartMenuFromBackup -StartMenuBinFile $startMenuFile
+
+        $result.Result | Should -BeFalse
+        $result.Message | Should -Match 'safety copy .* already exists'
+        Get-Content -LiteralPath $startMenuFile | Should -Be 'current'
+        if ($ItemType -eq 'File') { (Get-Item -LiteralPath $safetyCopy).Length | Should -Be 0 }
+        else { Get-ChildItem -LiteralPath $safetyCopy | Should -BeNullOrEmpty }
+    }
+
     It 'keeps and names the safety copy when the current layout cannot be put back' {
         $script:Params = @{}
         $startMenuFile = Join-Path $TestDrive 'start2.bin'

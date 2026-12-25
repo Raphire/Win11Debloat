@@ -341,6 +341,134 @@ Describe 'Remove-SelectedApps' {
     }
 }
 
+Describe 'Remove-SelectedApps package lookup' {
+    BeforeAll {
+        # Load the real runner separately, because the file-level stub replaces it.
+        $script:RealInvokeNonBlocking = & {
+            . (Join-Path $PSScriptRoot '..\Scripts\Threading\Invoke-NonBlocking.ps1')
+            (Get-Command Invoke-NonBlocking).ScriptBlock
+        }
+        function Invoke-DoEvents {}
+    }
+
+    AfterEach { $script:GuiWindow = $null }
+
+    BeforeEach {
+        $script:Params = @{}
+        $script:CancelRequested = $false
+        $script:ApplySubStepCallback = $null
+        $script:WingetDeferredRemovals = @{}
+        $script:AppRemovalFailures = 0
+        $script:AppRemovalIssues = @{}
+        $script:WinVersion = 26100
+        $script:appIds = 1..6 | ForEach-Object { "Absent.App$_" }
+        Mock Write-Host {}
+        Mock Get-TargetUserForAppRemoval { 'AllUsers' }
+        Mock Get-AppRemovalFunction { 'Remove-AppxApp' }
+        Mock Invoke-NonBlocking { param($ScriptBlock, [object[]]$ArgumentList) & $ScriptBlock @ArgumentList }
+        Mock Get-AppxPackage { [PSCustomObject]@{ Name = 'Vendor.Installed.App'; PackageFullName = 'Vendor.Installed.App_1.0' } } -ParameterFilter { -not $Name -or 'Vendor.Installed.App' -like $Name }
+        Mock Get-AppxPackage {} -ParameterFilter { $Name -and 'Vendor.Installed.App' -notlike $Name }
+        Mock Get-AppxProvisionedPackage { [PSCustomObject]@{ PackageName = 'Vendor.Provisioned.App_1.0' } }
+        Mock Remove-AppxPackage {}
+        Mock Remove-ProvisionedAppxPackage {}
+    }
+
+    It 'skips absent apps after one lookup and counts them as removed' {
+        Remove-SelectedApps -appsList $script:appIds | Should -BeTrue
+
+        Should -Invoke Get-AppxPackage -Times 1 -Exactly
+        Should -Invoke Get-AppxPackage -Times 1 -Exactly -ParameterFilter { $AllUsers }
+        Should -Invoke Get-AppxProvisionedPackage -Times 1 -Exactly
+        $script:AppRemovalFailures | Should -Be 0
+        $script:AppxRemovalPackageNames | Should -BeNullOrEmpty
+    }
+
+    It 'still removes installed apps, matching part of the name and ignoring case' {
+        Remove-SelectedApps -appsList ($script:appIds + 'installed.app') | Should -BeTrue
+
+        Should -Invoke Remove-AppxPackage -Times 1 -Exactly -ParameterFilter { $Package -eq 'Vendor.Installed.App_1.0' }
+    }
+
+    It 'still removes an app that is only provisioned' {
+        Remove-SelectedApps -appsList ($script:appIds + 'Provisioned.App') | Should -BeTrue
+
+        Should -Invoke Remove-AppxPackage -Times 0 -Exactly
+        Should -Invoke Remove-ProvisionedAppxPackage -Times 1 -Exactly -ParameterFilter { $PackageName -eq 'Vendor.Provisioned.App_1.0' }
+    }
+
+    It 'looks up only the packages of a named user' {
+        $sid = [System.Security.Principal.SecurityIdentifier]'S-1-5-18'
+        $userName = $sid.Translate([System.Security.Principal.NTAccount]).Value
+        Mock Get-TargetUserForAppRemoval { $userName }
+
+        Remove-SelectedApps -appsList ($script:appIds + 'Installed.App') | Should -BeTrue
+
+        Should -Invoke Get-AppxPackage -Times 2 -Exactly
+        Should -Invoke Get-AppxPackage -Times 2 -Exactly -ParameterFilter { $User -eq 'S-1-5-18' -and -not $AllUsers }
+        Should -Invoke Get-AppxProvisionedPackage -Times 0 -Exactly
+        Should -Invoke Remove-AppxPackage -Times 1 -Exactly -ParameterFilter { $User -eq 'S-1-5-18' }
+    }
+
+    It 'checks every app separately when the <Lookup> lookup fails' -ForEach @(
+        @{ Lookup = 'installed' }
+        @{ Lookup = 'provisioned' }
+    ) {
+        if ($Lookup -eq 'installed') { Mock Get-AppxPackage { Write-Error 'lookup failed' } -ParameterFilter { -not $Name } }
+        else { Mock Get-AppxProvisionedPackage { if ($ErrorActionPreference -eq 'Stop') { throw 'lookup failed' } } }
+
+        Remove-SelectedApps -appsList ($script:appIds + 'Installed.App') | Should -BeTrue
+
+        Should -Invoke Get-AppxPackage -Times 7 -Exactly -ParameterFilter { $Name }
+        Should -Invoke Remove-AppxPackage -Times 1 -Exactly
+    }
+
+    It 'removes nothing when the run is cancelled during the lookup' {
+        Mock Get-AppxPackage { $script:CancelRequested = $true; [PSCustomObject]@{ Name = 'Vendor.Installed.App' } } -ParameterFilter { -not $Name }
+
+        Remove-SelectedApps -appsList ($script:appIds + 'Installed.App') | Should -BeFalse
+
+        Should -Invoke Get-AppxPackage -Times 1 -Exactly
+        Should -Invoke Remove-AppxPackage -Times 0 -Exactly
+        $script:AppxRemovalPackageNames | Should -BeNullOrEmpty
+    }
+
+    It 'looks up only the packages of the current user' {
+        Mock Get-TargetUserForAppRemoval { 'CurrentUser' }
+
+        Remove-SelectedApps -appsList ($script:appIds + 'Installed.App') | Should -BeTrue
+
+        Should -Invoke Get-AppxPackage -Times 2 -Exactly
+        Should -Invoke Get-AppxPackage -Times 2 -Exactly -ParameterFilter { -not $User -and -not $AllUsers }
+        Should -Invoke Get-AppxProvisionedPackage -Times 0 -Exactly
+        Should -Invoke Remove-AppxPackage -Times 1 -Exactly
+    }
+
+    It 'looks up all packages at once <Lookups> time(s) for <Count> apps' -ForEach @(
+        @{ Count = 5; Lookups = 0 }
+        @{ Count = 6; Lookups = 1 }
+    ) {
+        Remove-SelectedApps -appsList ($script:appIds | Select-Object -First $Count) | Should -BeTrue
+
+        Should -Invoke Get-AppxPackage -Times $Lookups -Exactly -ParameterFilter { -not $Name }
+    }
+
+    It 'returns the names from a background runspace: the lookup <Case>' -ForEach @(
+        @{ Case = 'fails'; Command = "Write-Error 'lookup failed'"; Expected = $null }
+        @{ Case = 'succeeds'; Command = "[PSCustomObject]@{ Name = 'One.App' }; [PSCustomObject]@{ Name = 'Two.App' }"; Expected = 'Provisioned.App_1.0,One.App,Two.App' }
+    ) {
+        # Run the real worker through the real GUI path, which uses its own runspace.
+        $script:GuiWindow = [PSCustomObject]@{}
+        Mock Invoke-NonBlocking {
+            param($ScriptBlock, [object[]]$ArgumentList)
+            $setup = "function Get-AppxProvisionedPackage { [CmdletBinding()] param([switch]`$Online) [PSCustomObject]@{ PackageName = 'Provisioned.App_1.0' } }
+                function Get-AppxPackage { [CmdletBinding()] param([switch]`$AllUsers) $Command }"
+            & $script:RealInvokeNonBlocking -ScriptBlock ([scriptblock]::Create("param(`$target)`n$setup`n& { $ScriptBlock } `$target")) -ArgumentList $ArgumentList
+        }
+
+        (Get-AppxRemovalPackageNames) -join ',' | Should -Be ([string]$Expected)
+    }
+}
+
 Describe 'Get-AppRemovalFunction' {
     BeforeEach {
         $script:AppRemovalFunctionCache = $null

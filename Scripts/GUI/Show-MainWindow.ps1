@@ -21,6 +21,9 @@ function Show-MainWindow {
         Stop-TweakStateWait
         Stop-TweakStateProbe -Probe $script:PendingTweakStateProbe
         $script:PendingTweakStateProbe = $null
+        # The CLI takes over when the window fails to open, and checks GuiWindow to see if there is a GUI
+        $script:GuiWindow = $null
+        $script:MainWindow = $null
     }
 }
 

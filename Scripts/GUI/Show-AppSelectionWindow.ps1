@@ -74,7 +74,10 @@ function Show-AppSelectionWindow {
             if ($null -eq $listOfApps) {
                 # Show error that the script was unable to get list of apps from WinGet
                 Show-MessageBox -Message (Get-Translation -Key 'AppSelectionWinGetLoadFailedMessage') -Title (Get-Translation -Key 'ErrorTitle') -Button 'OK' -Icon 'Error' -Owner $window | Out-Null
-                $onlyInstalledBox.IsChecked = $false
+                # Unchecking the box loads the full list through its Unchecked handler. This has to wait until the
+                # Checked event that got us here is done, otherwise WPF still draws the tick.
+                $window.Dispatcher.BeginInvoke([action]{ $onlyInstalledBox.IsChecked = $false }) | Out-Null
+                return
             }
         }
 

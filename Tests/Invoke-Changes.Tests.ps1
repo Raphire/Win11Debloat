@@ -840,6 +840,26 @@ Describe 'Invoke-AllChanges build gate' {
         $labels | Should -Not -Contain 'Modern'
     }
 
+    It 'lists the features that require a reboot once for <Target>' -ForEach @(
+        @{ Target = 'the current user'; Extra = @{} }
+        @{ Target = 'another user'; Extra = @{ User = 'Alice' } }
+        @{ Target = 'Sysprep'; Extra = @{ Sysprep = $true } }
+    ) {
+        Mock Invoke-ApplyFeatures { foreach ($id in $FeatureIds) { $script:CompletedFeatures[$id] = 'Label' } }
+        Mock Get-CurrentWindowsBuild { 26200 }
+        Mock Get-Translation { $Key }
+        Mock Write-Host {}
+        $script:ControlParams = @('User', 'Sysprep')
+        $script:Params = @{ Legacy = $true; Anyone = $true } + $Extra
+        $script:Features['Legacy'].MaxVersion = $null
+        $script:Features['Legacy'] | Add-Member -NotePropertyName RequiresReboot -NotePropertyValue $true
+
+        Invoke-AllChanges
+
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -like '*requires a reboot*' }
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -eq "Warning: 'Legacy' requires a reboot to take full effect" }
+    }
+
     It 'does not write anything to the output when it skips a feature' {
         Mock Get-CurrentWindowsBuild { 19045 }
         # $PSBoundParameters is a generic dictionary whose Remove() returns a Boolean, unlike Hashtable.Remove()

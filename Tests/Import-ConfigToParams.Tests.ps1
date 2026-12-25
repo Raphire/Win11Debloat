@@ -84,6 +84,49 @@ Describe 'Import-ConfigToParams' {
 
         $script:Params['User'] | Should -Be '123'
     }
+
+    It 'names all skipped tweaks in one warning' {
+        $script:Features['DisableRecall'].MinVersion = '26100'
+        $script:Features['DisableSnapLayouts'].MinVersion = '26200'
+        $script:Features['DisableModernStandbyNetworking'] = [PSCustomObject]@{ FeatureId = 'DisableModernStandbyNetworking'; MinVersion = $null; MaxVersion = $null }
+        $path = Join-Path $TestDrive 'newer-windows.json'
+        $tweaks = 'DisableRecall', 'DisableTelemetry', 'DisableSnapLayouts', 'DisableModernStandbyNetworking' | ForEach-Object { '{ "Name": "' + $_ + '", "Value": true }' }
+        Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Tweaks": [ ' + ($tweaks -join ', ') + ', { "Name": "DisableWidgets", "Value": false } ] }')
+        Mock Write-Warning {}
+
+        Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
+
+        @($script:Params.Keys) | Should -Be 'DisableTelemetry'
+        Should -Invoke Write-Warning -Times 1 -Exactly
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*: DisableRecall, DisableSnapLayouts, DisableModernStandbyNetworking' }
+    }
+
+    It '<Result> a config for <ConfigTarget> with <Passed>' -ForEach @(
+        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Scope = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
+        @{ Result = 'refuses'; ConfigTarget = 'Sysprep'; Index = 2; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'refuses'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'refuses'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
+        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = '-User Alice'; Params = @{ User = 'Alice' } }
+        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = 'no target'; Params = @{} }
+        @{ Result = 'accepts'; ConfigTarget = 'Sysprep'; Index = 2; Scope = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
+        @{ Result = 'accepts'; ConfigTarget = 'the current user'; Index = 0; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'accepts'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = 'no target'; Params = @{} }
+    ) {
+        $script:Params = $Params.Clone()
+        $path = Join-Path $TestDrive 'target.json'
+        Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ "Some.App" ], "Deployment": [ { "Name": "UserSelectionIndex", "Value": ' + $Index + ' }, { "Name": "OtherUsername", "Value": "alice" }, { "Name": "AppRemovalScopeIndex", "Value": ' + $Scope + ' } ] }')
+
+        if ($Result -eq 'refuses') {
+            { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Throw '*but the command line targets*'
+        }
+        else {
+            { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Not -Throw
+        }
+
+        foreach ($name in $Params.Keys) { $script:Params[$name] | Should -Be $Params[$name] }
+        if ($Params.Count -and $Result -eq 'refuses') { @($script:Params.Keys | Where-Object { $_ -in 'User', 'Sysprep' }) | Should -HaveCount 1 }
+    }
 }
 
 Describe 'Test-ConfigConsistency' {

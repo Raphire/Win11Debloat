@@ -6,7 +6,7 @@ BeforeAll {
     function Add-Parameter { param($Name, $Value) }
     function Save-Settings {}
     function Import-Settings { param($filePath, $expectedVersion) }
-    function Wait-ForKeyPress {}
+    function Wait-ForKeyPress { param($ExitCode) }
     function Show-AppSelectionWindow { $false }
 
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-TargetUserForAppRemoval.ps1')
@@ -107,6 +107,19 @@ Describe 'Show-CliMenuOptions' {
 
         Show-CliMenuOptions | Should -Be '3'
         Should -Invoke Test-Path -Times 2 -Exactly
+    }
+
+    It 'shows <Menu> again after an empty answer, but exits when there is no input at all' -ForEach @(
+        @{ Menu = 'the main menu'; Command = 'Show-CliMenuOptions' }
+        @{ Menu = 'the app removal question'; Command = 'Show-CliDefaultModeAppRemovalOptions' }
+    ) {
+        Mock Read-Host { if ($script:InputIndex -ge 5) { throw 'The menu loops forever.' }; $script:InputQueue[$script:InputIndex++] }
+        Mock Wait-ForKeyPress { throw "exit $ExitCode" }
+        $script:InputQueue = @('')
+
+        { & $Command } | Should -Throw 'exit 1'
+
+        Should -Invoke Read-Host -Times 2 -Exactly
     }
 
     It 're-prompts after a cancelled manual app selection and accepts no removal' {

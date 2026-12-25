@@ -266,6 +266,17 @@ Describe 'Launcher download, unpack and launch flow' {
         Should -Invoke Start-Process -Times 0 -Exactly
     }
 
+    It 'does not wait for a key when a silent run fails' {
+        $state.SumsText = "$('f' * 64)  Win11Debloat.zip"
+        $global:LASTEXITCODE = 0
+        $ErrorActionPreference = 'Continue'
+
+        & $getScriptPath -Silent *> $null
+
+        $global:LASTEXITCODE | Should -Be 1
+        Should -Invoke Read-Host -Times 0 -Exactly
+    }
+
     It 'does not launch anything when the archive has no Win11Debloat.ps1' {
         $emptyPackage = Join-Path $TestDrive 'empty\Win11Debloat-1'
         New-Item -ItemType Directory -Path $emptyPackage -Force | Out-Null

@@ -12,8 +12,9 @@ function Wait-ForKeyPress {
 
     # Suppress prompt if Silent parameter was passed
     if (-not $Silent) {
-        Write-Output ""
-        Write-Output "Press any key to exit..."
+        # Callers can discard or capture the output, so write directly to the console
+        Write-Host ""
+        Write-Host "Press any key to exit..."
         $null = [System.Console]::ReadKey()
     }
 

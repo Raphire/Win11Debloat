@@ -1,0 +1,343 @@
+# Win11Debloat.ps1 is never run as a whole here. These tests build small scripts from selected statements of the real file, with
+# every command that waits for input, starts a process or changes the system replaced by a stand-in.
+BeforeAll {
+    $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+    $mainAst = [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $repoRoot 'Win11Debloat.ps1'), [ref]$null, [ref]$null)
+    $statementTexts = @($mainAst.EndBlock.Statements | ForEach-Object { $_.Extent.Text })
+    $paramBlock = "[CmdletBinding(SupportsShouldProcess)]`r`n" + $mainAst.ParamBlock.Extent.Text
+
+    # Returns the top-level statements from the first match of From up to and including the next match of To
+    function Get-MainScriptText([string]$From, [string]$To) {
+        $first = 0..($statementTexts.Count - 1) | Where-Object { $statementTexts[$_] -match $From } | Select-Object -First 1
+        $first | Should -Not -BeNullOrEmpty
+        $last = $first..($statementTexts.Count - 1) | Where-Object { $statementTexts[$_] -match $To } | Select-Object -First 1
+        $last | Should -Not -BeNullOrEmpty
+        $statementTexts[$first..$last] -join "`r`n"
+    }
+
+    # Console keys cannot be mocked, so they are read through the Read-TestKey stand-in instead
+    function Edit-KeyRead([string]$Text) { $Text.Replace('[System.Console]::ReadKey()', '(Read-TestKey)') }
+
+    # Runs script text in this process. The stand-ins can see and fill $calls, because the script is called from here.
+    function Invoke-ScriptText([string]$Text, [hashtable]$Arguments = @{}) {
+        $path = Join-Path $TestDrive 'excerpt.ps1'
+        [System.IO.File]::WriteAllText($path, $Text, [System.Text.Encoding]::Unicode)
+        $calls = [System.Collections.Generic.List[string]]::new()
+        $global:LASTEXITCODE = 0
+        $ErrorActionPreference = 'Continue'
+        $output = & $path @Arguments *>&1
+        [PSCustomObject]@{ ExitCode = $global:LASTEXITCODE; Calls = $calls; Text = ($output | Out-String -Width 4096) }
+    }
+
+    $standIns = @'
+function Clear-Host {}
+function Stop-Transcript {}
+function Read-TestKey { $calls.Add('key') }
+# The limit stops a menu that would otherwise repeat forever
+function Read-Host { param($Prompt) $calls.Add('read'); if ($calls.Count -gt 20) { throw 'Too many prompts' }; $answer }
+'@
+}
+
+Describe 'Restart as administrator' {
+    BeforeAll {
+        function Invoke-NotElevated([hashtable]$Arguments, $answer = 'y') {
+            $text = $paramBlock, $standIns, @'
+$isAdmin = $false
+function Start-Process {
+    param($FilePath, $ArgumentList, $Verb, [switch]$PassThru)
+    $calls.Add("start $ArgumentList")
+    if ($PassThru) { [PSCustomObject]@{ ExitCode = 2 } | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value { $calls.Add('wait') } -PassThru }
+}
+'@, (Get-MainScriptText 'Restart as Administrator' 'Restart as Administrator')
+            Invoke-ScriptText ($text -join "`r`n") $Arguments
+        }
+    }
+
+    It 'stops a silent run with an error and without a prompt' {
+        $run = Invoke-NotElevated @{ Silent = $true }
+
+        $run.ExitCode | Should -Be 1
+        $run.Calls | Should -HaveCount 0
+        $run.Text | Should -BeLike '*must be run as Administrator*'
+    }
+
+    It 'waits for the elevated process and returns its exit code' {
+        $run = Invoke-NotElevated @{ DisableTelemetry = $true }
+
+        $run.ExitCode | Should -Be 2
+        $run.Calls | Should -HaveCount 3
+        $run.Calls[0] | Should -Be 'read'
+        $run.Calls[1] | Should -BeLike 'start *-DisableTelemetry'
+        $run.Calls[2] | Should -Be 'wait'
+    }
+}
+
+Describe 'Required files' {
+    BeforeAll {
+        function Invoke-FileCheck([string]$Folder, [switch]$Silent) {
+            $paths = foreach ($name in @(
+                'DefaultSettingsFilePath', 'AppsListFilePath', 'RegfilesPath', 'AssetsPath', 'AppSelectionSchema', 'ApplyChangesWindowSchema',
+                'SharedStylesSchema', 'BubbleHintSchema', 'RestoreBackupWindowSchema', 'FeaturesFilePath', 'DefaultLanguagePath'
+            )) { "`$script:$name = `$Folder" }
+            $text = 'param([switch]$Silent, $Folder)', $standIns, ($paths -join "`r`n"), (Get-MainScriptText 'unable to find required files' 'unable to find required files')
+            Invoke-ScriptText (Edit-KeyRead ($text -join "`r`n")) @{ Silent = $Silent; Folder = $Folder }
+        }
+    }
+
+    It 'still reports missing files, without a prompt in a silent run' {
+        $run = Invoke-FileCheck (Join-Path $TestDrive 'missing') -Silent
+
+        $run.ExitCode | Should -Be 1
+        $run.Text | Should -BeLike '*unable to find required files*'
+        $run.Calls | Should -HaveCount 0
+    }
+
+    It 'continues when everything is found' {
+        $run = Invoke-FileCheck $TestDrive
+
+        $run.ExitCode | Should -Be 0
+        $run.Calls | Should -HaveCount 0
+    }
+}
+
+Describe 'Parameter handling and exit codes' {
+    BeforeAll {
+        $realFunctions = foreach ($file in @(
+            'CLI\Wait-ForKeyPress', 'CLI\Show-CliMenuOptions', 'CLI\Show-CliLastUsedSettings', 'CLI\Show-CliDefaultModeAppRemovalOptions'
+            'CLI\Show-CliDefaultModeOptions', 'CLI\Show-CliAppRemoval', 'CLI\Write-PendingChanges', 'CLI\Write-CliHeader', 'FileIO\Import-JsonFile'
+            'Helpers\Add-Parameter', 'Helpers\Remove-FalseSwitchParameters', 'Helpers\Windows-BuildHelpers', 'Helpers\Get-UserName'
+            'Helpers\Test-ConfigConsistency', 'Helpers\Import-ConfigToParams'
+        )) {
+            [System.IO.File]::ReadAllText((Join-Path $repoRoot "Scripts\$file.ps1"))
+        }
+
+        # From the WinGet check, everything after the function imports runs as it is in the real script
+        $mainScript = Edit-KeyRead (@(
+            $paramBlock
+            $realFunctions
+            $standIns
+            @'
+function Get-UserDirectory { param($userName) if ($userName -eq 'Missing') { throw 'Unable to find user directory path for user Missing' } }
+function Get-Translation { param($Key, $Field, $Section, $FormatArgs) $Key }
+function Get-FriendlyTargetUserName { 'all users' }
+function Generate-AppsList { @('One.App') }
+function Import-Settings { param($filePath, $expectedVersion) Add-Parameter 'DisableTelemetry' }
+function Save-Settings {}
+function Show-AppSelectionWindow { $false }
+function Initialize-UiPreferences { param($Language) }
+function Import-LanguageFile { param($LanguageCode) }
+function Show-MainWindow { $calls.Add('gui'); if ($behavior.GuiFails) { throw 'No GUI' } }
+function Invoke-RestartExplorer { $calls.Add('explorer') }
+function Invoke-AllChanges {
+    $calls.Add("apply $(@($script:Params.Keys | Where-Object { $script:ControlParams -notcontains $_ } | Sort-Object) -join ',')")
+    if ($behavior.Throws) { throw 'Registry backup failed' }
+    $script:FeatureFailures = [int]$behavior.FeatureFailures
+    $script:AppRemovalFailures = [int]$behavior.AppRemovalFailures
+    $script:AppRemovalVerificationUnavailable = [bool]$behavior.Unverified
+    $script:CancelRequested = [bool]$behavior.Cancelled
+    if ($behavior.Unsupported) { [void]$script:Params.Remove($behavior.Unsupported) }
+}
+$WinVersion = 26100
+$script:ModernStandbySupported = $true
+$script:WingetInstalled = -not $behavior.NoWinGet
+$script:SavedSettingsFilePath = $savedSettingsPath
+$script:Features = @{}
+foreach ($id in 'DisableTelemetry', 'NewerTweak') { $script:Features[$id] = [PSCustomObject]@{ FeatureId = $id; MinVersion = $null; MaxVersion = $null } }
+$script:Features.NewerTweak.MinVersion = 26200
+'@
+            Get-MainScriptText '^\$script:ControlParams =' '^\$script:ControlParams ='
+            Get-MainScriptText '^if \(-not \$script:WingetInstalled' '^if \(-not \$script:WingetInstalled'
+            Get-MainScriptText '^\$script:Params = \$PSBoundParameters' '^Wait-ForKeyPress$'
+        ) -join "`r`n")
+
+        function Invoke-Main([hashtable]$Arguments = @{}, [hashtable]$behavior = @{}, $answer = $null) {
+            $savedSettingsPath = Join-Path $TestDrive 'LastUsedSettings.json'
+            Invoke-ScriptText $mainScript $Arguments
+        }
+
+        function New-Config([string]$Tweaks, [string]$Deployment) {
+            $path = Join-Path $TestDrive 'config.json'
+            Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Tweaks": [ ' + $Tweaks + ' ], "Deployment": [ ' + $Deployment + ' ] }')
+            $path
+        }
+        $telemetry = '{ "Name": "DisableTelemetry", "Value": true }'
+        $newer = '{ "Name": "NewerTweak", "Value": true }'
+    }
+
+    Context 'Silent runs' {
+        It 'reports that there is nothing to do with only <Name>' -ForEach @(
+            @{ Name = '-CLI'; Arguments = @{ CLI = $true } }
+            @{ Name = '-User'; Arguments = @{ User = 'bob' } }
+            @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true } }
+            @{ Name = '-AppRemovalTarget'; Arguments = @{ AppRemovalTarget = 'AllUsers' } }
+            @{ Name = '-DisableClickToDo'; Arguments = @{ DisableClickToDo = $true } }
+            @{ Name = '-Apps'; Arguments = @{ Apps = 'One.App' } }
+        ) {
+            $run = Invoke-Main ($Arguments + @{ Silent = $true })
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text | Should -BeLike '*Nothing to do*'
+        }
+
+        It 'does not pause for -Verbose or missing WinGet' {
+            $run = Invoke-Main @{ Silent = $true; Verbose = $true; DisableTelemetry = $true } @{ NoWinGet = $true }
+
+            $run.ExitCode | Should -Be 0
+            $run.Calls | Should -Be 'apply DisableTelemetry', 'explorer'
+        }
+
+        It 'still opens the GUI for -Silent alone' {
+            (Invoke-Main @{ Silent = $true }).Calls | Should -Be 'gui'
+        }
+
+        It 'does not fall back to the menu when the GUI fails' {
+            $run = Invoke-Main @{ Silent = $true } @{ GuiFails = $true }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -Be 'gui'
+        }
+    }
+
+    Context 'Missing WinGet' {
+        It 'only warns when the GUI opens' {
+            $run = Invoke-Main @{} @{ NoWinGet = $true }
+
+            $run.Calls | Should -Be 'gui'
+            $run.Text | Should -BeLike '*WinGet is not installed*'
+        }
+
+        It 'asks for a key once when the run stays in the CLI' {
+            $run = Invoke-Main @{ DisableTelemetry = $true } @{ NoWinGet = $true }
+
+            $run.Calls | Should -Be 'key', 'apply DisableTelemetry', 'explorer', 'key'
+            $run.Text | Should -BeLike '*WinGet is not installed*Press any key*'
+        }
+    }
+
+    Context 'Exit codes' {
+        It 'exits with <ExitCode> when <Case>' -ForEach @(
+            @{ Case = 'everything succeeded'; Behavior = @{}; ExitCode = 0 }
+            @{ Case = 'removals could not be verified'; Behavior = @{ Unverified = $true }; ExitCode = 0 }
+            @{ Case = 'a feature failed'; Behavior = @{ FeatureFailures = 1 }; ExitCode = 2 }
+            @{ Case = 'an app removal failed'; Behavior = @{ AppRemovalFailures = 1 }; ExitCode = 2 }
+            @{ Case = 'the user cancelled'; Behavior = @{ Cancelled = $true }; ExitCode = 3 }
+        ) {
+            (Invoke-Main @{ DisableTelemetry = $true; Silent = $true } $Behavior).ExitCode | Should -Be $ExitCode
+        }
+
+        It 'shows an error that stops the changes and exits with 1' {
+            $run = Invoke-Main @{ DisableTelemetry = $true } @{ Throws = $true }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -Be 'apply DisableTelemetry', 'key'
+            $run.Text | Should -BeLike '*Registry backup failed*Press any key to exit*'
+        }
+    }
+
+    Context 'Target user' {
+        It 'refuses -User together with -Sysprep' {
+            $run = Invoke-Main @{ User = 'bob'; Sysprep = $true; DisableTelemetry = $true; Silent = $true }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text | Should -BeLike '*-User and -Sysprep*'
+        }
+
+        It 'refuses a config for another user than the one from <Name>' -ForEach @(
+            @{ Name = '-User'; Arguments = @{ User = 'bob' } }
+            @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true } }
+        ) {
+            $config = New-Config $telemetry '{ "Name": "UserSelectionIndex", "Value": 1 }, { "Name": "OtherUsername", "Value": "alice" }'
+
+            $run = Invoke-Main ($Arguments + @{ Config = $config; Silent = $true })
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text | Should -BeLike "*targets user 'alice'*"
+        }
+
+        It 'checks that the user from a config exists' {
+            $config = New-Config $telemetry '{ "Name": "UserSelectionIndex", "Value": 1 }, { "Name": "OtherUsername", "Value": "Missing" }'
+
+            $run = Invoke-Main @{ Config = $config; Silent = $true }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text | Should -BeLike '*for user Missing*'
+        }
+    }
+
+    Context 'Config with unsupported tweaks' {
+        It 'names the skipped tweak and applies the rest' {
+            $run = Invoke-Main @{ Config = (New-Config "$telemetry, $newer" ''); Silent = $true }
+
+            $run.ExitCode | Should -Be 0
+            $run.Calls | Should -Be 'apply DisableTelemetry', 'explorer'
+            [regex]::Matches($run.Text, 'NewerTweak').Count | Should -Be 1
+        }
+
+        It 'shows the skipped tweak again after the header has cleared the screen' {
+            $run = Invoke-Main @{ Config = (New-Config "$telemetry, $newer" '') } @{} ''
+
+            $run.Calls | Should -Be 'read', 'apply DisableTelemetry', 'explorer', 'key'
+            $run.Text | Should -BeLike '*Custom Mode*NewerTweak*will make the following changes*'
+        }
+
+        It 'does not apply anything when only deployment settings are left' {
+            $config = New-Config $newer '{ "Name": "RestartExplorer", "Value": false }'
+
+            $run = Invoke-Main @{ Config = $config; Silent = $true }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+        }
+    }
+
+    Context 'Restore point, app list and Explorer' {
+        It 'creates a restore point on its own without restarting Explorer (silent: <Silent>)' -ForEach @(
+            @{ Silent = $false; Calls = @('apply CreateRestorePoint', 'key') }
+            @{ Silent = $true; Calls = @('apply CreateRestorePoint') }
+        ) {
+            $run = Invoke-Main @{ CreateRestorePoint = $true; Silent = $Silent }
+
+            $run.ExitCode | Should -Be 0
+            $run.Calls | Should -Be $Calls
+        }
+
+        It 'warns that -Apps needs -RemoveApps' {
+            $run = Invoke-Main @{ Apps = 'One.App' }
+
+            $run.ExitCode | Should -Be 0
+            $run.Calls | Should -Be 'key'
+            $run.Text | Should -BeLike '*-Apps is ignored*-RemoveApps*without making any changes*'
+        }
+
+        It 'does not warn about -Apps together with -RemoveApps' {
+            (Invoke-Main @{ Apps = 'One.App'; RemoveApps = $true; Silent = $true }).Text | Should -Not -BeLike '*-Apps is ignored*'
+        }
+
+        It 'does not restart Explorer when <Case>' -ForEach @(
+            @{ Case = 'this version of Windows supports none of the tweaks'; Arguments = @{}; Behavior = @{ Unsupported = 'DisableTelemetry' } }
+            @{ Case = 'another user is targeted'; Arguments = @{ User = 'bob' }; Behavior = @{} }
+        ) {
+            $run = Invoke-Main ($Arguments + @{ DisableTelemetry = $true; Silent = $true }) $Behavior
+
+            $run.Calls | Should -Be 'apply DisableTelemetry'
+        }
+    }
+}
+
+Describe 'Wait-ForKeyPress' {
+    It 'shows the prompt when the caller discards the output' {
+        $text = $standIns,
+            [System.IO.File]::ReadAllText((Join-Path $repoRoot 'Scripts\CLI\Wait-ForKeyPress.ps1')),
+            "Wait-ForKeyPress -ExitCode 1 | Out-Null"
+
+        $run = Invoke-ScriptText (Edit-KeyRead ($text -join "`r`n"))
+
+        $run.ExitCode | Should -Be 1
+        $run.Calls | Should -Be 'key'
+        $run.Text | Should -BeLike '*Press any key to exit*'
+    }
+}

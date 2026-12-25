@@ -134,6 +134,8 @@ $isAdmin = ([Security.Principal.WindowsPrincipal] `
 if (-not $isAdmin) {
     Write-Host "Win11Debloat must be run as Administrator." -ForegroundColor Red
 
+    if ($Silent) { Exit 1 }
+
     $choice = Read-Host "Restart as Administrator? (y/n)"
 
     if ($choice -match '^[Yy]$') {
@@ -167,14 +169,16 @@ if (-not $isAdmin) {
         }
 
         try {
-            Start-Process powershell -ArgumentList $elevatedArgs -Verb RunAs -ErrorAction Stop
+            $elevatedProcess = Start-Process powershell -ArgumentList $elevatedArgs -Verb RunAs -PassThru -ErrorAction Stop
         }
         catch {
             Write-Error "Failed to start Win11Debloat as Administrator: $_"
             Exit 1
         }
 
-        Exit 0
+        # Wait for the elevated process, so that its exit code can be passed on
+        $elevatedProcess.WaitForExit()
+        Exit $elevatedProcess.ExitCode
     }
 
     Exit 1
@@ -320,8 +324,10 @@ catch { }
 # Check if script has all required files
 if (-not ((Test-Path $script:DefaultSettingsFilePath) -and (Test-Path $script:AppsListFilePath) -and (Test-Path $script:RegfilesPath) -and (Test-Path $script:AssetsPath) -and (Test-Path $script:AppSelectionSchema) -and (Test-Path $script:ApplyChangesWindowSchema) -and (Test-Path $script:SharedStylesSchema) -and (Test-Path $script:BubbleHintSchema) -and (Test-Path $script:RestoreBackupWindowSchema) -and (Test-Path $script:FeaturesFilePath) -and (Test-Path $script:DefaultLanguagePath))) {
     Write-Error "Win11Debloat is unable to find required files, please ensure all script files are present"
-    Write-Output "Press any key to exit..."
-    $null = [System.Console]::ReadKey()
+    if (-not $Silent) {
+        Write-Output "Press any key to exit..."
+        $null = [System.Console]::ReadKey()
+    }
     Exit 1
 }
 
@@ -340,8 +346,10 @@ foreach ($catalog in @(
     # Require text, because PowerShell also treats values such as true and [] as a match
     if ($foundVersion -isnot [string] -or $foundVersion -ne $catalog.Version) {
         Write-Error "$(Split-Path $catalog.Path -Leaf) is not compatible with this version of Win11Debloat (expected version $($catalog.Version), found '$foundVersion'). Please download Win11Debloat again, or update your customized file to the new format."
-        Write-Output "Press any key to exit..."
-        $null = [System.Console]::ReadKey()
+        if (-not $Silent) {
+            Write-Output "Press any key to exit..."
+            $null = [System.Console]::ReadKey()
+        }
         Exit 1
     }
 }
@@ -360,8 +368,10 @@ try {
 }
 catch {
     Write-Error "Failed to load feature info from Features.json file"
-    Write-Output "Press any key to exit..."
-    $null = [System.Console]::ReadKey()
+    if (-not $Silent) {
+        Write-Output "Press any key to exit..."
+        $null = [System.Console]::ReadKey()
+    }
     Exit 1
 }
 
@@ -379,12 +389,9 @@ catch {
     $script:WingetInstalled = $false
 }
 
-# Show WinGet warning that requires user confirmation, Suppress confirmation if Silent parameter was passed
-if (-not $script:WingetInstalled -and -not $Silent) {
+# Only warn here, the console can be minimized when the GUI is about to open. The CLI asks for confirmation below.
+if (-not $script:WingetInstalled) {
     Write-Warning "WinGet is not installed or outdated, this may prevent Win11Debloat from removing certain apps"
-    Write-Output ""
-    Write-Output "Press any key to continue anyway..."
-    $null = [System.Console]::ReadKey()
 }
 
 
@@ -535,26 +542,36 @@ if ((-not $script:Params.ContainsKey("Apps")) -and $script:Params.ContainsKey("R
     $script:Params.Add('Apps', 'Default')
 }
 
-$controlParamsCount = 0
-
-# Count how many control parameters are set, to determine if any changes were selected by the user during runtime
-foreach ($Param in $script:ControlParams) {
-    if ($script:Params.ContainsKey($Param)) {
-        $controlParamsCount++
-    }
-}
-
 # Hide progress bars for app removal, as they block Win11Debloat's output
 if (-not ($script:Params.ContainsKey("Verbose"))) {
     $ProgressPreference = 'SilentlyContinue'
 }
 else {
     Write-Host "Verbose mode is enabled"
-    Write-Output ""
-    Write-Output "Press any key to continue..."
-    $null = [System.Console]::ReadKey()
+    if (-not $Silent) {
+        Write-Output ""
+        Write-Output "Press any key to continue..."
+        $null = [System.Console]::ReadKey()
+    }
 
     $ProgressPreference = 'Continue'
+}
+
+# Import the config before the checks below, as it can also set the target user and the app-removal scope
+if ($Config -and -not ($RunDefaults -or $RunDefaultsLite -or $RunSavedSettings)) {
+    try {
+        Import-ConfigToParams -ConfigPath $Config -CurrentBuild $WinVersion -ExpectedVersion '1.0' -WarningVariable configWarnings
+    }
+    catch {
+        Write-Error "$_"
+        Wait-ForKeyPress -ExitCode 1
+    }
+}
+
+# Part of the changes would be applied to the user and part of them to the Default profile
+if ($script:Params.ContainsKey("User") -and $script:Params.ContainsKey("Sysprep")) {
+    Write-Error "The -User and -Sysprep parameters can not be used together, no changes were made"
+    Wait-ForKeyPress -ExitCode 1
 }
 
 # Exit script if run in Sysprep mode on Windows 10
@@ -589,11 +606,22 @@ if ((Test-Path $script:SavedSettingsFilePath) -and ([String]::IsNullOrWhiteSpace
     Remove-Item -Path $script:SavedSettingsFilePath -Force
 }
 
-# Default to CLI mode for deployment-targeted parameters.
-$launchInCLI = $CLI -or $script:Params.ContainsKey("User") -or $script:Params.ContainsKey("Sysprep") -or $script:Params.ContainsKey("AppRemovalTarget")
+# Default to CLI mode for deployment-targeted parameters. The GUI must not open for an unattended run that only passes a deprecated switch.
+$launchInCLI = $CLI -or $script:Params.ContainsKey("User") -or $script:Params.ContainsKey("Sysprep") -or $script:Params.ContainsKey("AppRemovalTarget") -or ($Silent -and $DisableClickToDo)
+
+# Without a preset, a config or any other parameter than the control parameters, the user still has to select the changes
+$usePreset = $RunDefaults -or $RunDefaultsLite -or $RunSavedSettings -or $Config
+$selectChanges = -not $usePreset -and -not ($script:Params.Keys | Where-Object { $script:ControlParams -notcontains $_ })
+
+# The GUI does not need this confirmation, and its console can be minimized
+if (-not $script:WingetInstalled -and -not $Silent -and ($launchInCLI -or -not $selectChanges)) {
+    Write-Host ""
+    Write-Host "Press any key to continue without WinGet..."
+    $null = [System.Console]::ReadKey()
+}
 
 # Change script execution based on provided parameters or user input
-if ((-not $script:Params.Count) -or $RunDefaults -or $RunDefaultsLite -or $RunSavedSettings -or $Config -or ($controlParamsCount -eq $script:Params.Count)) {
+if ($usePreset -or $selectChanges) {
     if ($RunDefaults -or $RunDefaultsLite) {
         Show-CliDefaultModeOptions
     }
@@ -607,23 +635,18 @@ if ((-not $script:Params.Count) -or $RunDefaults -or $RunDefaultsLite -or $RunSa
         Show-CliLastUsedSettings
     }
     elseif ($Config) {
-        try {
-            Import-ConfigToParams -ConfigPath $Config -CurrentBuild $WinVersion -ExpectedVersion '1.0'
-        }
-        catch {
-            Write-Error "$_"
-            Wait-ForKeyPress -ExitCode 1
-        }
-
         if (-not $Silent) {
             Write-CliHeader 'Custom Mode'
+            # The header clears the screen, so repeat the warnings from the import
+            $configWarnings | ForEach-Object { Write-Warning $_ }
             Write-PendingChanges
             Write-CliHeader 'Custom Mode'
         }
     }
     else {
         if ($launchInCLI) {
-            $Mode = Show-CliMenuOptions
+            # A silent run can not select anything, so it ends below without making any changes
+            $Mode = if (-not $Silent) { Show-CliMenuOptions }
         }
         else {
             try {
@@ -642,11 +665,11 @@ if ((-not $script:Params.Count) -or $RunDefaults -or $RunDefaultsLite -or $RunSa
                 $script:Lang = Import-LanguageFile -LanguageCode 'en-US'
                 Write-Warning "The graphical interface could not start: $($_.Exception.Message)"
                 Write-Verbose "GUI Failure details: $($_.Exception.ToString())"
-                if (-not $Silent) {
-                    Write-Host ""
-                    Write-Host "Press any key to continue in CLI mode..."
-                    $null = [System.Console]::ReadKey()
-                }
+                if ($Silent) { Wait-ForKeyPress -ExitCode 1 }
+
+                Write-Host ""
+                Write-Host "Press any key to continue in CLI mode..."
+                $null = [System.Console]::ReadKey()
 
                 $Mode = Show-CliMenuOptions
             }
@@ -675,24 +698,43 @@ else {
     Write-CliHeader 'Configuration'
 }
 
-# If the number of keys in ControlParams equals the number of keys in Params then no modifications/changes were selected
+if ($script:Params.ContainsKey('Apps') -and -not $script:Params.ContainsKey('RemoveApps')) {
+    Write-Warning "-Apps is ignored, because it only has an effect together with -RemoveApps."
+}
+
+# If nothing but control parameters and an unused app list is left then no modifications/changes were selected
 #  or added by the user, and the script can exit without making any changes.
-if (($controlParamsCount -eq $script:Params.Keys.Count) -or ($script:Params.Keys.Count -eq 1 -and ($script:Params.Keys -contains 'CreateRestorePoint' -or $script:Params.Keys -contains 'Apps'))) {
+$notChanges = $script:ControlParams + 'Apps'
+if (-not ($script:Params.Keys | Where-Object { $notChanges -notcontains $_ })) {
+    if ($Silent) {
+        Write-Host "Nothing to do, no changes were selected." -ForegroundColor Red
+        Wait-ForKeyPress -ExitCode 1
+    }
+
     Write-Output "The script completed without making any changes."
     Wait-ForKeyPress
 }
 
 # Execute all selected/provided parameters using the consolidated function
 # (This also handles restore point creation if requested)
-Invoke-AllChanges
-
-if ($script:CancelRequested) {
-    Write-Warning "Script execution was cancelled by the user. Any remaining changes were not applied."
-    Wait-ForKeyPress
+try {
+    Invoke-AllChanges
+}
+catch {
+    Write-Error "$_"
+    Wait-ForKeyPress -ExitCode 1
 }
 
-# Restart Explorer process unless running in Sysprep or User context
-if (-not ($script:Params.ContainsKey("Sysprep") -or $script:Params.ContainsKey("User"))) {
+# Exit codes: 0 = completed, 1 = could not run or nothing to do, 2 = one or more changes failed, 3 = cancelled by the user
+if ($script:CancelRequested) {
+    Write-Warning "Script execution was cancelled by the user. Any remaining changes were not applied."
+    Wait-ForKeyPress -ExitCode 3
+}
+
+# Restart Explorer process unless running in Sysprep or User context, or if only a restore point was created.
+# Invoke-AllChanges has removed the features that this Windows version does not support.
+$notApplied = $notChanges + 'CreateRestorePoint'
+if (-not ($script:Params.ContainsKey("Sysprep") -or $script:Params.ContainsKey("User")) -and ($script:Params.Keys | Where-Object { $notApplied -notcontains $_ })) {
     Invoke-RestartExplorer
 }
 
@@ -700,5 +742,10 @@ Write-Output ""
 Write-Output ""
 Write-Output ""
 Write-Output "Script completed! Please check above for any errors."
+
+# Removals that could not be verified are not counted as failures
+if ($script:FeatureFailures -gt 0 -or $script:AppRemovalFailures -gt 0) {
+    Wait-ForKeyPress -ExitCode 2
+}
 
 Wait-ForKeyPress

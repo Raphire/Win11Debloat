@@ -118,6 +118,9 @@ function Show-Bubble {
         $bubbleText.Text = $Message
     }
 
+    # A popup created in code does not inherit the language of the window
+    $bubblePanel.Language = $TargetControl.Language
+
     $bubblePanel.BeginAnimation([System.Windows.UIElement]::OpacityProperty, $null)
     $bubblePanel.Opacity = 0
 

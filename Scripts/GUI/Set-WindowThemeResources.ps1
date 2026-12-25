@@ -130,6 +130,15 @@ function Set-WindowThemeResources {
     $iconFontName = if ($winBuild -ge 22000) { 'Segoe Fluent Icons' } else { 'Segoe MDL2 Assets' }
     $window.Resources['AppIconFontFamily'] = [System.Windows.Media.FontFamily]::new($iconFontName)
 
+    # WPF picks fallback fonts by language, without it Chinese text is drawn in a mix of Japanese and Chinese fonts.
+    # Menus and tooltips do not inherit it from the window, the shared tooltip style uses the AppLanguage resource.
+    if ($script:Lang) {
+        $window.Language = [System.Windows.Markup.XmlLanguage]::GetLanguage($script:Lang.LanguageCode)
+        $window.Resources['AppLanguage'] = $window.Language
+        $mainMenu = $window.FindName('MainMenu')
+        if ($mainMenu) { $mainMenu.Language = $window.Language }
+    }
+
     # Load and merge shared styles
     if (-not $window.Resources.Contains('AppSharedStylesLoaded') -and $script:SharedStylesSchema -and (Test-Path $script:SharedStylesSchema)) {
         $sharedXaml = Get-Content -Path $script:SharedStylesSchema -Raw

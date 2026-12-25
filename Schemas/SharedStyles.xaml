@@ -1,6 +1,11 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- Tooltips do not inherit the language of the window, which WPF uses to pick fallback fonts. -->
+    <Style TargetType="ToolTip">
+        <Setter Property="Language" Value="{DynamicResource AppLanguage}"/>
+    </Style>
+
     <!-- Loading spinner for app inventory. -->
     <Style x:Key="LoadingSpinnerStyle" TargetType="TextBlock">
         <Setter Property="Text" Value="&#xF16A;"/>

@@ -1,9 +1,9 @@
-# Returns the directory path of the specified user, exits script if user path can't be found
+# Returns the directory path of the specified user, throws if the user path can't be found
 function Get-UserDirectory {
     param (
         $userName,
         $fileName = "",
-        $exitIfPathNotFound = $true
+        $throwIfPathNotFound = $true
     )
 
     try {
@@ -39,16 +39,14 @@ function Get-UserDirectory {
                 Join-Path $resolvedUserDirectory $fileName
             }
 
-            if ((Test-Path -LiteralPath $userPath) -or ((Test-Path -LiteralPath $resolvedUserDirectory -PathType Container) -and (-not $exitIfPathNotFound))) {
+            if ((Test-Path -LiteralPath $userPath) -or ((Test-Path -LiteralPath $resolvedUserDirectory -PathType Container) -and (-not $throwIfPathNotFound))) {
                 return $userPath
             }
         }
     }
     catch {
-        Write-Error "Something went wrong when trying to find the user directory path for user $userName. Please ensure the user exists on this system"
-        Wait-ForKeyPress -ExitCode 1
+        throw "Something went wrong when trying to find the user directory path for user $userName. Please ensure the user exists on this system. $($_.Exception.Message)"
     }
 
-    Write-Error "Unable to find user directory path for user $userName"
-    Wait-ForKeyPress -ExitCode 1
+    throw "Unable to find user directory path for user $userName"
 }

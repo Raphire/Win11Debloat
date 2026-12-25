@@ -327,6 +327,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] 已為使用者 {0} 還原開始功能表。",
   "StartMenuRestoredForUser": "已為使用者 {0} 還原開始功能表。",
   "StartMenuRestoreFailedForUser": "無法為使用者 {0} 還原開始功能表。{1}",
+  "StartMenuBackupNotVerifiedForUser": "無法為使用者 {0} 還原開始功能表。無法驗證備份檔案。",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] 已移除預設使用者設定檔的 start2.bin。",
   "StartMenuRemovedDefaultProfile": "已移除預設使用者設定檔的 start2.bin。",
   "StartMenuRemoveFailedDefaultProfile": "無法移除預設使用者設定檔的 start2.bin。{0}",

@@ -340,6 +340,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] A Start menü visszaállítva a(z) {0} felhasználónál.",
   "StartMenuRestoredForUser": "A Start menü visszaállítva a(z) {0} felhasználónál.",
   "StartMenuRestoreFailedForUser": "Nem sikerült visszaállítani a Start menüt a(z) {0} felhasználónál. {1}",
+  "StartMenuBackupNotVerifiedForUser": "Nem sikerült visszaállítani a Start menüt a(z) {0} felhasználónál. A biztonsági mentési fájlt nem sikerült ellenőrizni.",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] A start2.bin eltávolítva az alapértelmezett felhasználói profilból.",
   "StartMenuRemovedDefaultProfile": "A start2.bin eltávolítva az alapértelmezett felhasználói profilból.",
   "StartMenuRemoveFailedDefaultProfile": "Nem sikerült eltávolítani a start2.bin fájlt az alapértelmezett felhasználói profilból. {0}",

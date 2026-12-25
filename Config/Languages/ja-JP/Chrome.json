@@ -359,6 +359,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] ユーザー {0} のスタート メニューを復元しました。",
   "StartMenuRestoredForUser": "ユーザー {0} のスタート メニューを復元しました。",
   "StartMenuRestoreFailedForUser": "ユーザー {0} のスタート メニューの復元に失敗しました。{1}",
+  "StartMenuBackupNotVerifiedForUser": "ユーザー {0} のスタート メニューの復元に失敗しました。バックアップ ファイルを検証できませんでした。",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] 既定のユーザー プロファイルの start2.bin を削除しました。",
   "StartMenuRemovedDefaultProfile": "既定のユーザー プロファイルの start2.bin を削除しました。",
   "StartMenuRemoveFailedDefaultProfile": "既定のユーザー プロファイルの start2.bin の削除に失敗しました。{0}",

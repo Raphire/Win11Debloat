@@ -352,6 +352,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] Меню «Пуск» восстановлено для пользователя {0}.",
   "StartMenuRestoredForUser": "Меню «Пуск» восстановлено для пользователя {0}.",
   "StartMenuRestoreFailedForUser": "Не удалось восстановить меню «Пуск» для пользователя {0}. {1}",
+  "StartMenuBackupNotVerifiedForUser": "Не удалось восстановить меню «Пуск» для пользователя {0}. Не удалось проверить файл резервной копии.",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] Файл start2.bin удален для профиля пользователя по умолчанию.",
   "StartMenuRemovedDefaultProfile": "Файл start2.bin удален для профиля пользователя по умолчанию.",
   "StartMenuRemoveFailedDefaultProfile": "Не удалось удалить файл start2.bin для профиля пользователя по умолчанию. {0}",

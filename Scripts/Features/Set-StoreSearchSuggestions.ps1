@@ -12,11 +12,10 @@
     DisableStoreSearchSuggestionsForAllUsers
 
     .OUTPUTS
-    System.Boolean. $true when a profile is processed and all ACL changes succeed; otherwise $false.
+    System.Boolean. $true when all ACL changes succeed; otherwise $false. Throws when the Default profile cannot be found.
 #>
 function Set-StoreSearchSuggestionsDisabledForAllUsers {
     $success = $true
-    $processedProfiles = 0
 
     # Get path to Store app database for all users
     $userPathString = Get-UserDirectory -userName "*" -fileName "AppData\Local\Packages"
@@ -24,24 +23,14 @@ function Set-StoreSearchSuggestionsDisabledForAllUsers {
 
     # Go through all users and disable start search suggestions
     foreach ($storeDbPath in $usersStoreDbPaths) {
-        $processedProfiles++
         if (-not (Set-StoreSearchSuggestionsDisabled -StoreAppsDatabase ($storeDbPath.FullName + "\Microsoft.WindowsStore_8wekyb3d8bbwe\LocalState\store.db"))) {
             $success = $false
         }
     }
 
     # Also disable start search suggestions for the default user profile
-    $defaultStoreDbPath = Get-StoreAppsDatabasePathForUser -UserName "Default"
-    if ($defaultStoreDbPath) {
-        $processedProfiles++
-        if (-not (Set-StoreSearchSuggestionsDisabled -StoreAppsDatabase $defaultStoreDbPath)) {
-            $success = $false
-        }
-    }
-
-    if ($processedProfiles -eq 0) {
-        Write-Warning 'Unable to disable Microsoft Store search suggestions because no target user profiles could be resolved.'
-        return $false
+    if (-not (Set-StoreSearchSuggestionsDisabled -StoreAppsDatabase (Get-StoreAppsDatabasePathForUser -UserName "Default"))) {
+        $success = $false
     }
 
     return $success
@@ -128,11 +117,10 @@ function Set-StoreSearchSuggestionsDisabled {
     EnableStoreSearchSuggestionsForAllUsers
 
     .OUTPUTS
-    System.Boolean. $true when a profile is processed and all ACL changes succeed; otherwise $false.
+    System.Boolean. $true when all ACL changes succeed; otherwise $false. Throws when the Default profile cannot be found.
 #>
 function Set-StoreSearchSuggestionsEnabledForAllUsers {
     $success = $true
-    $processedProfiles = 0
 
     # Get path to Store app database for all users
     $userPathString = Get-UserDirectory -userName "*" -fileName "AppData\Local\Packages"
@@ -140,24 +128,14 @@ function Set-StoreSearchSuggestionsEnabledForAllUsers {
 
     # Go through all users and re-enable start search suggestions
     foreach ($storeDbPath in $usersStoreDbPaths) {
-        $processedProfiles++
         if (-not (Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase ($storeDbPath.FullName + "\Microsoft.WindowsStore_8wekyb3d8bbwe\LocalState\store.db"))) {
             $success = $false
         }
     }
 
     # Also re-enable for the default user profile
-    $defaultStoreDbPath = Get-StoreAppsDatabasePathForUser -UserName "Default"
-    if ($defaultStoreDbPath) {
-        $processedProfiles++
-        if (-not (Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase $defaultStoreDbPath)) {
-            $success = $false
-        }
-    }
-
-    if ($processedProfiles -eq 0) {
-        Write-Warning 'Unable to re-enable Microsoft Store search suggestions because no target user profiles could be resolved.'
-        return $false
+    if (-not (Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase (Get-StoreAppsDatabasePathForUser -UserName "Default"))) {
+        $success = $false
     }
 
     return $success
@@ -265,6 +243,7 @@ function Set-StoreSearchSuggestionsEnabled {
     Resolves the path to the Microsoft Store app database (store.db) for the
     specified username. When no username is provided or the value is empty,
     falls back to the current user's local app data path via $env:LOCALAPPDATA.
+    Throws when the profile of the specified user cannot be found.
 
     .PARAMETER UserName
     The target username. Pass an empty string or omit to resolve for the current user.
@@ -284,7 +263,7 @@ function Get-StoreAppsDatabasePathForUser {
         return "$env:LOCALAPPDATA\Packages\Microsoft.WindowsStore_8wekyb3d8bbwe\LocalState\store.db"
     }
 
-    return (Get-UserDirectory -userName $UserName -fileName "AppData\Local\Packages\Microsoft.WindowsStore_8wekyb3d8bbwe\LocalState\store.db" -exitIfPathNotFound $false)
+    return (Get-UserDirectory -userName $UserName -fileName "AppData\Local\Packages\Microsoft.WindowsStore_8wekyb3d8bbwe\LocalState\store.db" -throwIfPathNotFound $false)
 }
 
 <#
@@ -362,14 +341,7 @@ function Test-StoreSearchSuggestionsDisabledForAllUsers {
         $paths += ($storeDbPath.FullName + "\Microsoft.WindowsStore_8wekyb3d8bbwe\LocalState\store.db")
     }
 
-    $defaultStoreDbPath = Get-StoreAppsDatabasePathForUser -UserName "Default"
-    if ($defaultStoreDbPath) {
-        $paths += $defaultStoreDbPath
-    }
-
-    if ($paths.Count -eq 0) {
-        return $false
-    }
+    $paths += Get-StoreAppsDatabasePathForUser -UserName "Default"
 
     foreach ($path in $paths) {
         if (-not (Test-StoreSearchSuggestionsDisabled -StoreAppsDatabase $path)) {

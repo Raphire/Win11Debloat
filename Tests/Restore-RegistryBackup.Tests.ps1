@@ -233,6 +233,7 @@ Describe 'Restore executable warning dialog' {
         . (Join-Path $PSScriptRoot '..\Scripts\GUI\Show-MessageBox.ps1')
         . (Join-Path $PSScriptRoot '..\Scripts\GUI\Show-RestoreBackupDialog.ps1')
         . (Join-Path $PSScriptRoot '..\Scripts\GUI\Show-RestoreBackupWindow.ps1')
+        function Restore-StartMenu { param($BackupFilePath) }
     }
 
     BeforeEach {
@@ -248,6 +249,20 @@ Describe 'Restore executable warning dialog' {
             )
             [PSCustomObject]@{ Result = $approved }
         }
+    }
+
+    It 'passes a Start Menu backup path on only when it was chosen by hand (<Manual>)' -ForEach @(
+        @{ Manual = $true; Expected = 'C:\Backups\chosen.bak' }
+        @{ Manual = $false; Expected = '' }
+    ) {
+        Mock Show-RestoreBackupDialog {
+            @{ Result = 'Restore-StartMenu'; StartMenuScope = 'CurrentUser'; UseManualBackupFile = $Manual; BackupFilePath = 'C:\Backups\chosen.bak' }
+        }
+        Mock Restore-StartMenu { [PSCustomObject]@{ Result = $true; Message = '' } }
+        Mock Show-MessageBox { 'OK' }
+
+        (Show-RestoreBackupWindow).RestoredStartMenu | Should -BeTrue
+        Should -Invoke Restore-StartMenu -Times 1 -Exactly -ParameterFilter { "$BackupFilePath" -eq $Expected }
     }
 
     It 'offers cancellation by default and includes source and executable details' {

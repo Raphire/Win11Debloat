@@ -369,7 +369,7 @@ function Show-RestoreBackupDialog {
                     Show-MessageBox -Owner $window -Title (Get-Translation -Key 'RestoreNoBackupFoundTitle') -Message (Get-Translation -Key 'RestoreNoBackupFoundMessage' -FormatArgs @($scopeText)) -Button 'OK' -Icon 'Warning' | Out-Null
                     return
                 }
-                $state.SelectedStartMenuBackupFilePath = if ($scopeInfo.Scope -eq 'CurrentUser') { $autoBackupPath } else { $null }
+                $state.SelectedStartMenuBackupFilePath = $null
             }
 
             $window.Tag = @{

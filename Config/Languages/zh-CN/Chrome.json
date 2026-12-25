@@ -334,6 +334,7 @@
   "StartMenuWhatIfRestoredForUser": "[模拟运行] 将为用户 {0} 恢复开始菜单。",
   "StartMenuRestoredForUser": "已为用户 {0} 恢复开始菜单。",
   "StartMenuRestoreFailedForUser": "为用户 {0} 恢复开始菜单失败。{1}",
+  "StartMenuBackupNotVerifiedForUser": "为用户 {0} 恢复开始菜单失败。无法验证备份文件。",
   "StartMenuWhatIfRemovedDefaultProfile": "[模拟运行] 将移除默认用户配置文件中的 start2.bin。",
   "StartMenuRemovedDefaultProfile": "已移除默认用户配置文件中的 start2.bin。",
   "StartMenuRemoveFailedDefaultProfile": "移除默认用户配置文件中的 start2.bin 失败。{0}",

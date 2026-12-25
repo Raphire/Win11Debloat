@@ -365,6 +365,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] {0} kullanıcısı için Başlat menüsü geri yüklenirdi (değişiklik yapılmadı).",
   "StartMenuRestoredForUser": "{0} kullanıcısı için Başlat menüsü geri yüklendi.",
   "StartMenuRestoreFailedForUser": "{0} kullanıcısı için Başlat menüsü geri yüklenemedi. {1}",
+  "StartMenuBackupNotVerifiedForUser": "{0} kullanıcısı için Başlat menüsü geri yüklenemedi. Yedek dosyası doğrulanamadı.",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] Varsayılan kullanıcı profili için start2.bin kaldırılırdı (değişiklik yapılmadı).",
   "StartMenuRemovedDefaultProfile": "Varsayılan kullanıcı profili için start2.bin kaldırıldı.",
   "StartMenuRemoveFailedDefaultProfile": "Varsayılan kullanıcı profili için start2.bin kaldırılamadı. {0}",

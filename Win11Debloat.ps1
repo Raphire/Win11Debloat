@@ -483,6 +483,7 @@ if (-not $script:WingetInstalled -and -not $Silent) {
 . "$PSScriptRoot/Scripts/Helpers/Import-ConfigToParams.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Test-ConfigConsistency.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Get-TargetUserForAppRemoval.ps1"
+. "$PSScriptRoot/Scripts/Helpers/Get-TargetProfileName.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Get-RegFileOperations.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Test-TargetUserName.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Get-UserDirectory.ps1"
@@ -556,26 +557,31 @@ else {
     $ProgressPreference = 'Continue'
 }
 
-if ($script:Params.ContainsKey("Sysprep")) {
-    Get-UserDirectory -userName "Default" | Out-Null
-
-    # Exit script if run in Sysprep mode on Windows 10
-    if ($WinVersion -lt 22000) {
-        Write-Error "Win11Debloat Sysprep mode is not supported on Windows 10"
-        Wait-ForKeyPress -ExitCode 1
-    }
+# Exit script if run in Sysprep mode on Windows 10
+if ($script:Params.ContainsKey("Sysprep") -and $WinVersion -lt 22000) {
+    Write-Error "Win11Debloat Sysprep mode is not supported on Windows 10"
+    Wait-ForKeyPress -ExitCode 1
 }
 
-# Ensure that target user exists, if User or AppRemovalTarget parameter was provided
-if ($script:Params.ContainsKey("User")) {
-    Get-UserDirectory -userName $script:Params.Item("User") | Out-Null
-}
-if ($script:Params.ContainsKey("AppRemovalTarget")) {
-    $appRemovalTargetValue = $script:Params.Item("AppRemovalTarget")
-    # 'AllUsers' / 'CurrentUser' are sentinel scope values, not real usernames - don't resolve them as a profile
-    if ($appRemovalTargetValue -notin @('AllUsers', 'CurrentUser')) {
-        Get-UserDirectory -userName $appRemovalTargetValue | Out-Null
+# Ensure that the target profiles exist, if Sysprep, User or AppRemovalTarget parameter was provided
+try {
+    if ($script:Params.ContainsKey("Sysprep")) {
+        Get-UserDirectory -userName "Default" | Out-Null
     }
+    if ($script:Params.ContainsKey("User")) {
+        Get-UserDirectory -userName $script:Params.Item("User") | Out-Null
+    }
+    if ($script:Params.ContainsKey("AppRemovalTarget")) {
+        $appRemovalTargetValue = $script:Params.Item("AppRemovalTarget")
+        # 'AllUsers' / 'CurrentUser' are sentinel scope values, not real usernames - don't resolve them as a profile
+        if ($appRemovalTargetValue -notin @('AllUsers', 'CurrentUser')) {
+            Get-UserDirectory -userName $appRemovalTargetValue | Out-Null
+        }
+    }
+}
+catch {
+    Write-Error "$_"
+    Wait-ForKeyPress -ExitCode 1
 }
 
 # Remove LastUsedSettings.json file if it exists and is empty

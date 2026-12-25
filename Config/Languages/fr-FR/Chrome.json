@@ -333,6 +333,7 @@
   "StartMenuWhatIfRestoredForUser": "[WhatIf] Menu Démarrer restauré pour l'utilisateur {0}.",
   "StartMenuRestoredForUser": "Menu Démarrer restauré pour l'utilisateur {0}.",
   "StartMenuRestoreFailedForUser": "Échec de la restauration du menu Démarrer pour l'utilisateur {0}. {1}",
+  "StartMenuBackupNotVerifiedForUser": "Échec de la restauration du menu Démarrer pour l'utilisateur {0}. Le fichier de sauvegarde n'a pas pu être vérifié.",
   "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] Suppression de start2.bin pour le profil d'utilisateur par défaut.",
   "StartMenuRemovedDefaultProfile": "Suppression de start2.bin pour le profil d'utilisateur par défaut.",
   "StartMenuRemoveFailedDefaultProfile": "Échec de la suppression de start2.bin pour le profil d'utilisateur par défaut. {0}",

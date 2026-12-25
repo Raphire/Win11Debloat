@@ -54,13 +54,8 @@ function Show-RestoreBackupWindow {
         elseif ($dialogResult.Result -eq 'Restore-StartMenu') {
             $scope = $dialogResult.StartMenuScope
             $useManualBackupFile = ($dialogResult.UseManualBackupFile -eq $true)
-            $backupFilePath = $null
-            if ($dialogResult -is [hashtable] -and $dialogResult.ContainsKey('BackupFilePath')) {
-                $backupFilePath = $dialogResult['BackupFilePath']
-            }
-            elseif ($dialogResult.PSObject.Properties.Match('BackupFilePath').Count -gt 0) {
-                $backupFilePath = $dialogResult.BackupFilePath
-            }
+            # Only a manually chosen file is passed on. The restore finds an automatic backup itself, and checks it for links.
+            $backupFilePath = if ($useManualBackupFile) { $dialogResult.BackupFilePath } else { $null }
 
             if ($useManualBackupFile -and [string]::IsNullOrWhiteSpace($backupFilePath)) {
                 throw 'Start Menu restore canceled: no backup file selected.'

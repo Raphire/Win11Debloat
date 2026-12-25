@@ -23,6 +23,7 @@ BeforeAll {
 
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-LanguageFile.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Windows-BuildHelpers.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-TargetProfileName.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Get-PrimaryAppId.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-RebootFeatureLabels.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Feature-Actions.ps1')
@@ -299,8 +300,8 @@ Describe 'Invoke-FeatureApply' {
         Should -Invoke Replace-StartMenu -Times 1 -Exactly -ParameterFilter { $startMenuBinFile -eq 'start.bin' -and -not $startMenuTemplate }
         Should -Invoke Replace-StartMenu -Times 1 -Exactly -ParameterFilter { $startMenuBinFile -eq 'start.bin' -and $startMenuTemplate -eq 'template.bin' }
 
-        Mock Get-StartMenuBinPathForUser { $null }
-        Invoke-FeatureApply -FeatureId 'ClearStart'
+        Mock Get-StartMenuBinPathForUser { throw 'Unable to find user directory path' }
+        Invoke-FeatureApply -FeatureId 'ClearStart' | Should -BeFalse
         Should -Invoke Replace-StartMenu -Times 2 -Exactly
     }
 
@@ -321,10 +322,11 @@ Describe 'Invoke-FeatureApply' {
         Should -Invoke Set-StoreSearchSuggestionsDisabled -Times 0 -Exactly
     }
 
-    It 'does not update Store search suggestions when the current user database cannot be resolved' {
-        Mock Get-StoreAppsDatabasePathForUser { $null }
+    It 'reports a failure when the Store database of the target user cannot be resolved' {
+        $script:Params = @{ User = 'Alice' }
+        Mock Get-StoreAppsDatabasePathForUser { throw 'Unable to find user directory path' }
 
-        Invoke-FeatureApply -FeatureId 'DisableStoreSearchSuggestions'
+        Invoke-FeatureApply -FeatureId 'DisableStoreSearchSuggestions' | Should -BeFalse
 
         Should -Invoke Set-StoreSearchSuggestionsDisabled -Times 0 -Exactly
     }

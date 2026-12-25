@@ -65,7 +65,8 @@ function Hide-Bubble {
     Shows a WPF popup styled as a speech bubble above the specified target
     control. The bubble fades in with a animation, displays for a configurable 
     duration, then fades out. Any previously shown bubble is dismissed 
-    immediately before showing the new one.
+    immediately before showing the new one. The bubble uses the WPF language
+    of the target control.
 
 .PARAMETER TargetControl
     The WPF Control above which the bubble popup will be placed. This
@@ -117,6 +118,9 @@ function Show-Bubble {
     if ($bubbleText) {
         $bubbleText.Text = $Message
     }
+
+    # A popup created in code does not inherit the language of the window
+    $bubblePanel.Language = $TargetControl.Language
 
     $bubblePanel.BeginAnimation([System.Windows.UIElement]::OpacityProperty, $null)
     $bubblePanel.Opacity = 0

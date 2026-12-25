@@ -8,7 +8,8 @@
     category and resource name (e.g. "AppAccentColor"). Additionally loads and
     merges shared XAML styles from the script's SharedStylesSchema path if
     available. Also resolves the icon font: Segoe Fluent Icons on Windows 11
-    and Segoe MDL2 Assets on Windows 10.
+    and Segoe MDL2 Assets on Windows 10. When a language is loaded, sets it on the
+    window, its MainMenu and tooltips, so WPF picks fallback fonts for that language.
 
     .PARAMETER window
     The WPF Window whose resource dictionary will be populated.
@@ -129,6 +130,15 @@ function Set-WindowThemeResources {
     $winBuild = Get-ItemPropertyValue 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' CurrentBuild
     $iconFontName = if ($winBuild -ge 22000) { 'Segoe Fluent Icons' } else { 'Segoe MDL2 Assets' }
     $window.Resources['AppIconFontFamily'] = [System.Windows.Media.FontFamily]::new($iconFontName)
+
+    # WPF picks fallback fonts by language, without it Chinese text is drawn in a mix of Japanese and Chinese fonts.
+    # Menus and tooltips do not inherit it from the window, the shared tooltip style uses the AppLanguage resource.
+    if ($script:Lang) {
+        $window.Language = [System.Windows.Markup.XmlLanguage]::GetLanguage($script:Lang.LanguageCode)
+        $window.Resources['AppLanguage'] = $window.Language
+        $mainMenu = $window.FindName('MainMenu')
+        if ($mainMenu) { $mainMenu.Language = $window.Language }
+    }
 
     # Load and merge shared styles
     if (-not $window.Resources.Contains('AppSharedStylesLoaded') -and $script:SharedStylesSchema -and (Test-Path $script:SharedStylesSchema)) {

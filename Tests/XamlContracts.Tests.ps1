@@ -21,6 +21,7 @@ Describe 'XAML UI contracts' {
             'MainWindow-Localization.ps1' = @{ window = 'MainWindow.xaml' }
             'MainWindow-Navigation.ps1' = @{ window = 'MainWindow.xaml' }
             'MainWindow-TweaksBuilder.ps1' = @{ window = 'MainWindow.xaml' }
+            'Set-WindowThemeResources.ps1' = @{ window = 'MainWindow.xaml' }
             'Show-AboutDialog.ps1' = @{ aboutWindow = 'AboutWindow.xaml'; ownerWindow = 'MainWindow.xaml' }
             'Show-AppSelectionWindow.ps1' = @{ window = 'AppSelectionWindow.xaml'; 'script:GuiWindow' = 'MainWindow.xaml' }
             'Show-ApplyModal.ps1' = @{ applyWindow = 'ApplyChangesWindow.xaml'; ownerWindow = 'MainWindow.xaml' }

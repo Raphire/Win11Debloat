@@ -257,6 +257,16 @@ function Get-SavedAppIdsFromSettingsJson {
     return $savedAppIds
 }
 
+<#
+    .SYNOPSIS
+        Selects or clears the tweaks of a preset. Locked controls are left as they are.
+
+    .PARAMETER PresetMap
+        The control metadata from Get-TweakPresetControlMap or Get-CategoryTweakPresetMap.
+
+    .PARAMETER Check
+        Whether the preset is switched on or off.
+#>
 function Invoke-ApplyTweakPresetMap {
     param(
         [hashtable]$PresetMap,

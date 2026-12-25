@@ -532,6 +532,10 @@ function Export-Configuration {
 <#
     .SYNOPSIS
         Imports selected application, tweak, and deployment settings from a configuration file.
+
+    .DESCRIPTION
+        Stops before changing anything when the deployment settings are for the current user, but that user is not
+        available because the script runs as SYSTEM.
 #>
 function Import-Configuration {
     param (
@@ -587,8 +591,8 @@ function Import-Configuration {
     }
 
     # The main window hides the current user when running as SYSTEM
-    $targetsCurrentUser = @($config.Deployment | Where-Object { $_.Name -eq 'UserSelectionIndex' -and [int]$_.Value -eq 0 }).Count -gt 0
-    if ($categories -contains 'Deployment Settings' -and $targetsCurrentUser -and $UserSelectionCombo.Items[0].Visibility -ne 'Visible') {
+    $targetUser = $config.Deployment | Where-Object { $_.Name -eq 'UserSelectionIndex' } | Select-Object -Last 1
+    if ($categories -contains 'Deployment Settings' -and $targetUser -and [int]$targetUser.Value -eq 0 -and $UserSelectionCombo.Items[0].Visibility -ne 'Visible') {
         Write-Warning 'Import canceled, the configuration is for the current user, which is not available when running as SYSTEM.'
         Show-MessageBox -Message (Get-Translation -Key 'ImportExportCurrentUserUnavailableMessage' -FormatArgs @(Get-Translation -Key 'ImportExportCategoryDeploymentSettings')) -Title (Get-Translation -Key 'ImportExportImportTitle') -Button 'OK' -Icon 'Warning' | Out-Null
         return

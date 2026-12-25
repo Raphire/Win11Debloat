@@ -77,9 +77,11 @@ Describe 'Release packaging' {
 Describe 'Packaged archive through the launcher' {
     It 'verifies and really extracts the release to the expected launch path' {
         $originalTemp = $env:TEMP
+        $originalTmp = $env:TMP
         $launcherTemp = Join-Path $TestDrive 'launcher'
         New-Item -ItemType Directory -Path $launcherTemp | Out-Null
         $env:TEMP = $launcherTemp
+        $env:TMP = $launcherTemp # Windows checks TMP before TEMP
         $archiveBytes = [IO.File]::ReadAllBytes((Join-Path $releasePath 'Win11Debloat.zip'))
         $sumsText = [IO.File]::ReadAllText((Join-Path $releasePath 'SHA256SUMS'))
         Mock Clear-Host {}
@@ -107,6 +109,9 @@ Describe 'Packaged archive through the launcher' {
             Test-Path -LiteralPath (Join-Path $launcherTemp 'Win11Debloat/Schemas/MainWindow.xaml') | Should -BeTrue
             Should -Invoke Start-Process -Times 1 -Exactly -ParameterFilter { $ArgumentList -like '*Win11Debloat.ps1*' }
         }
-        finally { $env:TEMP = $originalTemp }
+        finally {
+            $env:TEMP = $originalTemp
+            $env:TMP = $originalTmp
+        }
     }
 }

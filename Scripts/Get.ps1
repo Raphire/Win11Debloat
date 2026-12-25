@@ -129,7 +129,8 @@ Write-Output "------------------------------------------------------------------
 Write-Output " Win11Debloat Script"
 Write-Output "-------------------------------------------------------------------------------------------"
 
-$tempRootPath = $env:TEMP
+# For SYSTEM, GetTempPath returns the protected C:\Windows\SystemTemp, while TEMP is a folder that every user can write to
+$tempRootPath = [System.IO.Path]::GetTempPath()
 $tempWorkPath = Join-Path $tempRootPath 'Win11Debloat'
 $tempArchivePath = Join-Path $tempRootPath 'win11debloat.zip'
 
@@ -149,10 +150,26 @@ function Test-FileHashMatch([string]$Path, [string]$ExpectedHash) {
     return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ieq $ExpectedHash
 }
 
+# Show an error, wait for enter and exit
+function Exit-WithError([string]$Message, [System.Management.Automation.ErrorRecord]$ErrorRecord) {
+    Write-Host $Message -ForegroundColor Red
+    if ($ErrorRecord) {
+        Write-Error -ErrorRecord $ErrorRecord -ErrorAction Continue
+    }
+    Write-Output ""
+    Write-Output "Press enter to exit..."
+    # Read-Host throws in a non-interactive session, which would skip the exit
+    try { Read-Host | Out-Null } catch {}
+    Exit 1
+}
+
 # Release assets used to verify the download
 $releaseArchiveName = 'Win11Debloat.zip'
 $releaseChecksumsName = 'SHA256SUMS'
 $expectedArchiveHash = $null
+
+# Drawing the progress bar slows down the download
+$ProgressPreference = 'SilentlyContinue'
 
 # Download Win11Debloat from GitHub as a zip archive.
 try {
@@ -170,16 +187,12 @@ try {
             $checksumsPath = Join-Path $tempRootPath 'win11debloat.sha256sums'
             Invoke-RestMethod $checksumsAsset.browser_download_url -OutFile $checksumsPath
             $expectedArchiveHash = Get-ExpectedFileHash ([System.IO.File]::ReadAllText($checksumsPath)) $releaseArchiveName
-            Remove-Item $checksumsPath -Force
+            Remove-Item -LiteralPath $checksumsPath -Force
         }
 
         # Exit if the release can't be verified
         if (-not $expectedArchiveHash) {
-            Write-Host "Unable to verify the download, the latest release is missing required files." -ForegroundColor Red
-            Write-Output ""
-            Write-Output "Press enter to exit..."
-            Read-Host | Out-Null
-            Exit 1
+            Exit-WithError "Unable to verify the download, the latest release is missing required files."
         }
 
         $sourceUri = $archiveAsset.browser_download_url
@@ -187,43 +200,55 @@ try {
     Invoke-RestMethod $sourceUri -OutFile $tempArchivePath
 }
 catch {
-    Write-Host "Unable to fetch required files from GitHub. Please check your internet connection and try again." -ForegroundColor Red
-    Write-Error -ErrorRecord $_
-    Write-Output ""
-    Write-Output "Press enter to exit..."
-    Read-Host | Out-Null
-    Exit 1
+    Exit-WithError "Unable to fetch required files from GitHub. Please check your internet connection and try again." $_
 }
 
 # Do not use an archive that differs from the checksum published with the release
 if (-not $Dev -and -not (Test-FileHashMatch $tempArchivePath $expectedArchiveHash)) {
-    Remove-Item $tempArchivePath -Force
-    Write-Host "The downloaded Win11Debloat archive does not match the SHA-256 checksum published with the release." -ForegroundColor Red
-    Write-Output ""
-    Write-Output "Press enter to exit..."
-    Read-Host | Out-Null
-    Exit 1
+    Remove-Item -LiteralPath $tempArchivePath -Force
+    Exit-WithError "The downloaded Win11Debloat archive does not match the SHA-256 checksum published with the release."
 }
 
-# Remove old script files if they exist, but keep logs and backups
-if (Test-Path $tempWorkPath) {
+# Stop on any error here, otherwise old files could stay in place and be launched instead of the downloaded ones
+try {
+    # Remove old script files if they exist, but keep logs and backups
+    $workFolder = Get-Item -LiteralPath $tempWorkPath -Force -ErrorAction SilentlyContinue
+    if ($workFolder) {
+        if ($workFolder.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
+            throw "The folder '$tempWorkPath' is a link to another location. Remove the link and try again."
+        }
+
+        Write-Output ""
+        Write-Output "> Cleaning up old script files..."
+
+        Get-ChildItem -LiteralPath $tempWorkPath -Force -ErrorAction Stop |
+            Where-Object { $_.Name -notin 'Logs', 'Backups' } |
+            Remove-Item -Recurse -Force -ErrorAction Stop
+    }
+
     Write-Output ""
-    Write-Output "> Cleaning up old script files..."
+    Write-Output "> Unpacking..."
 
-    Get-ChildItem -Path $tempWorkPath -Exclude Logs,Backups | Remove-Item -Recurse -Force
+    # Unzip archive to Win11Debloat folder. Expand-Archive takes about 5 seconds for this many small files.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction Stop
+    [System.IO.Compression.ZipFile]::ExtractToDirectory($tempArchivePath, $tempWorkPath)
+
+    # Move files out of the versioned folder in the archive
+    Get-ChildItem -LiteralPath $tempWorkPath -Filter 'Win11Debloat-*' -Directory -ErrorAction Stop |
+        Get-ChildItem -Force -ErrorAction Stop |
+        Move-Item -Destination $tempWorkPath -ErrorAction Stop
+
+    if (-not (Test-Path -LiteralPath (Join-Path $tempWorkPath 'Win11Debloat.ps1'))) {
+        throw "The downloaded archive does not contain Win11Debloat.ps1."
+    }
 }
-
-Write-Output ""
-Write-Output "> Unpacking..."
-
-# Unzip archive to Win11Debloat folder
-Expand-Archive $tempArchivePath $tempWorkPath
+catch {
+    Remove-Item -LiteralPath $tempArchivePath -Force -ErrorAction SilentlyContinue
+    Exit-WithError "Unable to unpack Win11Debloat. If another Win11Debloat window is open, close it and try again." $_
+}
 
 # Remove archive
-Remove-Item $tempArchivePath
-
-# Move files
-Get-ChildItem -Path (Join-Path $tempWorkPath 'Win11Debloat-*') -Recurse | Move-Item -Destination $tempWorkPath
+Remove-Item -LiteralPath $tempArchivePath -ErrorAction Continue
 
 # Quote a value so it survives CommandLineToArgvW parsing in the child process: double any backslash run that
 # precedes a quote or the closing quote, and escape embedded quotes, before wrapping the value in quotes.
@@ -287,12 +312,14 @@ if ($null -ne $debloatProcess) {
     $exitCode = $debloatProcess.ExitCode
 }
 
-# Remove all remaining script files, except for logs and backups
-if (Test-Path $tempWorkPath) {
+# Remove all remaining script files, except for logs and backups. An error here must not change the exit code.
+if (Test-Path -LiteralPath $tempWorkPath) {
     Write-Output ""
     Write-Output "> Cleaning up..."
 
-    Get-ChildItem -Path $tempWorkPath -Exclude Logs,Backups | Remove-Item -Recurse -Force
+    Get-ChildItem -LiteralPath $tempWorkPath -Force -ErrorAction Continue |
+        Where-Object { $_.Name -notin 'Logs', 'Backups' } |
+        Remove-Item -Recurse -Force -ErrorAction Continue
 }
 
 Write-Output ""

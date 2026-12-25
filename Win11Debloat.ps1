@@ -114,6 +114,17 @@ param (
     [switch]$HideDriveLetters
 )
 
+# Check if current PowerShell environment is limited by security policies. This must come first, because the
+# administrator check below fails in such an environment. Console methods such as ReadKey are blocked there as well.
+if ($ExecutionContext.SessionState.LanguageMode -ne "FullLanguage") {
+    Write-Error "Win11Debloat is unable to run on your system, PowerShell execution is restricted by security policies"
+    if (-not $Silent) {
+        Write-Output "Press enter to exit..."
+        Read-Host | Out-Null
+    }
+    Exit 1
+}
+
 # Win11Debloat depends on Windows PowerShell 5.1 cmdlets (the Appx module's Get-AppxPackage /
 # Remove-AppxPackage, and Get-ComputerRestorePoint) that do not load in PowerShell 7 (pwsh), where the
 # Appx module fails with "Operation is not supported on this platform" (0x80131539). Without this guard
@@ -157,6 +168,11 @@ if (-not $isAdmin) {
                 }
             }
             else {
+                # The elevated process starts in another folder, so a relative path would no longer be found
+                if ($paramValue -and $paramName -in 'Config', 'LogPath', 'ReplaceStart', 'ReplaceStartAllUsers') {
+                    $paramValue = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($paramValue)
+                }
+
                 $elevatedArgs += "-$paramName"
                 $elevatedArgs += (Format-ElevatedArg $paramValue)
             }
@@ -233,14 +249,6 @@ $script:ApplySubStepCallback = $null
 $script:AppRemovalFailures = 0
 $script:AppRemovalVerificationUnavailable = $false
 
-# Check if current PowerShell environment is limited by security policies
-if ($ExecutionContext.SessionState.LanguageMode -ne "FullLanguage") {
-    Write-Error "Win11Debloat is unable to run on your system, PowerShell execution is restricted by security policies"
-    Write-Output "Press any key to exit..."
-    $null = [System.Console]::ReadKey()
-    Exit 1
-}
-
 Clear-Host
 
 # Ensure required Windows command paths are present in PATH for this session.
@@ -274,12 +282,22 @@ Write-Host ""
 Write-Host ""
 
 # Log script output to 'Win11Debloat.log' at the specified path
-if ($LogPath -and (Test-Path $LogPath)) {
-    Start-Transcript -Path (Join-Path $LogPath 'Win11Debloat.log') -Append -IncludeInvocationHeader -Force | Out-Null
+$logFilePath = $script:DefaultLogPath
+if ($LogPath) {
+    try {
+        # Create the folder here, because Start-Transcript gives no error when it can not. New-Item fails for an
+        # existing drive or share root, and only reports a file with the same name without -Force.
+        if (-not (Test-Path -LiteralPath $LogPath -PathType Container)) {
+            New-Item -ItemType Directory -Path $LogPath -ErrorAction Stop | Out-Null
+        }
+        $logFilePath = Join-Path $LogPath 'Win11Debloat.log'
+    }
+    catch {
+        Write-Warning "Unable to use log folder '$LogPath', logging to '$script:LogsPath' instead: $($_.Exception.Message)"
+    }
 }
-else {
-    Start-Transcript -Path $script:DefaultLogPath -Append -IncludeInvocationHeader -Force | Out-Null
-}
+Start-Transcript -LiteralPath $logFilePath -Append -IncludeInvocationHeader -Force | Out-Null
+Write-Host "Win11Debloat version $script:Version"
 
 # When Group Policy overrides Run.bat's Process-scope Bypass, marked PowerShell source files
 # can prompt as they are dot-sourced. Outside -WhatIf, remove Mark-of-the-Web only from marked
@@ -321,9 +339,18 @@ try {
 }
 catch { }
 
+# Many file reads treat [ and ] as wildcards
+$startupError = $null
+if ($PSScriptRoot -match '[\[\]]') {
+    $startupError = "Win11Debloat is unable to run from a folder with [ or ] in its path. Please move it to another folder and try again. Current folder: $PSScriptRoot"
+}
 # Check if script has all required files
-if (-not ((Test-Path $script:DefaultSettingsFilePath) -and (Test-Path $script:AppsListFilePath) -and (Test-Path $script:RegfilesPath) -and (Test-Path $script:AssetsPath) -and (Test-Path $script:AppSelectionSchema) -and (Test-Path $script:ApplyChangesWindowSchema) -and (Test-Path $script:SharedStylesSchema) -and (Test-Path $script:BubbleHintSchema) -and (Test-Path $script:RestoreBackupWindowSchema) -and (Test-Path $script:FeaturesFilePath) -and (Test-Path $script:DefaultLanguagePath))) {
-    Write-Error "Win11Debloat is unable to find required files, please ensure all script files are present"
+elseif (-not ((Test-Path $script:DefaultSettingsFilePath) -and (Test-Path $script:AppsListFilePath) -and (Test-Path $script:RegfilesPath) -and (Test-Path $script:AssetsPath) -and (Test-Path $script:AppSelectionSchema) -and (Test-Path $script:ApplyChangesWindowSchema) -and (Test-Path $script:SharedStylesSchema) -and (Test-Path $script:BubbleHintSchema) -and (Test-Path $script:RestoreBackupWindowSchema) -and (Test-Path $script:FeaturesFilePath) -and (Test-Path $script:DefaultLanguagePath))) {
+    $startupError = "Win11Debloat is unable to find required files, please ensure all script files are present"
+}
+
+if ($startupError) {
+    Write-Error $startupError
     if (-not $Silent) {
         Write-Output "Press any key to exit..."
         $null = [System.Console]::ReadKey()

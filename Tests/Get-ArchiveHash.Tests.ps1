@@ -120,6 +120,7 @@ Describe 'Launcher download, unpack and launch flow' {
         Mock Read-Host {}
         # Record the files the launcher would run; no process is started
         Mock Start-Process {
+            $state.Arguments = "$ArgumentList"
             $state.LaunchedPath = [regex]::Match($ArgumentList, '-File "([^"]+)"').Groups[1].Value
             $helperPath = Join-Path (Split-Path -Parent $state.LaunchedPath) 'Scripts\helper.ps1'
             $state.Launched = (Get-Content -LiteralPath $state.LaunchedPath, $helperPath) -join ','
@@ -275,6 +276,22 @@ Describe 'Launcher download, unpack and launch flow' {
 
         $global:LASTEXITCODE | Should -Be 1
         Should -Invoke Read-Host -Times 0 -Exactly
+    }
+
+    It 'starts the script without the profile and with full paths' {
+        $ErrorActionPreference = 'Continue'
+        Push-Location -LiteralPath $TestDrive
+        try { & $getScriptPath -Silent -Config '.\my [1].json' -LogPath 'logs' -ReplaceStart '..\a.bin' -ReplaceStartAllUsers 'C:\Start\b.bin' -Apps 'One.App' *> $null }
+        finally { Pop-Location }
+
+        $state.Arguments | Should -BeLike '-NoProfile *'
+        foreach ($expected in @(
+            "-Config `"$(Join-Path $TestDrive 'my [1].json')`""
+            "-LogPath `"$(Join-Path $TestDrive 'logs')`""
+            "-ReplaceStart `"$(Join-Path (Split-Path $TestDrive) 'a.bin')`""
+            '-ReplaceStartAllUsers "C:\Start\b.bin"'
+            '-Apps "One.App"'
+        )) { $state.Arguments.Contains($expected) | Should -BeTrue -Because "$expected should be in $($state.Arguments)" }
     }
 
     It 'does not launch anything when the archive has no Win11Debloat.ps1' {

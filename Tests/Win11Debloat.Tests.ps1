@@ -38,6 +38,45 @@ function Read-Host { param($Prompt) $calls.Add('read'); if ($calls.Count -gt 20)
 '@
 }
 
+Describe 'Restricted language mode' {
+    BeforeAll {
+        # Runs the start of the script, up to and including the elevation question, in a real restricted runspace
+        function Invoke-RestrictedStart([switch]$Silent) {
+            $text = $paramBlock, 'function Read-Host { param($Prompt) Write-Warning "asked: $Prompt" }', (Get-MainScriptText '^' 'Restart as Administrator')
+            $runspace = [runspacefactory]::CreateRunspace()
+            $shell = [powershell]::Create()
+            try {
+                $runspace.Open()
+                $runspace.SessionStateProxy.LanguageMode = 'ConstrainedLanguage'
+                $shell.Runspace = $runspace
+                $null = $shell.AddScript((Edit-KeyRead ($text -join "`r`n")))
+                if ($Silent) { $null = $shell.AddParameter('Silent') }
+                $null = $shell.Invoke()
+                [PSCustomObject]@{ Errors = "$($shell.Streams.Error)"; Prompts = @($shell.Streams.Warning) }
+            }
+            finally {
+                $shell.Dispose()
+                $runspace.Dispose()
+            }
+        }
+    }
+
+    It 'explains the restriction instead of asking to restart as administrator' {
+        $result = Invoke-RestrictedStart
+
+        $result.Errors | Should -BeLike '*restricted by security policies*'
+        $result.Prompts | Should -HaveCount 1
+        "$($result.Prompts)" | Should -Not -BeLike '*Administrator*'
+    }
+
+    It 'does not prompt in a silent run' {
+        $result = Invoke-RestrictedStart -Silent
+
+        $result.Errors | Should -BeLike '*restricted by security policies*'
+        $result.Prompts | Should -HaveCount 0
+    }
+}
+
 Describe 'Restart as administrator' {
     BeforeAll {
         function Invoke-NotElevated([hashtable]$Arguments, $answer = 'y') {
@@ -70,6 +109,77 @@ function Start-Process {
         $run.Calls[1] | Should -BeLike 'start *-DisableTelemetry'
         $run.Calls[2] | Should -Be 'wait'
     }
+
+    It 'passes on full paths and leaves other values alone' {
+        Push-Location -LiteralPath $TestDrive
+        try {
+            $run = Invoke-NotElevated @{
+                Config = '.\my [1].json'; LogPath = 'logs'; ReplaceStart = '..\a.bin'; ReplaceStartAllUsers = 'C:\Start\b.bin'; Apps = 'One.App'
+            }
+        }
+        finally { Pop-Location }
+
+        foreach ($expected in @(
+            "-Config `"$(Join-Path $TestDrive 'my [1].json')`""
+            "-LogPath `"$(Join-Path $TestDrive 'logs')`""
+            "-ReplaceStart `"$(Join-Path (Split-Path $TestDrive) 'a.bin')`""
+            '-ReplaceStartAllUsers "C:\Start\b.bin"'
+            '-Apps "One.App"'
+        )) { $run.Calls[1].Contains($expected) | Should -BeTrue -Because "$expected should be in $($run.Calls[1])" }
+    }
+}
+
+Describe 'Log file' {
+    BeforeAll {
+        function Invoke-LogStart([string]$LogPath) {
+            $text = @'
+param([string]$LogPath)
+$script:Version = '2026.01.02'
+$script:LogsPath = 'C:\DefaultLogs'
+$script:DefaultLogPath = 'C:\DefaultLogs\Win11Debloat.log'
+function Start-Transcript { param($Path, $LiteralPath, [switch]$Append, [switch]$IncludeInvocationHeader, [switch]$Force) $calls.Add("log $Path$LiteralPath") }
+'@, (Get-MainScriptText '^\$logFilePath =' '^Write-Host "Win11Debloat version')
+            Invoke-ScriptText ($text -join "`r`n") @{ LogPath = $LogPath }
+        }
+    }
+
+    It 'creates a missing folder, also when its name has brackets' {
+        $folder = Join-Path $TestDrive 'new\logs [1]'
+
+        $run = Invoke-LogStart $folder
+
+        $run.Calls | Should -Be "log $folder\Win11Debloat.log"
+        Test-Path -LiteralPath $folder -PathType Container | Should -BeTrue
+    }
+
+    It 'uses an existing drive root' {
+        $root = [System.IO.Path]::GetPathRoot($TestDrive)
+
+        $run = Invoke-LogStart $root
+
+        $run.Calls | Should -Be "log ${root}Win11Debloat.log"
+        $run.Text | Should -Not -BeLike '*Unable to use log folder*'
+    }
+
+    It 'warns and uses the default folder when the folder is <Case>' -ForEach @(
+        @{ Case = 'on a missing drive'; Folder = 'NoSuchDrive:\logs' }
+        @{ Case = 'a file'; Folder = '' }
+        @{ Case = 'not a valid path'; Folder = 'C:\logs" -Silent' }
+    ) {
+        if (-not $Folder) {
+            $Folder = Join-Path $TestDrive 'file.txt'
+            Set-Content -LiteralPath $Folder -Value 'text'
+        }
+
+        $run = Invoke-LogStart $Folder
+
+        $run.Calls | Should -Be 'log C:\DefaultLogs\Win11Debloat.log'
+        $run.Text.Contains("Unable to use log folder '$Folder'") | Should -BeTrue
+    }
+
+    It 'logs the version' {
+        (Invoke-LogStart '').Text | Should -BeLike '*Win11Debloat version 2026.01.02*'
+    }
 }
 
 Describe 'Required files' {
@@ -79,9 +189,21 @@ Describe 'Required files' {
                 'DefaultSettingsFilePath', 'AppsListFilePath', 'RegfilesPath', 'AssetsPath', 'AppSelectionSchema', 'ApplyChangesWindowSchema',
                 'SharedStylesSchema', 'BubbleHintSchema', 'RestoreBackupWindowSchema', 'FeaturesFilePath', 'DefaultLanguagePath'
             )) { "`$script:$name = `$Folder" }
-            $text = 'param([switch]$Silent, $Folder)', $standIns, ($paths -join "`r`n"), (Get-MainScriptText 'unable to find required files' 'unable to find required files')
-            Invoke-ScriptText (Edit-KeyRead ($text -join "`r`n")) @{ Silent = $Silent; Folder = $Folder }
+            $text = 'param([switch]$Silent, $Folder)', $standIns, ($paths -join "`r`n"), (Get-MainScriptText '^\$startupError =' '^if \(\$startupError\)')
+            Invoke-ScriptText (Edit-KeyRead ($text -join "`r`n")).Replace('$PSScriptRoot', '$Folder') @{ Silent = $Silent; Folder = $Folder }
         }
+    }
+
+    It 'names the brackets in the folder as the problem' {
+        $folder = Join-Path $TestDrive 'app [1]'
+        New-Item -ItemType Directory -Path $folder | Out-Null
+
+        $run = Invoke-FileCheck $folder
+
+        $run.ExitCode | Should -Be 1
+        $run.Text | Should -BeLike '*move it to another folder*'
+        $run.Text | Should -Not -BeLike '*unable to find required files*'
+        $run.Calls | Should -Be 'key'
     }
 
     It 'still reports missing files, without a prompt in a silent run' {
@@ -329,15 +451,16 @@ $script:Features.NewerTweak.MinVersion = 26200
 }
 
 Describe 'Wait-ForKeyPress' {
-    It 'shows the prompt when the caller discards the output' {
-        $text = $standIns,
+    It 'shows the prompt when the caller discards the output, and exits from a try block without a transcript' {
+        $text = $standIns, "function Stop-Transcript { throw 'The host is not currently transcribing.' }",
             [System.IO.File]::ReadAllText((Join-Path $repoRoot 'Scripts\CLI\Wait-ForKeyPress.ps1')),
-            "Wait-ForKeyPress -ExitCode 1 | Out-Null"
+            "try { Wait-ForKeyPress -ExitCode 1 | Out-Null } catch { 'exit was cancelled' }", "'still running'"
 
         $run = Invoke-ScriptText (Edit-KeyRead ($text -join "`r`n"))
 
         $run.ExitCode | Should -Be 1
         $run.Calls | Should -Be 'key'
         $run.Text | Should -BeLike '*Press any key to exit*'
+        $run.Text | Should -Not -BeLike '*still running*'
     }
 }

@@ -274,7 +274,12 @@ function Get-LauncherArgumentList([System.Collections.IDictionary]$BoundParamete
             }
         }
         else {
-            "-$($entry.Key) $(Format-LauncherArg ([string]$entry.Value))"
+            $value = [string]$entry.Value
+            # The elevated process starts in another folder, so a relative path would no longer be found
+            if ($value -and $entry.Key -in 'Config', 'LogPath', 'ReplaceStart', 'ReplaceStartAllUsers') {
+                $value = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($value)
+            }
+            "-$($entry.Key) $(Format-LauncherArg $value)"
         }
     }
 }
@@ -303,7 +308,7 @@ $debloatScriptPath = Join-Path $tempWorkPath 'Win11Debloat.ps1'
 $exitCode = 0
 $debloatProcess = $null
 try {
-    $debloatProcess = Start-Process powershell.exe -WindowStyle $windowStyle -PassThru -ArgumentList "-executionpolicy bypass -File `"$debloatScriptPath`" $arguments" -Verb RunAs -ErrorAction Stop
+    $debloatProcess = Start-Process powershell.exe -WindowStyle $windowStyle -PassThru -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$debloatScriptPath`" $arguments" -Verb RunAs -ErrorAction Stop
 }
 catch {
     $exitCode = 1

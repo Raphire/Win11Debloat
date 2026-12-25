@@ -18,6 +18,7 @@ function Wait-ForKeyPress {
         $null = [System.Console]::ReadKey()
     }
 
-    Stop-Transcript
+    # Without a transcript, such as with -WhatIf, this throws and a try block in a caller would cancel the exit
+    try { Stop-Transcript } catch { }
     Exit $ExitCode
 }

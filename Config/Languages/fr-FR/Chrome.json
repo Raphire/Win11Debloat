@@ -295,7 +295,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex doit être une valeur numérique prise en charge (0, 1 ou 2).",
   "ConfigScopeRequiresCurrentUserTarget": "La portée de suppression d'applications « Utilisateur actuel uniquement » (AppRemovalScopeIndex 1) nécessite la cible de déploiement « Utilisateur actuel » (UserSelectionIndex 0).",
   "ConfigScopeRequiresOtherUserTarget": "La portée de suppression d'applications « Utilisateur cible uniquement » (AppRemovalScopeIndex 2) nécessite la cible de déploiement « Autre utilisateur » (UserSelectionIndex 1).",
-  "ConfigScopeRequiresOtherUsername": "La portée de suppression d'applications « Utilisateur cible uniquement » (AppRemovalScopeIndex 2) nécessite une valeur « OtherUsername ».",
+  "ConfigOtherUserRequiresUsername": "La cible de déploiement « Autre utilisateur » (UserSelectionIndex 1) nécessite une valeur « OtherUsername ».",
   "UsernameValidationEmpty": "Saisissez un nom d'utilisateur",
   "UsernameValidationOwnUsername": "Impossible de saisir votre propre nom d'utilisateur, utilisez plutôt l'option « Utilisateur actuel »",
   "UsernameValidationNotFound": "Utilisateur introuvable, saisissez un nom d'utilisateur valide",

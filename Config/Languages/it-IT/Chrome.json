@@ -295,7 +295,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex deve essere un valore numerico supportato (0, 1 o 2).",
   "ConfigScopeRequiresCurrentUserTarget": "L'ambito di rimozione app 'Solo utente corrente' (AppRemovalScopeIndex 1) richiede la destinazione di distribuzione 'Utente corrente' (UserSelectionIndex 0).",
   "ConfigScopeRequiresOtherUserTarget": "L'ambito di rimozione app 'Solo utente specificato' (AppRemovalScopeIndex 2) richiede la destinazione di distribuzione 'Altro utente' (UserSelectionIndex 1).",
-  "ConfigScopeRequiresOtherUsername": "L'ambito di rimozione app 'Solo utente specificato' (AppRemovalScopeIndex 2) richiede un valore 'OtherUsername'.",
+  "ConfigOtherUserRequiresUsername": "La destinazione di distribuzione 'Altro utente' (UserSelectionIndex 1) richiede un valore 'OtherUsername'.",
   "UsernameValidationEmpty": "Inserisci un nome utente",
   "UsernameValidationOwnUsername": "Non puoi inserire il tuo nome utente; usa invece l'opzione 'Utente corrente'",
   "UsernameValidationNotFound": "Utente non trovato; inserisci un nome utente valido",

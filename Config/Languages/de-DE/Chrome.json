@@ -295,7 +295,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex muss ein unterstützter numerischer Wert sein (0, 1 oder 2).",
   "ConfigScopeRequiresCurrentUserTarget": "Der App-Entfernungsbereich „Nur aktueller Benutzer“ (AppRemovalScopeIndex 1) erfordert das Bereitstellungsziel „Aktueller Benutzer“ (UserSelectionIndex 0).",
   "ConfigScopeRequiresOtherUserTarget": "Der App-Entfernungsbereich „Nur Zielbenutzer“ (AppRemovalScopeIndex 2) erfordert das Bereitstellungsziel „Anderer Benutzer“ (UserSelectionIndex 1).",
-  "ConfigScopeRequiresOtherUsername": "Der App-Entfernungsbereich „Nur Zielbenutzer“ (AppRemovalScopeIndex 2) erfordert den Wert „OtherUsername“.",
+  "ConfigOtherUserRequiresUsername": "Das Bereitstellungsziel „Anderer Benutzer“ (UserSelectionIndex 1) erfordert den Wert „OtherUsername“.",
   "UsernameValidationEmpty": "Bitte geben Sie einen Benutzernamen ein",
   "UsernameValidationOwnUsername": "Sie können Ihren eigenen Benutzernamen nicht eingeben. Verwenden Sie stattdessen die Option „Aktueller Benutzer“.",
   "UsernameValidationNotFound": "Benutzer nicht gefunden, bitte geben Sie einen gültigen Benutzernamen ein",

@@ -1,6 +1,12 @@
 BeforeAll {
     Add-Type -AssemblyName PresentationFramework
+    . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-JsonFile.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Import-ConfigToParams.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Test-ConfigConsistency.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\GUI\Apply-SettingsToUiControls.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\GUI\MainWindow-AppSelection.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\GUI\MainWindow-Deployment.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\GUI\MainWindow-TweaksBuilder.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\GUI\Show-ImportExportConfigWindow.ps1')
 
     # Returns the key, followed by the format arguments, so tests can see which options a description lists.
@@ -176,5 +182,257 @@ Describe 'Get-DeploymentCategoryDetailString' {
         $settings = @([PSCustomObject]@{ Name = 'RestartExplorer'; Value = $true })
 
         Get-DeploymentCategoryDetailString -DeploymentSettings $settings | Should -Match 'ImportExportOptionRegistryBackup'
+    }
+}
+
+Describe 'Import-Configuration in the main window' {
+    BeforeAll {
+        function Get-UserName { 'admin' }
+        function Test-TargetUserName { param($UserName) [PSCustomObject]@{ IsValid = $true; Message = '' } }
+        function Show-MessageBox { param($Message, $Title, $Button, $Icon) }
+
+        # The handlers are script blocks inside Show-MainWindow.ps1, so take the real ones from its source, together
+        # with the FindName lookups they depend on. This way the test follows any change to the window's behavior.
+        $mainWindowPath = Join-Path $PSScriptRoot '..\Scripts\GUI\Show-MainWindow.ps1'
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($mainWindowPath, [ref]$null, [ref]$null)
+        $lookups = @($ast.FindAll({
+                    param($node)
+                    $node -is [System.Management.Automation.Language.AssignmentStatementAst] -and
+                    $node.Left -is [System.Management.Automation.Language.VariableExpressionAst] -and
+                    $node.Right.Extent.Text -match '^\$window\.FindName\(''\w+''\)$'
+                }, $true))
+        $script:Handlers = @($ast.FindAll({
+                    param($node)
+                    $node -is [System.Management.Automation.Language.InvokeMemberExpressionAst] -and
+                    "$($node.Expression).$($node.Member)" -in @(
+                        '$userSelectionCombo.Add_SelectionChanged'
+                        '$ShowCurrentlyAppliedTweaksCheckBox.Add_Checked'
+                        '$ShowCurrentlyAppliedTweaksCheckBox.Add_Unchecked'
+                    )
+                }, $true))
+        $script:MainWindowWiring = [scriptblock]::Create((@($lookups) + $script:Handlers | ForEach-Object { $_.Extent.Text }) -join "`n")
+        $script:MainWindowXaml = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\Schemas\MainWindow.xaml') -Raw) -replace '%LANG:\w+%', 'text'
+
+        function Import-TestConfig {
+            param([hashtable]$Config, [string[]]$Categories)
+
+            $script:PickedCategories = $Categories
+            $Config['Version'] = '1.0'
+            $Config | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $script:ImportPath -Encoding UTF8
+            Import-Configuration -Owner $window -AppsPanel $appsPanel -UiControlMappings $script:UiControlMappings `
+                -UserSelectionCombo $userSelectionCombo -OtherUsernameTextBox $otherUsernameTextBox
+        }
+
+        function Get-PendingActionNames {
+            $detectTweaks = $ShowCurrentlyAppliedTweaksCheckBox.IsChecked -eq $true
+            return @(Get-PendingTweakActions -Window $window -ShowAppliedTweaksMode $detectTweaks | ForEach-Object { "$($_.Action):$($_.FeatureId)" } | Sort-Object)
+        }
+
+        function New-DeploymentConfig {
+            param([int]$UserIndex)
+
+            $deployment = @(@{ Name = 'UserSelectionIndex'; Value = $UserIndex }, @{ Name = 'AppRemovalScopeIndex'; Value = 0 })
+            if ($UserIndex -eq 1) { $deployment += @{ Name = 'OtherUsername'; Value = 'jdoe' } }
+            return $deployment
+        }
+    }
+
+    BeforeEach {
+        $script:Params = @{}
+        $script:FeatureLabelLookup = @{}
+        $script:UndoFeatureLabelLookup = @{}
+        $script:ImportPath = Join-Path $TestDrive 'import.json'
+        $script:UiControlMappings = @{
+            Feature_DisableBing      = @{ Type = 'feature'; FeatureId = 'DisableBing' }
+            Feature_ShowKnownFileExt = @{ Type = 'feature'; FeatureId = 'ShowKnownFileExt' }
+            Group_SearchCombo        = @{ Type = 'group'; Values = @(@{ FeatureIds = @('HideSearchTb') }, @{ FeatureIds = @('ShowSearchIconTb') }) }
+        }
+
+        Mock Show-MessageBox { }
+        Mock Show-ImportExportConfigWindow { $script:PickedCategories }
+        Mock New-Object -ParameterFilter { $TypeName -eq 'Microsoft.Win32.OpenFileDialog' } -MockWith {
+            [PSCustomObject]@{ Title = ''; Filter = ''; DefaultExt = ''; FileName = $script:ImportPath } |
+                Add-Member -MemberType ScriptMethod -Name ShowDialog -Value { $true } -PassThru
+        }
+
+        # The window is loaded but never shown
+        $window = [System.Windows.Markup.XamlReader]::Parse($script:MainWindowXaml)
+
+        # On this system file extensions are already shown and the search icon is already set
+        $bingCheckBox = [System.Windows.Controls.CheckBox]::new()
+        $bingCheckBox | Add-Member -NotePropertyName SystemState -NotePropertyValue $false
+        $fileExtCheckBox = [System.Windows.Controls.CheckBox]::new()
+        $fileExtCheckBox | Add-Member -NotePropertyName SystemState -NotePropertyValue $true
+        $searchCombo = [System.Windows.Controls.ComboBox]::new()
+        'No Change', 'Hide', 'Icon' | ForEach-Object { $searchCombo.Items.Add($_) | Out-Null }
+        $searchCombo | Add-Member -NotePropertyName SystemIndex -NotePropertyValue 2
+        $window.RegisterName('Feature_DisableBing', $bingCheckBox)
+        $window.RegisterName('Feature_ShowKnownFileExt', $fileExtCheckBox)
+        $window.RegisterName('Group_SearchCombo', $searchCombo)
+
+        . $script:MainWindowWiring
+        Reset-TweaksToSystemState -Window $window -LoadSystemState $true
+    }
+
+    It 'attaches the real user selection and detect-tweaks handlers' {
+        $script:Handlers | Should -HaveCount 3
+
+        $userSelectionCombo.SelectedIndex = 1
+        $ShowCurrentlyAppliedTweaksCheckBox.IsChecked | Should -BeFalse
+        $fileExtCheckBox.IsChecked | Should -BeFalse
+
+        $userSelectionCombo.SelectedIndex = 0
+        $ShowCurrentlyAppliedTweaksCheckBox.IsChecked | Should -BeTrue
+        $fileExtCheckBox.IsChecked | Should -BeTrue
+    }
+
+    It 'keeps the imported tweaks and queues no undo when going from user mode <From> to <To>' -ForEach @(
+        foreach ($from in 0..2) { foreach ($to in 0..2) { @{ From = $from; To = $to } } }
+    ) {
+        $userSelectionCombo.SelectedIndex = $From
+
+        Import-TestConfig -Categories 'System Tweaks', 'Deployment Settings' -Config @{
+            Tweaks     = @(@{ Name = 'DisableBing'; Value = $true }, @{ Name = 'HideSearchTb'; Value = $true })
+            Deployment = New-DeploymentConfig -UserIndex $To
+        }
+
+        $userSelectionCombo.SelectedIndex | Should -Be $To
+        if ($To -eq 1) { $otherUsernameTextBox.Text | Should -Be 'jdoe' }
+        $bingCheckBox.IsChecked | Should -BeTrue
+        $searchCombo.SelectedIndex | Should -Be 1
+        Get-PendingActionNames | Should -Be @('Apply:DisableBing', 'Apply:HideSearchTb')
+        Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter { $Message -eq 'ImportExportImportSuccessMessage' }
+    }
+
+    It 'queues no undo when only tweaks are imported' {
+        Import-TestConfig -Categories 'System Tweaks' -Config @{
+            Tweaks     = @(@{ Name = 'DisableBing'; Value = $true })
+            Deployment = New-DeploymentConfig -UserIndex 1
+        }
+
+        $userSelectionCombo.SelectedIndex | Should -Be 0
+        Get-PendingActionNames | Should -Be @('Apply:DisableBing')
+    }
+
+    It 'imports tweaks when detecting applied tweaks is already turned off' {
+        $ShowCurrentlyAppliedTweaksCheckBox.IsChecked = $false
+
+        Import-TestConfig -Categories 'System Tweaks' -Config @{ Tweaks = @(@{ Name = 'DisableBing'; Value = $true }) }
+
+        $ShowCurrentlyAppliedTweaksCheckBox.IsChecked | Should -BeFalse
+        Get-PendingActionNames | Should -Be @('Apply:DisableBing')
+    }
+
+    It 'applies imported tweaks again when the system already has them, like Default Mode' {
+        Import-TestConfig -Categories 'System Tweaks' -Config @{
+            Tweaks = @(@{ Name = 'ShowKnownFileExt'; Value = $true }, @{ Name = 'ShowSearchIconTb'; Value = $true })
+        }
+
+        Get-PendingActionNames | Should -Be @('Apply:ShowKnownFileExt', 'Apply:ShowSearchIconTb')
+    }
+
+    It 'refuses a config for another user without a username before asking what to import' {
+        Mock Write-Error { }
+        $bingCheckBox.IsChecked = $true
+
+        Import-TestConfig -Categories 'System Tweaks', 'Deployment Settings' -Config @{
+            Tweaks     = @(@{ Name = 'HideSearchTb'; Value = $true })
+            Deployment = @(@{ Name = 'UserSelectionIndex'; Value = 1 }, @{ Name = 'OtherUsername'; Value = '' })
+        }
+
+        Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter { $Message -eq 'ImportExportInvalidConfigMessage ConfigOtherUserRequiresUsername' }
+        Should -Invoke Show-ImportExportConfigWindow -Times 0 -Exactly
+        $userSelectionCombo.SelectedIndex | Should -Be 0
+        Get-PendingActionNames | Should -Be @('Apply:DisableBing')
+    }
+
+    It 'leaves the tweak selections alone when only <Category> are imported' -ForEach @(
+        @{ Category = 'Applications' }
+        @{ Category = 'Deployment Settings' }
+    ) {
+        $bingCheckBox.IsChecked = $true
+
+        Import-TestConfig -Categories $Category -Config @{
+            Apps       = @('Some.App')
+            Tweaks     = @(@{ Name = 'HideSearchTb'; Value = $true })
+            Deployment = New-DeploymentConfig -UserIndex 0
+        }
+
+        $ShowCurrentlyAppliedTweaksCheckBox.IsChecked | Should -BeTrue
+        $fileExtCheckBox.IsChecked | Should -BeTrue
+        Get-PendingActionNames | Should -Be @('Apply:DisableBing')
+    }
+}
+
+Describe 'Export-Configuration username check' {
+    BeforeAll {
+        function Show-MessageBox { param($Message, $Title, $Button, $Icon) }
+        function Save-ToFile { param($Config, $FilePath) }
+    }
+
+    BeforeEach {
+        $script:Params = @{}
+        $script:SavedConfig = $null
+        Mock Show-MessageBox { }
+        Mock Save-ToFile { $script:SavedConfig = $Config; $true }
+        Mock Show-ImportExportConfigWindow { $script:PickedCategories }
+        Mock New-Object -ParameterFilter { $TypeName -eq 'Microsoft.Win32.SaveFileDialog' } -MockWith {
+            [PSCustomObject]@{ Title = ''; Filter = ''; DefaultExt = ''; FileName = '' } |
+                Add-Member -MemberType ScriptMethod -Name ShowDialog -Value { $true } -PassThru
+        }
+
+        $controls = New-DeploymentTestControls
+        $controls.UserCombo.SelectedIndex = 1
+        $appsPanel = [System.Windows.Controls.StackPanel]::new()
+        $app = [System.Windows.Controls.CheckBox]::new()
+        $app.Tag = 'Some.App'
+        $app | Add-Member -NotePropertyName AppIds -NotePropertyValue @('Some.App')
+        $app.IsChecked = $true
+        $appsPanel.Children.Add($app) | Out-Null
+        $exportArguments = @{
+            Owner = $controls.Window; AppsPanel = $appsPanel; UiControlMappings = @{}
+            UserSelectionCombo = $controls.UserCombo; OtherUsernameTextBox = $controls.OtherUserBox
+        }
+    }
+
+    It 'asks for a username instead of writing deployment settings the import would refuse' {
+        $script:PickedCategories = 'Applications', 'Deployment Settings'
+        $controls.OtherUserBox.Text = '  '
+
+        Export-Configuration @exportArguments
+
+        Should -Invoke Save-ToFile -Times 0 -Exactly
+        Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter { $Message -eq 'UsernameValidationEmpty' }
+    }
+
+    It 'exports without a username when deployment settings are not included' {
+        $script:PickedCategories = 'Applications'
+
+        Export-Configuration @exportArguments
+
+        $script:SavedConfig.ContainsKey('Deployment') | Should -BeFalse
+        Test-ConfigConsistency -Config $script:SavedConfig | Should -BeNullOrEmpty
+    }
+
+    It 'does not ask for a username when exporting deployment settings for user mode <Index>' -ForEach @(@{ Index = 0 }, @{ Index = 2 }) {
+        $script:PickedCategories = 'Deployment Settings'
+        $controls.UserCombo.SelectedIndex = $Index
+
+        Export-Configuration @exportArguments
+
+        Should -Invoke Show-MessageBox -Times 0 -Exactly -ParameterFilter { $Message -eq 'UsernameValidationEmpty' }
+        Should -Invoke Save-ToFile -Times 1 -Exactly
+        ($script:SavedConfig.Deployment | Where-Object { $_.Name -eq 'UserSelectionIndex' }).Value | Should -Be $Index
+        Test-ConfigConsistency -Config $script:SavedConfig | Should -BeNullOrEmpty
+    }
+
+    It 'exports deployment settings that pass the import check when a username is entered' {
+        $script:PickedCategories = 'Deployment Settings'
+        $controls.OtherUserBox.Text = 'jdoe'
+
+        Export-Configuration @exportArguments
+
+        $script:SavedConfig.Deployment.Name | Should -Contain 'OtherUsername'
+        Test-ConfigConsistency -Config $script:SavedConfig | Should -BeNullOrEmpty
     }
 }

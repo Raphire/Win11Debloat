@@ -322,7 +322,7 @@
   "ConfigInvalidUserSelectionIndex": "O UserSelectionIndex deve ser um valor numérico suportado (0, 1 ou 2).",
   "ConfigScopeRequiresCurrentUserTarget": "O escopo de remoção de apps 'Apenas o usuário atual' (AppRemovalScopeIndex 1) requer o alvo de implantação 'Usuário atual' (UserSelectionIndex 0).",
   "ConfigScopeRequiresOtherUserTarget": "O escopo de remoção de apps 'Apenas o usuário alvo' (AppRemovalScopeIndex 2) requer o alvo de implantação 'Outro usuário' (UserSelectionIndex 1).",
-  "ConfigScopeRequiresOtherUsername": "O escopo de remoção de apps 'Apenas o usuário alvo' (AppRemovalScopeIndex 2) requer um valor 'OtherUsername'.",
+  "ConfigOtherUserRequiresUsername": "O alvo de implantação 'Outro usuário' (UserSelectionIndex 1) requer um valor 'OtherUsername'.",
 
   "UsernameValidationEmpty": "Por favor, insira um nome de usuário",
   "UsernameValidationOwnUsername": "Não é possível inserir seu próprio nome de usuário, use a opção 'Usuário atual'",

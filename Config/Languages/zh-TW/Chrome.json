@@ -289,7 +289,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex 必須是支援的數值 (0、1 或 2)。",
   "ConfigScopeRequiresCurrentUserTarget": "應用程式移除範圍「僅目前使用者」（AppRemovalScopeIndex 1）需要搭配部署目標「目前使用者」（UserSelectionIndex 0）。",
   "ConfigScopeRequiresOtherUserTarget": "應用程式移除範圍「僅目標使用者」（AppRemovalScopeIndex 2）需要搭配部署目標「其他使用者」（UserSelectionIndex 1）。",
-  "ConfigScopeRequiresOtherUsername": "應用程式移除範圍「僅目標使用者」（AppRemovalScopeIndex 2）需要提供 OtherUsername 值。",
+  "ConfigOtherUserRequiresUsername": "部署目標「其他使用者」（UserSelectionIndex 1）需要提供 OtherUsername 值。",
   "UsernameValidationEmpty": "請輸入使用者名稱",
   "UsernameValidationOwnUsername": "無法輸入自己的使用者名稱，請改用「目前使用者」選項",
   "UsernameValidationNotFound": "找不到使用者，請輸入有效的使用者名稱",

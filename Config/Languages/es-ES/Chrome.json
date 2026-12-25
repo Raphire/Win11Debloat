@@ -295,7 +295,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex debe ser un valor numérico admitido (0, 1 o 2).",
   "ConfigScopeRequiresCurrentUserTarget": "El ámbito de eliminación de aplicaciones «Solo el usuario actual» (AppRemovalScopeIndex 1) requiere el destino de implementación «Usuario actual» (UserSelectionIndex 0).",
   "ConfigScopeRequiresOtherUserTarget": "El ámbito de eliminación de aplicaciones «Solo el usuario de destino» (AppRemovalScopeIndex 2) requiere el destino de implementación «Otro usuario» (UserSelectionIndex 1).",
-  "ConfigScopeRequiresOtherUsername": "El ámbito de eliminación de aplicaciones «Solo el usuario de destino» (AppRemovalScopeIndex 2) requiere un valor «OtherUsername».",
+  "ConfigOtherUserRequiresUsername": "El destino de implementación «Otro usuario» (UserSelectionIndex 1) requiere un valor «OtherUsername».",
   "UsernameValidationEmpty": "Escriba un nombre de usuario",
   "UsernameValidationOwnUsername": "No se puede escribir su propio nombre de usuario; use la opción «Usuario actual»",
   "UsernameValidationNotFound": "Usuario no encontrado; escriba un nombre de usuario válido",

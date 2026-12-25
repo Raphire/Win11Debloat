@@ -307,7 +307,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex должен иметь поддерживаемое числовое значение (0, 1 или 2).",
   "ConfigScopeRequiresCurrentUserTarget": "Для области удаления приложений «Только текущий пользователь» (AppRemovalScopeIndex 1) требуется цель развертывания «Текущий пользователь» (UserSelectionIndex 0).",
   "ConfigScopeRequiresOtherUserTarget": "Для области удаления приложений «Только целевой пользователь» (AppRemovalScopeIndex 2) требуется цель развертывания «Другой пользователь» (UserSelectionIndex 1).",
-  "ConfigScopeRequiresOtherUsername": "Для области удаления приложений «Только целевой пользователь» (AppRemovalScopeIndex 2) требуется значение OtherUsername.",
+  "ConfigOtherUserRequiresUsername": "Для цели развертывания «Другой пользователь» (UserSelectionIndex 1) требуется значение OtherUsername.",
   "UsernameValidationEmpty": "Введите имя пользователя",
   "UsernameValidationOwnUsername": "Нельзя ввести собственное имя пользователя. Вместо этого выберите вариант «Текущий пользователь»",
   "UsernameValidationNotFound": "Пользователь не найден. Введите допустимое имя пользователя",

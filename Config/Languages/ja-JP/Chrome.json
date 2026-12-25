@@ -310,7 +310,7 @@
   "ConfigInvalidUserSelectionIndex": "UserSelectionIndex はサポートされている数値 (0、1、または 2) である必要があります。",
   "ConfigScopeRequiresCurrentUserTarget": "アプリの削除対象範囲「現在のユーザーのみ」(AppRemovalScopeIndex 1) には、展開対象「現在のユーザー」(UserSelectionIndex 0) が必要です。",
   "ConfigScopeRequiresOtherUserTarget": "アプリの削除対象範囲「対象ユーザーのみ」(AppRemovalScopeIndex 2) には、展開対象「別のユーザー」(UserSelectionIndex 1) が必要です。",
-  "ConfigScopeRequiresOtherUsername": "アプリの削除対象範囲「対象ユーザーのみ」(AppRemovalScopeIndex 2) には「OtherUsername」の値が必要です。",
+  "ConfigOtherUserRequiresUsername": "展開対象「別のユーザー」(UserSelectionIndex 1) には「OtherUsername」の値が必要です。",
 
   "UsernameValidationEmpty": "ユーザー名を入力してください",
   "UsernameValidationOwnUsername": "ご自身のユーザー名は入力できません。代わりに「現在のユーザー」オプションを使用してください",

@@ -5,7 +5,7 @@ BeforeDiscovery {
 }
 
 BeforeAll {
-    # Load only the checksum functions from the launcher; dot-sourcing Get.ps1 would download and run the script.
+    # Load only the launcher functions under test; dot-sourcing Get.ps1 would download and run the script.
     $tokens = $null
     $parseErrors = $null
     $ast = [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot '..\Scripts\Get.ps1'), [ref]$tokens, [ref]$parseErrors)
@@ -73,22 +73,34 @@ Describe 'Test-FileHashMatch' {
 
 }
 
-Describe 'Launcher archive verification flow' {
+Describe 'Launcher download, unpack and launch flow' {
     # Runs the real Get.ps1 with every download, prompt and process start mocked, so the verification gate itself is
     # exercised (the helper tests above would still pass if the launcher stopped calling them). Nothing reaches the network:
-    # the release data uses .invalid URLs and TEMP points to TestDrive.
+    # the release data uses .invalid URLs and TEMP and TMP point to TestDrive. The launcher unpacks a real, small archive.
     BeforeAll {
         $getScriptPath = Join-Path $PSScriptRoot '..\Scripts\Get.ps1'
         $archiveUrl = 'https://example.invalid/download/Win11Debloat.zip'
         $checksumsUrl = 'https://example.invalid/download/SHA256SUMS'
+
+        $packagePath = Join-Path $TestDrive 'package'
+        New-Item -ItemType Directory -Path (Join-Path $packagePath 'Win11Debloat-1\Scripts') -Force | Out-Null
+        Set-Content -LiteralPath (Join-Path $packagePath 'Win11Debloat-1\Win11Debloat.ps1') -Value 'downloaded'
+        Set-Content -LiteralPath (Join-Path $packagePath 'Win11Debloat-1\Scripts\helper.ps1') -Value 'downloaded'
+        $packageArchive = Join-Path $TestDrive 'package.zip'
+        Compress-Archive -Path (Join-Path $packagePath '*') -DestinationPath $packageArchive
+        $packageBytes = [System.IO.File]::ReadAllBytes($packageArchive)
+        $packageSums = "$((Get-FileHash -LiteralPath $packageArchive).Hash)  Win11Debloat.zip"
     }
 
     BeforeEach {
         $originalTemp = $env:TEMP
+        $originalTmp = $env:TMP
         $env:TEMP = $TestDrive
+        $env:TMP = $TestDrive # Windows checks TMP before TEMP
         $archivePath = Join-Path $TestDrive 'win11debloat.zip'
-        # Remove the archive left by earlier tests
-        Remove-Item -LiteralPath $archivePath -Force -ErrorAction SilentlyContinue
+        $workPath = Join-Path $TestDrive 'Win11Debloat'
+        # Remove the files left by earlier tests
+        Remove-Item -LiteralPath $archivePath, $workPath -Recurse -Force -ErrorAction SilentlyContinue
 
         # Mock bodies read this table, so a test changes it instead of re-creating variables.
         $state = @{
@@ -98,14 +110,22 @@ Describe 'Launcher archive verification flow' {
                     [pscustomobject]@{ name = 'SHA256SUMS'; browser_download_url = $checksumsUrl }
                 )
             }
-            SumsText  = ''
-            ArchiveBytes = [System.Text.Encoding]::ASCII.GetBytes('abc')
+            SumsText     = $packageSums
+            ArchiveBytes = $packageBytes
+            LaunchedPath = $null
+            Launched     = $null
         }
 
         Mock Clear-Host {}
         Mock Read-Host {}
-        Mock Start-Process { throw 'The launcher must not start the script in these tests.' }
-        Mock Expand-Archive { throw 'reached extraction' }
+        # Record the files the launcher would run; no process is started
+        Mock Start-Process {
+            $state.LaunchedPath = [regex]::Match($ArgumentList, '-File "([^"]+)"').Groups[1].Value
+            $helperPath = Join-Path (Split-Path -Parent $state.LaunchedPath) 'Scripts\helper.ps1'
+            $state.Launched = (Get-Content -LiteralPath $state.LaunchedPath, $helperPath) -join ','
+            $process = [pscustomobject]@{ ExitCode = 7 }
+            $process | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value {} -PassThru
+        }
         Mock Invoke-RestMethod {
             switch -Regex ([string]$Uri) {
                 'releases/latest$' { return $state.Release }
@@ -117,6 +137,7 @@ Describe 'Launcher archive verification flow' {
 
     AfterEach {
         $env:TEMP = $originalTemp
+        $env:TMP = $originalTmp
     }
 
     It 'exits without unpacking and deletes the archive when its hash does not match' {
@@ -129,7 +150,7 @@ Describe 'Launcher archive verification flow' {
         $global:LASTEXITCODE | Should -Be 1
         Test-Path -LiteralPath $archivePath | Should -BeFalse
         Should -Invoke Invoke-RestMethod -Times 1 -Exactly -ParameterFilter { $Uri -eq $archiveUrl }
-        Should -Invoke Expand-Archive -Times 0 -Exactly
+        Test-Path -LiteralPath $workPath | Should -BeFalse
         Should -Invoke Start-Process -Times 0 -Exactly
     }
 
@@ -144,18 +165,21 @@ Describe 'Launcher archive verification flow' {
         Test-Path -LiteralPath $archivePath | Should -BeFalse
         Should -Invoke Invoke-RestMethod -Times 1 -Exactly -ParameterFilter { $Uri -eq $checksumsUrl }
         Should -Invoke Invoke-RestMethod -Times 0 -Exactly -ParameterFilter { $Uri -eq $archiveUrl }
-        Should -Invoke Expand-Archive -Times 0 -Exactly
+        Test-Path -LiteralPath $workPath | Should -BeFalse
         Should -Invoke Start-Process -Times 0 -Exactly
     }
 
-    It 'goes on to unpack the archive when its hash matches' {
-        $state.SumsText = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  Win11Debloat.zip'
+    It 'unpacks and launches the archive from the temp folder when its hash matches, and returns the exit code of the script' {
         $ErrorActionPreference = 'Continue'
 
-        { & $getScriptPath *> $null } | Should -Throw '*reached extraction*'
+        & $getScriptPath *> $null
 
+        $global:LASTEXITCODE | Should -Be 7
+        $state.LaunchedPath | Should -Be (Join-Path $workPath 'Win11Debloat.ps1')
+        $state.Launched | Should -Be 'downloaded,downloaded'
         Should -Invoke Invoke-RestMethod -Times 1 -Exactly -ParameterFilter { $Uri -eq $archiveUrl }
-        Should -Invoke Expand-Archive -Times 1 -Exactly
+        Should -Invoke Start-Process -Times 1 -Exactly
+        Test-Path -LiteralPath $archivePath | Should -BeFalse
     }
 
     It 'exits without downloading anything when the release has no <Missing> asset' -ForEach @(
@@ -171,17 +195,138 @@ Describe 'Launcher archive verification flow' {
         $global:LASTEXITCODE | Should -Be 1
         Test-Path -LiteralPath $archivePath | Should -BeFalse
         Should -Invoke Invoke-RestMethod -Times 0 -Exactly -ParameterFilter { $Uri -eq $checksumsUrl -or $Uri -eq $archiveUrl }
-        Should -Invoke Expand-Archive -Times 0 -Exactly
+        Test-Path -LiteralPath $workPath | Should -BeFalse
         Should -Invoke Start-Process -Times 0 -Exactly
     }
 
     It 'downloads the master archive without a checksum for -Dev' {
         $ErrorActionPreference = 'Continue'
 
-        { & $getScriptPath -Dev *> $null } | Should -Throw '*reached extraction*'
+        & $getScriptPath -Dev *> $null
 
         Should -Invoke Invoke-RestMethod -Times 1 -Exactly -ParameterFilter { $Uri -like '*/archive/refs/heads/master.zip' }
         Should -Invoke Invoke-RestMethod -Times 0 -Exactly -ParameterFilter { $Uri -match 'releases/latest$' -or $Uri -eq $checksumsUrl -or $Uri -eq $archiveUrl }
-        Should -Invoke Expand-Archive -Times 1 -Exactly
+        $state.Launched | Should -Be 'downloaded,downloaded'
+    }
+
+    It 'replaces hidden old files and keeps logs and backups' {
+        New-Item -ItemType Directory -Path (Join-Path $workPath 'Scripts'), (Join-Path $workPath 'Logs'), (Join-Path $workPath 'Backups') -Force | Out-Null
+        foreach ($path in 'Win11Debloat.ps1', 'Scripts\helper.ps1', 'Logs\old.log', 'Backups\old.json') {
+            Set-Content -LiteralPath (Join-Path $workPath $path) -Value 'old'
+        }
+        foreach ($path in 'Win11Debloat.ps1', 'Scripts') {
+            (Get-Item -LiteralPath (Join-Path $workPath $path)).Attributes = 'Hidden'
+        }
+        $ErrorActionPreference = 'Continue'
+
+        & $getScriptPath *> $null
+
+        $global:LASTEXITCODE | Should -Be 7
+        $state.Launched | Should -Be 'downloaded,downloaded'
+        @((Get-ChildItem -LiteralPath $workPath -Force).Name | Sort-Object) | Should -Be @('Backups', 'Logs')
+        Get-Content -LiteralPath (Join-Path $workPath 'Logs\old.log') | Should -Be 'old'
+        Get-Content -LiteralPath (Join-Path $workPath 'Backups\old.json') | Should -Be 'old'
+    }
+
+    It 'does not launch an old script that cannot be removed' {
+        New-Item -ItemType Directory -Path $workPath | Out-Null
+        $oldScript = Join-Path $workPath 'Win11Debloat.ps1'
+        Set-Content -LiteralPath $oldScript -Value 'old'
+        $global:LASTEXITCODE = 0
+        $ErrorActionPreference = 'Continue'
+        Mock Read-Host { throw 'PowerShell is in NonInteractive mode.' }
+        $lock = [System.IO.File]::Open($oldScript, 'Open', 'Read', 'None')
+
+        try { & $getScriptPath *> $null }
+        finally { $lock.Dispose() }
+
+        $global:LASTEXITCODE | Should -Be 1
+        Test-Path -LiteralPath $archivePath | Should -BeFalse
+        Should -Invoke Start-Process -Times 0 -Exactly
+    }
+
+    It 'does not launch a leftover script when unpacking fails and the session is <Session>' -ForEach @(
+        @{ Session = 'interactive'; Prompt = {} }
+        @{ Session = 'non-interactive'; Prompt = { throw 'PowerShell is in NonInteractive mode.' } }
+    ) {
+        Mock Read-Host $Prompt
+        New-Item -ItemType Directory -Path $workPath | Out-Null
+        Set-Content -LiteralPath (Join-Path $workPath 'Win11Debloat.ps1') -Value 'old'
+        $state.ArchiveBytes = [System.Text.Encoding]::ASCII.GetBytes('abc')
+        $state.SumsText = "$($script:AbcHash)  Win11Debloat.zip"
+        $global:LASTEXITCODE = 0
+        $ErrorActionPreference = 'Continue'
+
+        & $getScriptPath *> $null
+
+        $global:LASTEXITCODE | Should -Be 1
+        Test-Path -LiteralPath $archivePath | Should -BeFalse
+        # The old script is gone, so the launcher got past the hash check and failed on unpacking
+        Get-ChildItem -LiteralPath $workPath -Force | Should -BeNullOrEmpty
+        Should -Invoke Start-Process -Times 0 -Exactly
+    }
+
+    It 'does not launch anything when the archive has no Win11Debloat.ps1' {
+        $emptyPackage = Join-Path $TestDrive 'empty\Win11Debloat-1'
+        New-Item -ItemType Directory -Path $emptyPackage -Force | Out-Null
+        Set-Content -LiteralPath (Join-Path $emptyPackage 'README.md') -Value 'downloaded'
+        $emptyArchive = Join-Path $TestDrive 'empty.zip'
+        Compress-Archive -Path $emptyPackage -DestinationPath $emptyArchive
+        $state.ArchiveBytes = [System.IO.File]::ReadAllBytes($emptyArchive)
+        $state.SumsText = "$((Get-FileHash -LiteralPath $emptyArchive).Hash)  Win11Debloat.zip"
+        $global:LASTEXITCODE = 0
+        $ErrorActionPreference = 'Continue'
+
+        & $getScriptPath *> $null
+
+        $global:LASTEXITCODE | Should -Be 1
+        Should -Invoke Start-Process -Times 0 -Exactly
+    }
+
+    It 'does not use files from a similar folder when the temp path contains wildcard characters' {
+        $env:TEMP = $env:TMP = Join-Path $TestDrive 'temp[1]'
+        New-Item -ItemType Directory -Path $env:TEMP | Out-Null
+        $similarFolder = Join-Path $TestDrive 'temp1\Win11Debloat\Win11Debloat-1'
+        New-Item -ItemType Directory -Path $similarFolder -Force | Out-Null
+        Set-Content -LiteralPath (Join-Path $similarFolder 'Win11Debloat.ps1') -Value 'planted'
+        $ErrorActionPreference = 'Continue'
+
+        & $getScriptPath *> $null
+
+        $global:LASTEXITCODE | Should -Be 7
+        $state.LaunchedPath | Should -Be (Join-Path $env:TEMP 'Win11Debloat\Win11Debloat.ps1')
+        $state.Launched | Should -Be 'downloaded,downloaded'
+        Get-ChildItem -LiteralPath $env:TEMP -Recurse -File | Should -BeNullOrEmpty
+    }
+
+    It 'returns the exit code of the script when the final cleanup fails' {
+        Mock Start-Process {
+            $state.Lock = [System.IO.File]::Open((Join-Path $workPath 'Win11Debloat.ps1'), 'Open', 'Read', 'None')
+            $process = [pscustomobject]@{ ExitCode = 7 }
+            $process | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value {} -PassThru
+        }
+        $global:LASTEXITCODE = 0
+        $ErrorActionPreference = 'Stop'
+
+        try { & $getScriptPath *> $null }
+        finally { $state.Lock.Dispose() }
+
+        $global:LASTEXITCODE | Should -Be 7
+    }
+
+    It 'stops without touching the target when the work folder is a junction' {
+        $target = Join-Path $TestDrive 'junction-target'
+        New-Item -ItemType Directory -Path $target | Out-Null
+        Set-Content -LiteralPath (Join-Path $target 'important.txt') -Value 'keep'
+        New-Item -ItemType Junction -Path $workPath -Target $target | Out-Null
+        $global:LASTEXITCODE = 0
+        $ErrorActionPreference = 'Continue'
+
+        try { & $getScriptPath *> $null }
+        finally { [System.IO.Directory]::Delete($workPath) } # Removes only the junction
+
+        $global:LASTEXITCODE | Should -Be 1
+        @((Get-ChildItem -LiteralPath $target -Force).Name) | Should -Be @('important.txt')
+        Should -Invoke Start-Process -Times 0 -Exactly
     }
 }

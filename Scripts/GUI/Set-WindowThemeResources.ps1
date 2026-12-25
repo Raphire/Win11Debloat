@@ -8,7 +8,8 @@
     category and resource name (e.g. "AppAccentColor"). Additionally loads and
     merges shared XAML styles from the script's SharedStylesSchema path if
     available. Also resolves the icon font: Segoe Fluent Icons on Windows 11
-    and Segoe MDL2 Assets on Windows 10.
+    and Segoe MDL2 Assets on Windows 10. When a language is loaded, sets it on the
+    window, its MainMenu and tooltips, so WPF picks fallback fonts for that language.
 
     .PARAMETER window
     The WPF Window whose resource dictionary will be populated.

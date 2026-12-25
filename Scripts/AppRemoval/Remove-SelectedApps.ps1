@@ -141,7 +141,7 @@ function Remove-SelectedApps {
 
     .OUTPUTS
     System.String[]. Installed package names and, for all users, provisioned package names.
-    $null when a lookup failed, so that no app is skipped.
+    $null when a lookup failed or found nothing, so that no app is skipped.
 #>
 function Get-AppxRemovalPackageNames {
     try {
@@ -335,6 +335,10 @@ function Write-WinGetUninstallOutput {
 <#
     .SYNOPSIS
     Removes an app via Remove-AppxPackage / Remove-ProvisionedAppxPackage.
+
+    .DESCRIPTION
+    During a batch with a package list from Get-AppxRemovalPackageNames, an app that is not in that
+    list counts as removed without another lookup. That list covers the selected app-removal target.
 
     .PARAMETER app
     The package identifier to remove (e.g. 'Clipchamp.Clipchamp').

@@ -72,13 +72,36 @@ Describe 'Get-StartMenuUserNameFromPath' {
         Get-Content -LiteralPath $startMenuFile -Raw | Should -Match 'current'
     }
 
-    It 'preserves a recoverable copy of the current layout when restoring fails' {
+    It 'puts the current layout back when the backup cannot be read' {
+        $script:Params = @{}
+        $testDirectory = Join-Path $TestDrive 'Users\LockedBackup\AppData\Local\LocalState'
+        New-Item -ItemType Directory -Path $testDirectory -Force | Out-Null
+        $startMenuFile = Join-Path $testDirectory 'start2.bin'
+        $backupFile = Join-Path $testDirectory 'Win11Debloat-StartBackup-20260101_120000.bak'
+        Set-Content -LiteralPath $startMenuFile -Value 'current'
+        Set-Content -LiteralPath $backupFile -Value 'backup'
+
+        $handle = [System.IO.File]::Open($backupFile, 'Open', 'Read', 'None')
+        try {
+            $result = Restore-StartMenuFromBackup -StartMenuBinFile $startMenuFile
+        }
+        finally {
+            $handle.Dispose()
+        }
+
+        $result.Result | Should -BeFalse
+        Get-Content -LiteralPath $startMenuFile | Should -Be 'current'
+        @(Get-ChildItem -LiteralPath $testDirectory).Count | Should -Be 2
+    }
+
+    It 'keeps and names the safety copy when the current layout cannot be put back' {
         $script:Params = @{}
         $startMenuFile = Join-Path $TestDrive 'start2.bin'
         $backupFile = Join-Path $TestDrive 'Win11Debloat-StartBackup-20260101_120000.bak'
         Set-Content -LiteralPath $startMenuFile -Value 'current'
         Set-Content -LiteralPath $backupFile -Value 'backup'
         Mock Copy-Item { throw 'disk full' }
+        Mock Move-Item { throw 'cannot move back' } -ParameterFilter { $Destination -eq $startMenuFile }
 
         $result = Restore-StartMenuFromBackup -StartMenuBinFile $startMenuFile -BackupFilePath $backupFile
 
@@ -87,6 +110,7 @@ Describe 'Get-StartMenuUserNameFromPath' {
         $restoreCopies = @(Get-ChildItem -LiteralPath $TestDrive -Filter 'Win11Debloat-StartRestore-*.bak')
         $restoreCopies.Count | Should -Be 1
         Get-Content -LiteralPath $restoreCopies[0].FullName -Raw | Should -Match 'current'
+        $result.Message | Should -Match ([regex]::Escape($restoreCopies[0].Name))
     }
 
     It 'leaves the original layout in place when it cannot be moved for restore' {

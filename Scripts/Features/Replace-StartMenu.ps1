@@ -376,8 +376,9 @@ function Get-StartMenuBackupPath {
     Restores a user's start menu from a backup file.
 
     .DESCRIPTION
-    Moves the current start2.bin to a .restore.bak safety copy, then copies
-    the specified backup file into place. Returns a PSCustomObject with
+    Moves the current start2.bin to a Win11Debloat-StartRestore-*.bak safety
+    copy, then copies the specified backup file into place. When that fails,
+    the current start2.bin is put back. Returns a PSCustomObject with
     UserName, Result ($true/$false), and Message properties describing
     the outcome.
 
@@ -472,6 +473,7 @@ function Restore-StartMenuFromBackup {
         }
     }
 
+    $movedAside = $false
     try {
         if (Test-Path -LiteralPath $StartMenuBinFile) {
             # The name is predictable, and moving to a linked folder would put the file inside that folder
@@ -479,6 +481,7 @@ function Restore-StartMenuFromBackup {
                 throw 'the safety copy of the current layout would be written to a junction or symbolic link'
             }
             Move-Item -LiteralPath $StartMenuBinFile -Destination $currentBinBackup -Force -ErrorAction Stop
+            $movedAside = $true
         }
 
         # Literal, so that a name with [ ] cannot copy another file than the one checked above
@@ -490,10 +493,20 @@ function Restore-StartMenuFromBackup {
         }
     }
     catch {
+        $failure = $_.Exception.Message
+        if ($movedAside) {
+            try {
+                Move-Item -LiteralPath $currentBinBackup -Destination $StartMenuBinFile -Force -ErrorAction Stop
+            }
+            catch {
+                $failure += " (the previous layout is kept in $restoreBackupFileName)"
+            }
+        }
+
         return [PSCustomObject]@{
             UserName = $userName
             Result = $false
-            Message = Get-Translation -Key 'StartMenuRestoreFailedForUser' -FormatArgs @($userName, $_.Exception.Message)
+            Message = Get-Translation -Key 'StartMenuRestoreFailedForUser' -FormatArgs @($userName, $failure)
         }
     }
 }

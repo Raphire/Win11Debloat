@@ -214,12 +214,12 @@ Describe 'Get-Translation' {
     }
 
     It 'looks up a Field on a Features entry' {
-        Get-Translation -Key 'DisableTelemetry' -Field 'Label' -Lang $script:EnLang | Should -Be 'Disable telemetry'
-        Get-Translation -Key 'DisableTelemetry' -Field 'ToolTip' -Lang $script:EnLang | Should -Be 'Disables telemetry collection.'
+        Get-Translation -Key 'DisableTelemetry' -Field 'Label' -Section 'Features' -Lang $script:EnLang | Should -Be 'Disable telemetry'
+        Get-Translation -Key 'DisableTelemetry' -Field 'ToolTip' -Section 'Features' -Lang $script:EnLang | Should -Be 'Disables telemetry collection.'
     }
 
     It 'looks up a Field on a Categories entry' {
-        Get-Translation -Key 'PrivacySuggestedContent' -Field 'Label' -Lang $script:EnLang | Should -Be 'Privacy & Suggested Content'
+        Get-Translation -Key 'PrivacySuggestedContent' -Field 'Label' -Section 'Categories' -Lang $script:EnLang | Should -Be 'Privacy & Suggested Content'
     }
 
     It 'looks up a Field on an Apps entry' {
@@ -228,7 +228,7 @@ Describe 'Get-Translation' {
     }
 
     It 'looks up a Field on a UiGroups entry' {
-        Get-Translation -Key 'SearchIcon' -Field 'Label' -Lang $script:EnLang | Should -Be 'Taskbar search style'
+        Get-Translation -Key 'SearchIcon' -Field 'Label' -Section 'UiGroups' -Lang $script:EnLang | Should -Be 'Taskbar search style'
     }
 
     It 'resolves the correct section for a key that exists as both a FeatureId and a GroupId' {
@@ -245,7 +245,7 @@ Describe 'Get-Translation' {
     }
 
     It 'returns the key itself when the field is missing on an entry that exists' {
-        Get-Translation -Key 'DisableTelemetry' -Field 'UndoLabel' -Lang $script:EnLang | Should -Be 'DisableTelemetry'
+        Get-Translation -Key 'DisableTelemetry' -Field 'UndoLabel' -Section 'Features' -Lang $script:EnLang | Should -Be 'DisableTelemetry'
     }
 
     It 'falls back to en-US for a key missing from the active language' {
@@ -259,6 +259,14 @@ Describe 'Get-Translation' {
     It 'resolves a plural-suffixed key by count, falling back to the bare key' {
         Get-Translation -Key 'AppsSelectedCount' -Count 1 -Lang $script:EnLang | Should -Be '{0} app selected'
         Get-Translation -Key 'AppsSelectedCount' -Count 5 -Lang $script:EnLang | Should -Be '{0} apps selected'
+    }
+
+    It 'uses the plural form of the fallback language when the active language misses a plural key' {
+        # Russian has 'many' for 5 and 'one' for 21, English has 'other' for both.
+        $lang = [PSCustomObject]@{ LanguageCode = 'ru-RU'; Chrome = [PSCustomObject]@{}; Fallback = $script:EnLang }
+
+        Get-Translation -Key 'AppsSelectedCount' -Count 5 -FormatArgs @(5) -Lang $lang | Should -Be '5 apps selected'
+        Get-Translation -Key 'AppsSelectedCount' -Count 21 -FormatArgs @(21) -Lang $lang | Should -Be '21 apps selected'
     }
 
     It 'substitutes FormatArgs into the resolved string' {

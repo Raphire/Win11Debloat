@@ -153,7 +153,7 @@ function Get-PluralCategory {
         # defines 'many' for whole multiples of 1,000,000, but it is deliberately not
         # returned here: the catalogs ship no '_many' variants, and a category with no
         # matching key falls through to the bare key (which does not exist) rather than
-        # to '_other', so returning 'many' would print the raw key name at that count.
+        # to '_other', so returning 'many' would show the English text at that count.
         'fr' {
             if ($Count -le 1) {
                 return 'one'
@@ -222,56 +222,13 @@ function Get-LanguageFallbackChain {
 
 <#
     .SYNOPSIS
-        Finds the named section object (Chrome, Features, UiGroups, Categories, or Apps) that owns a key.
-
-    .DESCRIPTION
-        A FeatureId, GroupId, and CategoryId aren't guaranteed to be disjoint (Config/Features.json
-        can and does reuse the same string as both a GroupId and a FeatureId), so the default search
-        order below is only a fallback for callers who don't know which section their key belongs to.
-        Pass -Section to look in exactly one section instead of guessing from the order.
-#>
-function Find-TranslationSection {
-    param(
-        [Parameter(Mandatory)]
-        [object]$Lang,
-        [Parameter(Mandatory)]
-        [string]$Key,
-        [ValidateSet('', 'Chrome', 'Features', 'UiGroups', 'Categories', 'Apps')]
-        [string]$Section = ''
-    )
-
-    if ($Section) {
-        $sectionObject = $Lang.$Section
-        if ($sectionObject -and $sectionObject.PSObject.Properties[$Key]) {
-            return $sectionObject
-        }
-        return $null
-    }
-
-    foreach ($sectionName in 'Chrome', 'Features', 'UiGroups', 'Categories', 'Apps') {
-        $sectionObject = $Lang.$sectionName
-        if ($sectionObject -and $sectionObject.PSObject.Properties[$Key]) {
-            return $sectionObject
-        }
-    }
-
-    return $null
-}
-
-<#
-    .SYNOPSIS
         Looks up a translated value from the active language, falling back to en-US, then to the key itself.
 
     .DESCRIPTION
-        Chrome.json keys are flat strings, so -Field is omitted for those. Features/UiGroups/Categories/Apps
-        keys (FeatureId/GroupId/CategoryId/AppId) resolve to an object, so -Field picks the property on it
-        (Label, ToolTip, ApplyText, UndoLabel, ApplyUndoText for Features/UiGroups/Categories;
-        FriendlyName, Description for Apps). One generic lookup covers every section instead of a
-        separate function per section.
-
-        A FeatureId and a GroupId aren't guaranteed to be distinct strings, so pass -Section
-        ('Features', 'UiGroups', 'Categories', or 'Apps') whenever the caller knows which one it
-        means, rather than relying on Find-TranslationSection's search order to guess correctly.
+        Chrome keys are flat strings, so -Section and -Field are omitted for those. Keys in the other
+        sections (FeatureId/GroupId/CategoryId/AppId) resolve to an object, so -Field picks the property
+        on it (Label, ToolTip, ApplyText, UndoLabel, ApplyUndoText for Features/UiGroups/Categories;
+        FriendlyName, Description for Apps).
 
         When -Count is supplied, tries the plural-suffixed key ("$Key`_$category") before the bare key,
         so callers don't need to add a plural variant for every string, only the ones that need one.
@@ -282,51 +239,37 @@ function Get-Translation {
     param(
         [Parameter(Mandatory)]
         [string]$Key,
-        [string]$Field = $null,
+        [string]$Field,
         [object]$Lang = $script:Lang,
-        [Nullable[int]]$Count = $null,
-        [object[]]$FormatArgs = $null,
-        [ValidateSet('', 'Chrome', 'Features', 'UiGroups', 'Categories', 'Apps')]
-        [string]$Section = ''
+        [Nullable[int]]$Count,
+        [object[]]$FormatArgs,
+        [ValidateSet('Chrome', 'Features', 'UiGroups', 'Categories', 'Apps')]
+        [string]$Section = 'Chrome'
     )
 
-    if (-not $Lang) {
-        return $Key
-    }
-
-    $lookupKeys = @($Key)
-    if ($null -ne $Count) {
-        $category = Get-PluralCategory -LanguageCode $Lang.LanguageCode -Count $Count
-        $lookupKeys = @("${Key}_$category", $Key)
-    }
-
     $resolved = $Key
-    :langLoop foreach ($candidateLang in (Get-LanguageFallbackChain -Lang $Lang)) {
-        foreach ($lookupKey in $lookupKeys) {
-            $sectionObject = Find-TranslationSection -Lang $candidateLang -Key $lookupKey -Section $Section
-            if (-not $sectionObject) { continue }
+    :language foreach ($language in $Lang, $Lang.Fallback) {
+        $catalog = $language.$Section
+        if (-not $catalog) { continue }
 
-            $entry = $sectionObject.$lookupKey
-            if ($Field) {
-                if ($entry.PSObject.Properties[$Field]) {
-                    $resolved = [string]$entry.$Field
-                    break langLoop
-                }
-                continue
+        # Each language has its own plural rule, so the fallback needs its own suffix.
+        $names = if ($null -ne $Count) { "${Key}_$(Get-PluralCategory -LanguageCode $language.LanguageCode -Count $Count)", $Key } else { $Key }
+        foreach ($name in $names) {
+            $entry = $catalog.PSObject.Properties[$name]
+            if ($entry -and $Field) { $entry = $entry.Value.PSObject.Properties[$Field] }
+            if ($entry) {
+                $resolved = [string]$entry.Value
+                break language
             }
-
-            $resolved = [string]$entry
-            break langLoop
         }
     }
 
-    if ($null -ne $FormatArgs -and $FormatArgs.Count -gt 0) {
+    if ($FormatArgs.Count -gt 0) {
         try {
             return $resolved -f $FormatArgs
         }
         catch {
             Write-Warning "Translation '$Key' has a placeholder mismatch with its format arguments: $($_.Exception.Message)"
-            return $resolved
         }
     }
 

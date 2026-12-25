@@ -12,14 +12,15 @@
 function Update-WindowLanguageResources {
     param([System.Windows.Window]$Window)
 
-    $keys = @(foreach ($language in (Get-LanguageFallbackChain -Lang $script:Lang)) {
-        $language.Chrome.PSObject.Properties.Name
-    }) | Sort-Object -Unique
+    # The active language goes last, so it replaces the English fallback texts.
+    $texts = @{}
+    foreach ($language in $script:Lang.Fallback, $script:Lang) {
+        foreach ($entry in $language.Chrome.PSObject.Properties) { $texts["Language_$($entry.Name)"] = [string]$entry.Value }
+    }
     # Popups and context menus can have a separate resource lookup tree.
     $targets = @($Window, $Window.FindName('MainMenu'), $Window.FindName('PresetsPopup'), $Window.FindName('TweaksPresetsPopup')) | Where-Object { $null -ne $_ }
-    foreach ($key in $keys) {
-        $text = Get-Translation -Key $key -Section 'Chrome'
-        foreach ($target in $targets) { $target.Resources["Language_$key"] = $text }
+    foreach ($target in $targets) {
+        foreach ($name in $texts.Keys) { $target.Resources[$name] = $texts[$name] }
     }
     Set-SupportLinkIcon -Icon $Window.FindName('KofiIcon')
 }

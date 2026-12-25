@@ -10,7 +10,7 @@ function Show-CliDefaultModeAppRemovalOptions {
         Write-Host " (n) Don't remove any apps" -ForegroundColor Yellow
         Write-Host " (1) Only remove the default selection of apps" -ForegroundColor Yellow
         Write-Host " (2) Manually select which apps to remove" -ForegroundColor Yellow
-        $RemoveAppsInput = Read-Host "Do you want to remove any apps? Apps will be removed for all users (n/1/2)"
+        $RemoveAppsInput = Read-Host "Do you want to remove any apps? Apps will be removed for $(Get-FriendlyTargetUserName) (n/1/2)"
 
         # Show app selection form if user entered option 3
         if ($RemoveAppsInput -eq '2') {

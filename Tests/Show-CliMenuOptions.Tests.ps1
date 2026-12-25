@@ -9,6 +9,8 @@ BeforeAll {
     function Wait-ForKeyPress {}
     function Show-AppSelectionWindow { $false }
 
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-TargetUserForAppRemoval.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-FriendlyTargetUserName.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\CLI\Write-CliHeader.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\CLI\Write-PendingChanges.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\CLI\Show-CliAppRemoval.ps1')
@@ -70,6 +72,34 @@ Describe 'Show-CliMenuOptions' {
         Should -Invoke Write-Output -Times 1 -Exactly -ParameterFilter {
             $InputObject -eq "- $(Get-Translation -Key 'DisableTelemetry' -Field 'Label' -Section 'Features')"
         }
+    }
+
+    It 'names the app removal scope before confirmation: <Expected>' -ForEach @(
+        @{ Target = $null; Expected = 'all users' }
+        @{ Target = 'AllUsers'; Expected = 'all users' }
+        @{ Target = 'CurrentUser'; Expected = 'the current user' }
+        @{ Target = 'Bob'; Expected = 'user Bob' }
+    ) {
+        $script:Params = @{ RemoveApps = $true; Apps = 'Default' }
+        if ($Target) { $script:Params['AppRemovalTarget'] = $Target }
+        $script:ControlParams = @('WhatIf', 'Silent', 'AppRemovalTarget')
+        $script:InputQueue = @('')
+
+        Write-PendingChanges
+
+        Should -Invoke Write-Output -Times 1 -Exactly -ParameterFilter { $InputObject -eq "- Remove 2 apps for ${Expected}:" }
+    }
+
+    It 'names the app removal scope when asking which apps to remove: <Expected>' -ForEach @(
+        @{ Target = $null; Expected = 'all users' }
+        @{ Target = 'CurrentUser'; Expected = 'the current user' }
+    ) {
+        if ($Target) { $script:Params['AppRemovalTarget'] = $Target }
+        $script:InputQueue = @('n')
+
+        Show-CliDefaultModeAppRemovalOptions | Should -Be 'n'
+
+        Should -Invoke Read-Host -Times 1 -Exactly -ParameterFilter { $Prompt -like "*Apps will be removed for $Expected (n/1/2)" }
     }
 
     It 'returns the saved-settings menu option only when the file is available' {

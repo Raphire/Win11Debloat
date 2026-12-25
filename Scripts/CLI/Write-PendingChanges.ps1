@@ -5,8 +5,8 @@
     .DESCRIPTION
         Iterates over every non-control parameter in $script:Params and emits a
         human-readable line for each change that will be applied. For the
-        'RemoveApps' parameter the list of targeted app names is displayed
-        inline. Feature labels are resolved from the language catalogs when available;
+        'RemoveApps' parameter the removal scope and the list of targeted app names
+        are displayed inline. Feature labels are resolved from the language catalogs when available;
         otherwise the raw parameter name is used as a fallback.
 
         After printing the summary the function pauses until the user presses
@@ -40,7 +40,7 @@ function Write-PendingChanges {
                     continue
                 }
 
-                Write-Output "- Remove $($appsList.Count) apps:"
+                Write-Output "- Remove $($appsList.Count) apps for $(Get-FriendlyTargetUserName):"
                 Write-Host $appsList -ForegroundColor DarkGray
                 continue
             }

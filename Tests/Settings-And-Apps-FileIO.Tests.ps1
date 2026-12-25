@@ -13,6 +13,8 @@ BeforeAll {
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-AppDetailsFromJson.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-AppPresetsFromJson.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Get-ValidatedAppList.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Generate-AppsList.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\GUI\MainWindow-Deployment.ps1')
     $script:JsonFixturePath = Join-Path $PSScriptRoot 'TestData\JsonFileLoading'
     $script:LanguagesPath = Join-Path $PSScriptRoot '..\Config\Languages'
     $script:Lang = Import-LanguageFile -LanguageCode 'en-US'
@@ -79,15 +81,17 @@ Describe 'Import-Settings' {
 Describe 'Save-Settings' {
     BeforeEach {
         $script:SavedSettingsFilePath = Join-Path $TestDrive 'LastUsedSettings.json'
-        $script:ControlParams = @('Silent', 'WhatIf')
+        $script:ControlParams = @('Silent', 'WhatIf', 'User', 'Sysprep', 'AppRemovalTarget')
         $script:Features = @{ Feature = [PSCustomObject]@{ FeatureId = 'Feature' } }
+        # Listed as features too, so that only the control parameter check can exclude them
+        foreach ($name in $script:ControlParams) { $script:Features[$name] = [PSCustomObject]@{ FeatureId = $name } }
         Mock Save-ToFile { $true }
         Mock Write-Host {}
         Mock Write-Output {}
     }
 
-    It 'saves only feature parameters and excludes control or unknown parameters' {
-        $script:Params = @{ Feature = 'configured'; Silent = $true; Unknown = 42 }
+    It 'saves only feature parameters and excludes the target user, removal scope and other control or unknown parameters' {
+        $script:Params = @{ Feature = 'configured'; AppRemovalTarget = 'CurrentUser'; User = 'Alice'; Sysprep = $true; Silent = $true; Unknown = 42 }
 
         Save-Settings
 
@@ -113,6 +117,115 @@ Describe 'Save-Settings' {
 
         { Save-Settings } | Should -Not -Throw
         Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -like 'Error:*' }
+    }
+}
+
+Describe 'Saving and replaying the last used settings' {
+    BeforeEach {
+        $script:SavedSettingsFilePath = Join-Path $TestDrive 'LastUsedSettings.json'
+        Remove-Item -LiteralPath $script:SavedSettingsFilePath -ErrorAction Ignore
+        $script:ControlParams = @('Silent', 'WhatIf', 'User', 'Sysprep', 'RunSavedSettings', 'AppRemovalTarget')
+        $script:Features = @{}
+        foreach ($featureId in 'RemoveApps', 'Apps', 'CreateRestorePoint', 'DisableBing') {
+            $script:Features[$featureId] = [PSCustomObject]@{ FeatureId = $featureId; MinVersion = $null; MaxVersion = $null }
+        }
+        $script:UndoParams = @{}
+        Mock Get-ItemPropertyValue { 22631 }
+        Mock Write-Host {}
+
+        function Save-TestRun {
+            param([hashtable]$Run)
+
+            $script:Params = $Run
+            Save-Settings
+        }
+    }
+
+    It 'leaves the file unchanged after an undo-only run <Case>' -ForEach @(
+        @{ Case = 'without a restore point'; Run = @{} }
+        @{ Case = 'with a restore point'; Run = @{ CreateRestorePoint = $true } }
+        @{ Case = 'for another user'; Run = @{ CreateRestorePoint = $true; User = 'Bob' } }
+    ) {
+        Save-TestRun -Run @{ DisableBing = $true; RemoveApps = $true; Apps = 'One.App'; AppRemovalTarget = 'CurrentUser' }
+        $before = Get-Content -LiteralPath $script:SavedSettingsFilePath -Raw
+        $script:UndoParams = @{ DisableBing = $true }
+
+        Save-TestRun -Run $Run.Clone()
+
+        Get-Content -LiteralPath $script:SavedSettingsFilePath -Raw | Should -Be $before
+    }
+
+    It 'creates no file for an undo-only run' {
+        $script:UndoParams = @{ DisableBing = $true }
+
+        Save-TestRun -Run @{ CreateRestorePoint = $true }
+
+        Test-Path -LiteralPath $script:SavedSettingsFilePath | Should -BeFalse
+    }
+
+    It 'still saves just the applied tweak when a run also undoes one' {
+        Save-TestRun -Run @{ RemoveApps = $true; Apps = 'One.App'; AppRemovalTarget = 'CurrentUser' }
+        $script:UndoParams = @{ DisableTelemetry = $true }
+
+        Save-TestRun -Run @{ DisableBing = $true }
+
+        $saved = Get-Content -LiteralPath $script:SavedSettingsFilePath -Raw | ConvertFrom-Json
+        @($saved.Settings).Name | Should -Be 'DisableBing'
+    }
+
+    It 'does not save an app list that the run did not use' {
+        Save-TestRun -Run @{ DisableBing = $true; Apps = 'One.App' }
+
+        $saved = Get-Content -LiteralPath $script:SavedSettingsFilePath -Raw | ConvertFrom-Json
+        @($saved.Settings).Name | Should -Be 'DisableBing'
+    }
+
+    It 'saves switches as booleans' {
+        Save-TestRun -Run @{ DisableBing = [switch]$true; CreateRestorePoint = [switch]$true }
+
+        $saved = Get-Content -LiteralPath $script:SavedSettingsFilePath -Raw | ConvertFrom-Json
+        @($saved.Settings) | Should -HaveCount 2
+        foreach ($setting in $saved.Settings) {
+            $setting.Value | Should -BeOfType [bool]
+            $setting.Value | Should -BeTrue
+        }
+    }
+
+    It 'saves the default app list as app IDs' {
+        $script:AppsListFilePath = Join-Path $TestDrive 'DefaultApps.json'
+        '{"Apps":[{"AppId":"One.App","SelectedByDefault":true},{"AppId":["Two.App","Two.Alias"],"SelectedByDefault":true},{"AppId":"Other.App","SelectedByDefault":false}]}' |
+            Set-Content -LiteralPath $script:AppsListFilePath -Encoding UTF8
+
+        Save-TestRun -Run @{ RemoveApps = $true; Apps = 'Default' }
+
+        $saved = Get-Content -LiteralPath $script:SavedSettingsFilePath -Raw | ConvertFrom-Json
+        ($saved.Settings | Where-Object { $_.Name -eq 'Apps' }).Value | Should -Be 'One.App,Two.App,Two.Alias'
+        # The run itself keeps using the parameter as it was passed
+        $script:Params['Apps'] | Should -Be 'Default'
+    }
+
+    It 'replays the saved default apps in the CLI and the GUI preset' {
+        $script:AppsListFilePath = Join-Path $PSScriptRoot '..\Config\Apps.json'
+        $defaultApps = @(Import-AppsFromFile $script:AppsListFilePath)
+        Save-TestRun -Run @{ RemoveApps = $true; Apps = 'Default' }
+        $script:Params = @{}
+
+        Import-Settings -filePath $script:SavedSettingsFilePath
+
+        $defaultApps | Should -Not -BeNullOrEmpty
+        $script:Params['RemoveApps'] | Should -BeTrue
+        @(Generate-AppsList) | Should -Be $defaultApps
+        @(Get-SavedAppIdsFromSettingsJson -SettingsJson (Import-JsonFile -filePath $script:SavedSettingsFilePath -expectedVersion '1.0')) | Should -Be $defaultApps
+    }
+
+    It 'still replays switches saved as objects by older versions' {
+        '{"Version":"1.0","Settings":[{"Name":"DisableBing","Value":{"IsPresent":true}}]}' |
+            Set-Content -LiteralPath $script:SavedSettingsFilePath -Encoding UTF8
+        $script:Params = @{}
+
+        Import-Settings -filePath $script:SavedSettingsFilePath
+
+        $script:Params.ContainsKey('DisableBing') | Should -BeTrue
     }
 }
 

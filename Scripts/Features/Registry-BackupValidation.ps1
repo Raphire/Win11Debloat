@@ -307,6 +307,15 @@ function Test-RegistryValueMayExecuteCode {
         [regex]::IsMatch($ValueName, '^(?:DelegateExecute|ExplorerCommandHandler|ScriptletURL|DllSurrogate|DllSurrogateExecutable)$', $options)
 }
 
+<#
+    .SYNOPSIS
+        Checks whether a backed-up value may be restored without a warning about executable settings.
+
+    .DESCRIPTION
+        Returns $true for values that can not start code and for empty text values. Any other
+        value must have the same kind and exactly the same data as a value for that path and
+        name in TrustedValueMap.
+#>
 function Test-RegistryExecutableValueDataAllowed {
     param($Snapshot, [string]$Path, [hashtable]$TrustedValueMap)
 
@@ -335,7 +344,8 @@ function Test-RegistryExecutableValueDataAllowed {
         Uses trusted feature plans to warn and discard unknown values and keys, then
         converts legacy absent keys into scoped missing-value snapshots. Retained data
         still undergoes normal validation. The input snapshots are not modified.
-        When SkippedEntries is supplied, every discarded value and key is added to it.
+        When SkippedEntries is supplied, every discarded value is added to it. A discarded
+        key is only added when it has no values of its own.
 #>
 function ConvertTo-CompatibleRegistryKeySnapshots {
     param(
@@ -490,6 +500,13 @@ function New-RegistryNameMap {
     return [hashtable]::new([System.StringComparer]::OrdinalIgnoreCase)
 }
 
+<#
+    .SYNOPSIS
+        Converts capture plans into a lookup table of what a backup may restore.
+
+    .DESCRIPTION
+        The keys are normalized registry paths. Plans with an unsupported path are left out.
+#>
 function New-RegistryBackupAllowListPlanMap {
     param(
         [Parameter(Mandatory)]

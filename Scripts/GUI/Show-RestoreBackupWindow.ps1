@@ -4,7 +4,8 @@
 
     .OUTPUTS
         PSCustomObject
-        RegistryMayHaveChanged is also $true when the restore failed for only some registry keys.
+        RegistryMayHaveChanged is $true after a restore, also when it failed for one or more
+        registry keys. It is $false with -WhatIf.
 #>
 function Show-RestoreBackupWindow {
     param(

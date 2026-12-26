@@ -190,6 +190,19 @@ Describe 'Set-StoreSearchSuggestionsEnabled' {
         Test-Path -LiteralPath $script:storeDatabase | Should -BeFalse
     }
 
+    It 'applies, detects and undoes the tweak in a folder with brackets in its name' {
+        $folder = Join-Path $script:storeFolder 'Folder[1]'
+        [System.IO.Directory]::CreateDirectory($folder) | Out-Null
+        $database = Join-Path $folder 'store.db'
+        [System.IO.File]::WriteAllText($database, 'database')
+
+        Set-StoreSearchSuggestionsDisabled -StoreAppsDatabase $database | Should -BeTrue
+        Test-StoreSearchSuggestionsDisabled -StoreAppsDatabase $database | Should -BeTrue
+        Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase $database | Should -BeTrue
+
+        Test-Path -LiteralPath $database | Should -BeFalse
+    }
+
     It 'returns false when the database cannot be removed' {
         Set-Content -LiteralPath $script:storeDatabase -Value 'database'
         $handle = [System.IO.File]::Open($script:storeDatabase, 'Open', 'Read', 'None')

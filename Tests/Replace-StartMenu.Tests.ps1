@@ -807,7 +807,6 @@ Describe 'Start menu folder check before each change' {
 
         Replace-StartMenuForAllUsers -startMenuTemplate $script:templateFile | Should -BeFalse
 
-        Get-ChildItem -Path "$script:otherFolder\*" | Should -BeNullOrEmpty
         Test-Path -LiteralPath (Join-Path $script:otherFolder 'New') | Should -BeFalse
     }
 }

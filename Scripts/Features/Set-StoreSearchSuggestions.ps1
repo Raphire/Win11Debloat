@@ -251,12 +251,12 @@ function Test-StoreSearchSuggestionsDisabled {
         [string]$StoreAppsDatabase
     )
 
-    if (-not (Test-Path -Path $StoreAppsDatabase)) {
+    if (-not (Test-Path -LiteralPath $StoreAppsDatabase)) {
         return $false
     }
 
     try {
-        $acl = Get-Acl -Path $StoreAppsDatabase
+        $acl = Get-Acl -LiteralPath $StoreAppsDatabase
     }
     catch {
         return $false

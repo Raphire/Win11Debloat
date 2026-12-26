@@ -112,32 +112,152 @@ Describe 'Import-ConfigToParams' {
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*: DisableRecall, DisableSnapLayouts, DisableModernStandbyNetworking' }
     }
 
-    It '<Result> a config for <ConfigTarget> with <Passed>' -ForEach @(
-        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Scope = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
-        @{ Result = 'refuses'; ConfigTarget = 'Sysprep'; Index = 2; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'refuses'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'refuses'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
-        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = '-User Alice'; Params = @{ User = 'Alice' } }
-        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = '-User " Alice "'; Params = @{ User = ' Alice ' } }
-        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = 'no target'; Params = @{} }
-        @{ Result = 'accepts'; ConfigTarget = 'Sysprep'; Index = 2; Scope = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
-        @{ Result = 'accepts'; ConfigTarget = 'the current user'; Index = 0; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'accepts'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = 'no target'; Params = @{} }
+    It 'uses <Expected> for a config for <ConfigTarget> with <Passed> (warnings: <Warnings>)' -ForEach @(
+        @{ ConfigTarget = 'alice'; Index = 1; Passed = 'no target'; Params = @{}; Expected = 'User=alice'; Warnings = 0 }
+        @{ ConfigTarget = 'alice'; Index = 1; Passed = '-User bob'; Params = @{ User = 'bob' }; Expected = 'User=bob'; Warnings = 1 }
+        @{ ConfigTarget = 'alice'; Index = 1; Passed = '-User Alice'; Params = @{ User = 'Alice' }; Expected = 'User=Alice'; Warnings = 0 }
+        @{ ConfigTarget = 'alice'; Index = 1; Passed = '-Sysprep'; Params = @{ Sysprep = $true }; Expected = 'Sysprep=True'; Warnings = 1 }
+        @{ ConfigTarget = 'Sysprep'; Index = 2; Passed = 'no target'; Params = @{}; Expected = 'Sysprep=True'; Warnings = 0 }
+        @{ ConfigTarget = 'Sysprep'; Index = 2; Passed = '-User bob'; Params = @{ User = 'bob' }; Expected = 'User=bob'; Warnings = 1 }
+        @{ ConfigTarget = 'Sysprep'; Index = 2; Passed = '-Sysprep'; Params = @{ Sysprep = $true }; Expected = 'Sysprep=True'; Warnings = 0 }
+        @{ ConfigTarget = 'the current user'; Index = 0; Passed = '-User bob'; Params = @{ User = 'bob' }; Expected = 'User=bob'; Warnings = 0 }
+        @{ ConfigTarget = 'the current user'; Index = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true }; Expected = 'Sysprep=True'; Warnings = 0 }
     ) {
         $script:Params = $Params.Clone()
         $path = Join-Path $TestDrive 'target.json'
-        Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ "Some.App" ], "Deployment": [ { "Name": "UserSelectionIndex", "Value": ' + $Index + ' }, { "Name": "OtherUsername", "Value": "alice" }, { "Name": "AppRemovalScopeIndex", "Value": ' + $Scope + ' } ] }')
+        Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ "Some.App" ], "Deployment": [ { "Name": "UserSelectionIndex", "Value": ' + $Index + ' }, { "Name": "OtherUsername", "Value": "alice" }, { "Name": "AppRemovalScopeIndex", "Value": 0 } ] }')
+        Mock Write-Warning {}
 
-        if ($Result -eq 'refuses') {
-            { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Throw '*but the command line targets*'
-        }
-        else {
-            { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Not -Throw
+        Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
+
+        @('User', 'Sysprep' | Where-Object { $script:Params.ContainsKey($_) } | ForEach-Object { "$_=$($script:Params[$_])" }) | Should -Be $Expected
+        $script:Params['AppRemovalTarget'] | Should -Be 'AllUsers'
+        Should -Invoke Write-Warning -Times $Warnings -Exactly
+    }
+
+    Context 'Apps and app removal target from the command line' {
+        BeforeAll {
+            # A scope of -1 leaves it out of the file
+            function New-AppConfig([string]$Apps, [int]$Scope) {
+                $path = Join-Path $TestDrive 'apps.json'
+                $deployment = '{ "Name": "UserSelectionIndex", "Value": ' + $(if ($Scope -eq 2) { 1 } else { 0 }) + ' }, { "Name": "OtherUsername", "Value": "alice" }'
+                if ($Scope -ge 0) { $deployment += ', { "Name": "AppRemovalScopeIndex", "Value": ' + $Scope + ' }' }
+                Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ ' + $Apps + ' ], "Tweaks": [ { "Name": "DisableTelemetry", "Value": true } ], "Deployment": [ ' + $deployment + ' ] }')
+                $path
+            }
         }
 
-        foreach ($name in $Params.Keys) { "$($script:Params[$name])".Trim() | Should -Be "$($Params[$name])".Trim() }
-        if ($Params.Count -and $Result -eq 'refuses') { @($script:Params.Keys | Where-Object { $_ -in 'User', 'Sysprep' }) | Should -HaveCount 1 }
+        It 'uses -AppRemovalTarget <Passed> with <Apps> in a config with scope <Scope> (warnings: <Warnings>)' -ForEach @(
+            @{ Passed = 'CurrentUser'; Apps = '"One.App"'; Scope = 0; Warnings = 1 }
+            @{ Passed = 'AllUsers'; Apps = '"One.App"'; Scope = 1; Warnings = 1 }
+            @{ Passed = 'bob'; Apps = '"One.App"'; Scope = 2; Warnings = 1 }
+            @{ Passed = 'allusers'; Apps = '"One.App"'; Scope = 0; Warnings = 0 }
+            @{ Passed = 'CurrentUser'; Apps = '"One.App"'; Scope = -1; Warnings = 0 }
+            @{ Passed = 'CurrentUser'; Apps = ''; Scope = 0; Warnings = 1 }
+        ) {
+            $script:Params = @{ RemoveApps = $true; AppRemovalTarget = $Passed }
+            Mock Write-Warning {}
+
+            Import-ConfigToParams -ConfigPath (New-AppConfig $Apps $Scope) -CurrentBuild 22631 | Out-Null
+
+            $script:Params['AppRemovalTarget'] | Should -Be $Passed
+            Should -Invoke Write-Warning -Times $Warnings -Exactly
+        }
+
+        It 'removes apps for <Expected> with scope <Scope> in the config and -User "<User>"' -ForEach @(
+            @{ Scope = 0; User = ''; Expected = 'AllUsers' }
+            @{ Scope = 1; User = ''; Expected = 'CurrentUser' }
+            @{ Scope = 2; User = ''; Expected = 'alice' }
+            @{ Scope = 0; User = 'bob'; Expected = 'AllUsers' }
+            @{ Scope = 1; User = 'bob'; Expected = 'bob' }
+            @{ Scope = 2; User = 'bob'; Expected = 'bob' }
+        ) {
+            if ($User) { $script:Params = @{ User = $User } }
+
+            Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' $Scope) -CurrentBuild 22631 -WarningAction SilentlyContinue | Out-Null
+
+            $script:Params['AppRemovalTarget'] | Should -Be $Expected
+        }
+
+        It 'names the scope from the file in the warning when -User is passed as well' {
+            $script:Params = @{ User = 'bob'; AppRemovalTarget = 'AllUsers' }
+            Mock Write-Warning {}
+
+            Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' 2) -CurrentBuild 22631 | Out-Null
+
+            Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*-AppRemovalTarget AllUsers*instead of alice*' }
+        }
+
+        It 'uses the scope for <Feature> without an app list (scope <Scope>, <Passed>)' -ForEach @(
+            @{ Feature = 'RemoveGamingApps'; Scope = 0; Passed = 'nothing passed'; Params = @{}; Expected = 'AllUsers'; Warnings = 0 }
+            @{ Feature = 'RemoveGamingApps'; Scope = 1; Passed = 'nothing passed'; Params = @{}; Expected = 'CurrentUser'; Warnings = 0 }
+            @{ Feature = 'RemoveGamingApps'; Scope = 2; Passed = 'nothing passed'; Params = @{}; Expected = 'alice'; Warnings = 0 }
+            @{ Feature = 'RemoveGamingApps'; Scope = 1; Passed = '-User bob'; Params = @{ User = 'bob' }; Expected = 'bob'; Warnings = 0 }
+            @{ Feature = 'RemoveGamingApps'; Scope = 0; Passed = '-AppRemovalTarget CurrentUser'; Params = @{ AppRemovalTarget = 'CurrentUser' }; Expected = 'CurrentUser'; Warnings = 1 }
+            @{ Feature = 'RemoveHPApps'; Scope = 2; Passed = 'nothing passed'; Params = @{}; Expected = 'alice'; Warnings = 0 }
+        ) {
+            $script:Params = $Params.Clone()
+            $script:Features[$Feature] = [PSCustomObject]@{ FeatureId = $Feature; MinVersion = $null; MaxVersion = $null }
+            $path = New-AppConfig '' $Scope
+            Set-Content -LiteralPath $path -Encoding UTF8 -Value ((Get-Content -LiteralPath $path -Raw) -replace 'DisableTelemetry', $Feature)
+            Mock Write-Warning {}
+
+            Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
+
+            $script:Params['AppRemovalTarget'] | Should -Be $Expected
+            Should -Invoke Write-Warning -Times $Warnings -Exactly
+        }
+
+        It 'uses the scope of a config without apps for -RemoveGamingApps from the command line' {
+            $script:Params = @{ RemoveGamingApps = $true }
+
+            Import-ConfigToParams -ConfigPath (New-AppConfig '' 2) -CurrentBuild 22631 | Out-Null
+
+            $script:Params['AppRemovalTarget'] | Should -Be 'alice'
+        }
+
+        It 'does not import a scope when only a tweak removes apps' {
+            $script:Features['DisableBing'] = [PSCustomObject]@{ FeatureId = 'DisableBing'; MinVersion = $null; MaxVersion = $null }
+            $path = New-AppConfig '' 2
+            Set-Content -LiteralPath $path -Encoding UTF8 -Value ((Get-Content -LiteralPath $path -Raw) -replace 'DisableTelemetry', 'DisableBing')
+
+            Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
+
+            $script:Params.ContainsKey('AppRemovalTarget') | Should -BeFalse
+        }
+
+        It 'knows every feature with its own app list' {
+            $catalog = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\Config\Features.json') -Raw -Encoding UTF8 | ConvertFrom-Json).Features
+
+            @($catalog | Where-Object { $_.RemoveApps } | ForEach-Object { $_.FeatureId } | Sort-Object) |
+                Should -Be @('DisableBing', 'DisableCopilot', 'DisableWidgets', 'RemoveGamingApps', 'RemoveHPApps') -Because 'a new feature must be added to $appRemovalFeatures in Import-ConfigToParams, unless it removes its apps for all users'
+        }
+
+        It 'refuses -Apps "<Passed>" with a config that has apps' -ForEach @(@{ Passed = 'Two.App' }, @{ Passed = 'One.App' }, @{ Passed = 'Default' }) {
+            $script:Params = @{ Apps = $Passed }
+
+            { Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' 0) -CurrentBuild 22631 } | Should -Throw '*-Apps can not be used*'
+
+            $script:Params['Apps'] | Should -Be $Passed
+        }
+
+        It 'does not read <Name> as a tweak' -ForEach @(@{ Name = 'Apps' }, @{ Name = 'RemoveApps' }) {
+            $script:Features[$Name] = [PSCustomObject]@{ FeatureId = $Name; MinVersion = $null; MaxVersion = $null }
+            $path = Join-Path $TestDrive 'app-tweak.json'
+            Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Tweaks": [ { "Name": "DisableTelemetry", "Value": true }, { "Name": "' + $Name + '", "Value": true } ] }')
+
+            Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
+
+            @($script:Params.Keys) | Should -Be 'DisableTelemetry'
+        }
+
+        It 'keeps -Apps when the config has no apps' {
+            $script:Params = @{ RemoveApps = $true; Apps = 'Three.App' }
+
+            Import-ConfigToParams -ConfigPath (New-AppConfig '' 0) -CurrentBuild 22631 | Out-Null
+
+            $script:Params['Apps'] | Should -Be 'Three.App'
+        }
     }
 }
 

@@ -378,6 +378,9 @@ function Write-WinGetUninstallOutput {
     Removes an app via Remove-AppxPackage / Remove-ProvisionedAppxPackage.
 
     .DESCRIPTION
+    Removes every package with the ID as a whole word in its name. Refuses a blank ID and an ID with
+    wildcard characters.
+
     During a batch with a package list from Get-AppxRemovalPackageNames, an app that is not in that
     list counts as removed without another lookup. That list covers the same app-removal target.
 

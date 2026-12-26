@@ -4,9 +4,10 @@
 
     .DESCRIPTION
         When the uninstall is deferred, each target profile also loses the startup entry
-        that would otherwise install OneDrive at sign-in. When OneDrive is uninstalled directly
-        for all users, the entry is removed from the Default profile, so that new accounts do
-        not get OneDrive either.
+        that would otherwise install OneDrive at sign-in. When all users are targeted without
+        deferring the uninstall, the entry is removed from the Default profile, so that new
+        accounts do not get OneDrive either. This also happens when the uninstall fails or
+        WinGet is missing.
 
     .PARAMETER app
         The OneDrive WinGet package ID from Apps.json.

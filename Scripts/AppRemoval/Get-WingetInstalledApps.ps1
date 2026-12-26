@@ -7,6 +7,9 @@
     Use -NonBlocking to keep the UI responsive in GUI mode; otherwise
     runs synchronously with an optional timeout.
 
+    Reads the columns at the positions of the header. A row that does not
+    line up with the header is split on two or more spaces instead.
+
     .PARAMETER TimeOut
     Maximum seconds to wait for winget to complete. Default is 10.
 

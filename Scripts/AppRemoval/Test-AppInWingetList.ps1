@@ -27,6 +27,8 @@ function Get-AppIdPattern {
     Tries an exact match against the .Id property first. When that
     fails, searches the IDs that WinGet makes up for apps it cannot find in a
     source, such as 'MSIX\<package name>', for the app ID as a whole word.
+    When the app ID contains a dot, it cannot be followed by another one there, so
+    that 'Microsoft.Edge' does not match 'MSIX\Microsoft.Edge.GameAssist_<version>'.
     IDs from a source are only matched exactly, so that 'Microsoft.Edge'
     does not match 'Microsoft.Edge.Dev'.
 

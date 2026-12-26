@@ -1319,6 +1319,25 @@ Describe 'Remove-OneDrive' {
             $script:WingetDeferredRemovals['Microsoft.OneDrive'] | Should -Be 'OtherUsers'
         }
 
+        It 'also schedules the uninstall for the current user when WinGet cannot search its source (OneDrive present: <Present>)' -ForEach @(
+            @{ Present = $true }
+            @{ Present = $false }
+        ) {
+            if (-not $Present) { Remove-Item "$TestDrive\Admin\AppData\Local\Microsoft\OneDrive\OneDrive.exe" }
+            Mock Invoke-NonBlocking { [PSCustomObject]@{ ExitCode = -1978335212; Output = @('Failed when searching source; results will not be included: winget') } }
+
+            $outcome = Remove-OneDrive -app 'Microsoft.OneDrive'
+
+            $script:operations | Should -Contain "$script:otherUser SetValue RunOnce\Uninstall_Microsoft.OneDrive"
+            $currentUser = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+            @($script:operations -eq "$currentUser DeleteValue Run\OneDrive").Count | Should -Be ([int]$Present)
+            @($script:operations -eq "$currentUser SetValue RunOnce\Uninstall_Microsoft.OneDrive").Count | Should -Be ([int]$Present)
+            # The run cannot confirm the removal, so it must stay unverified.
+            $outcome.AbsenceInconclusive | Should -BeTrue
+            $outcome.NeedsWinGetVerification | Should -BeTrue
+            $script:WingetDeferredRemovals['Microsoft.OneDrive'] | Should -Be 'OtherUsers'
+        }
+
         It 'continues with the next user after a failure' {
             $script:profiles[1].SID = 'S-1-5-21-0-0-0-1002'
             $script:profiles += [PSCustomObject]@{ SID = 'S-1-5-18'; LocalPath = "$TestDrive\Other" }

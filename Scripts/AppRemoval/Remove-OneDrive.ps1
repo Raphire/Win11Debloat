@@ -52,30 +52,35 @@ function Remove-OneDrive {
             Write-Warning "Unable to prevent Windows from installing OneDrive for new accounts: $_"
             $outcome.Failed = $true
         }
-        if (-not (Set-OneDriveUninstallForOtherUsers -app $app -DeferredOperations $deferredOperations)) { $outcome.Failed = $true }
+        # WinGet did not look for OneDrive when it could not search its source, so schedule the current user as well.
+        if (-not (Set-OneDriveUninstallForProfiles -app $app -DeferredOperations $deferredOperations -IncludeCurrentUser:$outcome.AbsenceInconclusive)) { $outcome.Failed = $true }
     }
     return $outcome
 }
 
 <#
     .SYNOPSIS
-        Schedules the OneDrive uninstall for every other user that has OneDrive in their profile.
+        Schedules the OneDrive uninstall for every user that has OneDrive in their profile.
+
+    .PARAMETER IncludeCurrentUser
+        Also schedules it for the account that runs this script. By default only for other users.
 
     .OUTPUTS
         System.Boolean. $false when the uninstall could not be scheduled for one of these users.
 #>
-function Set-OneDriveUninstallForOtherUsers {
+function Set-OneDriveUninstallForProfiles {
     param(
         [string]$app,
-        [object[]]$DeferredOperations
+        [object[]]$DeferredOperations,
+        [switch]$IncludeCurrentUser
     )
 
     $currentSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
     try {
-        $userProfiles = @(Get-CimInstance -ClassName Win32_UserProfile -Filter 'Special = FALSE' -ErrorAction Stop | Where-Object SID -ne $currentSid)
+        $userProfiles = @(Get-CimInstance -ClassName Win32_UserProfile -Filter 'Special = FALSE' -ErrorAction Stop | Where-Object { $IncludeCurrentUser -or $_.SID -ne $currentSid })
     }
     catch {
-        Write-Warning "Unable to check which other users have OneDrive: $_"
+        Write-Warning "Unable to check which users have OneDrive: $_"
         return $false
     }
 

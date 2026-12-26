@@ -28,17 +28,14 @@ Describe 'Resolve-UserProfilePath helper fallbacks' {
     It 'fits a profile folder <Folder> to alice: <Expected>' -ForEach @(
         @{ Folder = 'Alice'; Expected = $true }
         @{ Folder = 'alice.CONTOSO'; Expected = $true }
+        @{ Folder = 'alice.000'; Expected = $true }
+        @{ Folder = 'alice.CONTOSO.001'; Expected = $true }
         @{ Folder = 'alice.smith'; Expected = $false }
+        @{ Folder = 'aliceXCONTOSO'; Expected = $false }
     ) {
         Mock Get-ProfileFolderDomainSuffix { 'CONTOSO' }
 
         Test-ProfileFolderFitsUserName -FolderName $Folder -UserName 'alice' | Should -Be $Expected
-    }
-
-    It 'returns null for a SID cache miss and does not cache blank SIDs' {
-        Get-CachedResolvedUserSid -Candidates @('missing') | Should -BeNullOrEmpty
-        Set-ResolvedUserSidCache -Candidates @('Alice') -Sid ''
-        $script:ResolvedUserSidCache.Count | Should -Be 0
     }
 
     It 'falls back to an exact profile directory when SID resolution is unavailable' {
@@ -153,18 +150,32 @@ Describe 'Resolve-UserSid' {
         Resolve-NetBiosDomainName -RawDomain 'contoso.com' | Should -Be 'contoso'
     }
 
-    It 'stores and retrieves resolved SIDs through normalized cache keys' {
-        Set-ResolvedUserSidCache -Candidates @('Alice', 'CONTOSO\Alice') -Sid 'S-1-5-21-1000'
+    It 'looks up a name only once, ignoring case and extra spaces' {
+        Mock Try-ResolveSidByNtAccount { 'S-1-5-21-1000' }
 
-        Get-CachedResolvedUserSid -Candidates @('contoso\alice') | Should -Be 'S-1-5-21-1000'
+        Resolve-UserSid -UserName 'CONTOSO\Alice' | Should -Be 'S-1-5-21-1000'
+        Resolve-UserSid -UserName ' contoso\alice ' | Should -Be 'S-1-5-21-1000'
+
+        Should -Invoke Try-ResolveSidByNtAccount -Times 1 -Exactly
+    }
+
+    It 'does not select a local user with a wildcard' {
+        Mock Test-MachineIsDomainJoined { $false }
+        Mock Try-ResolveSidByNtAccount {}
+        Mock Get-LocalUser { [PSCustomObject]@{ Name = 'bob'; SID = [PSCustomObject]@{ Value = 'S-1-5-21-1000' } } }
+        Mock Get-CimInstance {}
+        Mock Get-ChildItem {}
+
+        Resolve-UserSid -UserName 'b*' | Should -BeNullOrEmpty
+        Resolve-UserSid -UserName 'BOB' | Should -Be 'S-1-5-21-1000'
     }
 
     It 'returns a local-user SID before falling back to CIM' {
         Mock Get-Command { [PSCustomObject]@{ Name = 'Get-LocalUser' } } -ParameterFilter { $Name -eq 'Get-LocalUser' }
-        Mock Get-LocalUser { [PSCustomObject]@{ SID = [PSCustomObject]@{ Value = 'S-1-5-21-1000' } } }
+        Mock Get-LocalUser { [PSCustomObject]@{ Name = 'Alice'; SID = [PSCustomObject]@{ Value = 'S-1-5-21-1000' } } }
         Mock Get-CimInstance { throw 'CIM should not be queried' }
 
-        Try-ResolveSidByLocalLookup -Candidates @('Alice') | Should -Be 'S-1-5-21-1000'
+        Try-ResolveSidByLocalLookup -UserName 'Alice' | Should -Be 'S-1-5-21-1000'
         Should -Invoke Get-CimInstance -Times 0 -Exactly
     }
 
@@ -181,10 +192,8 @@ Describe 'Resolve-UserSid' {
         $context.UserName | Should -Be 'Alice'
         $context.UserSid | Should -Be 'S-1-5-21-1000'
 
-        Mock Get-CachedResolvedUserSid { $null }
         Mock Test-MachineIsDomainJoined { $false }
         Mock Try-ResolveSidByNtAccount { 'S-1-5-21-1000' }
-        Mock Set-ResolvedUserSidCache {}
 
         Resolve-UserSid -UserName 'Alice' | Should -Be 'S-1-5-21-1000'
         Should -Invoke Try-ResolveSidByNtAccount -Times 1 -Exactly -ParameterFilter { $UserName -eq 'Alice' }
@@ -250,9 +259,11 @@ Describe 'Users with the same name on a domain-joined PC' {
     It 'refuses a bare name when more than one user has a profile: <Case>' -ForEach @(
         @{ Case = 'a local and a domain user'; Sids = 'S-local', 'S-contoso'; Offline = $false; Users = 'PC\bob, CONTOSO\bob' }
         @{ Case = 'the domain is out of reach'; Sids = 'S-local', 'S-contoso'; Offline = $true; Users = 'PC\bob, C:\Users\bob.CONTOSO' }
+        @{ Case = 'an unknown user with a numbered folder'; Sids = 'S-local', 'S-contoso'; Offline = $true; Folder = 'C:\Users\bob.CONTOSO.000'; Users = 'PC\bob, C:\Users\bob.CONTOSO.000' }
         @{ Case = 'a user from another domain'; Sids = 'S-local', 'S-fabrikam'; Offline = $false; Users = 'PC\bob, FABRIKAM\bob' }
     ) {
         $profiles = $Sids
+        if ($Folder) { $folders = $folders.Clone(); $folders['S-contoso'] = $Folder }
         if ($Offline) { $unreachable = @('CONTOSO\bob') }
 
         { Resolve-UserProfileContext -UserName 'bob' } | Should -Throw "More than one user named 'bob' has a profile on this PC: $Users. Use the full name*"
@@ -280,6 +291,10 @@ Describe 'Users with the same name on a domain-joined PC' {
 
     It 'finds a user by the name of the profile folder' {
         (Resolve-UserProfileContext -UserName 'bob.CONTOSO').UserSid | Should -Be 'S-contoso'
+
+        $folders = $folders.Clone()
+        $folders['S-contoso'] = 'C:\Users\bob.CONTOSO.000'
+        (Resolve-UserProfileContext -UserName 'bob.CONTOSO.000').UserSid | Should -Be 'S-contoso'
     }
 
     It 'uses a folder without a known owner' {
@@ -358,6 +373,7 @@ Describe 'Users with the same name on a domain-joined PC' {
     It 'compares <A> and <B> as <Expected>' -ForEach @(
         @{ A = 'CONTOSO\bob'; B = 'FABRIKAM\bob'; Expected = $false }
         @{ A = 'PC\bob'; B = 'bob'; Expected = $false }
+        @{ A = 'CONTSO\bob'; B = 'bob'; Expected = $false }
         @{ A = 'CONTOSO\bob'; B = 'bob'; Expected = $true }
         @{ A = 'bob.CONTOSO'; B = 'bob'; Expected = $true }
     ) {
@@ -368,6 +384,26 @@ Describe 'Users with the same name on a domain-joined PC' {
 }
 
 Describe 'Get-QualifiedUserName' {
+    It 'keeps the full name <Name> as <Expected>' -ForEach @(
+        @{ Name = 'CONTOSO\robert'; Expected = 'CONTOSO\robert' }
+        @{ Name = 'bob@contoso.test'; Expected = 'bob@contoso.test' }
+        @{ Name = '.\bob'; Expected = "$env:COMPUTERNAME\bob" }
+    ) {
+        Mock Resolve-UserSid { throw 'A full name does not need a lookup' }
+
+        Get-QualifiedUserName -UserName $Name | Should -Be $Expected
+    }
+
+    It 'adds advice for an unknown full name on a domain-joined PC (<Joined>)' -ForEach @(@{ Joined = $true }, @{ Joined = $false }) {
+        Mock Resolve-UserProfileContext {}
+        Mock Test-MachineIsDomainJoined { $Joined }
+
+        $message = try { Get-UserDirectory -userName 'CONTOSO\bob' } catch { "$_" }
+
+        $message | Should -BeLike 'Unable to find user directory path for user CONTOSO\bob*'
+        $message -like '*signed in since the last restart*' | Should -Be $Joined
+    }
+
     It 'returns the full name of the resolved account' {
         Mock Resolve-UserSid { 'S-1-5-18' }
         $expected = ([System.Security.Principal.SecurityIdentifier]'S-1-5-18').Translate([System.Security.Principal.NTAccount]).Value

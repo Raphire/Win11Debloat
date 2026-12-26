@@ -290,7 +290,10 @@
       "RemovalFunction": "Remove-AppxApp"
     },
     {
-      "AppId": "Asphalt8Airborne",
+      "AppId": [
+        "Asphalt8Airborne",
+        "Asphalt8AirborneWP"
+      ],
       "SelectedByDefault": true,
       "Recommendation": "safe",
       "RemovalFunction": "Remove-AppxApp"
@@ -383,7 +386,10 @@
       "RemovalFunction": "Remove-AppxApp"
     },
     {
-      "AppId": "Facebook.Instagram",
+      "AppId": [
+        "Facebook.Instagram",
+        "Facebook.InstagramBeta"
+      ],
       "SelectedByDefault": true,
       "Recommendation": "safe",
       "RemovalFunction": "Remove-AppxApp"

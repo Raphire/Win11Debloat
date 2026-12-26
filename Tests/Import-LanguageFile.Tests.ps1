@@ -252,6 +252,11 @@ Describe 'Get-Translation' {
         Get-Translation -Key 'TitleBarOptions' -Lang $script:EsLang | Should -Be 'Options'
     }
 
+    It 'falls back to en-US for an app name and description missing from the active language' {
+        Get-Translation -Key 'TestApp.One' -Field 'FriendlyName' -Section 'Apps' -Lang $script:EsLang | Should -Be 'Test App'
+        Get-Translation -Key 'TestApp.One' -Field 'Description' -Section 'Apps' -Lang $script:EsLang | Should -Be 'A test app.'
+    }
+
     It 'prefers the active language over the fallback when both have the key' {
         Get-Translation -Key 'TitleBarClose' -Lang $script:EsLang | Should -Be 'Cerrar'
     }

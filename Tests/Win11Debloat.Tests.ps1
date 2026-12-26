@@ -110,6 +110,12 @@ function Start-Process {
         $run.Calls[2] | Should -Be 'wait'
     }
 
+    It 'starts the elevated process without the profile' {
+        $run = Invoke-NotElevated @{ DisableTelemetry = $true }
+
+        $run.Calls[1] | Should -BeLike 'start -NoProfile *'
+    }
+
     It 'passes on full paths and leaves other values alone' {
         Push-Location -LiteralPath $TestDrive
         try {

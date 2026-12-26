@@ -1,0 +1,10 @@
+# Store text files with LF. On Windows, the Git settings decide which line endings they get in the working folder.
+* text=auto
+
+# Batch files need CRLF, also in the archives that GitHub creates
+*.bat text eol=crlf
+
+# Never convert these. The registry files are UTF-16.
+*.reg binary
+*.bin binary
+*.png binary

@@ -127,6 +127,14 @@ function Start-Process {
             '-Apps "One.App"'
         )) { $run.Calls[1].Contains($expected) | Should -BeTrue -Because "$expected should be in $($run.Calls[1])" }
     }
+
+    It 'does not turn -RemoveApps into an explicit app list' {
+        $run = Invoke-NotElevated @{ RemoveApps = $true; Config = 'C:\config.json'; AppRemovalTarget = 'CurrentUser' }
+
+        $run.Calls[1] | Should -BeLike '* -RemoveApps*'
+        $run.Calls[1] | Should -BeLike '* -AppRemovalTarget "CurrentUser"*'
+        $run.Calls[1] | Should -Not -BeLike '* -Apps *'
+    }
 }
 
 Describe 'Log file' {
@@ -252,6 +260,7 @@ function Show-MainWindow { $calls.Add('gui'); if ($behavior.GuiFails) { throw 'N
 function Invoke-RestartExplorer { $calls.Add('explorer') }
 function Invoke-AllChanges {
     $calls.Add("apply $(@($script:Params.Keys | Where-Object { $script:ControlParams -notcontains $_ } | Sort-Object) -join ',')")
+    Write-Host "removing '$($script:Params['Apps'])' for '$($script:Params['AppRemovalTarget'])'"
     if ($behavior.Throws) { throw 'Registry backup failed' }
     $script:FeatureFailures = [int]$behavior.FeatureFailures
     $script:AppRemovalFailures = [int]$behavior.AppRemovalFailures
@@ -277,9 +286,9 @@ $script:Features.NewerTweak.MinVersion = 26200
             Invoke-ScriptText $mainScript $Arguments
         }
 
-        function New-Config([string]$Tweaks, [string]$Deployment) {
+        function New-Config([string]$Tweaks, [string]$Deployment, [string]$Apps) {
             $path = Join-Path $TestDrive 'config.json'
-            Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Tweaks": [ ' + $Tweaks + ' ], "Deployment": [ ' + $Deployment + ' ] }')
+            Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ ' + $Apps + ' ], "Tweaks": [ ' + $Tweaks + ' ], "Deployment": [ ' + $Deployment + ' ] }')
             $path
         }
         $telemetry = '{ "Name": "DisableTelemetry", "Value": true }'
@@ -398,7 +407,7 @@ $script:Features.NewerTweak.MinVersion = 26200
             $run.Text | Should -BeLike '*-User and -Sysprep*'
         }
 
-        It 'refuses a config for another user than the one from <Name>' -ForEach @(
+        It 'refuses a config with a target user together with <Name>' -ForEach @(
             @{ Name = '-User'; Arguments = @{ User = 'bob' } }
             @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true } }
         ) {
@@ -408,7 +417,7 @@ $script:Features.NewerTweak.MinVersion = 26200
 
             $run.ExitCode | Should -Be 1
             $run.Calls | Should -HaveCount 0
-            $run.Text | Should -BeLike "*targets user 'alice'*"
+            $run.Text | Should -BeLike '*already sets the target user*'
         }
 
         It 'checks that the user from a config exists' {
@@ -419,6 +428,75 @@ $script:Features.NewerTweak.MinVersion = 26200
             $run.ExitCode | Should -Be 1
             $run.Calls | Should -HaveCount 0
             $run.Text | Should -BeLike '*for user Missing*'
+        }
+    }
+
+    Context 'Conflicting parameters' {
+        It 'refuses -AppRemovalTarget CurrentUser with <Name>' -ForEach @(
+            @{ Name = '-User'; Arguments = @{ User = 'bob' }; Target = "user 'bob'" }
+            @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true }; Target = 'the Default profile' }
+            @{ Name = '-User and -RemoveApps'; Arguments = @{ User = 'bob'; RemoveApps = $true }; Target = "user 'bob'" }
+        ) {
+            $run = Invoke-Main ($Arguments + @{ AppRemovalTarget = 'CurrentUser'; DisableTelemetry = $true; Silent = $true })
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text | Should -BeLike "*changes target $Target*'CurrentUser'*"
+        }
+
+        It 'accepts -User with -AppRemovalTarget <Target>' -ForEach @(@{ Target = 'AllUsers' }, @{ Target = 'bob' }) {
+            $run = Invoke-Main @{ User = 'bob'; AppRemovalTarget = $Target; RemoveApps = $true; Silent = $true }
+
+            $run.ExitCode | Should -Be 0
+            $run.Text | Should -BeLike "*removing 'Default' for '$Target'*"
+        }
+
+        It 'refuses -Config with -<Preset>, also when the file is missing' -ForEach @(
+            @{ Preset = 'RunDefaults' }, @{ Preset = 'RunDefaultsLite' }, @{ Preset = 'RunSavedSettings' }
+        ) {
+            foreach ($config in (New-Config $telemetry ''), (Join-Path $TestDrive 'missing.json')) {
+                $run = Invoke-Main @{ Config = $config; $Preset = $true; Silent = $true }
+
+                $run.ExitCode | Should -Be 1
+                $run.Calls | Should -HaveCount 0
+                $run.Text | Should -BeLike "*-Config parameter can not be used together with*-$Preset*"
+            }
+        }
+
+        It 'refuses <Name> with a config that already sets it' -ForEach @(
+            @{ Name = '-AppRemovalTarget'; Arguments = @{ AppRemovalTarget = 'CurrentUser' } }
+            @{ Name = '-Apps'; Arguments = @{ RemoveApps = $true; Apps = 'Two.App' } }
+        ) {
+            $config = New-Config $telemetry '{ "Name": "AppRemovalScopeIndex", "Value": 0 }' '"One.App"'
+
+            $run = Invoke-Main ($Arguments + @{ Config = $config; Silent = $true })
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text | Should -BeLike "*$Name can not be used*"
+        }
+
+        It 'refuses <Name> with a config that removes apps for the current user only' -ForEach @(
+            @{ Name = '-User'; Arguments = @{ User = 'bob' } }
+            @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true } }
+        ) {
+            $config = New-Config $telemetry '{ "Name": "UserSelectionIndex", "Value": 0 }, { "Name": "AppRemovalScopeIndex", "Value": 1 }' '"One.App"'
+
+            $run = Invoke-Main ($Arguments + @{ Config = $config; Silent = $true })
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text | Should -BeLike "*app removal target is 'CurrentUser'*"
+        }
+
+        It 'removes <Expected> for -RemoveApps without -Apps and a config <Case>' -ForEach @(
+            @{ Case = 'with apps'; Apps = '"One.App"'; Expected = 'One.App' }
+            @{ Case = 'without apps'; Apps = ''; Expected = 'Default' }
+        ) {
+            $run = Invoke-Main @{ RemoveApps = $true; Config = (New-Config $telemetry '' $Apps); Silent = $true }
+
+            $run.ExitCode | Should -Be 0
+            $run.Text | Should -BeLike "*removing '$Expected' for ''*"
         }
     }
 

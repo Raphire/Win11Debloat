@@ -113,31 +113,101 @@ Describe 'Import-ConfigToParams' {
     }
 
     It '<Result> a config for <ConfigTarget> with <Passed>' -ForEach @(
-        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Scope = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
-        @{ Result = 'refuses'; ConfigTarget = 'Sysprep'; Index = 2; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'refuses'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'refuses'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
-        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = '-User Alice'; Params = @{ User = 'Alice' } }
-        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = '-User " Alice "'; Params = @{ User = ' Alice ' } }
-        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = 'no target'; Params = @{} }
-        @{ Result = 'accepts'; ConfigTarget = 'Sysprep'; Index = 2; Scope = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
-        @{ Result = 'accepts'; ConfigTarget = 'the current user'; Index = 0; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'accepts'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = 'no target'; Params = @{} }
+        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Passed = '-User alice'; Params = @{ User = 'alice' } }
+        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
+        @{ Result = 'refuses'; ConfigTarget = 'Sysprep'; Index = 2; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'refuses'; ConfigTarget = 'Sysprep'; Index = 2; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
+        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Passed = 'no target'; Params = @{} }
+        @{ Result = 'accepts'; ConfigTarget = 'Sysprep'; Index = 2; Passed = 'no target'; Params = @{} }
+        @{ Result = 'accepts'; ConfigTarget = 'the current user'; Index = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'accepts'; ConfigTarget = 'the current user'; Index = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
     ) {
         $script:Params = $Params.Clone()
         $path = Join-Path $TestDrive 'target.json'
-        Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ "Some.App" ], "Deployment": [ { "Name": "UserSelectionIndex", "Value": ' + $Index + ' }, { "Name": "OtherUsername", "Value": "alice" }, { "Name": "AppRemovalScopeIndex", "Value": ' + $Scope + ' } ] }')
+        Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ "Some.App" ], "Deployment": [ { "Name": "UserSelectionIndex", "Value": ' + $Index + ' }, { "Name": "OtherUsername", "Value": "alice" }, { "Name": "AppRemovalScopeIndex", "Value": 0 } ] }')
 
         if ($Result -eq 'refuses') {
-            { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Throw '*but the command line targets*'
+            { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Throw '*already sets the target user*'
         }
         else {
             { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Not -Throw
         }
 
-        foreach ($name in $Params.Keys) { "$($script:Params[$name])".Trim() | Should -Be "$($Params[$name])".Trim() }
-        if ($Params.Count -and $Result -eq 'refuses') { @($script:Params.Keys | Where-Object { $_ -in 'User', 'Sysprep' }) | Should -HaveCount 1 }
+        foreach ($name in $Params.Keys) { $script:Params[$name] | Should -Be $Params[$name] }
+    }
+
+    Context 'Apps and app removal target from the command line' {
+        BeforeAll {
+            # A scope of -1 leaves it out of the file
+            function New-AppConfig([string]$Apps, [int]$Scope) {
+                $path = Join-Path $TestDrive 'apps.json'
+                $deployment = '{ "Name": "UserSelectionIndex", "Value": ' + $(if ($Scope -eq 2) { 1 } else { 0 }) + ' }, { "Name": "OtherUsername", "Value": "alice" }'
+                if ($Scope -ge 0) { $deployment += ', { "Name": "AppRemovalScopeIndex", "Value": ' + $Scope + ' }' }
+                Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ ' + $Apps + ' ], "Tweaks": [ { "Name": "DisableTelemetry", "Value": true } ], "Deployment": [ ' + $deployment + ' ] }')
+                $path
+            }
+        }
+
+        It 'refuses -AppRemovalTarget <Passed> with a config that has apps and scope <Scope>' -ForEach @(
+            @{ Passed = 'CurrentUser'; Scope = 0 }
+            @{ Passed = 'AllUsers'; Scope = 0 }
+            @{ Passed = 'AllUsers'; Scope = 1 }
+            @{ Passed = 'bob'; Scope = 2 }
+        ) {
+            $script:Params = @{ AppRemovalTarget = $Passed }
+
+            { Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' $Scope) -CurrentBuild 22631 } | Should -Throw '*-AppRemovalTarget can not be used*'
+
+            $script:Params['AppRemovalTarget'] | Should -Be $Passed
+        }
+
+        It 'uses <Expected> for a config with apps and scope <Scope>' -ForEach @(
+            @{ Scope = 0; Expected = 'AllUsers' }
+            @{ Scope = 1; Expected = 'CurrentUser' }
+            @{ Scope = 2; Expected = 'alice' }
+        ) {
+            Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' $Scope) -CurrentBuild 22631 | Out-Null
+
+            $script:Params['AppRemovalTarget'] | Should -Be $Expected
+        }
+
+        It 'keeps -AppRemovalTarget with a config that has no <Missing>' -ForEach @(
+            @{ Missing = 'scope'; Apps = '"One.App"'; Scope = -1 }
+            @{ Missing = 'apps'; Apps = ''; Scope = 0 }
+        ) {
+            $script:Params = @{ RemoveApps = $true; AppRemovalTarget = 'CurrentUser' }
+
+            Import-ConfigToParams -ConfigPath (New-AppConfig $Apps $Scope) -CurrentBuild 22631 | Out-Null
+
+            $script:Params['AppRemovalTarget'] | Should -Be 'CurrentUser'
+        }
+
+        It 'refuses -Apps "<Passed>" with a config that has apps' -ForEach @(@{ Passed = 'Two.App' }, @{ Passed = 'One.App' }, @{ Passed = 'Default' }) {
+            $script:Params = @{ Apps = $Passed }
+
+            { Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' 0) -CurrentBuild 22631 } | Should -Throw '*-Apps can not be used*'
+
+            $script:Params['Apps'] | Should -Be $Passed
+        }
+
+        It 'does not read <Name> as a tweak' -ForEach @(@{ Name = 'Apps' }, @{ Name = 'RemoveApps' }) {
+            $script:Features[$Name] = [PSCustomObject]@{ FeatureId = $Name; MinVersion = $null; MaxVersion = $null }
+            $path = Join-Path $TestDrive 'app-tweak.json'
+            Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Tweaks": [ { "Name": "DisableTelemetry", "Value": true }, { "Name": "' + $Name + '", "Value": true } ] }')
+
+            Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
+
+            @($script:Params.Keys) | Should -Be 'DisableTelemetry'
+        }
+
+        It 'keeps -Apps when the config has no apps' {
+            $script:Params = @{ RemoveApps = $true; Apps = 'Three.App' }
+
+            Import-ConfigToParams -ConfigPath (New-AppConfig '' 0) -CurrentBuild 22631 | Out-Null
+
+            $script:Params['Apps'] | Should -Be 'Three.App'
+        }
     }
 }
 

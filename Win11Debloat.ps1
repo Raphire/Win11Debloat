@@ -564,11 +564,6 @@ if ($script:Params.ContainsKey('DisableClickToDo')) {
     $null = $script:Params.Remove('DisableClickToDo')
 }
 
-# Add default Apps parameter when RemoveApps is requested and Apps was not explicitly provided
-if ((-not $script:Params.ContainsKey("Apps")) -and $script:Params.ContainsKey("RemoveApps")) {
-    $script:Params.Add('Apps', 'Default')
-}
-
 # Hide progress bars for app removal, as they block Win11Debloat's output
 if (-not ($script:Params.ContainsKey("Verbose"))) {
     $ProgressPreference = 'SilentlyContinue'
@@ -585,8 +580,11 @@ else {
 }
 
 # Import the config before the checks below, as it can also set the target user and the app-removal scope
-if ($Config -and -not ($RunDefaults -or $RunDefaultsLite -or $RunSavedSettings)) {
+if ($Config) {
     try {
+        if ($RunDefaults -or $RunDefaultsLite -or $RunSavedSettings) {
+            throw "The -Config parameter can not be used together with -RunDefaults, -RunDefaultsLite or -RunSavedSettings, no changes were made. Remove -Config or the other parameter."
+        }
         Import-ConfigToParams -ConfigPath $Config -CurrentBuild $WinVersion -ExpectedVersion '1.0' -WarningVariable configWarnings
     }
     catch {
@@ -595,9 +593,21 @@ if ($Config -and -not ($RunDefaults -or $RunDefaultsLite -or $RunSavedSettings))
     }
 }
 
+# Add default Apps parameter when RemoveApps is requested without apps. This comes after the config import, which treats Apps as an explicit choice.
+if ((-not $script:Params.ContainsKey("Apps")) -and $script:Params.ContainsKey("RemoveApps")) {
+    $script:Params.Add('Apps', 'Default')
+}
+
 # Part of the changes would be applied to the user and part of them to the Default profile
 if ($script:Params.ContainsKey("User") -and $script:Params.ContainsKey("Sysprep")) {
     Write-Error "The -User and -Sysprep parameters can not be used together, no changes were made"
+    Wait-ForKeyPress -ExitCode 1
+}
+
+# The current user is the account that runs the script, not the targeted user. Both values can also come from the config.
+if ($script:Params["AppRemovalTarget"] -eq "CurrentUser" -and ($script:Params.ContainsKey("User") -or $script:Params.ContainsKey("Sysprep"))) {
+    $changesTarget = if ($script:Params.ContainsKey("User")) { "user '$($script:Params["User"])'" } else { "the Default profile (Sysprep)" }
+    Write-Error "The changes target $changesTarget, but the app removal target is 'CurrentUser', no changes were made. Set the app removal target to all users or to the targeted user"
     Wait-ForKeyPress -ExitCode 1
 }
 

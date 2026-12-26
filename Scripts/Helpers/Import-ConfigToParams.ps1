@@ -53,8 +53,8 @@ function Get-ConfigDeploymentFlag {
         Imports valid application, tweak, and deployment selections from a configuration JSON file into active parameters.
 
     .DESCRIPTION
-        Warns about tweaks that this PC does not support. Throws when the file cannot be used, or when it targets
-        another user than the -User or -Sysprep parameter that is already active.
+        Warns about tweaks that this PC does not support. Throws when the file cannot be used, or when it sets
+        something that is also set by the active -User, -Sysprep, -Apps or -AppRemovalTarget parameter.
 #>
 function Import-ConfigToParams {
     param (
@@ -91,6 +91,7 @@ function Import-ConfigToParams {
     }
 
     $importedItems = 0
+    $appIds = @()
 
     if ($configJson.Apps) {
         $appIds = @(
@@ -101,6 +102,10 @@ function Import-ConfigToParams {
         )
         
         if ($appIds.Count -gt 0) {
+            if ($script:Params.ContainsKey('Apps')) {
+                throw "The config file already contains apps, so -Apps can not be used, no changes were made. Remove the -Apps parameter, or remove the apps from the config file: $resolvedConfigPath"
+            }
+
             Add-Parameter 'RemoveApps'
             Add-Parameter 'Apps' ($appIds -join ',')
             $importedItems++
@@ -113,6 +118,9 @@ function Import-ConfigToParams {
             if (-not $setting -or -not $setting.Name -or $setting.Value -ne $true) {
                 continue
             }
+
+            # The app list is only read from Apps, as a tweak it would replace the list or remove the default apps
+            if ($setting.Name -in 'Apps', 'RemoveApps') { continue }
 
             $feature = $script:Features[$setting.Name]
             if (-not $feature) {
@@ -162,15 +170,9 @@ function Import-ConfigToParams {
             $importedItems++
         }
 
-        # The current user is the default in every exported config, so it only conflicts when the app removal is limited to that user
-        $configTarget = switch ([int]$deploymentLookup['UserSelectionIndex']) {
-            0 { if ([int]$deploymentLookup['AppRemovalScopeIndex'] -eq 1 -and $script:Params.ContainsKey('RemoveApps')) { 'the current user' } }
-            1 { "user '$("$($deploymentLookup['OtherUsername'])".Trim())'" }
-            2 { 'the Default profile (Sysprep)' }
-        }
-        $passedTarget = if ($script:Params.ContainsKey('Sysprep')) { 'the Default profile (Sysprep)' } elseif ($script:Params.ContainsKey('User')) { "user '$($script:Params['User'].Trim())'" }
-        if ($configTarget -and $passedTarget -and $configTarget -ne $passedTarget) {
-            throw "The config file targets $configTarget, but the command line targets $passedTarget. Remove the -User or -Sysprep parameter, or change the target in the config file: $resolvedConfigPath"
+        # The current user is the default in every exported config, so it does not count as a choice
+        if ([int]$deploymentLookup['UserSelectionIndex'] -ne 0 -and ($script:Params.ContainsKey('User') -or $script:Params.ContainsKey('Sysprep'))) {
+            throw "The config file already sets the target user, so -User and -Sysprep can not be used, no changes were made. Remove the parameter, or change the target user in the config file: $resolvedConfigPath"
         }
 
         if ($deploymentLookup.ContainsKey('UserSelectionIndex')) {
@@ -189,23 +191,19 @@ function Import-ConfigToParams {
             }
         }
 
+        # The scope only has an effect when apps are removed
         if ($deploymentLookup.ContainsKey('AppRemovalScopeIndex') -and $script:Params.ContainsKey('RemoveApps')) {
-            switch ([int]$deploymentLookup['AppRemovalScopeIndex']) {
-                0 {
-                    Add-Parameter 'AppRemovalTarget' 'AllUsers'
-                    $importedItems++
-                }
-                1 {
-                    Add-Parameter 'AppRemovalTarget' 'CurrentUser'
-                    $importedItems++
-                }
-                2 {
-                    $targetUser = if ($deploymentLookup.ContainsKey('OtherUsername')) { "$($deploymentLookup['OtherUsername'])".Trim() } else { '' }
-                    if (-not [string]::IsNullOrWhiteSpace($targetUser)) {
-                        Add-Parameter 'AppRemovalTarget' $targetUser
-                        $importedItems++
-                    }
-                }
+            $importedItems++
+            if (-not $script:Params.ContainsKey('AppRemovalTarget')) {
+                Add-Parameter 'AppRemovalTarget' $(switch ([int]$deploymentLookup['AppRemovalScopeIndex']) {
+                    0 { 'AllUsers' }
+                    1 { 'CurrentUser' }
+                    2 { "$($deploymentLookup['OtherUsername'])".Trim() }
+                })
+            }
+            # Every exported config has a scope, so without apps in the file it does not count as a choice
+            elseif ($appIds.Count -gt 0) {
+                throw "The config file already sets for which users its apps are removed, so -AppRemovalTarget can not be used, no changes were made. Remove the -AppRemovalTarget parameter, or change the app removal scope in the config file: $resolvedConfigPath"
             }
         }
     }

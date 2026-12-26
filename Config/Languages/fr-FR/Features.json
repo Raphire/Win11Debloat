@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Désactiver Microsoft Copilot",
-      "ToolTip": "Cela désactive et désinstalle Microsoft Copilot, l'assistant IA intégré à Windows.",
+      "ToolTip": "Cela désactive Microsoft Copilot, l'assistant IA intégré à Windows, et le désinstalle pour tous les utilisateurs.",
       "ApplyText": "Désactivation de Microsoft Copilot",
       "UndoLabel": "Activer Microsoft Copilot",
       "ApplyUndoText": "Activation de Microsoft Copilot"
@@ -190,7 +190,7 @@
     },
     "DisableBing": {
       "Label": "Désactiver la recherche web Bing et l'intégration de Copilot dans la recherche",
-      "ToolTip": "Cela désactive les résultats de recherche web Bing et l'intégration de Copilot dans l'expérience de recherche Windows. Cette fonctionnalité utilise des stratégies, certains paramètres peuvent donc apparaître grisés ou afficher « Géré par votre organisation ».",
+      "ToolTip": "Cela désactive les résultats de recherche web Bing et l'intégration de Copilot dans la recherche Windows. L'application Recherche Bing est également supprimée pour tous les utilisateurs. Cette fonctionnalité utilise des stratégies, certains paramètres peuvent donc apparaître grisés ou afficher « Géré par votre organisation ».",
       "ApplyText": "Désactivation de la recherche web Bing et de l'intégration de Copilot dans la recherche Windows",
       "UndoLabel": "Activer la recherche web Bing et l'intégration de Copilot dans la recherche",
       "ApplyUndoText": "Activation de la recherche web Bing et de l'intégration de Copilot dans la recherche Windows"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "Désactiver les widgets sur la barre des tâches et l'écran de verrouillage",
-      "ToolTip": "Cela désactive les fonctionnalités de widgets dans Windows, notamment le bouton Widgets de la barre des tâches et les widgets qui peuvent s'afficher sur l'écran de verrouillage.",
+      "ToolTip": "Cela désactive les widgets sur la barre des tâches et l'écran de verrouillage en désinstallant les applications de widgets pour tous les utilisateurs.",
       "ApplyText": "Désactivation des widgets sur la barre des tâches et l'écran de verrouillage"
     },
     "HideChat": {

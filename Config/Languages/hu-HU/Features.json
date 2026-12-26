@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Microsoft Copilot letiltása",
-      "ToolTip": "Letiltja és eltávolítja a Microsoft Copilotot, a Windows beépített MI-asszisztensét.",
+      "ToolTip": "Letiltja a Microsoft Copilotot, a Windows beépített MI-asszisztensét, és minden felhasználónál eltávolítja.",
       "ApplyText": "Microsoft Copilot letiltása",
       "UndoLabel": "Microsoft Copilot engedélyezése",
       "ApplyUndoText": "Microsoft Copilot engedélyezése"
@@ -183,7 +183,7 @@
     },
     "DisableBing": {
       "Label": "Bing webes keresés és Copilot-integráció letiltása a keresésben",
-      "ToolTip": "Kikapcsolja a Bing webes keresési találatait és a Copilot-integrációt a Windows keresési felületén. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
+      "ToolTip": "Kikapcsolja a Bing webes keresési találatait és a Copilot-integrációt a Windows keresésében. A Bing Search alkalmazást is eltávolítja minden felhasználónál. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Bing webes keresés és Copilot-integráció letiltása a Windows keresésében",
       "UndoLabel": "Bing webes keresés és Copilot-integráció engedélyezése a keresésben",
       "ApplyUndoText": "Bing webes keresés és Copilot-integráció engedélyezése a Windows keresésében"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "Widgetek letiltása a tálcán és a zárolási képernyőn",
-      "ToolTip": "Letiltja a Windows widgetfunkcióit, beleértve a tálcán található widgetgombot és a zárolási képernyőn megjelenő widgeteket.",
+      "ToolTip": "Letiltja a widgeteket a tálcán és a zárolási képernyőn úgy, hogy minden felhasználónál eltávolítja a widgetekhez tartozó alkalmazásokat.",
       "ApplyText": "Widgetek letiltása a tálcán és a zárolási képernyőn"
     },
     "HideChat": {

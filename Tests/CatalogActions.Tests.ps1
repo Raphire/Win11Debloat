@@ -8,6 +8,7 @@ BeforeAll {
 
     . (Join-Path $repoRoot 'Scripts\AppRemoval\Get-PrimaryAppId.ps1')
     . (Join-Path $repoRoot 'Scripts\AppRemoval\Remove-SelectedApps.ps1')
+    . (Join-Path $repoRoot 'Scripts\AppRemoval\Test-AppInWingetList.ps1')
     . (Join-Path $repoRoot 'Scripts\Features\Feature-Actions.ps1')
     . (Join-Path $repoRoot 'Scripts\Features\Get-CurrentTweakState.ps1')
 
@@ -105,6 +106,19 @@ Describe 'Apps.json removal functions' {
         }
     }
 
+    It 'matches the package <PackageName>' -ForEach @(@(
+        # Packages whose name is longer than the ID in Apps.json
+        '41038Axilesoft.ACGMediaPlayer', 'ActiproSoftwareLLC.562882FEEB491', 'GAMELOFTSA.Asphalt8Airborne', '89006A2E.AutodeskSketchBook'
+        'Playtika.CaesarsSlotsFreeCasino', 'Nordcurrent.CookingFever', 'DB6EA5DB.CyberLinkMediaSuiteEssentials', 'A278AB0D.DisneyMagicKingdoms'
+        'Drawboard.DrawboardPDF', 'D5EA27B7.Duolingo-LearnLanguagesforFree', 'D52A8D61.FarmVille2CountryEscape', 'Flipboard.Flipboard'
+        '828B5831.HiddenCityMysteryofShadows', 'ClearChannelRadioDigital.iHeartRadio', '7EE7776C.LinkedInforWindows', 'A278AB0D.MarchofEmpires'
+        'TheNewYorkTimes.NYTCrossword', '64885BlueEdge.OneCalendar', 'PandoraMediaInc.29680B314EFC2', 'ThumbmunkeysLtd.PhototasticCollage'
+        '2FE3CB00.PicsArt-PhotoStudio', '613EBCEA.PolarrPhotoEditorAcademicEdition', 'flaregamesGmbH.RoyalRevolt2', 'SlingTVLLC.SlingTV'
+        'TuneIn.TuneInRadio', 'WinZipComputing.WinZipUniversal'
+    ) | ForEach-Object { @{ PackageName = $_ } }) {
+        @($script:Apps.AppId | Where-Object { $PackageName -match (Get-AppIdPattern $_) }).Count | Should -Be 1
+    }
+
     It 'gives every entry one allowed RemovalFunction' {
         foreach ($app in $script:Apps) {
             $app.RemovalFunction | Should -BeOfType [string] -Because "$($app.AppId)"
@@ -113,10 +127,12 @@ Describe 'Apps.json removal functions' {
         }
     }
 
-    It 'imports every allowed function with an app parameter' {
+    It 'imports every allowed function with an app and a targetUser parameter' {
         foreach ($name in Get-AppRemovalFunctionNames) {
             $script:ImportedFunctions.ContainsKey($name) | Should -BeTrue -Because "Win11Debloat.ps1 must import $name"
-            $script:ImportedFunctions[$name].Body.ParamBlock.Parameters.Name.VariablePath.UserPath | Should -Contain 'app' -Because $name
+            foreach ($parameter in 'app', 'targetUser') {
+                $script:ImportedFunctions[$name].Body.ParamBlock.Parameters.Name.VariablePath.UserPath | Should -Contain $parameter -Because $name
+            }
         }
         $script:ImportedFunctions.ContainsKey('Request-EdgeForceRemove') | Should -BeTrue
     }

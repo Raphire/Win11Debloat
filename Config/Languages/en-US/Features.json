@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Disable Microsoft Copilot",
-      "ToolTip": "This will disable and uninstall Microsoft Copilot, Windows' built-in AI assistant.",
+      "ToolTip": "This will disable Microsoft Copilot, Windows' built-in AI assistant, and uninstall it for all users.",
       "ApplyText": "Disabling Microsoft Copilot",
       "UndoLabel": "Enable Microsoft Copilot",
       "ApplyUndoText": "Enabling Microsoft Copilot"
@@ -183,7 +183,7 @@
     },
     "DisableBing": {
       "Label": "Disable Bing web search & Copilot integration in search",
-      "ToolTip": "This will turn off Bing web search results and Copilot integration in the Windows search experience. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
+      "ToolTip": "This will turn off Bing web search results and Copilot integration in Windows search. It also removes the Bing Search app for all users. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
       "ApplyText": "Disabling Bing web search & Copilot integration in Windows search",
       "UndoLabel": "Enable Bing web search & Copilot integration in search",
       "ApplyUndoText": "Enabling Bing web search & Copilot integration in Windows search"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "Disable widgets on the taskbar & lock screen",
-      "ToolTip": "This will disable the widgets features in Windows, including the widgets button on the taskbar and the widgets that can appear on the lock screen.",
+      "ToolTip": "This will disable widgets on the taskbar and lock screen by uninstalling the widget-related apps for all users.",
       "ApplyText": "Disabling widgets on the taskbar & lock screen"
     },
     "HideChat": {

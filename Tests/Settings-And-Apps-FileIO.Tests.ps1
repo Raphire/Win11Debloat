@@ -288,8 +288,15 @@ Describe 'Get-ValidatedAppList' {
         Mock Import-AppDetailsFromJson { @([PSCustomObject]@{ AppId = @('One.App', 'Two.App') }) }
         Mock Write-Host {}
 
-        @(Get-ValidatedAppList -appsList @('*One.App*', ' Missing.App ')) | Should -Be @('One.App')
+        @(Get-ValidatedAppList -appsList @('*One.App*', ' Missing.App ', 'Two.App')) | Should -Be @('One.App', 'Two.App')
         Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -like "*Missing.App*" }
+    }
+
+    It 'returns every ID of an app that was selected by one of them' {
+        $script:AppsListFilePath = Join-Path $PSScriptRoot '..\Config\Apps.json'
+
+        @(Get-ValidatedAppList -appsList @('hiddencity', 'flaregamesGmbH.RoyalRevolt', 'Flipboard')) |
+            Should -Be @('HiddenCity', 'HiddenCityMysteryofShadows', 'flaregamesGmbH.RoyalRevolt', 'flaregamesGmbH.RoyalRevolt2', 'Flipboard')
     }
 }
 

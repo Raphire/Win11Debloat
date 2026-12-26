@@ -9,11 +9,17 @@
     .PARAMETER app
         The Edge WinGet package ID to uninstall (e.g. 'Microsoft.Edge').
 
+    .PARAMETER targetUser
+        See Remove-WinGetApp.
+
     .OUTPUTS
         PSCustomObject. See New-AppRemovalOutcome.
 #>
 function Remove-Edge {
-    param([string]$app)
+    param(
+        [string]$app,
+        [string]$targetUser = (Get-TargetUserForAppRemoval)
+    )
 
     # Edge is then removed and reported by that option, so it is not removed or reported here as well.
     if ($script:Params.ContainsKey('ForceRemoveEdge')) {
@@ -22,9 +28,11 @@ function Remove-Edge {
     }
 
     # The outcome is the last value, so stray output cannot get in the way of changing it.
-    $outcome = Remove-WinGetApp -app $app | Select-Object -Last 1
+    $outcome = Remove-WinGetApp -app $app -targetUser $targetUser | Select-Object -Last 1
     $outcome.DisplayName = 'Microsoft Edge'
     $outcome.FallbackFunction = 'Request-EdgeForceRemove'
+    # The check of Microsoft.Edge covers the Store ID too, which the app list does not have.
+    if ($app -ne 'Microsoft.Edge') { $outcome.AbsenceInconclusive = $false }
     return $outcome
 }
 

@@ -1,7 +1,8 @@
 BeforeAll {
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Backup-RegistryFeatureSelection.ps1')
     function Import-RegistryFile { param($Message, $path) }
-    function Remove-SelectedApps { param($Apps) $true }
+    function Remove-SelectedApps { param($Apps, $targetUser) $true }
+    function Get-TargetUserForAppRemoval { 'Bob' }
     function Invoke-ForceRemoveEdge { $true }
     function Disable-TelemetryScheduledTasks { $true }
     function Enable-TelemetryScheduledTasks { $true }
@@ -28,13 +29,14 @@ BeforeAll {
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-RebootFeatureLabels.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Feature-Actions.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Invoke-Changes.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\Features\Get-CurrentTweakState.ps1')
 
     # Copies the shipped actions onto a fixture, so these tests cover the real Features.json declarations.
     $script:Catalog = @((Get-Content (Join-Path $PSScriptRoot '..\Config\Features.json') -Raw -Encoding UTF8 | ConvertFrom-Json).Features)
     function Add-CatalogActions {
         foreach ($featureId in $script:Features.Keys) {
             $declared = $script:Catalog | Where-Object FeatureId -eq $featureId
-            foreach ($field in 'ApplyFunction', 'UndoFunction', 'RemoveApps') {
+            foreach ($field in 'ApplyFunction', 'UndoFunction', 'RemoveApps', 'RemoveAppsForAllUsers') {
                 if ($declared.$field) { $script:Features[$featureId] | Add-Member -NotePropertyName $field -NotePropertyValue $declared.$field }
             }
         }
@@ -223,6 +225,18 @@ Describe 'Invoke-FeatureApply' {
         Invoke-FeatureApply -FeatureId 'DisableTelemetry' | Should -BeFalse
     }
 
+    It 'removes the apps of <FeatureId> for <Expected> when Bob is the app-removal target' -ForEach @(
+        @{ FeatureId = 'DisableWidgets'; Expected = 'AllUsers' }
+        @{ FeatureId = 'DisableCopilot'; Expected = 'AllUsers' }
+        @{ FeatureId = 'DisableBing'; Expected = 'AllUsers' }
+        @{ FeatureId = 'RemoveGamingApps'; Expected = 'Bob' }
+        @{ FeatureId = 'RemoveHPApps'; Expected = 'Bob' }
+    ) {
+        Invoke-FeatureApply -FeatureId $FeatureId | Should -BeTrue
+        Should -Invoke Remove-SelectedApps -Times 1 -Exactly
+        Should -Invoke Remove-SelectedApps -Times 1 -Exactly -ParameterFilter { $targetUser -eq $Expected }
+    }
+
     It 'returns false when the declared app removal fails' {
         Mock Remove-SelectedApps { $false }
         Invoke-FeatureApply -FeatureId 'DisableBing' | Should -BeFalse
@@ -290,14 +304,20 @@ Describe 'Invoke-FeatureApply' {
 
     It 'stops widget processes without a confirmation prompt before removing widget packages' {
         $calls = [System.Collections.Generic.List[string]]::new()
-        Mock Get-Process { [PSCustomObject]@{ Name = 'Widgets' } }
-        Mock Stop-Process { $calls.Add('Stop') }
+        Mock Get-Process {
+            [PSCustomObject]@{ Name = 'Widgets'; Id = 1; Path = 'C:\Program Files\WindowsApps\MicrosoftWindows.Client.WebExperience_1.0_x64__cw5n1h2txyewy\Dashboard\Widgets.exe' }
+            [PSCustomObject]@{ Name = 'WidgetService'; Id = 2; Path = 'C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe' }
+            [PSCustomObject]@{ Name = 'MyWidgets'; Id = 3; Path = 'C:\Program Files\MyWidgets\MyWidgets.exe' }
+            [PSCustomObject]@{ Name = 'WidgetLauncher'; Id = 4; Path = 'C:\Program Files\WindowsApps\Contoso.WidgetLauncher_1.0_x64__abc\WidgetLauncher.exe' }
+            [PSCustomObject]@{ Name = 'WidgetProtected'; Id = 5; Path = $null }
+        }
+        Mock Stop-Process { $calls.Add("Stop $Id") }
         Mock Remove-SelectedApps { $calls.Add('Remove'); $true }
 
         Invoke-FeatureApply -FeatureId 'DisableWidgets'
 
-        Should -Invoke Stop-Process -Times 1 -Exactly -ParameterFilter { $Force -and $ErrorAction -eq 'SilentlyContinue' }
-        @($calls) | Should -Be @('Stop', 'Remove')
+        Should -Invoke Stop-Process -Times 2 -Exactly -ParameterFilter { $Force -and $ErrorAction -eq 'SilentlyContinue' }
+        @($calls) | Should -Be @('Stop 1', 'Stop 2', 'Remove')
     }
 
     It 'enables the expected optional Windows features' {
@@ -729,6 +749,24 @@ Describe 'Invoke-AllChanges' {
         }
     }
 
+    It 'reports <Unverified> unverified app(s) when a removal for <Target> is unverified and one for <Scheduled> is scheduled' -ForEach @(
+        @{ Target = 'AllUsers'; Scheduled = 'Bob'; Unverified = 1 }
+        @{ Target = 'AllUsers'; Scheduled = 'AllUsers'; Unverified = 0 }
+        @{ Target = 'Bob'; Scheduled = 'AllUsers'; Unverified = 0 }
+    ) {
+        $script:Params = @{ CustomApply = $true }
+        $script:UndoParams = @{}
+        Mock Invoke-ApplyFeatures {
+            $script:WingetDeferredRemovals = @{ 'One.App' = $Scheduled }
+            $script:AppRemovalIssues = @{ 'One.App' = 'Unverified' }
+            $script:AppRemovalIssueTargets = @{ 'One.App' = $Target }
+        }
+
+        Invoke-AllChanges
+
+        $script:AppRemovalVerificationUnavailable | Should -Be ([bool]$Unverified)
+    }
+
     It 'suppresses an unverified alias of a deferred app but retains a real failure' {
         $script:Params = @{ CustomApply = $true }
         $script:UndoParams = @{}
@@ -736,6 +774,7 @@ Describe 'Invoke-AllChanges' {
             $script:AppRemovalAliases = @{ 'XPFFTQ037JWMHS' = 'Microsoft.Edge' }
             $script:WingetDeferredRemovals = @{ 'Microsoft.Edge' = 'Alice'; 'Microsoft.OneDrive' = 'Alice' }
             $script:AppRemovalIssues = @{ 'XPFFTQ037JWMHS' = 'Unverified'; 'Microsoft.OneDrive' = 'Failed' }
+            $script:AppRemovalIssueTargets = @{ 'XPFFTQ037JWMHS' = 'Alice'; 'Microsoft.OneDrive' = 'Alice' }
         }
 
         Invoke-AllChanges

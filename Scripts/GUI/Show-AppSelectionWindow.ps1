@@ -69,8 +69,8 @@ function Show-AppSelectionWindow {
         $listOfApps = $null
 
         if ($onlyInstalledBox.IsChecked -and ($script:WingetInstalled -eq $true)) {
-            # Attempt to get a list of installed apps via WinGet, times out after 10 seconds
-            $listOfApps = Get-WingetInstalledApps -TimeOut 10 -NonBlocking
+            # Attempt to get a list of installed apps via WinGet, times out after 30 seconds
+            $listOfApps = Get-WingetInstalledApps -TimeOut 30 -NonBlocking
             if ($null -eq $listOfApps) {
                 # Show error that the script was unable to get list of apps from WinGet
                 Show-MessageBox -Message (Get-Translation -Key 'AppSelectionWinGetLoadFailedMessage') -Title (Get-Translation -Key 'ErrorTitle') -Button 'OK' -Icon 'Error' -Owner $window | Out-Null

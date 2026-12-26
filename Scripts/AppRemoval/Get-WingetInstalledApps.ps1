@@ -59,9 +59,11 @@ function Get-WingetInstalledApps {
 
             # Find the separator line to know where data starts
             $dataStart = -1
+            $header = ''
             for ($i = 0; $i -lt $lines.Count; $i++) {
                 if ($lines[$i] -match '^-{3,}') {
                     $dataStart = $i + 1
+                    if ($i -gt 0) { $header = $lines[$i - 1] }
                     break
                 }
             }
@@ -77,17 +79,38 @@ function Get-WingetInstalledApps {
 
             $apps = [System.Collections.Generic.List[object]]::new()
 
+            # WinGet aligns the columns by display width. Give each full-width character a second
+            # position and combining marks none, so that a position in the text is a column.
+            $toColumns = {
+                param($text)
+                $text = $text -replace '[\p{M}\u200D]', ''
+                [regex]::Replace($text, '[\u1100-\u115F\u2E80-\u303E\u3041-\uA4CF\uA960-\uA97F\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF00-\uFF60\uFFE0-\uFFE6]', "`$0`0")
+            }
+
+            # The first three columns are Name, Id and Version. A translated label can contain a single space.
+            $columnStarts = @([regex]::Matches((& $toColumns $header), '\S+(?: \S+)*') | ForEach-Object { $_.Index })
+            $idStart = $columnStarts[1]
+            $versionStart = $columnStarts[2]
+
             for ($i = $dataStart; $i -lt $lines.Count; $i++) {
                 $line = $lines[$i]
                 if ($line.Trim() -eq '') { continue }
 
                 try {
-                    # Split on 2+ spaces; extract Name and Id columns.
-                    $fields = [regex]::Split($line.Trim(), '\s{2,}')
-                    if ($fields.Count -lt 2) { continue }
+                    $row = & $toColumns $line
+                    if ($versionStart -and $row.Length -gt $versionStart -and $row[$idStart] -ne ' ' -and
+                        $row[$idStart - 1] -eq ' ' -and $row[$versionStart - 1] -eq ' ') {
+                        $name = $row.Substring(0, $idStart).Replace("`0", '').Trim()
+                        $id   = $row.Substring($idStart, $versionStart - $idStart).Replace("`0", '').Trim()
+                    }
+                    else {
+                        # The row does not line up with the header, so split on 2+ spaces instead.
+                        $fields = [regex]::Split($line.Trim(), '\s{2,}')
+                        if ($fields.Count -lt 2) { continue }
 
-                    $name = $fields[0].Trim()
-                    $id   = $fields[1].Trim()
+                        $name = $fields[0].Trim()
+                        $id   = $fields[1].Trim()
+                    }
 
                     if (-not $id) { continue }
 

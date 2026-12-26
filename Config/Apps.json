@@ -362,7 +362,10 @@
       "RemovalFunction": "Remove-AppxApp"
     },
     {
-      "AppId": "HiddenCity",
+      "AppId": [
+        "HiddenCity",
+        "HiddenCityMysteryofShadows"
+      ],
       "SelectedByDefault": true,
       "Recommendation": "safe",
       "RemovalFunction": "Remove-AppxApp"
@@ -458,7 +461,10 @@
       "RemovalFunction": "Remove-AppxApp"
     },
     {
-      "AppId": "flaregamesGmbH.RoyalRevolt",
+      "AppId": [
+        "flaregamesGmbH.RoyalRevolt",
+        "flaregamesGmbH.RoyalRevolt2"
+      ],
       "SelectedByDefault": true,
       "Recommendation": "safe",
       "RemovalFunction": "Remove-AppxApp"

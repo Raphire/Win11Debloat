@@ -1,6 +1,7 @@
 BeforeAll {
     function Invoke-NonBlocking { param($ScriptBlock, $ArgumentList, $TimeoutSeconds) }
 
+    . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Test-ChromiumUninstallSuccess.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Invoke-ForceRemoveEdge.ps1')
 
     function Get-TestRegistryRoot {
@@ -25,6 +26,20 @@ BeforeAll {
             foreach ($name in $Values.Keys) { $key.SetValue($name, $Values[$name]) }
         }
         finally { $key.Close() }
+    }
+}
+
+Describe 'Test-ChromiumUninstallSuccess' {
+    It 'returns <Expected> for <Code>' -ForEach @(
+        @{ Code = 0; Expected = $true }
+        @{ Code = 19; Expected = $true }
+        @{ Code = '29'; Expected = $true }
+        @{ Code = 20; Expected = $false }
+        @{ Code = '119'; Expected = $false }
+        @{ Code = '3221225477'; Expected = $false }
+        @{ Code = $null; Expected = $false }
+    ) {
+        Test-ChromiumUninstallSuccess $Code | Should -Be $Expected
     }
 }
 
@@ -128,6 +143,7 @@ Describe 'Invoke-ForceRemoveEdge' {
 
         Test-Path -Path $shortcut | Should -BeFalse
         Should -Invoke Remove-EdgeAutostartValue -Times 4 -Exactly
+        Should -Invoke Remove-EdgeAutostartValue -Times 2 -Exactly -ParameterFilter { $Name -eq 'MicrosoftEdgeAutoLaunch_*' }
         Should -Invoke Write-Warning -Times 0 -Exactly
         Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -eq 'Microsoft Edge was uninstalled' }
         Should -Invoke Write-Host -Times 0 -Exactly -ParameterFilter { $Object -like '*restart*' }

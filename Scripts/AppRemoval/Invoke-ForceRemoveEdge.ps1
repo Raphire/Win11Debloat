@@ -62,8 +62,7 @@ function Invoke-ForceRemoveEdge {
             return $process.ExitCode
         } -ArgumentList $uninstallString
 
-        # Chromium reports 19 for a successful uninstall and 29 when a restart is required.
-        if ($exitCode -notin 0, 19, 29) {
+        if (-not (Test-ChromiumUninstallSuccess $exitCode)) {
             Write-Warning "Microsoft Edge uninstaller failed with exit code $exitCode."
             return $false
         }
@@ -96,12 +95,12 @@ function Invoke-ForceRemoveEdge {
         Write-Host "Cleaning up registry..."
         $registryCleanupSucceeded = $true
 
-        # Remove MS Edge from autostart. Missing values are already-clean state,
-        # while failures to inspect or remove an existing value are reported.
+        # Remove MS Edge from autostart. The auto-launch value name ends with a hash that differs for each profile.
+        # Missing values are already-clean state, while failures to inspect or remove an existing value are reported.
         $autostartValues = @(
-            @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; Name = 'MicrosoftEdgeAutoLaunch_A9F6DCE4ABADF4F51CF45CD7129E3C6C' },
+            @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; Name = 'MicrosoftEdgeAutoLaunch_*' },
             @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; Name = 'Microsoft Edge Update' },
-            @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'; Name = 'MicrosoftEdgeAutoLaunch_A9F6DCE4ABADF4F51CF45CD7129E3C6C' },
+            @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'; Name = 'MicrosoftEdgeAutoLaunch_*' },
             @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'; Name = 'Microsoft Edge Update' }
         )
         foreach ($autostartValue in $autostartValues) {
@@ -164,10 +163,13 @@ function Get-EdgeRegistryRoot {
 
 <#
     .SYNOPSIS
-        Removes an Edge autostart registry value when it exists.
+        Removes the Edge autostart registry values that match a name, when there are any.
+
+    .PARAMETER Name
+        The value name, which can contain wildcards.
 
     .OUTPUTS
-        System.Boolean. $true when the value is absent or removed; $false when inspection or removal fails.
+        System.Boolean. $true when no matching value is left; $false when inspection or removal fails.
 #>
 function Remove-EdgeAutostartValue {
     param(
@@ -188,16 +190,15 @@ function Remove-EdgeAutostartValue {
         return $false
     }
 
-    if (-not $properties.PSObject.Properties[$Name]) {
-        return $true
+    $succeeded = $true
+    foreach ($valueName in @($properties.PSObject.Properties.Name) -like $Name) {
+        try {
+            Remove-ItemProperty -Path $Path -Name $valueName -ErrorAction Stop
+        }
+        catch {
+            Write-Warning "Failed to remove Edge autostart entry '$Path\$valueName': $($_.Exception.Message)"
+            $succeeded = $false
+        }
     }
-
-    try {
-        Remove-ItemProperty -Path $Path -Name $Name -ErrorAction Stop
-        return $true
-    }
-    catch {
-        Write-Warning "Failed to remove Edge autostart entry '$Path\$Name': $($_.Exception.Message)"
-        return $false
-    }
+    return $succeeded
 }

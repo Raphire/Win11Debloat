@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Tắt Microsoft Copilot",
-      "ToolTip": "Tắt và gỡ cài đặt Microsoft Copilot, trợ lý AI tích hợp sẵn của Windows.",
+      "ToolTip": "Tắt Microsoft Copilot, trợ lý AI tích hợp sẵn của Windows, và gỡ cài đặt ứng dụng này cho tất cả người dùng.",
       "ApplyText": "Đang tắt Microsoft Copilot",
       "UndoLabel": "Bật Microsoft Copilot",
       "ApplyUndoText": "Đang bật Microsoft Copilot"
@@ -183,7 +183,7 @@
     },
     "DisableBing": {
       "Label": "Tắt tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm",
-      "ToolTip": "Tắt kết quả tìm kiếm web Bing và tích hợp Copilot trong công cụ tìm kiếm của Windows. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
+      "ToolTip": "Tắt kết quả tìm kiếm web Bing và tích hợp Copilot trong Tìm kiếm Windows. Đồng thời gỡ ứng dụng Bing Search cho tất cả người dùng. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm Windows",
       "UndoLabel": "Bật tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm",
       "ApplyUndoText": "Đang bật tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm Windows"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "Tắt Tiện ích trên thanh tác vụ & màn hình khóa",
-      "ToolTip": "Tắt các tính năng Tiện ích trong Windows, bao gồm nút Tiện ích trên thanh tác vụ và các Tiện ích có thể xuất hiện trên màn hình khóa.",
+      "ToolTip": "Tắt Tiện ích trên thanh tác vụ và màn hình khóa bằng cách gỡ cài đặt các ứng dụng Tiện ích cho tất cả người dùng.",
       "ApplyText": "Đang tắt Tiện ích trên thanh tác vụ & màn hình khóa"
     },
     "HideChat": {

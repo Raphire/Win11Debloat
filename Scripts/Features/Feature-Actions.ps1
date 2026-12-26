@@ -92,7 +92,10 @@ function Stop-WidgetProcesses {
     Write-FeatureHeader -FeatureId 'DisableWidgets'
     # Stop widgets related processes before removing the app packages to prevent potential issues
     if (-not $script:Params.ContainsKey("WhatIf")) {
-        Get-Process *Widget* -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+        # Find them by package folder, because other programs can also have "Widget" in their name
+        $packagePattern = '\\WindowsApps\\(' + ((Get-WidgetsAppIds | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')_'
+        Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -match $packagePattern } |
+            Stop-Process -Force -ErrorAction SilentlyContinue
     }
     return $true
 }

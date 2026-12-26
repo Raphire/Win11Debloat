@@ -255,7 +255,7 @@ To add a new app that can be removed via Win11Debloat:
      - `Remove-WinGetApp` — remove via WinGet (`winget uninstall`). Use for non-Appx apps such as Microsoft Copilot.
      - `Remove-OneDrive` and `Remove-Edge` — app-specific handling on top of `Remove-WinGetApp`
 
-     If an app needs its own handling, add a function to `Scripts/AppRemoval/` that takes `-app` and returns a `New-AppRemovalOutcome` result. Import its file in `Win11Debloat.ps1` and add its name to `Get-AppRemovalFunctionNames`.
+     If an app needs its own handling, add a function to `Scripts/AppRemoval/` that takes `-app` and `-targetUser` and returns a `New-AppRemovalOutcome` result. Import its file in `Win11Debloat.ps1` and add its name to `Get-AppRemovalFunctionNames`.
 
 3. **Add the English Translation Entry**: Add a matching entry for your `AppId` to `Config/Languages/en-US/Apps.json` (see [Localizing UI Text](#localizing-ui-text)). Names and descriptions belong only in the language catalogs:
 
@@ -340,6 +340,7 @@ Add your feature to the `"Features"` array in `Config/Features.json`:
 - `RegistryUndoKey`: Filename of the registry file to revert changes or null if feature does not require registry changes.
 - `ApplyFunction`: Optional. The function to run after `RegistryKey` is imported.
 - `RemoveApps`: Optional. An array of app IDs to remove, after `ApplyFunction` has run. Undoing the feature does not reinstall them.
+- `RemoveAppsForAllUsers`: Optional boolean. Set to `true` to remove these apps for all users, regardless of the selected app-removal target.
 - `UndoFunction`: Optional. The function to run after `RegistryUndoKey` is imported.
 - `RequiresReboot`: Optional boolean. Set to `true` if the feature requires a system reboot to take effect.
 - `DisableWhenApplied`: Optional boolean. Set to `true` if the feature has no supported undo method.

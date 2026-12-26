@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "停用 Microsoft Copilot",
-      "ToolTip": "這會停用並解除安裝 Microsoft Copilot，也就是 Windows 內建的 AI 小幫手。",
+      "ToolTip": "這會停用 Windows 內建的 AI 小幫手 Microsoft Copilot，並為所有使用者解除安裝該應用程式。",
       "ApplyText": "正在停用 Microsoft Copilot",
       "UndoLabel": "啟用 Microsoft Copilot",
       "ApplyUndoText": "正在啟用 Microsoft Copilot"
@@ -190,7 +190,7 @@
     },
     "DisableBing": {
       "Label": "停用搜尋中的 Bing 網頁搜尋與 Copilot 整合",
-      "ToolTip": "這會關閉 Windows 搜尋體驗中的 Bing 網頁搜尋結果與 Copilot 整合。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會關閉 Windows 搜尋中的 Bing 網頁搜尋結果與 Copilot 整合，並為所有使用者移除 Bing Search 應用程式。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 搜尋中的 Bing 網頁搜尋與 Copilot 整合",
       "UndoLabel": "啟用搜尋中的 Bing 網頁搜尋與 Copilot 整合",
       "ApplyUndoText": "正在啟用 Windows 搜尋中的 Bing 網頁搜尋與 Copilot 整合"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "停用工作列與鎖定畫面上的小工具",
-      "ToolTip": "這會停用 Windows 中的小工具功能，包括工作列上的小工具按鈕，以及可能出現在鎖定畫面上的小工具。",
+      "ToolTip": "這會為所有使用者解除安裝小工具相關應用程式，以停用工作列與鎖定畫面上的小工具。",
       "ApplyText": "正在停用工作列與鎖定畫面上的小工具"
     },
     "HideChat": {

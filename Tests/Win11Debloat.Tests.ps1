@@ -429,15 +429,16 @@ $script:Features.NewerTweak.MinVersion = 26200
 
     Context 'Conflicting parameters' {
         It 'refuses -AppRemovalTarget CurrentUser with <Name>' -ForEach @(
-            @{ Name = '-User'; Arguments = @{ User = 'bob' }; Target = "user 'bob'" }
-            @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true }; Target = 'the Default profile' }
-            @{ Name = '-User and -RemoveApps'; Arguments = @{ User = 'bob'; RemoveApps = $true }; Target = "user 'bob'" }
+            @{ Name = '-User'; Arguments = @{ User = 'bob' }; Target = "user 'bob'"; Advice = 'AllUsers or to the targeted user' }
+            @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true }; Target = 'the Default profile'; Advice = 'AllUsers' }
+            @{ Name = '-User and -RemoveApps'; Arguments = @{ User = 'bob'; RemoveApps = $true }; Target = "user 'bob'"; Advice = 'AllUsers or to the targeted user' }
         ) {
             $run = Invoke-Main ($Arguments + @{ AppRemovalTarget = 'CurrentUser'; DisableTelemetry = $true; Silent = $true })
 
             $run.ExitCode | Should -Be 1
             $run.Calls | Should -HaveCount 0
-            $run.Text | Should -BeLike "*changes target $Target*'CurrentUser'*"
+            $run.Text | Should -BeLike "*changes target $Target*'CurrentUser'*Set -AppRemovalTarget to $Advice
+*"
         }
 
         It 'accepts -User with -AppRemovalTarget <Target>' -ForEach @(@{ Target = 'AllUsers' }, @{ Target = 'bob' }) {

@@ -607,7 +607,7 @@ if ($script:Params.ContainsKey("User") -and $script:Params.ContainsKey("Sysprep"
 # The current user is the account that runs the script, not the targeted user, which can also come from the config
 if ($script:Params["AppRemovalTarget"] -eq "CurrentUser" -and ($script:Params.ContainsKey("User") -or $script:Params.ContainsKey("Sysprep"))) {
     $changesTarget = if ($script:Params.ContainsKey("User")) { "user '$($script:Params["User"])'" } else { "the Default profile (Sysprep)" }
-    Write-Error "The changes target $changesTarget, but the app removal target is 'CurrentUser', no changes were made. Set the app removal target to all users or to the targeted user"
+    Write-Error "The changes target $changesTarget, but the app removal target is 'CurrentUser', no changes were made. Set -AppRemovalTarget to AllUsers$(if ($script:Params.ContainsKey("User")) { " or to the targeted user" })"
     Wait-ForKeyPress -ExitCode 1
 }
 

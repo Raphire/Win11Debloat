@@ -53,9 +53,10 @@ function Get-ConfigDeploymentFlag {
         Imports valid application, tweak, and deployment selections from a configuration JSON file into active parameters.
 
     .DESCRIPTION
-        Warns about tweaks that this PC does not support. Throws when the file cannot be used, or when it contains
-        apps while the -Apps parameter is already active. The active -User, -Sysprep and -AppRemovalTarget parameters
-        take precedence over the file, with a warning when they replace another choice.
+        Warns about tweaks that this PC does not support. Throws when the file cannot be used, when it contains
+        apps while the -Apps parameter is already active, or when it removes apps for one user while -Sysprep is active
+        without -AppRemovalTarget. The active -User, -Sysprep and -AppRemovalTarget parameters take precedence over the
+        file, with a warning when they replace another choice.
 #>
 function Import-ConfigToParams {
     param (
@@ -190,12 +191,11 @@ function Import-ConfigToParams {
         # The scope only has an effect when apps are removed
         if ($deploymentLookup.ContainsKey('AppRemovalScopeIndex') -and $script:Params.ContainsKey('RemoveApps')) {
             $importedItems++
-            # A scope that is limited to the target user of the file moves along with -User
-            $scopeIndex = [int]$deploymentLookup['AppRemovalScopeIndex']
-            $configScope = if ($scopeIndex -eq 0) { 'AllUsers' }
-                elseif ($script:Params.ContainsKey('User')) { "$($script:Params['User'])".Trim() }
-                elseif ($scopeIndex -eq 1) { 'CurrentUser' }
-                else { $otherUserName }
+            $configScope = switch ([int]$deploymentLookup['AppRemovalScopeIndex']) {
+                0 { 'AllUsers' }
+                1 { 'CurrentUser' }
+                2 { $otherUserName }
+            }
 
             if ($script:Params.ContainsKey('AppRemovalTarget')) {
                 # Every exported config has a scope, so without apps in the file it is not a choice that gets replaced
@@ -206,6 +206,8 @@ function Import-ConfigToParams {
                 throw "The config file removes apps for one user only, which is not possible with -Sysprep, no changes were made. Add -AppRemovalTarget AllUsers to remove them for all users, or change the app removal scope in the config file: $resolvedConfigPath"
             }
             else {
+                # A scope that is limited to the target user of the file moves along with -User
+                if ($configScope -ne 'AllUsers' -and $script:Params.ContainsKey('User')) { $configScope = "$($script:Params['User'])".Trim() }
                 Add-Parameter 'AppRemovalTarget' $configScope
             }
         }

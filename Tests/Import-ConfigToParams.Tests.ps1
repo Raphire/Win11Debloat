@@ -179,6 +179,15 @@ Describe 'Import-ConfigToParams' {
             $script:Params['AppRemovalTarget'] | Should -Be $Expected
         }
 
+        It 'names the scope from the file in the warning when -User is passed as well' {
+            $script:Params = @{ User = 'bob'; AppRemovalTarget = 'AllUsers' }
+            Mock Write-Warning {}
+
+            Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' 2) -CurrentBuild 22631 | Out-Null
+
+            Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*-AppRemovalTarget AllUsers*instead of alice*' }
+        }
+
         It 'needs -AppRemovalTarget for -Sysprep with a config that removes apps for one user (scope <Scope>)' -ForEach @(@{ Scope = 1 }, @{ Scope = 2 }) {
             $script:Params = @{ Sysprep = $true }
             { Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' $Scope) -CurrentBuild 22631 -WarningAction SilentlyContinue } | Should -Throw '*not possible with -Sysprep*Add -AppRemovalTarget AllUsers*'

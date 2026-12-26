@@ -358,43 +358,21 @@ function Get-UserNameMatchCandidates {
 
 <#
     .SYNOPSIS
-        Test whether a user name and a profile folder leaf share an account.
+        Test whether a profile folder name fits a bare user name.
 
     .DESCRIPTION
-        Compares candidate sets (via Get-UserNameMatchCandidates) instead of
-        raw strings, so different forms of the same account still match.
-
-    .PARAMETER UserName
-        User-supplied name to compare.
-
-    .PARAMETER ProfileLeaf
-        On-disk profile folder leaf name to compare.
-
-    .OUTPUTS
-        System.Boolean
+        Windows names the folder bob, or bob.CONTOSO when that one is taken.
+        A folder name alone does not tell whose profile it is, so only use
+        this when the account can't be looked up.
 #>
-function Test-UserNameMatchesProfileLeaf {
+function Test-ProfileFolderFitsUserName {
     param(
-        [string]$UserName,
-        [string]$ProfileLeaf
+        [string]$FolderName,
+        [string]$UserName
     )
 
-    if ([string]::IsNullOrWhiteSpace($UserName) -or [string]::IsNullOrWhiteSpace($ProfileLeaf)) {
-        return $false
-    }
-
-    $leafCandidates = @(Get-UserNameMatchCandidates -Value $ProfileLeaf)
-    $userCandidates = @(Get-UserNameMatchCandidates -Value $UserName)
-
-    foreach ($leaf in $leafCandidates) {
-        foreach ($user in $userCandidates) {
-            if ($leaf -ieq $user) {
-                return $true
-            }
-        }
-    }
-
-    return $false
+    $domainSuffix = Get-ProfileFolderDomainSuffix
+    return $FolderName -ieq $UserName -or ($domainSuffix -and $FolderName -ieq "$UserName.$domainSuffix")
 }
 
 <#
@@ -443,8 +421,14 @@ function Test-UserNameMatch {
     foreach ($a in $candidatesA) {
         foreach ($b in $candidatesB) {
             if ($a -ieq $b) {
-                $sidA = Resolve-UserSid -UserName $UserNameA
-                $sidB = Resolve-UserSid -UserName $UserNameB
+                try {
+                    $sidA = Resolve-UserSid -UserName $UserNameA
+                    $sidB = Resolve-UserSid -UserName $UserNameB
+                }
+                catch {
+                    # A name that fits several users is not known to be this one
+                    return $false
+                }
                 return (-not $sidA -or -not $sidB -or $sidA -eq $sidB)
             }
         }
@@ -609,59 +593,127 @@ function Try-ResolveSidByLocalLookup {
 
 <#
     .SYNOPSIS
+        Return the DOMAIN\user name of a SID, or $null when it can't be looked up.
+#>
+function Try-ResolveNameBySid {
+    param(
+        [string]$Sid
+    )
+
+    try {
+        return ([System.Security.Principal.SecurityIdentifier]$Sid).Translate([System.Security.Principal.NTAccount]).Value
+    }
+    catch {
+        return $null
+    }
+}
+
+<#
+    .SYNOPSIS
+        List the user profiles on this PC from the ProfileList registry key.
+
+    .OUTPUTS
+        System.Management.Automation.PSCustomObject with Sid, Path and FolderName
+#>
+function Get-ProfileListEntry {
+    $profileListPath = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList'
+    foreach ($sidKey in @(Get-ChildItem -LiteralPath $profileListPath -ErrorAction SilentlyContinue)) {
+        # Windows keeps a damaged profile entry as <SID>.bak
+        if ($sidKey.PSChildName -like '*.bak') { continue }
+
+        try {
+            $imagePath = Get-ItemPropertyValue -LiteralPath $sidKey.PSPath -Name 'ProfileImagePath' -ErrorAction Stop
+        }
+        catch {
+            continue
+        }
+        if ([string]::IsNullOrWhiteSpace($imagePath)) { continue }
+
+        $path = [System.Environment]::ExpandEnvironmentVariables($imagePath)
+        [PSCustomObject]@{
+            Sid = $sidKey.PSChildName
+            Path = $path
+            FolderName = Normalize-UserLookupValue -Value (Split-Path -Leaf $path)
+        }
+    }
+}
+
+<#
+    .SYNOPSIS
         Recover a SID from the ProfileList registry hive.
 
     .DESCRIPTION
-        Last-resort heuristic: matches the profile folder leaf to recover a
-        SID when name-resolution APIs fail. Returns $null on failure.
+        Last-resort heuristic: matches the profile folder name to recover a
+        SID when name-resolution APIs fail. An exact folder name wins from
+        one with a domain suffix. Returns $null when nothing fits.
 
-    .PARAMETER Candidates
-        Equivalent name forms to match against profile folder leafs.
+    .PARAMETER UserName
+        Bare user name to match against profile folder names.
 
     .OUTPUTS
         System.String
 #>
 function Try-ResolveSidFromProfileList {
     param(
-        [string[]]$Candidates
+        [string]$UserName
     )
 
-    $lookupCandidates = Get-NormalizedLookupCandidates -Candidates $Candidates
-    if ($lookupCandidates.Count -eq 0) {
-        return $null
-    }
+    return Get-ProfileListEntry |
+        Where-Object { Test-ProfileFolderFitsUserName -FolderName $_.FolderName -UserName $UserName } |
+        Sort-Object { $_.FolderName -ine $UserName } |
+        Select-Object -First 1 -ExpandProperty Sid
+}
 
-    $similarSid = $null
-    try {
-        $profileListPath = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList'
-        foreach ($sidKey in @(Get-ChildItem -LiteralPath $profileListPath -ErrorAction Stop)) {
-            try {
-                $imagePath = Get-ItemPropertyValue -LiteralPath $sidKey.PSPath -Name 'ProfileImagePath' -ErrorAction Stop
-                if ([string]::IsNullOrWhiteSpace($imagePath)) { continue }
+<#
+    .SYNOPSIS
+        Resolve a bare name on a domain-joined PC to the SID of the local or domain user with a profile.
 
-                $expandedPath = [System.Environment]::ExpandEnvironmentVariables($imagePath)
-                $leafName = Normalize-UserLookupValue -Value (Split-Path -Leaf $expandedPath)
+    .DESCRIPTION
+        Throws when several users with this name have a profile. This also
+        looks at the profiles themselves, because a domain user can't always
+        be looked up by name: the domain can be out of reach, or the user can
+        be from another domain.
 
-                foreach ($candidate in $lookupCandidates) {
-                    if ($leafName -ieq $candidate) {
-                        return $sidKey.PSChildName
-                    }
-                    # bob also matches bob.CONTOSO, but both folders can exist
-                    if (-not $similarSid -and (Test-MachineIsDomainJoined) -and (Test-UserNameMatchesProfileLeaf -UserName $candidate -ProfileLeaf $leafName)) {
-                        $similarSid = $sidKey.PSChildName
-                    }
-                }
-            }
-            catch {
-                continue
-            }
+    .PARAMETER UserName
+        Bare user name to resolve.
+
+    .OUTPUTS
+        System.String. Without a profile, the SID of the account itself, if any.
+#>
+function Resolve-SidOnDomainPc {
+    param(
+        [string]$UserName
+    )
+
+    $domainSuffix = Get-ProfileFolderDomainSuffix
+    $accountSids = @(
+        if ($domainSuffix) { Try-ResolveSidByNtAccount -UserName "$domainSuffix\$UserName" }
+        Try-ResolveSidByNtAccount -UserName "$env:COMPUTERNAME\$UserName"
+    ) | Where-Object { $_ }
+
+    $userProfiles = @(foreach ($entry in Get-ProfileListEntry) {
+        $isAccount = $accountSids -contains $entry.Sid
+        if (-not $isAccount -and $entry.FolderName -ine $UserName -and -not $entry.FolderName.StartsWith("$UserName.", [System.StringComparison]::OrdinalIgnoreCase)) {
+            continue
         }
-    }
-    catch {
-        # Fallback handled by caller.
-    }
 
-    return $similarSid
+        # The folder can also belong to another user, such as bob.smith or a renamed account
+        $accountName = Try-ResolveNameBySid -Sid $entry.Sid
+        $isMatch = if ($isAccount) { $true }
+            elseif ($accountName) { (Get-LocalUserNameSegment -UserName $accountName) -ieq $UserName }
+            else { Test-ProfileFolderFitsUserName -FolderName $entry.FolderName -UserName $UserName }
+        if ($isMatch) {
+            [PSCustomObject]@{ Sid = $entry.Sid; Label = $(if ($accountName) { $accountName } else { $entry.Path }) }
+        }
+    })
+
+    if ($userProfiles.Count -gt 1) {
+        throw "More than one user named '$UserName' has a profile on this PC: $($userProfiles.Label -join ', '). Use the full name instead, such as $env:COMPUTERNAME\$UserName for a local user."
+    }
+    if ($userProfiles.Count -eq 1) {
+        return $userProfiles[0].Sid
+    }
+    return $accountSids | Select-Object -First 1
 }
 
 <#
@@ -700,11 +752,12 @@ function New-ResolvedUserContext {
 
 <#
     .SYNOPSIS
-        Return the qualified (DOMAIN\user) name of the current process when it matches the input.
+        Return the SID of the current process when its user name matches the input.
 
     .DESCRIPTION
-        Used to qualify a bare name on domain-joined boxes; returns $null when
-        the input doesn't match the current process identity.
+        The user who runs the script needs no lookup, which can fail or find
+        another user with the same name. Returns $null when the input doesn't
+        match the current process identity.
 
     .PARAMETER Candidate
         Bare user name to compare against the current process identity.
@@ -712,7 +765,7 @@ function New-ResolvedUserContext {
     .OUTPUTS
         System.String
 #>
-function Get-QualifiedProcessIdentityName {
+function Get-MatchingProcessSid {
     param(
         [string]$Candidate
     )
@@ -734,14 +787,12 @@ function Get-QualifiedProcessIdentityName {
             return $null
         }
 
-        $currentName = [string]$currentIdentity.Name
-        if ([string]::IsNullOrWhiteSpace($currentName)) {
-            return $null
-        }
+        # Reading the name is a lookup as well
+        $currentName = try { [string]$currentIdentity.Name } catch { $env:USERNAME }
 
         $currentLocalSegment = Get-LocalUserNameSegment -UserName $currentName
         if (-not [string]::IsNullOrWhiteSpace($currentLocalSegment) -and $currentLocalSegment -ieq $normalizedCandidate) {
-            return $currentName
+            return $currentSidString
         }
     }
     catch {
@@ -771,7 +822,7 @@ function Test-UserNameIsQualified {
         A qualified name (DOMAIN\user, .\user or user@domain) only resolves
         to exactly that account, and is never matched by its last part. On
         domain-joined boxes a bare name can be a domain or a local account:
-        the one with a profile on this PC is used. Throws when both have a
+        the one with a profile on this PC is used. Throws when several have a
         profile, unless one of them is the current process identity.
 
     .PARAMETER UserName
@@ -801,65 +852,28 @@ function Resolve-UserSid {
         return $cachedSid
     }
 
-    # Every result is cached under the given name only, because the names
-    # below can belong to different accounts.
-    if (Test-UserNameIsQualified -UserName $candidateUserName) {
-        $resolvedSid = Try-ResolveSidByNtAccount -UserName $candidateUserName
-        Set-ResolvedUserSidCache -Candidates @($candidateUserName) -Sid $resolvedSid
-        return $resolvedSid
-    }
-
-    # Step 1: derive the name(s) to resolve; never guess from a bare name on
-    # domain-joined boxes (local SAM nameshare risk).
-    $processQualifiedName = $null
-    $namesToTry = if (Test-MachineIsDomainJoined) {
-        # Prefer process identity (authoritative), then the domain, then this PC.
-        $processQualifiedName = Get-QualifiedProcessIdentityName -Candidate $candidateUserName
-        $processQualifiedName
-        $domainSuffix = Get-ProfileFolderDomainSuffix
-        if (-not [string]::IsNullOrWhiteSpace($domainSuffix)) { "$domainSuffix\$candidateUserName" }
-        "$env:COMPUTERNAME\$candidateUserName"
+    $resolvedSid = if (Test-UserNameIsQualified -UserName $candidateUserName) {
+        # Never guess here, another user can have the same name.
+        Try-ResolveSidByNtAccount -UserName $candidateUserName
     }
     else {
-        # Workgroup: bare name is unambiguous.
-        $candidateUserName
-    }
-
-    # Step 2: resolve them via NTAccount.Translate. A domain user who never
-    # signed in here must not hide a local user with the same name.
-    $resolvedSids = @(foreach ($name in $namesToTry) { Try-ResolveSidByNtAccount -UserName $name })
-    $sidsWithProfile = @($resolvedSids |
-        Where-Object { Test-Path -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$_" } |
-        Select-Object -Unique)
-    if ($sidsWithProfile.Count -gt 1 -and -not $processQualifiedName) {
-        throw "Both a local and a domain user are named '$candidateUserName'. Use the full name instead: $(($namesToTry | Where-Object { $_ }) -join ' or ')"
-    }
-    $resolvedSid = $sidsWithProfile | Select-Object -First 1
-    if (-not $resolvedSid) { $resolvedSid = $resolvedSids | Select-Object -First 1 }
-    if ($resolvedSid) {
-        Set-ResolvedUserSidCache -Candidates @($candidateUserName) -Sid $resolvedSid
-        return $resolvedSid
-    }
-
-    # Step 3: local SAM fallback (workgroup only; skipped on domain to avoid
-    # nameshare shadowing).
-    if (-not (Test-MachineIsDomainJoined)) {
-        $resolvedSid = Try-ResolveSidByLocalLookup -Candidates @($candidateUserName)
-        if ($resolvedSid) {
-            Set-ResolvedUserSidCache -Candidates @($candidateUserName) -Sid $resolvedSid
-            return $resolvedSid
+        $accountSid = if (Test-MachineIsDomainJoined) {
+            $processSid = Get-MatchingProcessSid -Candidate $candidateUserName
+            if ($processSid) { $processSid } else { Resolve-SidOnDomainPc -UserName $candidateUserName }
         }
+        else {
+            # Workgroup: bare name is unambiguous.
+            $localSid = Try-ResolveSidByNtAccount -UserName $candidateUserName
+            if ($localSid) { $localSid } else { Try-ResolveSidByLocalLookup -Candidates @($candidateUserName) }
+        }
+
+        # Last resort: the name of the profile folder.
+        if ($accountSid) { $accountSid } else { Try-ResolveSidFromProfileList -UserName $candidateUserName }
     }
 
-    # Step 4: ProfileList leaf heuristic (last resort; disambiguates by
-    # on-disk folder name, suffix-aware on domain boxes).
-    $resolvedSid = Try-ResolveSidFromProfileList -Candidates @($candidateUserName)
-    if ($resolvedSid) {
-        Set-ResolvedUserSidCache -Candidates @($candidateUserName) -Sid $resolvedSid
-        return $resolvedSid
-    }
-
-    return $null
+    # Only cache the given name, other forms of it can be another account.
+    Set-ResolvedUserSidCache -Candidates @($candidateUserName) -Sid $resolvedSid
+    return $resolvedSid
 }
 
 <#
@@ -960,7 +974,7 @@ function Resolve-UserProfileContext {
         if (Test-MachineIsDomainJoined) {
             try {
                 foreach ($child in @(Get-ChildItem -LiteralPath $rootPath -Directory -ErrorAction SilentlyContinue)) {
-                    if (Test-UserNameMatchesProfileLeaf -UserName $candidateUserName -ProfileLeaf $child.Name) {
+                    if (Test-ProfileFolderFitsUserName -FolderName $child.Name -UserName $candidateUserName) {
                         return (New-ResolvedUserContext -UserName $candidateUserName -UserSid $userSid -ProfilePath $child.FullName)
                     }
                 }
@@ -981,7 +995,8 @@ function Resolve-UserProfileContext {
     .DESCRIPTION
         Windows looks up a bare name on this PC first, while Resolve-UserSid can
         choose the domain account. The full name is the same account for both.
-        Returns the name unchanged when it can't be resolved.
+        A local account can always be looked up, so when that fails on a
+        domain-joined PC, the name of the domain account is returned.
 #>
 function Get-QualifiedUserName {
     param(
@@ -989,11 +1004,10 @@ function Get-QualifiedUserName {
         [string]$UserName
     )
 
-    try {
-        $sid = [System.Security.Principal.SecurityIdentifier](Resolve-UserSid -UserName $UserName)
-        return $sid.Translate([System.Security.Principal.NTAccount]).Value
-    }
-    catch {
-        return $UserName
-    }
+    $accountName = Try-ResolveNameBySid -Sid (Resolve-UserSid -UserName $UserName)
+    if ($accountName) { return $accountName }
+
+    $domainSuffix = Get-ProfileFolderDomainSuffix
+    if ($domainSuffix -and -not (Test-UserNameIsQualified -UserName $UserName)) { return "$domainSuffix\$UserName" }
+    return $UserName
 }

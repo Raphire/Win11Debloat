@@ -25,11 +25,14 @@ Describe 'Resolve-UserProfilePath helper fallbacks' {
         (Test-UserNameMatch -UserNameA 'alice' -UserNameB 'alice.CONTOSO') | Should -BeFalse
     }
 
-    It 'matches domain-qualified names to domain-suffixed profile folders' {
-        Mock Test-MachineIsDomainJoined { $true }
+    It 'fits a profile folder <Folder> to alice: <Expected>' -ForEach @(
+        @{ Folder = 'Alice'; Expected = $true }
+        @{ Folder = 'alice.CONTOSO'; Expected = $true }
+        @{ Folder = 'alice.smith'; Expected = $false }
+    ) {
         Mock Get-ProfileFolderDomainSuffix { 'CONTOSO' }
 
-        Test-UserNameMatchesProfileLeaf -UserName 'CONTOSO\alice' -ProfileLeaf 'alice.CONTOSO' | Should -BeTrue
+        Test-ProfileFolderFitsUserName -FolderName $Folder -UserName 'alice' | Should -Be $Expected
     }
 
     It 'returns null for a SID cache miss and does not cache blank SIDs' {
@@ -136,11 +139,10 @@ Describe 'Resolve-UserSid' {
         $script:MachineNetBiosDomain = ''
     }
 
-    It 'builds domain-aware candidate forms and compares profile folder leaves' {
+    It 'builds domain-aware candidate forms' {
         Mock Get-ProfileFolderDomainSuffix { 'CONTOSO' }
 
         Get-UserNameMatchCandidates -Value 'CONTOSO\Alice' | Should -Be @('CONTOSO\Alice', 'Alice', 'Alice.CONTOSO')
-        Test-UserNameMatchesProfileLeaf -UserName 'CONTOSO\Alice' -ProfileLeaf 'Alice.CONTOSO' | Should -BeTrue
     }
 
     It 'prefers the NetBIOS domain source and falls back to the DNS label' {
@@ -171,7 +173,7 @@ Describe 'Resolve-UserSid' {
         Mock Get-ChildItem { [PSCustomObject]@{ PSPath = 'Registry::ProfileList\S-1-5-21-1000'; PSChildName = 'S-1-5-21-1000' } }
         Mock Get-ItemPropertyValue { 'C:\Users\Alice' }
 
-        Try-ResolveSidFromProfileList -Candidates @('Alice') | Should -Be 'S-1-5-21-1000'
+        Try-ResolveSidFromProfileList -UserName 'Alice' | Should -Be 'S-1-5-21-1000'
     }
 
     It 'constructs user contexts and resolves a workgroup SID through NTAccount' {
@@ -189,7 +191,7 @@ Describe 'Resolve-UserSid' {
     }
 
     It 'does not qualify blank names or process UI events without a GUI window' {
-        Get-QualifiedProcessIdentityName -Candidate '' | Should -BeNullOrEmpty
+        Get-MatchingProcessSid -Candidate '' | Should -BeNullOrEmpty
         $script:GuiWindow = $null
         { Invoke-DoEvents } | Should -Not -Throw
     }
@@ -198,8 +200,8 @@ Describe 'Resolve-UserSid' {
 Describe 'Users with the same name on a domain-joined PC' {
     BeforeAll {
         $environment = @{ COMPUTERNAME = $env:COMPUTERNAME; USERDOMAIN = $env:USERDOMAIN }
-        $accounts = @{ 'PC\bob' = 'S-local'; 'CONTOSO\bob' = 'S-contoso'; 'FABRIKAM\bob' = 'S-fabrikam' }
-        $folders = @{ 'S-local' = 'C:\Users\bob'; 'S-contoso' = 'C:\Users\bob.CONTOSO' }
+        $accounts = @{ 'PC\bob' = 'S-local'; 'CONTOSO\bob' = 'S-contoso'; 'FABRIKAM\bob' = 'S-fabrikam'; 'CONTOSO\bob.smith' = 'S-smith' }
+        $folders = @{ 'S-local' = 'C:\Users\bob'; 'S-contoso' = 'C:\Users\bob.CONTOSO'; 'S-fabrikam' = 'C:\Users\bob.FABRIKAM'; 'S-smith' = 'C:\Users\bob.smith' }
     }
 
     BeforeEach {
@@ -211,8 +213,11 @@ Describe 'Users with the same name on a domain-joined PC' {
         $profiles = @('S-local', 'S-contoso')
 
         Mock Test-MachineIsDomainJoined { $true }
-        Mock Get-QualifiedProcessIdentityName { if ($Candidate -eq ($runBy -split '\\')[1]) { $runBy } }
-        Mock Try-ResolveSidByNtAccount { $accounts[$UserName] }
+        # Accounts that Windows can not look up, by name or by SID
+        $unreachable = @()
+        Mock Get-MatchingProcessSid { if ($Candidate -eq ($runBy -split '\\')[1]) { $accounts[$runBy] } }
+        Mock Try-ResolveSidByNtAccount { if ($unreachable -notcontains $UserName) { $accounts[$UserName] } }
+        Mock Try-ResolveNameBySid { $accounts.Keys | Where-Object { $accounts[$_] -eq $Sid -and $unreachable -notcontains $_ } }
         Mock Get-CimInstance {}
         Mock Get-ChildItem {
             foreach ($sid in $profiles) {
@@ -242,9 +247,37 @@ Describe 'Users with the same name on a domain-joined PC' {
         $context.ProfilePath | Should -Be $Folder
     }
 
-    It 'refuses a bare name when both a local and a domain user have a profile' {
-        { Resolve-UserProfileContext -UserName 'bob' } | Should -Throw "*local and a domain user are named 'bob'*CONTOSO\bob or PC\bob"
+    It 'refuses a bare name when more than one user has a profile: <Case>' -ForEach @(
+        @{ Case = 'a local and a domain user'; Sids = 'S-local', 'S-contoso'; Offline = $false; Users = 'PC\bob, CONTOSO\bob' }
+        @{ Case = 'the domain is out of reach'; Sids = 'S-local', 'S-contoso'; Offline = $true; Users = 'PC\bob, C:\Users\bob.CONTOSO' }
+        @{ Case = 'a user from another domain'; Sids = 'S-local', 'S-fabrikam'; Offline = $false; Users = 'PC\bob, FABRIKAM\bob' }
+    ) {
+        $profiles = $Sids
+        if ($Offline) { $unreachable = @('CONTOSO\bob') }
+
+        { Resolve-UserProfileContext -UserName 'bob' } | Should -Throw "More than one user named 'bob' has a profile on this PC: $Users. Use the full name*"
         { Get-UserDirectory -userName 'bob' } | Should -Throw '*Use the full name*'
+    }
+
+    It 'finds the domain bob by profile folder when the domain is out of reach' {
+        $profiles = @('S-contoso', 'S-smith')
+        $unreachable = @('CONTOSO\bob', 'CONTOSO\bob.smith')
+
+        # The local bob never signed in
+        Resolve-UserSid -UserName 'bob' | Should -Be 'S-contoso'
+        Get-QualifiedUserName -UserName 'bob' | Should -Be 'CONTOSO\bob'
+    }
+
+    It 'does not see bob.smith as bob' {
+        $profiles = @('S-local', 'S-smith')
+
+        Resolve-UserSid -UserName 'bob' | Should -Be 'S-local'
+    }
+
+    It 'does not use the folder of the local bob for bob.CONTOSO' {
+        $profiles = @('S-local')
+
+        Resolve-UserProfileContext -UserName 'bob.CONTOSO' | Should -BeNullOrEmpty
     }
 
     It 'uses the user who runs the script for their own bare name (<Runner>)' -ForEach @(
@@ -252,6 +285,7 @@ Describe 'Users with the same name on a domain-joined PC' {
         @{ Runner = 'PC\bob'; Sid = 'S-local' }
     ) {
         $runBy = $Runner
+        $unreachable = @('CONTOSO\bob')
 
         Resolve-UserSid -UserName 'bob' | Should -Be $Sid
     }
@@ -289,6 +323,14 @@ Describe 'Users with the same name on a domain-joined PC' {
         $profiles = @('S-contoso')
 
         (Resolve-UserProfileContext -UserName 'bob').UserSid | Should -Be 'S-contoso'
+    }
+
+    It 'does not see an ambiguous name as the user who runs the script' {
+        $accounts['PC\bob.CONTOSO'] = 'S-other'
+        $runBy = 'PC\bob.CONTOSO'
+
+        try { Test-UserNameMatch -UserNameA 'bob' -UserNameB 'bob.CONTOSO' | Should -BeFalse }
+        finally { $accounts.Remove('PC\bob.CONTOSO') }
     }
 
     It 'compares <A> and <B> as <Expected>' -ForEach @(

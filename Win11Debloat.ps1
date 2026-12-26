@@ -430,6 +430,7 @@ if (-not $script:WingetInstalled) {
 ##################################################################################################################
 
 # App removal functions
+. "$PSScriptRoot/Scripts/AppRemoval/Test-ChromiumUninstallSuccess.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Invoke-ForceRemoveEdge.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Get-PrimaryAppId.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Remove-SelectedApps.ps1"
@@ -564,11 +565,6 @@ if ($script:Params.ContainsKey('DisableClickToDo')) {
     $null = $script:Params.Remove('DisableClickToDo')
 }
 
-# Add default Apps parameter when RemoveApps is requested and Apps was not explicitly provided
-if ((-not $script:Params.ContainsKey("Apps")) -and $script:Params.ContainsKey("RemoveApps")) {
-    $script:Params.Add('Apps', 'Default')
-}
-
 # Hide progress bars for app removal, as they block Win11Debloat's output
 if (-not ($script:Params.ContainsKey("Verbose"))) {
     $ProgressPreference = 'SilentlyContinue'
@@ -585,8 +581,11 @@ else {
 }
 
 # Import the config before the checks below, as it can also set the target user and the app-removal scope
-if ($Config -and -not ($RunDefaults -or $RunDefaultsLite -or $RunSavedSettings)) {
+if ($Config) {
     try {
+        if ($RunDefaults -or $RunDefaultsLite -or $RunSavedSettings) {
+            throw "The -Config parameter can not be used together with -RunDefaults, -RunDefaultsLite or -RunSavedSettings, no changes were made. Remove -Config or the other parameter."
+        }
         Import-ConfigToParams -ConfigPath $Config -CurrentBuild $WinVersion -ExpectedVersion '1.0' -WarningVariable configWarnings
     }
     catch {
@@ -595,9 +594,26 @@ if ($Config -and -not ($RunDefaults -or $RunDefaultsLite -or $RunSavedSettings))
     }
 }
 
+# Add default Apps parameter when RemoveApps is requested without apps. This comes after the config import, which treats Apps as an explicit choice.
+if ((-not $script:Params.ContainsKey("Apps")) -and $script:Params.ContainsKey("RemoveApps")) {
+    $script:Params.Add('Apps', 'Default')
+}
+
 # Part of the changes would be applied to the user and part of them to the Default profile
 if ($script:Params.ContainsKey("User") -and $script:Params.ContainsKey("Sysprep")) {
     Write-Error "The -User and -Sysprep parameters can not be used together, no changes were made"
+    Wait-ForKeyPress -ExitCode 1
+}
+
+# Sysprep is for new users, who still get the apps when they are only removed for an existing user
+if ($script:Params.ContainsKey("Sysprep") -and $script:Params.ContainsKey("AppRemovalTarget") -and $script:Params["AppRemovalTarget"] -ne "AllUsers") {
+    Write-Error "Apps can only be removed for all users in Sysprep mode, but the app removal target is '$($script:Params["AppRemovalTarget"])', no changes were made. Set -AppRemovalTarget to AllUsers"
+    Wait-ForKeyPress -ExitCode 1
+}
+
+# The current user is the account that runs the script, not the targeted user, which can also come from the config
+if ($script:Params.ContainsKey("User") -and $script:Params["AppRemovalTarget"] -eq "CurrentUser") {
+    Write-Error "The changes target user '$($script:Params["User"])', but the app removal target is 'CurrentUser', no changes were made. Set -AppRemovalTarget to AllUsers or to the targeted user"
     Wait-ForKeyPress -ExitCode 1
 }
 

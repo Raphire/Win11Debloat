@@ -290,7 +290,10 @@
       "RemovalFunction": "Remove-AppxApp"
     },
     {
-      "AppId": "Asphalt8Airborne",
+      "AppId": [
+        "Asphalt8Airborne",
+        "Asphalt8AirborneWP"
+      ],
       "SelectedByDefault": true,
       "Recommendation": "safe",
       "RemovalFunction": "Remove-AppxApp"
@@ -362,7 +365,10 @@
       "RemovalFunction": "Remove-AppxApp"
     },
     {
-      "AppId": "HiddenCity",
+      "AppId": [
+        "HiddenCity",
+        "HiddenCityMysteryofShadows"
+      ],
       "SelectedByDefault": true,
       "Recommendation": "safe",
       "RemovalFunction": "Remove-AppxApp"
@@ -380,7 +386,10 @@
       "RemovalFunction": "Remove-AppxApp"
     },
     {
-      "AppId": "Facebook.Instagram",
+      "AppId": [
+        "Facebook.Instagram",
+        "Facebook.InstagramBeta"
+      ],
       "SelectedByDefault": true,
       "Recommendation": "safe",
       "RemovalFunction": "Remove-AppxApp"
@@ -458,7 +467,10 @@
       "RemovalFunction": "Remove-AppxApp"
     },
     {
-      "AppId": "flaregamesGmbH.RoyalRevolt",
+      "AppId": [
+        "flaregamesGmbH.RoyalRevolt",
+        "flaregamesGmbH.RoyalRevolt2"
+      ],
       "SelectedByDefault": true,
       "Recommendation": "safe",
       "RemovalFunction": "Remove-AppxApp"

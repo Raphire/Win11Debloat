@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Microsoft Copilot uitschakelen",
-      "ToolTip": "Schakelt Microsoft Copilot, de ingebouwde AI-assistent van Windows, uit en verwijdert deze.",
+      "ToolTip": "Schakelt Microsoft Copilot, de ingebouwde AI-assistent van Windows, uit en verwijdert de app voor alle gebruikers.",
       "ApplyText": "Microsoft Copilot uitschakelen",
       "UndoLabel": "Microsoft Copilot inschakelen",
       "ApplyUndoText": "Microsoft Copilot inschakelen"
@@ -190,7 +190,7 @@
     },
     "DisableBing": {
       "Label": "Bing en Copilot in Windows Zoeken uitschakelen",
-      "ToolTip": "Schakelt Bing-webzoekresultaten en Copilot-integratie in Windows Zoeken uit. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
+      "ToolTip": "Schakelt Bing-webzoekresultaten en Copilot-integratie in Windows Zoeken uit. Verwijdert ook de Bing Search-app voor alle gebruikers. Deze functie gebruikt beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Bing en Copilot in Windows Zoeken uitschakelen",
       "UndoLabel": "Bing en Copilot in Windows Zoeken inschakelen",
       "ApplyUndoText": "Bing en Copilot in Windows Zoeken inschakelen"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "Widgets op de taakbalk en het vergrendelingsscherm uitschakelen",
-      "ToolTip": "Schakelt de widgetfuncties in Windows uit, waaronder de widgetknop op de taakbalk en de widgets die op het vergrendelingsscherm kunnen verschijnen.",
+      "ToolTip": "Schakelt widgets op de taakbalk en het vergrendelingsscherm uit door de widget-apps voor alle gebruikers te verwijderen.",
       "ApplyText": "Widgets op de taakbalk en het vergrendelingsscherm uitschakelen"
     },
     "HideChat": {

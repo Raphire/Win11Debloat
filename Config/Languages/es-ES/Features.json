@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Deshabilitar Microsoft Copilot",
-      "ToolTip": "Deshabilitará y desinstalará Microsoft Copilot, el asistente de IA integrado de Windows.",
+      "ToolTip": "Deshabilitará Microsoft Copilot, el asistente de IA integrado de Windows, y lo desinstalará para todos los usuarios.",
       "ApplyText": "Deshabilitando Microsoft Copilot",
       "UndoLabel": "Habilitar Microsoft Copilot",
       "ApplyUndoText": "Habilitando Microsoft Copilot"
@@ -190,7 +190,7 @@
     },
     "DisableBing": {
       "Label": "Deshabilitar la búsqueda web de Bing y la integración de Copilot en la búsqueda",
-      "ToolTip": "Desactivará los resultados de búsqueda web de Bing y la integración de Copilot en la experiencia de búsqueda de Windows. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
+      "ToolTip": "Desactivará los resultados de búsqueda web de Bing y la integración de Copilot en la búsqueda de Windows. También quitará la aplicación Búsqueda de Bing para todos los usuarios. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando la búsqueda web de Bing y la integración de Copilot en la búsqueda de Windows",
       "UndoLabel": "Habilitar la búsqueda web de Bing y la integración de Copilot en la búsqueda",
       "ApplyUndoText": "Habilitando la búsqueda web de Bing y la integración de Copilot en la búsqueda de Windows"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "Deshabilitar los widgets en la barra de tareas y la pantalla de bloqueo",
-      "ToolTip": "Deshabilitará las funciones de widgets de Windows, incluido el botón de widgets de la barra de tareas y los widgets que pueden aparecer en la pantalla de bloqueo.",
+      "ToolTip": "Deshabilitará los widgets en la barra de tareas y la pantalla de bloqueo al desinstalar las aplicaciones de widgets para todos los usuarios.",
       "ApplyText": "Deshabilitando los widgets en la barra de tareas y la pantalla de bloqueo"
     },
     "HideChat": {

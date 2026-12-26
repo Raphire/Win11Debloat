@@ -789,7 +789,7 @@ Describe 'Executable registry restore confirmation' {
         Should -Invoke Invoke-WithLoadedRestoreHive -Times 0 -Exactly
     }
 
-    It 'skips <Case> with a warning and never restores it or asks for confirmation' -ForEach @(
+    It 'skips <Case> with a warning and reports that nothing is left to restore' -ForEach @(
         @{ Case = 'an unauthorized path' }
         @{ Case = 'an unauthorized value name' }
     ) {
@@ -802,13 +802,38 @@ Describe 'Executable registry restore confirmation' {
             $backup.RegistryKeys[0].Values[0].Name = 'Unrelated'
         }
 
-        $result = Restore-RegistryBackupState -Backup $backup -ConfirmUntrustedValues { throw 'Confirmation must not be reached' }
+        { Restore-RegistryBackupState -Backup $backup -ConfirmUntrustedValues { throw 'Confirmation must not be reached' } } |
+            Should -Throw (Get-Translation -Key 'RestoreNoRestorableChangesError')
 
-        $result.Result | Should -BeTrue
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like 'Skipping unknown backup registry value *Unrelated*' }
         Should -Invoke Write-Error -Times 0 -Exactly
         Should -Invoke Restore-RegistryKeySnapshot -Times 0 -Exactly
-        Should -Invoke Invoke-WithLoadedRestoreHive -Times 1 -Exactly -ParameterFilter { @($ArgumentObject.RegistryKeys).Count -eq 0 }
+        Should -Invoke Invoke-WithLoadedRestoreHive -Times 0 -Exactly
+    }
+
+    It 'still restores the known entries when only some are skipped' {
+        Mock Write-Warning {}
+        $backup = New-ExecutableTestBackup
+        $backup.RegistryKeys += (New-ExecutableTestBackup -Path 'HKEY_LOCAL_MACHINE\Software\Unrelated').RegistryKeys
+
+        (Restore-RegistryBackupState -Backup $backup -ConfirmUntrustedValues { $true }).Result | Should -BeTrue
+
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like 'Skipping unknown backup registry value *Unrelated*' }
+        Should -Invoke Restore-RegistryKeySnapshot -Times 1 -Exactly
+    }
+
+    It 'reports a Start recommendations backup from version 2026.06.10 as not restorable (WhatIf: <WhatIf>)' -ForEach @(
+        @{ WhatIf = $false }
+        @{ WhatIf = $true }
+    ) {
+        Mock Write-Warning {}
+        if ($WhatIf) { $script:Params = @{ WhatIf = $true } }
+        $backup = New-ExecutableTestBackup -FeatureId 'DisableStartRecommended' -Path 'HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer' -Name 'HideRecommendedSection' -Data 1 -Kind 'DWord'
+
+        { Restore-RegistryBackupState -Backup $backup } | Should -Throw (Get-Translation -Key 'RestoreNoRestorableChangesError')
+
+        Should -Invoke Restore-RegistryKeySnapshot -Times 0 -Exactly
+        Should -Invoke Invoke-WithLoadedRestoreHive -Times 0 -Exactly
     }
 
     It 'does not permit overriding <Case>' -ForEach @(

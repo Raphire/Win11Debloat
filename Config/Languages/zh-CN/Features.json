@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "禁用 Microsoft Copilot",
-      "ToolTip": "禁用并卸载 Windows 内置的AI助手 Microsoft Copilot。",
+      "ToolTip": "禁用 Windows 内置的 AI 助手 Microsoft Copilot，并为所有用户卸载该应用。",
       "ApplyText": "正在禁用 Microsoft Copilot",
       "UndoLabel": "启用 Microsoft Copilot",
       "ApplyUndoText": "正在启用 Microsoft Copilot"
@@ -190,7 +190,7 @@
     },
     "DisableBing": {
       "Label": "禁用搜索中的必应网络搜索和 Copilot 集成",
-      "ToolTip": "关闭 Windows 搜索中的必应网络搜索结果和 Copilot 集成。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "关闭 Windows 搜索中的必应网络搜索结果和 Copilot 集成，并为所有用户移除必应搜索应用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 搜索中的必应网络搜索和 Copilot 集成",
       "UndoLabel": "启用搜索中的必应网络搜索和 Copilot 集成",
       "ApplyUndoText": "正在启用 Windows 搜索中的必应网络搜索和 Copilot 集成"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "禁用任务栏和锁屏上的小组件",
-      "ToolTip": "禁用 Windows 小组件功能，包括任务栏上的小组件按钮和锁屏上可能出现的小组件。",
+      "ToolTip": "通过为所有用户卸载小组件相关应用，禁用任务栏和锁屏上的小组件。",
       "ApplyText": "正在禁用任务栏和锁屏上的小组件"
     },
     "HideChat": {

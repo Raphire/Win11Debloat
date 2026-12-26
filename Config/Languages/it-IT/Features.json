@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Disabilita Microsoft Copilot",
-      "ToolTip": "Disabilita e disinstalla Microsoft Copilot, l'assistente IA integrato in Windows.",
+      "ToolTip": "Disabilita Microsoft Copilot, l'assistente IA integrato in Windows, e lo disinstalla per tutti gli utenti.",
       "ApplyText": "Disabilitazione di Microsoft Copilot",
       "UndoLabel": "Abilita Microsoft Copilot",
       "ApplyUndoText": "Abilitazione di Microsoft Copilot"
@@ -190,7 +190,7 @@
     },
     "DisableBing": {
       "Label": "Disabilita la ricerca web Bing e l'integrazione di Copilot nella ricerca",
-      "ToolTip": "Disattiva i risultati della ricerca web Bing e l'integrazione di Copilot nell'esperienza di ricerca di Windows. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
+      "ToolTip": "Disattiva i risultati della ricerca web Bing e l'integrazione di Copilot nella ricerca di Windows. Rimuove inoltre l'app Ricerca Bing per tutti gli utenti. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",
       "ApplyText": "Disabilitazione della ricerca web Bing e dell'integrazione di Copilot nella ricerca di Windows",
       "UndoLabel": "Abilita la ricerca web Bing e l'integrazione di Copilot nella ricerca",
       "ApplyUndoText": "Abilitazione della ricerca web Bing e dell'integrazione di Copilot nella ricerca di Windows"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "Disabilita i widget sulla Barra delle applicazioni e nella schermata di blocco",
-      "ToolTip": "Disabilita le funzionalità dei widget in Windows, incluso il pulsante dei widget sulla Barra delle applicazioni e i widget che possono apparire nella schermata di blocco.",
+      "ToolTip": "Disabilita i widget sulla Barra delle applicazioni e nella schermata di blocco disinstallando le app dei widget per tutti gli utenti.",
       "ApplyText": "Disabilitazione dei widget sulla Barra delle applicazioni e nella schermata di blocco"
     },
     "HideChat": {

@@ -321,6 +321,7 @@ Describe 'Remove-SelectedApps' {
         Mock Get-AppRemovalFunction { param($appId) @{ 'Microsoft.OneDrive' = 'Remove-OneDrive'; 'Microsoft.Edge' = 'Remove-Edge'; 'Winget.App' = 'Remove-WinGetApp' }[$appId] }
         Mock Remove-WinGetApp { $script:calls.Add($app); New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true }
         Mock Get-WingetInstalledApps { $script:calls.Add('inventory'); return ,@() }
+        Mock Get-CimInstance {}
 
         Remove-SelectedApps -appsList @('Microsoft.OneDrive', 'Microsoft.Edge', 'Winget.App') | Should -BeTrue
 
@@ -1236,6 +1237,7 @@ Describe 'Remove-OneDrive' {
             $key = $Operation.KeyPath.Replace('HKEY_USERS\Default\SOFTWARE\Microsoft\Windows\CurrentVersion\', '')
             $script:operations.Add("$script:hiveUser $($Operation.OperationType) $key\$($Operation.ValueName)")
         }
+        Mock Get-CimInstance {}
         Mock Write-Host {}
         Mock Write-Error {}
     }
@@ -1261,7 +1263,90 @@ Describe 'Remove-OneDrive' {
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*new accounts*hive in use*' }
     }
 
-    It 'removes the setup entry and schedules removal in the same profile for <Profile>' -ForEach @(
+    Context 'when other users have a profile' {
+        BeforeEach {
+            # Any account that resolves on every PC can play the other user.
+            $script:otherUser = ([Security.Principal.SecurityIdentifier]'S-1-5-18').Translate([Security.Principal.NTAccount]).Value
+            $script:profiles = @(
+                [PSCustomObject]@{ SID = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value; LocalPath = "$TestDrive\Admin" }
+                [PSCustomObject]@{ SID = 'S-1-5-18'; LocalPath = "$TestDrive\Other" }
+                [PSCustomObject]@{ SID = 'S-1-5-21-0-0-0-1001'; LocalPath = "$TestDrive\Deleted without OneDrive" }
+            )
+            foreach ($name in 'Admin', 'Other') {
+                $null = New-Item "$TestDrive\$name\AppData\Local\Microsoft\OneDrive\OneDrive.exe" -Force
+            }
+            Mock Get-CimInstance { $script:profiles }
+            Mock Write-Warning {}
+        }
+
+        It 'schedules the uninstall only for the other user with OneDrive when the direct one <Case>' -ForEach @(
+            @{ Case = 'succeeds'; Installed = $true; Command = { [PSCustomObject]@{ ExitCode = 0; Output = @() } } }
+            @{ Case = 'does not find OneDrive'; Installed = $true; Command = { [PSCustomObject]@{ ExitCode = -1978335212; Output = @() } } }
+            @{ Case = 'fails'; Installed = $true; Command = { [PSCustomObject]@{ ExitCode = 1; Output = @() } } }
+            @{ Case = 'times out'; Installed = $true; Command = { throw 'Operation timed out after 120 seconds' } }
+            @{ Case = 'cannot run without WinGet'; Installed = $false; Command = {} }
+        ) {
+            $script:WingetInstalled = $Installed
+            Mock Invoke-NonBlocking $Command
+
+            $outcome = Remove-OneDrive -app 'Microsoft.OneDrive'
+
+            $script:operations | Should -Be @(
+                'Default DeleteValue Run\OneDriveSetup'
+                "$script:otherUser DeleteValue Run\OneDriveSetup"
+                "$script:otherUser DeleteValue Run\OneDrive"
+                "$script:otherUser SetValue RunOnce\Uninstall_Microsoft.OneDrive"
+            )
+            $script:WingetDeferredRemovals['Microsoft.OneDrive'] | Should -Be 'OtherUsers'
+            # The result for the administrator still has to be checked.
+            $outcome.NeedsWinGetVerification | Should -BeTrue
+            $outcome.Failed | Should -BeFalse
+            Should -Invoke Write-Warning -Times 0 -Exactly
+        }
+
+        It 'reports a failure for the administrator although the uninstall is scheduled for another user' {
+            $script:AppRemovalIssues = @{}
+            Mock Get-AppRemovalFunction { 'Remove-OneDrive' }
+            Mock Get-WingetInstalledApps { return ,@() }
+            Mock Test-AppInWingetList { $true }
+
+            Remove-SelectedApps -appsList @('Microsoft.OneDrive') | Should -BeFalse
+
+            $script:AppRemovalIssues['Microsoft.OneDrive'] | Should -Be 'Failed'
+            $script:WingetDeferredRemovals['Microsoft.OneDrive'] | Should -Be 'OtherUsers'
+        }
+
+        It 'schedules nothing when no other user has OneDrive' {
+            Remove-Item "$TestDrive\Other\AppData\Local\Microsoft\OneDrive\OneDrive.exe"
+
+            (Remove-OneDrive -app 'Microsoft.OneDrive').Failed | Should -BeFalse
+
+            $script:operations | Should -Be @('Default DeleteValue Run\OneDriveSetup')
+            $script:WingetDeferredRemovals.Count | Should -Be 0
+        }
+
+        It 'schedules nothing for other users when only the current user is targeted' {
+            $null = Remove-OneDrive -app 'Microsoft.OneDrive' -targetUser 'CurrentUser'
+
+            $script:operations | Should -HaveCount 0
+            $script:WingetDeferredRemovals.Count | Should -Be 0
+        }
+
+        It 'fails when <Case>' -ForEach @(
+            @{ Case = 'the uninstall cannot be scheduled'; Setup = { Mock Invoke-RegistryOperation { throw 'access denied' } -ParameterFilter { $Operation.OperationType -eq 'SetValue' } }; Warnings = 0 }
+            @{ Case = 'the profiles cannot be listed'; Setup = { Mock Get-CimInstance { throw 'WMI is broken' } }; Warnings = 1 }
+            @{ Case = 'the account of a profile with OneDrive is unknown'; Setup = { $script:profiles[1].SID = 'S-1-5-21-0-0-0-1002' }; Warnings = 1 }
+        ) {
+            . $Setup
+
+            (Remove-OneDrive -app 'Microsoft.OneDrive').Failed | Should -BeTrue
+
+            $script:WingetDeferredRemovals.Count | Should -Be 0
+            Should -Invoke Write-Warning -Times $Warnings -Exactly -ParameterFilter { $Message -like '*OneDrive*' }
+        }
+    }
+
+    It 'removes the startup entries and schedules removal in the same profile for <Profile>' -ForEach @(
         @{ Profile = 'Default'; Options = @{ Sysprep = $true } }
         @{ Profile = 'Bob'; Options = @{ User = 'Bob' } }
     ) {
@@ -1275,6 +1360,7 @@ Describe 'Remove-OneDrive' {
         Should -Invoke Invoke-WithTargetUserHive -Times 1 -Exactly
         $script:operations | Should -Be @(
             "$Profile DeleteValue Run\OneDriveSetup"
+            "$Profile DeleteValue Run\OneDrive"
             "$Profile SetValue RunOnce\Uninstall_Microsoft.OneDrive"
         )
     }
@@ -1286,13 +1372,15 @@ Describe 'Remove-OneDrive' {
 
         $script:operations | Should -Be @(
             'Alice DeleteValue Run\OneDriveSetup'
+            'Alice DeleteValue Run\OneDrive'
             'Alice SetValue RunOnce\Uninstall_Microsoft.OneDrive'
             'Default DeleteValue Run\OneDriveSetup'
+            'Default DeleteValue Run\OneDrive'
             'Default SetValue RunOnce\Uninstall_Microsoft.OneDrive'
         )
     }
 
-    It 'attempts both operations for every profile and reports failure when <Failure> fails' -ForEach @(
+    It 'attempts every operation for every profile and reports failure when <Failure> fails' -ForEach @(
         @{ Failure = 'DeleteValue' }
         @{ Failure = 'SetValue' }
     ) {
@@ -1302,7 +1390,7 @@ Describe 'Remove-OneDrive' {
         (Remove-OneDrive -app 'Microsoft.OneDrive').Failed | Should -BeTrue
 
         $script:WingetDeferredRemovals.ContainsKey('Microsoft.OneDrive') | Should -BeFalse
-        Should -Invoke Invoke-RegistryOperation -Times 2 -Exactly -ParameterFilter { $Operation.OperationType -eq 'DeleteValue' }
+        Should -Invoke Invoke-RegistryOperation -Times 4 -Exactly -ParameterFilter { $Operation.OperationType -eq 'DeleteValue' }
         Should -Invoke Invoke-RegistryOperation -Times 2 -Exactly -ParameterFilter { $Operation.OperationType -eq 'SetValue' }
         Should -Invoke Write-Error -Times 2 -Exactly -ParameterFilter { $Message -like "*Microsoft.OneDrive*$Failure*access denied*" }
     }

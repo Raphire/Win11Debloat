@@ -243,8 +243,9 @@ To add a new app that can be removed via Win11Debloat:
 
    - `AppId`: The package name from `Get-AppxPackage` or the `Id` from
      `winget list`, depending on removal method. Use an array when one app
-     requires multiple identifiers. The GUI looks up the translation entry by
-     the first ID in the array, key `Apps.json` by that one.
+     requires multiple identifiers; selecting the app then removes all of them.
+     The GUI looks up the translation entry by the first ID in the array, key
+     `Apps.json` by that one.
    - `SelectedByDefault`: Set to `true` only for apps that are largely considered bloatware, otherwise set to `false`.
    - `Recommendation`: Indicates how strongly the app is recommended for removal. One of:
      - `safe` — safe to remove for most users
@@ -252,8 +253,8 @@ To add a new app that can be removed via Win11Debloat:
      - `unsafe` — should only remove if the user knows what they are doing
    - `RemovalFunction`: The PowerShell function that removes the app. One of:
      - `Remove-AppxApp` — remove as a standard Appx package via `Remove-AppxPackage` (most apps)
-     - `Remove-WinGetApp` — remove via WinGet (`winget uninstall`). Use for non-Appx apps such as Microsoft Copilot.
-     - `Remove-OneDrive` and `Remove-Edge` — app-specific handling on top of `Remove-WinGetApp`
+     - `Remove-WinGetApp` — remove via WinGet (`winget uninstall`). Use for non-Appx apps.
+     - `Remove-OneDrive`, `Remove-Edge` and `Remove-Copilot` — app-specific handling on top of `Remove-WinGetApp`
 
      If an app needs its own handling, add a function to `Scripts/AppRemoval/` that takes `-app` and `-targetUser` and returns a `New-AppRemovalOutcome` result. Import its file in `Win11Debloat.ps1` and add its name to `Get-AppRemovalFunctionNames`.
 

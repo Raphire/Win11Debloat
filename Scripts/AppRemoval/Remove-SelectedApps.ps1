@@ -106,7 +106,7 @@ function Remove-SelectedApps {
             # Without an inventory the command results above stand.
             if ($null -ne $postRemovalList) {
                 foreach ($removal in $unverifiedRemovals) {
-                    if (-not (Test-AppInWingetList -appId $removal.AppId -InstalledList $postRemovalList)) {
+                    if (-not ($removal.InstalledIds | Where-Object { Test-AppInWingetList -appId $_ -InstalledList $postRemovalList })) {
                         if (-not $removal.Failed -and -not $removal.AbsenceInconclusive) { $batchIssues.Remove($removal.AppId) }
                         continue
                     }
@@ -196,9 +196,9 @@ function Get-AppxRemovalPackageNames {
     result stands in that case.
 
     .OUTPUTS
-    PSCustomObject. A removal function may also set DisplayName, the name used when the app is
-    still installed, and FallbackFunction, a function to run in that case. The fallback returns
-    $true when it removed the app.
+    PSCustomObject. A removal function may also set InstalledIds, the IDs that show in the WinGet app
+    list that the app is still installed, DisplayName, the name used in that case, and
+    FallbackFunction, a function to run in that case. The fallback returns $true when it removed the app.
 #>
 function New-AppRemovalOutcome {
     param(
@@ -215,6 +215,7 @@ function New-AppRemovalOutcome {
         NeedsWinGetVerification = $NeedsWinGetVerification
         CommandFailed = $CommandFailed
         AbsenceInconclusive = $AbsenceInconclusive
+        InstalledIds = @($AppId)
         DisplayName = $AppId
         FallbackFunction = $null
     }
@@ -227,7 +228,7 @@ function New-AppRemovalOutcome {
     .DESCRIPTION
     WinGet can only uninstall for the account that runs it. The uninstall is scheduled for the next
     sign-in of the targeted users when another user is targeted, when WinGet refuses to uninstall a
-    user-scope app as administrator, and always when -User or -Sysprep is used.
+    user-scope app as administrator, and when -User or -Sysprep is used.
 
     .PARAMETER app
     The WinGet package ID to uninstall (e.g. 'Microsoft.BingNews').
@@ -238,6 +239,9 @@ function New-AppRemovalOutcome {
 
     .PARAMETER DeferredOperations
     Extra registry operations for each profile when the uninstall is deferred.
+
+    .PARAMETER SkipScheduling
+    Skip the sign-in uninstall when another ID handles it for the same installation.
 
     .PARAMETER targetUser
     Target scope: "AllUsers", "CurrentUser", or a specific username. Defaults to the
@@ -253,6 +257,7 @@ function Remove-WinGetApp {
         [string]$app,
         [int]$TimeoutSeconds = 120,
         [object[]]$DeferredOperations = @(),
+        [switch]$SkipScheduling,
         [string]$targetUser = (Get-TargetUserForAppRemoval)
     )
 
@@ -295,9 +300,10 @@ function Remove-WinGetApp {
                 (Test-ChromiumUninstallSuccess $Matches[1])) { $exitCode = 0 }
 
             # When WinGet cannot search a source, it only prints a warning and does not find the app.
-            # The warning ends with the name of the source in every language.
+            # The warning ends with the name of the source in every language. Only local IDs contain a
+            # backslash, and WinGet finds those without a source.
             $sourceName = if ($isStoreApp) { 'msstore' } else { 'winget' }
-            $sourceFailed = [bool](@($uninstallResult.Output) -match "\W$sourceName\W?\s*$")
+            $sourceFailed = $app -notlike '*\*' -and [bool](@($uninstallResult.Output) -match "\W$sourceName\W?\s*$")
         }
         catch {
             $uninstallCommandSucceeded = $false
@@ -310,9 +316,12 @@ function Remove-WinGetApp {
         }
     }
 
+    # APPINSTALLER_CLI_ERROR_NO_APPLICATIONS_FOUND (0x8A150014)
+    $notFound = $exitCode -eq -1978335212
+
     $deferred = $false
     $scheduleSucceeded = $true
-    if ($userScopeBlocked -or $targetsOtherProfile) {
+    if (-not $SkipScheduling -and ($userScopeBlocked -or $targetsOtherProfile)) {
         if (-not $userScopeBlocked) {
             $targetDescription = if ($runOnceTarget.AllUsers) { 'all users' } else { "user $($runOnceTarget.UserName)" }
             Write-Host "Adding RunOnce uninstall for $app for $targetDescription..."
@@ -341,8 +350,6 @@ function Remove-WinGetApp {
     }
 
     $failed = -not $scheduleSucceeded -or ($targetsOtherProfile -and -not $uninstallCommandSucceeded)
-    # APPINSTALLER_CLI_ERROR_NO_APPLICATIONS_FOUND (0x8A150014)
-    $notFound = $exitCode -eq -1978335212
     $commandFailed = -not $uninstallCommandSucceeded -or -not ($exitCode -eq 0 -or $notFound)
     # The app list has the Store ID of an app only when WinGet installed it, so it cannot make up for a failed command.
     $absenceInconclusive = $exitCode -ne 0 -and ($sourceFailed -or ($isStoreApp -and $commandFailed))
@@ -536,6 +543,7 @@ function Get-AppRemovalFunctionNames {
         'Remove-WinGetApp'
         'Remove-OneDrive'
         'Remove-Edge'
+        'Remove-Copilot'
     )
 }
 
@@ -558,8 +566,7 @@ function Get-AppRemovalFunction {
 
     if (-not $script:AppRemovalFunctionCache) {
         $script:AppRemovalFunctionCache = @{}
-        # DisableCopilot also removes the older Copilot package, which is not in Apps.json. Report both as one app.
-        $script:AppRemovalAliases = @{ 'Microsoft.Copilot' = 'XP9CXNGPPJ97XX' }
+        $script:AppRemovalAliases = @{}
         try {
             if (Test-Path $script:AppsListFilePath) {
                 $appsJson = Get-Content -Path $script:AppsListFilePath -Raw -Encoding UTF8 | ConvertFrom-Json

@@ -327,6 +327,24 @@ Describe 'Launcher download, unpack and launch flow' {
         Get-ChildItem -LiteralPath $env:TEMP -Recurse -File | Should -BeNullOrEmpty
     }
 
+    It 'uses the folder from GetTempPath when TEMP and TMP name another folder, as for the SYSTEM account' {
+        # For the account that runs the tests, GetTempPath returns TMP, so the call gets a stand-in
+        $systemTemp = Join-Path $TestDrive 'system-temp'
+        New-Item -ItemType Directory -Path $systemTemp | Out-Null
+        $scriptPath = Join-Path $TestDrive 'Get.ps1'
+        $scriptText = [System.IO.File]::ReadAllText($getScriptPath).Replace('[System.IO.Path]::GetTempPath()', '$systemTemp')
+        [System.IO.File]::WriteAllText($scriptPath, $scriptText)
+        $ErrorActionPreference = 'Continue'
+
+        & $scriptPath *> $null
+
+        $state.LaunchedPath | Should -Be (Join-Path $systemTemp 'Win11Debloat\Win11Debloat.ps1')
+        $state.Launched | Should -Be 'downloaded,downloaded'
+        # The checksum file and the archive
+        Should -Invoke Invoke-RestMethod -Times 2 -Exactly -ParameterFilter { $OutFile -and (Split-Path $OutFile) -eq $systemTemp }
+        Test-Path -LiteralPath $workPath | Should -BeFalse
+    }
+
     It 'returns the exit code of the script when the final cleanup fails' {
         Mock Start-Process {
             $state.Lock = [System.IO.File]::Open((Join-Path $workPath 'Win11Debloat.ps1'), 'Open', 'Read', 'None')

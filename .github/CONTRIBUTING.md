@@ -94,7 +94,7 @@ Win11Debloat is a PowerShell script with a WPF (Windows Presentation Foundation)
 * `Run.bat` launches a locally downloaded copy of `Win11Debloat.ps1`.
 * `Get.ps1` downloads Win11Debloat and launches `Win11Debloat.ps1`.
 
-Both `Get.ps1` and `Win11Debloat.ps1` support [command-line parameters](https://github.com/Raphire/Win11Debloat/wiki/Command-Line-Interface), allowing Win11Debloat to be configured and run without using the GUI.
+Both `Get.ps1` and `Win11Debloat.ps1` support [command-line parameters](https://github.com/Raphire/Win11Debloat/wiki/Command%E2%80%90line-Interface), allowing Win11Debloat to be configured and run without using the GUI.
 
 ### High-Level Architecture
 
@@ -266,7 +266,7 @@ To add a new app that can be removed via Win11Debloat:
    }
    ```
 
-   Add translations to the other shipped language catalogs. Missing translations fall back to English; a missing English entry displays the raw `AppId`.
+   Translations in the other language catalogs are optional. Missing translations fall back to English; a missing English entry displays the raw `AppId`.
 
 4. **Follow the Guidelines**:
 

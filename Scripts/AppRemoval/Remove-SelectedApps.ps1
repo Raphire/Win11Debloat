@@ -232,8 +232,8 @@ function New-AppRemovalOutcome {
 
     .DESCRIPTION
     WinGet can only uninstall for the account that runs it. The uninstall is scheduled for the next
-    sign-in when another user is targeted, when WinGet refuses to uninstall a user-scope app as
-    administrator, and for all users when -User or -Sysprep is used.
+    sign-in of the targeted users when another user is targeted, when WinGet refuses to uninstall a
+    user-scope app as administrator, and always when -User or -Sysprep is used.
 
     .PARAMETER app
     The WinGet package ID to uninstall (e.g. 'Microsoft.BingNews').
@@ -251,7 +251,7 @@ function New-AppRemovalOutcome {
 
     .OUTPUTS
     PSCustomObject. See New-AppRemovalOutcome. Failed is set when required RunOnce scheduling
-    failed, or when the uninstall command threw in User or Sysprep mode. The app needs
+    failed, or when the uninstall command threw while -User or -Sysprep is used. The app needs
     verification unless its uninstall was deferred or another user is targeted.
 #>
 function Remove-WinGetApp {

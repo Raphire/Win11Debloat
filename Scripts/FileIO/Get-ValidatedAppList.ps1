@@ -1,5 +1,17 @@
-# Returns a validated list of apps based on the provided appsList and the supported apps from Apps.json.
-# An app with several IDs can be selected by any of them, and is returned with all of them.
+<#
+    .SYNOPSIS
+        Returns the IDs from a list of apps that Apps.json supports.
+
+    .DESCRIPTION
+        An app with several IDs can be selected by any of them, and is returned with all of them.
+        Shows a message for each ID that is not supported and leaves it out.
+
+    .PARAMETER appsList
+        The app IDs to validate. Spaces and asterisks around an ID are ignored.
+
+    .OUTPUTS
+        System.String[]. Each supported ID once.
+#>
 function Get-ValidatedAppList {
     param (
         $appsList

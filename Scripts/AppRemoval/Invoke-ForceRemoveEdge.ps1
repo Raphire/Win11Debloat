@@ -165,6 +165,9 @@ function Get-EdgeRegistryRoot {
     .SYNOPSIS
         Removes the Edge autostart registry values that match a name, when there are any.
 
+    .PARAMETER Path
+        The registry key that contains the values.
+
     .PARAMETER Name
         The value name, which can contain wildcards.
 

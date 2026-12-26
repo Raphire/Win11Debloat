@@ -87,6 +87,9 @@ function Remove-EdgeForcefully {
 <#
     .SYNOPSIS
         Applies DisableWidgets, before the widget packages in its RemoveApps list are removed.
+
+    .DESCRIPTION
+        Stops the processes that run from the folder of a widget package.
 #>
 function Stop-WidgetProcesses {
     Write-FeatureHeader -FeatureId 'DisableWidgets'

@@ -5,6 +5,7 @@
     .DESCRIPTION
         Handles every Edge package ID in Apps.json. The fallback only runs when Edge is still
         installed after all WinGet uninstalls, and at most once per Remove-SelectedApps call.
+        Does nothing when -ForceRemoveEdge is used, because that option removes Edge itself.
 
     .PARAMETER app
         The Edge WinGet package ID to uninstall (e.g. 'Microsoft.Edge').

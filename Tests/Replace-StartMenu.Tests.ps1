@@ -177,6 +177,7 @@ Describe 'Get-StartMenuUserNameFromPath' {
         $result.Count | Should -Be 2
         Should -Invoke Restore-StartMenuFromBackup -Times 1 -Exactly
         Test-Path -LiteralPath $defaultBin | Should -BeFalse
+        Get-Content -Path (Join-Path $script:defaultStartPath 'Win11Debloat-StartRestore-*.bak') | Should -Be 'template'
     }
 
     It 'keeps the results of restored users when the Default profile cannot be found' {
@@ -265,6 +266,31 @@ Describe 'Start menu restore of the Default profile' {
         Restore-StartMenuForAllUsers | Out-Null
 
         Test-Path -LiteralPath $script:defaultBin | Should -BeFalse
+        Get-Content -Path (Join-Path $script:defaultState 'Win11Debloat-StartRestore-*.bak') | Should -Be 'template'
+    }
+
+    It 'does not treat the kept layout as a backup in a later restore' {
+        Restore-StartMenuForAllUsers | Out-Null
+        Get-ChildItem -LiteralPath $script:defaultState | Rename-Item -NewName 'Win11Debloat-StartRestore-20260101_120000.bak'
+        Get-StartMenuBackupPath -Scope AllUsers | Should -BeNullOrEmpty
+
+        Replace-StartMenu -startMenuBinFile $script:defaultBin | Should -BeTrue
+        Restore-StartMenuForAllUsers | Out-Null
+
+        # The cleared layout is moved aside as well, and the layout from before the first restore is still there
+        Test-Path -LiteralPath $script:defaultBin | Should -BeFalse
+        $kept = @(Get-ChildItem -LiteralPath $script:defaultState | Sort-Object Name | ForEach-Object { Get-Content -LiteralPath $_.FullName })
+        $kept | Should -Be 'template', 'blank'
+    }
+
+    It 'leaves the layout in place when its safety copy cannot be made' {
+        Mock Move-Item { throw 'disk full' }
+
+        $result = @(Restore-StartMenuForAllUsers)
+
+        $result[1].Result | Should -BeFalse
+        $result[1].Message | Should -Match 'Failed to remove start2.bin.*disk full'
+        Get-Content -LiteralPath $script:defaultBin | Should -Be 'template'
     }
 
     It 'reports a layout that cannot be removed' {
@@ -684,4 +710,103 @@ Describe 'Replace-StartMenuForAllUsers guard paths' {
         Should -Invoke Replace-StartMenu -Times 0 -Exactly
     }
 
+}
+
+Describe 'Start menu folder check before each change' {
+    BeforeEach {
+        $script:Params = @{}
+        Mock Write-Host {}
+        Mock Write-Warning {}
+        $script:localState = Join-Path $TestDrive ("Users\Alice-" + [guid]::NewGuid().ToString('N').Substring(0, 8) + '\AppData\Local\LocalState')
+        $script:otherFolder = Join-Path $TestDrive ('Other-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+        New-Item -ItemType Directory -Path $script:localState, $script:otherFolder -Force | Out-Null
+        $script:startMenuFile = Join-Path $script:localState 'start2.bin'
+        $script:templateFile = Join-Path $TestDrive 'template.bin'
+        Set-Content -LiteralPath $script:startMenuFile -Value 'current'
+        Set-Content -LiteralPath $script:templateFile -Value 'template'
+
+        # Puts another folder in place of the Start menu folder
+        function Switch-StartMenuFolder {
+            if (Test-Path -LiteralPath "$script:localState-moved") { return }
+            [System.IO.Directory]::Move($script:localState, "$script:localState-moved")
+            New-Item -ItemType Junction -Path $script:localState -Target $script:otherFolder | Out-Null
+        }
+    }
+
+    AfterEach {
+        # Remove the junction itself, never its target, before TestDrive is cleaned up
+        if (Test-Path -LiteralPath "$script:localState-moved") { [System.IO.Directory]::Delete($script:localState, $false) }
+    }
+
+    It 'makes no backup or replacement when the folder changes after the first check' {
+        Set-Content -LiteralPath (Join-Path $script:otherFolder 'start2.bin') -Value 'other'
+        Mock Get-FileHash { Switch-StartMenuFolder; [PSCustomObject]@{ Hash = $LiteralPath } }
+
+        Replace-StartMenu -startMenuBinFile $script:startMenuFile -startMenuTemplate $script:templateFile | Should -BeFalse
+
+        @(Get-ChildItem -LiteralPath $script:otherFolder).Name | Should -Be 'start2.bin'
+        Get-Content -LiteralPath (Join-Path $script:otherFolder 'start2.bin') | Should -Be 'other'
+        Get-Content -LiteralPath "$script:localState-moved\start2.bin" | Should -Be 'current'
+    }
+
+    It 'does not copy the template when the folder changes after the backup' {
+        Mock Copy-Item { Switch-StartMenuFolder } -ParameterFilter { $Destination -like '*Win11Debloat-StartBackup-*' }
+
+        Replace-StartMenu -startMenuBinFile $script:startMenuFile -startMenuTemplate $script:templateFile | Should -BeFalse
+
+        Get-ChildItem -LiteralPath $script:otherFolder | Should -BeNullOrEmpty
+    }
+
+    It 'does not create a missing layout when the folder changes after the first check' {
+        Remove-Item -LiteralPath $script:startMenuFile
+        Mock Write-Host { Switch-StartMenuFolder } -ParameterFilter { $Object -like 'Unable to find original*' }
+
+        Replace-StartMenu -startMenuBinFile $script:startMenuFile -startMenuTemplate $script:templateFile | Should -BeFalse
+
+        Get-ChildItem -LiteralPath $script:otherFolder | Should -BeNullOrEmpty
+    }
+
+    It 'does not move the current layout for a restore when the folder changes after the first check' {
+        Set-Content -LiteralPath (Join-Path $script:otherFolder 'start2.bin') -Value 'other'
+        Mock Test-Path { Switch-StartMenuFolder; $false } -ParameterFilter { $LiteralPath -like '*Win11Debloat-StartRestore-*' }
+
+        $result = Restore-StartMenuFromBackup -StartMenuBinFile $script:startMenuFile -BackupFilePath $script:templateFile
+
+        $result.Result | Should -BeFalse
+        $result.Message | Should -Match 'redirected'
+        @(Get-ChildItem -LiteralPath $script:otherFolder).Name | Should -Be 'start2.bin'
+    }
+
+    It 'neither restores nor moves back a layout when the folder changes after the safety copy' {
+        Mock Move-Item { Switch-StartMenuFolder }
+
+        $result = Restore-StartMenuFromBackup -StartMenuBinFile $script:startMenuFile -BackupFilePath $script:templateFile
+
+        $result.Result | Should -BeFalse
+        $result.Message | Should -Match 'redirected.*the previous layout is kept in Win11Debloat-StartRestore-'
+        Should -Invoke Move-Item -Times 1 -Exactly
+        Get-ChildItem -LiteralPath $script:otherFolder | Should -BeNullOrEmpty
+    }
+
+    It 'checks an automatic backup again before it is copied' {
+        $script:backupFile = Join-Path $script:localState 'Win11Debloat-StartBackup-20260101_120000.bak'
+        Set-Content -LiteralPath $script:backupFile -Value 'backup'
+        $script:backupChecks = 0
+        Mock Test-ProfilePathRedirected { $script:backupChecks++; $script:backupChecks -gt 1 } -ParameterFilter { $Path -eq $script:backupFile }
+
+        $result = Restore-StartMenuFromBackup -StartMenuBinFile $script:startMenuFile
+
+        $result.Result | Should -BeFalse
+        Get-Content -LiteralPath $script:startMenuFile | Should -Be 'current'
+    }
+
+    It 'does not create the folder of the Default profile in a redirected folder' {
+        Mock Get-UserDirectory { Join-Path $script:localState 'New\LocalState' }
+        Mock Get-ChildItem {}
+        Switch-StartMenuFolder
+
+        Replace-StartMenuForAllUsers -startMenuTemplate $script:templateFile | Should -BeFalse
+
+        Test-Path -LiteralPath (Join-Path $script:otherFolder 'New') | Should -BeFalse
+    }
 }

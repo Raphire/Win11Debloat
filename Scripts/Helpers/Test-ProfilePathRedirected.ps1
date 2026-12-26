@@ -32,20 +32,45 @@ function Test-ProfilePathRedirected {
     $current = $Path
     while ($current -match '\\AppData(\\|$)') {
         try {
-            $item = Get-Item -LiteralPath $current -Force -ErrorAction Stop
+            # Much faster than Get-Item; this runs before every change
+            if ([System.IO.File]::GetAttributes($current) -band [System.IO.FileAttributes]::ReparsePoint) {
+                return $true
+            }
         }
-        catch [System.Management.Automation.ItemNotFoundException] {
-            $item = $null
+        catch [System.IO.FileNotFoundException], [System.IO.DirectoryNotFoundException] {
+            # A part that does not exist cannot be redirected
         }
         catch {
             return $true
         }
 
-        if ($item -and ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
-            return $true
-        }
-        $current = Split-Path -Path $current -Parent
+        $current = [System.IO.Path]::GetDirectoryName($current)
     }
 
     return $false
+}
+
+<#
+    .SYNOPSIS
+        Throws when a path inside a user profile is redirected by a junction or symbolic link.
+
+    .DESCRIPTION
+        Call this directly before each change to a file or folder in a profile, so
+        that the change is not made when the check fails. Also throws when a path
+        is not inside an AppData folder or cannot be inspected.
+
+    .PARAMETER Path
+        One or more full paths inside a user's AppData folder.
+#>
+function Assert-ProfilePathNotRedirected {
+    param(
+        [Parameter(Mandatory)]
+        [string[]]$Path
+    )
+
+    foreach ($profilePath in $Path) {
+        if (Test-ProfilePathRedirected -Path $profilePath) {
+            throw "'$profilePath' is redirected by a junction or symbolic link, or could not be checked."
+        }
+    }
 }

@@ -25,72 +25,103 @@ function Get-TelemetryScheduledTasks {
 
 <#
     .SYNOPSIS
-    Disables known Windows telemetry-related scheduled tasks.
+    Disables or enables the known telemetry scheduled tasks and reports one line per task.
 
     .DESCRIPTION
-    Iterates over a predefined list of Windows scheduled tasks associated with
-    telemetry and disables each one that exists and is not already disabled.
+    Looks up all scheduled tasks once, then changes only the telemetry tasks that exist and
+    are not in the requested state yet. A task that fails does not stop the others. The lookup
+    and the changes run as one background step, so cancelling has no effect once it has started.
     Supports -WhatIf to preview changes without applying them.
 
-    .EXAMPLE
-    Disable-TelemetryScheduledTasks
-
     .OUTPUTS
-    System.Boolean. $true when every task is disabled, absent, already disabled, or previewed; otherwise $false.
+    System.Boolean. $false when the lookup or a change failed, or when the run was already cancelled; otherwise $true.
 #>
-function Disable-TelemetryScheduledTasks {
-    Write-Host "> Disabling telemetry scheduled tasks..."
-    $tasks = Get-TelemetryScheduledTasks
+function Set-TelemetryScheduledTaskState {
+    param(
+        [Parameter(Mandatory)]
+        [ValidateSet('Disable', 'Enable')]
+        [string]$Action
+    )
+
+    if ($script:CancelRequested) { return $false }
+
+    $tasks = @(Get-TelemetryScheduledTasks)
+    $actionName = $Action.ToLowerInvariant()
+
+    if ($script:Params.ContainsKey("WhatIf")) {
+        foreach ($task in $tasks) {
+            Write-Host "[WhatIf] $Action Scheduled Task: $($task.Path)$($task.Name)" -ForegroundColor Cyan
+        }
+        return $true
+    }
+
+    try {
+        $results = Invoke-NonBlocking -ScriptBlock {
+            param($tasks, $action)
+
+            $results = @{}
+            try {
+                Import-Module ScheduledTasks -ErrorAction Stop
+
+                # Windows goes through all tasks on every lookup, also when filtering by path or name,
+                # so one lookup of everything takes no longer than looking up a single task.
+                $states = @{}
+                foreach ($found in Get-ScheduledTask -ErrorAction Stop) {
+                    $states["$($found.TaskPath)$($found.TaskName)"] = $found.State
+                }
+            }
+            catch {
+                foreach ($task in $tasks) {
+                    $results["$($task.Path)$($task.Name)"] = @{ Status = 'Error'; Error = $_.Exception.Message }
+                }
+                return $results
+            }
+
+            foreach ($task in $tasks) {
+                $fullName = "$($task.Path)$($task.Name)"
+                if (-not $states.ContainsKey($fullName)) {
+                    $results[$fullName] = @{ Status = 'NotFound' }
+                    continue
+                }
+                if (($states[$fullName] -eq 'Disabled') -eq ($action -eq 'Disable')) {
+                    $results[$fullName] = @{ Status = 'Unchanged' }
+                    continue
+                }
+
+                try {
+                    if ($action -eq 'Disable') {
+                        Disable-ScheduledTask -TaskPath $task.Path -TaskName $task.Name -ErrorAction Stop | Out-Null
+                    }
+                    else {
+                        Enable-ScheduledTask -TaskPath $task.Path -TaskName $task.Name -ErrorAction Stop | Out-Null
+                    }
+                    $results[$fullName] = @{ Status = 'Changed' }
+                }
+                catch {
+                    $results[$fullName] = @{ Status = 'Error'; Error = $_.Exception.Message }
+                }
+            }
+            return $results
+        } -ArgumentList @($tasks, $Action)
+    }
+    catch {
+        foreach ($task in $tasks) {
+            Write-Warning "Failed to $actionName Scheduled Task: $($task.Path)$($task.Name) - $($_.Exception.Message)"
+        }
+        return $false
+    }
 
     $success = $true
     foreach ($task in $tasks) {
-        if ($script:CancelRequested) { return $false }
-
-        if ($script:Params.ContainsKey("WhatIf")) {
-            Write-Host "[WhatIf] Disable Scheduled Task: $($task.Path)$($task.Name)" -ForegroundColor Cyan
-            continue
-        }
-
-        try {
-            $result = Invoke-NonBlocking -ScriptBlock {
-                param($path, $name)
-                try {
-                    Import-Module ScheduledTasks -ErrorAction Stop
-                    $taskObj = Get-ScheduledTask -TaskPath $path -TaskName $name -ErrorAction Stop
-                }
-                catch {
-                    if ($_.Exception -isnot [System.Management.Automation.CommandNotFoundException] -and $_.CategoryInfo.Category -eq [System.Management.Automation.ErrorCategory]::ObjectNotFound) {
-                        return @{ Success = $true; Status = 'NotFound' }
-                    }
-                    return @{ Success = $false; Status = 'Error'; Error = $_.Exception.Message }
-                }
-                if (-not $taskObj) {
-                    return @{ Success = $true; Status = 'NotFound' }
-                }
-                if ($taskObj.State -ne 'Disabled') {
-                    try {
-                        Disable-ScheduledTask -TaskPath $path -TaskName $name -ErrorAction Stop | Out-Null
-                        return @{ Success = $true; Status = 'Disabled' }
-                    }
-                    catch {
-                        return @{ Success = $false; Status = 'Error'; Error = $_.Exception.Message }
-                    }
-                }
-                return @{ Success = $true; Status = 'AlreadyDisabled' }
-            } -ArgumentList @($task.Path, $task.Name)
-        }
-        catch {
-            Write-Warning "Failed to disable Scheduled Task: $($task.Path)$($task.Name) - $($_.Exception.Message)"
-            $success = $false
-            continue
-        }
+        $fullName = "$($task.Path)$($task.Name)"
+        $result = if ($results) { $results[$fullName] }
 
         switch ($result.Status) {
-            'Disabled'        { Write-Host "Disabled Scheduled Task: $($task.Path)$($task.Name)" }
-            'AlreadyDisabled' { Write-Host "Scheduled Task $($task.Path)$($task.Name) is already disabled" -ForegroundColor DarkGray }
-            'NotFound'        { Write-Host "Scheduled Task $($task.Path)$($task.Name) not found" -ForegroundColor DarkGray }
-            'Error'           { Write-Host "Failed to disable Scheduled Task: $($task.Path)$($task.Name) - $($result.Error)" -ForegroundColor Yellow; $success = $false }
-            default           { Write-Warning "Unable to determine the result of disabling Scheduled Task: $($task.Path)$($task.Name)."; $success = $false }
+            'Changed'   { Write-Host "${Action}d Scheduled Task: $fullName" }
+            'Unchanged' { Write-Host "Scheduled Task $fullName is already ${actionName}d" -ForegroundColor DarkGray }
+            'NotFound'  { Write-Host "Scheduled Task $fullName not found" -ForegroundColor DarkGray }
+            'Error'     { Write-Host "Failed to $actionName Scheduled Task: $fullName - $($result.Error)" -ForegroundColor Yellow; $success = $false }
+            default     { Write-Warning "Unable to determine whether Scheduled Task $fullName was ${actionName}d."; $success = $false }
         }
     }
 
@@ -99,74 +130,18 @@ function Disable-TelemetryScheduledTasks {
 
 <#
     .SYNOPSIS
-    Enables known Windows telemetry-related scheduled tasks.
+    Disables the known telemetry scheduled tasks. See Set-TelemetryScheduledTaskState.
+#>
+function Disable-TelemetryScheduledTasks {
+    Write-Host "> Disabling telemetry scheduled tasks..."
+    return Set-TelemetryScheduledTaskState -Action 'Disable'
+}
 
-    .DESCRIPTION
-    Iterates over a predefined list of Windows scheduled tasks associated with
-    telemetry and enables each one that exists and is currently disabled.
-    Supports -WhatIf to preview changes without applying them.
-
-    .EXAMPLE
-    Enable-TelemetryScheduledTasks
-
-    .OUTPUTS
-    System.Boolean. $true when every task is enabled, absent, already enabled, or previewed; otherwise $false.
+<#
+    .SYNOPSIS
+    Enables the known telemetry scheduled tasks. See Set-TelemetryScheduledTaskState.
 #>
 function Enable-TelemetryScheduledTasks {
     Write-Host "> Enabling telemetry scheduled tasks..."
-    $tasks = Get-TelemetryScheduledTasks
-
-    $success = $true
-    foreach ($task in $tasks) {
-        if ($script:CancelRequested) { return $false }
-
-        if ($script:Params.ContainsKey("WhatIf")) {
-            Write-Host "[WhatIf] Enable Scheduled Task: $($task.Path)$($task.Name)" -ForegroundColor Cyan
-            continue
-        }
-
-        try {
-            $result = Invoke-NonBlocking -ScriptBlock {
-                param($path, $name)
-                try {
-                    Import-Module ScheduledTasks -ErrorAction Stop
-                    $taskObj = Get-ScheduledTask -TaskPath $path -TaskName $name -ErrorAction Stop
-                }
-                catch {
-                    if ($_.Exception -isnot [System.Management.Automation.CommandNotFoundException] -and $_.CategoryInfo.Category -eq [System.Management.Automation.ErrorCategory]::ObjectNotFound) {
-                        return @{ Success = $true; Status = 'NotFound' }
-                    }
-                    return @{ Success = $false; Status = 'Error'; Error = $_.Exception.Message }
-                }
-                if (-not $taskObj) {
-                    return @{ Success = $true; Status = 'NotFound' }
-                }
-                if ($taskObj.State -eq 'Disabled') {
-                    try {
-                        Enable-ScheduledTask -TaskPath $path -TaskName $name -ErrorAction Stop | Out-Null
-                        return @{ Success = $true; Status = 'Enabled' }
-                    }
-                    catch {
-                        return @{ Success = $false; Status = 'Error'; Error = $_.Exception.Message }
-                    }
-                }
-            return @{ Success = $true; Status = 'AlreadyEnabled' }
-            } -ArgumentList @($task.Path, $task.Name)
-        }
-        catch {
-            Write-Warning "Failed to enable Scheduled Task: $($task.Path)$($task.Name) - $($_.Exception.Message)"
-            $success = $false
-            continue
-        }
-
-        switch ($result.Status) {
-            'Enabled'        { Write-Host "Enabled Scheduled Task: $($task.Path)$($task.Name)" }
-            'AlreadyEnabled' { Write-Host "Scheduled Task $($task.Path)$($task.Name) is already enabled." -ForegroundColor DarkGray }
-            'NotFound'       { Write-Host "Scheduled Task $($task.Path)$($task.Name) not found." -ForegroundColor DarkGray }
-            'Error'          { Write-Host "Failed to enable Scheduled Task: $($task.Path)$($task.Name) - $($result.Error)" -ForegroundColor Yellow; $success = $false }
-            default          { Write-Warning "Unable to determine the result of enabling Scheduled Task: $($task.Path)$($task.Name)."; $success = $false }
-        }
-    }
-
-    return $success
+    return Set-TelemetryScheduledTaskState -Action 'Enable'
 }

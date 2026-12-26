@@ -276,7 +276,8 @@ function Show-RestoreBackupDialog {
             $nonRevertibleFeaturesList = @($combinedFeatureLists.NonRevertible)
             Write-Host "Backup overview prepared. Reverted=$($revertibleFeaturesList.Count), ReApplied=$($reappliedFeaturesList.Count), NonRevertible=$($nonRevertibleFeaturesList.Count)"
 
-            if ($revertibleFeaturesList.Count -eq 0 -and $reappliedFeaturesList.Count -eq 0) {
+            if (@($SelectedBackup.RegistryKeys).Count -eq 0 -or
+                ($revertibleFeaturesList.Count -eq 0 -and $reappliedFeaturesList.Count -eq 0)) {
                 throw (Get-Translation -Key 'RestoreNoRestorableChangesError')
             }
 

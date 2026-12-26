@@ -194,7 +194,8 @@ function ConvertTo-NormalizedRegistryBackup {
 
     .DESCRIPTION
         Applies the registry state described by the supplied backup back to the
-        registry, loading the appropriate user hive when required.
+        registry, loading the appropriate user hive when required. Throws when no
+        registry entries are left to restore.
 
     .PARAMETER Backup
         A normalized backup object (as produced by ConvertTo-NormalizedRegistryBackup) whose
@@ -220,6 +221,11 @@ function Restore-RegistryBackupState {
     # Recompute warnings and blocking validation; backup-provided flags cannot authorize restoration.
     $Backup = ConvertTo-NormalizedRegistryBackup -Backup $Backup
     $friendlyTarget = Get-FriendlyRegistryBackupTarget -Target ([string]$Backup.Target)
+
+    # Entries this version does not know are skipped during normalization, which can leave nothing to restore.
+    if (@($Backup.RegistryKeys).Count -eq 0) {
+        throw (Get-Translation -Key 'RestoreNoRestorableChangesError')
+    }
 
     if ($script:Params.ContainsKey("WhatIf")) {
         Write-Host "[WhatIf] Restore registry backup for $friendlyTarget" -ForegroundColor Cyan

@@ -31,7 +31,6 @@ Describe 'Remove-SelectedApps' {
         $script:WingetDeferredRemovals = @{}
         $script:AppRemovalFailures = 0
         $script:AppRemovalIssues = @{}
-        $script:AppRemovalIssueTargets = @{}
         Mock Get-TargetUserForAppRemoval { 'AllUsers' }
         Mock Get-AppRemovalFunction { 'Remove-AppxApp' }
         Mock Remove-WinGetApp { New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true }
@@ -90,21 +89,6 @@ Describe 'Remove-SelectedApps' {
         Should -Invoke Get-WingetInstalledApps -Times 0 -Exactly
         $script:WingetDeferredRemovals['One.App'] | Should -Be 'AllUsers'
         $script:AppRemovalFailures | Should -Be 0
-    }
-
-    It 'removes an app for <Target> after it was scheduled for <Scheduled>: <Removed>' -ForEach @(
-        @{ Scheduled = 'Bob'; Target = 'AllUsers'; Removed = $true }
-        @{ Scheduled = 'Bob'; Target = 'Bob'; Removed = $false }
-        @{ Scheduled = 'AllUsers'; Target = 'Bob'; Removed = $false }
-    ) {
-        $script:WingetDeferredRemovals = @{ 'One.App' = $Scheduled }
-        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
-
-        Remove-SelectedApps -appsList @('One.App') -targetUser $Target | Should -BeTrue
-
-        Should -Invoke Remove-WinGetApp -Times ([int]$Removed) -Exactly -ParameterFilter { $targetUser -eq $Target }
-        # The earlier uninstall stays scheduled, so it must still be mentioned at the end
-        $script:WingetDeferredRemovals['One.App'] | Should -Be $Scheduled
     }
 
     It 'continues removing and verifying other apps while preserving deferrals' {
@@ -279,21 +263,6 @@ Describe 'Remove-SelectedApps' {
         Mock Remove-AppxApp { New-AppRemovalOutcome -AppId $app }
         Remove-SelectedApps @('Two.App') | Should -BeTrue
         $script:AppRemovalIssues.Count | Should -Be 1
-        $script:AppRemovalIssues['One.App'] | Should -Be 'Failed'
-    }
-
-    It 'keeps a failure for all users when the app is removed for one user afterwards' {
-        Mock Remove-AppxApp { New-AppRemovalOutcome -AppId $app -Failed ($targetUser -eq 'AllUsers') }
-        Remove-SelectedApps @('One.App') -targetUser 'AllUsers' | Should -BeFalse
-        Remove-SelectedApps @('One.App') -targetUser 'Bob' | Should -BeTrue
-        $script:AppRemovalIssues['One.App'] | Should -Be 'Failed'
-
-        # An unverified result for that user must not replace it either
-        $script:WingetInstalled = $false
-        Mock Remove-AppxApp { New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true }
-        Remove-SelectedApps @('One.App') -targetUser 'Bob' | Should -BeFalse
-        Mock Remove-AppxApp { New-AppRemovalOutcome -AppId $app }
-        Remove-SelectedApps @('One.App') -targetUser 'Bob' | Should -BeTrue
         $script:AppRemovalIssues['One.App'] | Should -Be 'Failed'
     }
 

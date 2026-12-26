@@ -72,7 +72,10 @@ function Remove-UserSelectedApps {
     }
 
     Write-Host "$($appsList.Count) apps selected for removal"
-    return (Remove-SelectedApps $appsList)
+
+    # Another selected feature already removes these for all users
+    $handledIds = @($script:Params.Keys | ForEach-Object { $script:Features[$_] } | Where-Object RemoveAppsForAllUsers | ForEach-Object RemoveApps)
+    return (Remove-SelectedApps @($appsList | Where-Object { $handledIds -notcontains $_ }))
 }
 
 <#

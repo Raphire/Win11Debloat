@@ -239,7 +239,6 @@ function Invoke-AllChanges {
 
     $script:AppRemovalFailures = 0
     $script:AppRemovalIssues = @{}
-    $script:AppRemovalIssueTargets = @{}
     $script:FeatureFailures = 0
     $script:AppRemovalVerificationUnavailable = $false
 
@@ -369,17 +368,14 @@ function Invoke-AllChanges {
 
     # During apply the counter tracks failed attempts. Report each app only once,
     # keeping a failure if another package ID for the same app was unverified.
-    # An unverified removal is not reported when the app is scheduled for the same or all users.
     $issues = @{}
     foreach ($id in $script:AppRemovalIssues.Keys) {
         $primaryId = Get-PrimaryAppId $id
-        $scheduledTargets = @(foreach ($deferredId in $script:WingetDeferredRemovals.Keys) {
-            if ((Get-PrimaryAppId $deferredId) -eq $primaryId) { $script:WingetDeferredRemovals[$deferredId] }
-        })
-        $isScheduled = $scheduledTargets -contains 'AllUsers' -or $scheduledTargets -contains $script:AppRemovalIssueTargets[$id]
-        if ($script:AppRemovalIssues[$id] -eq 'Unverified' -and $isScheduled) { continue }
-
         if ($issues[$primaryId] -ne 'Failed') { $issues[$primaryId] = $script:AppRemovalIssues[$id] }
+    }
+    foreach ($id in $script:WingetDeferredRemovals.Keys) {
+        $primaryId = Get-PrimaryAppId $id
+        if ($issues[$primaryId] -eq 'Unverified') { $issues.Remove($primaryId) }
     }
 
     $script:AppRemovalFailures = @($issues.Values -eq 'Failed').Count

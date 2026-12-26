@@ -48,7 +48,6 @@ function Remove-SelectedApps {
     $unverifiedRemovals = @()
     $batchIssues = @{}
     if ($null -eq $script:AppRemovalIssues) { $script:AppRemovalIssues = @{} }
-    if ($null -eq $script:AppRemovalIssueTargets) { $script:AppRemovalIssueTargets = @{} }
     if (-not $script:WingetDeferredRemovals) { $script:WingetDeferredRemovals = @{} }
 
     # Most apps in a long list are usually not installed. Look up all packages once, so Remove-AppxApp can skip those.
@@ -64,15 +63,14 @@ function Remove-SelectedApps {
                 & $script:ApplySubStepCallback (Get-Translation -Key 'RemovingAppsSubStep' -FormatArgs @($appIndex, $appCount)) $appIndex $appCount
             }
 
-            if ($script:WingetDeferredRemovals[$app] -in 'AllUsers', $targetUser) {
+            if ($script:WingetDeferredRemovals.ContainsKey($app)) {
                 Write-Host "Skipping $app because its uninstall is already scheduled."
                 continue
             }
 
             Write-Host "Removing $app"
-            # Only replace an earlier result when the retry actually starts. A retry for one user
-            # cannot clear a failure for all users.
-            if ($targetUser -in 'AllUsers', $script:AppRemovalIssueTargets[$app]) { $script:AppRemovalIssues.Remove($app) }
+            # Only replace an earlier result when the retry actually starts.
+            $script:AppRemovalIssues.Remove($app)
             $batchIssues[$app] = 'Failed'
 
             $removalFunction = Get-AppRemovalFunction $app
@@ -130,11 +128,7 @@ function Remove-SelectedApps {
     }
     finally {
         # Preserve completed work even if a later command or verification throws.
-        foreach ($id in $batchIssues.Keys) {
-            # A result that is still there is for a broader target, so it can only get worse.
-            if (-not $script:AppRemovalIssues.ContainsKey($id)) { $script:AppRemovalIssueTargets[$id] = $targetUser }
-            if ($script:AppRemovalIssues[$id] -ne 'Failed') { $script:AppRemovalIssues[$id] = $batchIssues[$id] }
-        }
+        foreach ($id in $batchIssues.Keys) { $script:AppRemovalIssues[$id] = $batchIssues[$id] }
         $script:AppRemovalFailures += $batchIssues.Count
 
         # The installed-package list is cached for the session, and an app that was

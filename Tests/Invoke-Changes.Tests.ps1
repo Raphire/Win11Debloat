@@ -180,6 +180,20 @@ Describe 'Invoke-FeatureApply' {
         Should -Invoke Remove-SelectedApps -Times 1 -Exactly -ParameterFilter { @($Apps).Count -eq 2 }
     }
 
+    It 'passes <Expected> to app removal when <FeatureId> is selected too' -ForEach @(
+        @{ FeatureId = 'DisableCopilot'; Expected = 'One.App,Microsoft.BingSearch,Microsoft.GamingApp' }
+        @{ FeatureId = 'DisableBing'; Expected = 'One.App,XP9CXNGPPJ97XX,Microsoft.GamingApp' }
+        # Removes its apps for the same target as the list, so these stay in the list
+        @{ FeatureId = 'RemoveGamingApps'; Expected = 'One.App,XP9CXNGPPJ97XX,Microsoft.BingSearch,Microsoft.GamingApp' }
+    ) {
+        $script:Params = @{ RemoveApps = $true; $FeatureId = $true }
+        Mock Generate-AppsList { @('One.App', 'XP9CXNGPPJ97XX', 'Microsoft.BingSearch', 'Microsoft.GamingApp') }
+
+        Invoke-FeatureApply -FeatureId 'RemoveApps' | Should -BeTrue
+
+        Should -Invoke Remove-SelectedApps -Times 1 -Exactly -ParameterFilter { (@($Apps) -join ',') -eq $Expected }
+    }
+
     It 'runs registry-backed companion app removal for <FeatureId>' -ForEach @(
         @{ FeatureId = 'DisableBing'; ExpectedApps = @('Microsoft.BingSearch') }
         @{ FeatureId = 'DisableCopilot'; ExpectedApps = @('Microsoft.Copilot', 'XP9CXNGPPJ97XX') }
@@ -749,24 +763,6 @@ Describe 'Invoke-AllChanges' {
         }
     }
 
-    It 'reports <Unverified> unverified app(s) when a removal for <Target> is unverified and one for <Scheduled> is scheduled' -ForEach @(
-        @{ Target = 'AllUsers'; Scheduled = 'Bob'; Unverified = 1 }
-        @{ Target = 'AllUsers'; Scheduled = 'AllUsers'; Unverified = 0 }
-        @{ Target = 'Bob'; Scheduled = 'AllUsers'; Unverified = 0 }
-    ) {
-        $script:Params = @{ CustomApply = $true }
-        $script:UndoParams = @{}
-        Mock Invoke-ApplyFeatures {
-            $script:WingetDeferredRemovals = @{ 'One.App' = $Scheduled }
-            $script:AppRemovalIssues = @{ 'One.App' = 'Unverified' }
-            $script:AppRemovalIssueTargets = @{ 'One.App' = $Target }
-        }
-
-        Invoke-AllChanges
-
-        $script:AppRemovalVerificationUnavailable | Should -Be ([bool]$Unverified)
-    }
-
     It 'suppresses an unverified alias of a deferred app but retains a real failure' {
         $script:Params = @{ CustomApply = $true }
         $script:UndoParams = @{}
@@ -774,7 +770,6 @@ Describe 'Invoke-AllChanges' {
             $script:AppRemovalAliases = @{ 'XPFFTQ037JWMHS' = 'Microsoft.Edge' }
             $script:WingetDeferredRemovals = @{ 'Microsoft.Edge' = 'Alice'; 'Microsoft.OneDrive' = 'Alice' }
             $script:AppRemovalIssues = @{ 'XPFFTQ037JWMHS' = 'Unverified'; 'Microsoft.OneDrive' = 'Failed' }
-            $script:AppRemovalIssueTargets = @{ 'XPFFTQ037JWMHS' = 'Alice'; 'Microsoft.OneDrive' = 'Alice' }
         }
 
         Invoke-AllChanges

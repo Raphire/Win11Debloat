@@ -9,15 +9,19 @@ Describe 'New-RestoreDialogState' {
         $script:Features = @{
             RegistryFeature = [PSCustomObject]@{ Label = 'Registry feature'; Category = 'Privacy'; RegistryKey = 'RegistryFeature.reg' }
             CustomFeature = [PSCustomObject]@{ Label = 'Custom feature'; Category = 'Privacy'; RegistryKey = '' }
+            SecondRegistryFeature = [PSCustomObject]@{ Label = 'Second registry feature'; Category = 'Privacy'; RegistryKey = 'SecondRegistryFeature.reg' }
+            SecondCustomFeature = [PSCustomObject]@{ Label = 'Second custom feature'; Category = 'Privacy'; RegistryKey = '' }
             HiddenFeature = [PSCustomObject]@{ Label = 'Hidden feature'; Category = ''; RegistryKey = 'HiddenFeature.reg' }
         }
 
         $script:Lang = [PSCustomObject]@{
             LanguageCode = 'en-US'
-            Chrome       = [PSCustomObject]@{ RestoreUnknownFeature = 'Unknown feature' }
+            Chrome       = [PSCustomObject]@{}
             Features     = [PSCustomObject]@{
                 RegistryFeature = [PSCustomObject]@{ Label = 'Registry feature' }
                 CustomFeature   = [PSCustomObject]@{ Label = 'Custom feature' }
+                SecondRegistryFeature = [PSCustomObject]@{ Label = 'Second registry feature' }
+                SecondCustomFeature = [PSCustomObject]@{ Label = 'Second custom feature' }
                 HiddenFeature   = [PSCustomObject]@{ Label = 'Hidden feature' }
             }
             UiGroups     = [PSCustomObject]@{}
@@ -35,37 +39,38 @@ Describe 'New-RestoreDialogState' {
         $state.Backup | Should -Be $backup
     }
 
-    It 'looks up feature definitions and resolves display labels with fallbacks' {
-        Get-RestoreDialogFeatureDefinition -FeatureId 'RegistryFeature' -Features $script:Features | Should -Be $script:Features.RegistryFeature
-        Get-RestoreDialogFeatureDefinition -FeatureId 'MissingFeature' -Features $script:Features | Should -BeNullOrEmpty
-        Get-RestoreDialogFeatureDisplayLabel -FeatureId 'RegistryFeature' -Features $script:Features | Should -Be 'Registry feature'
-        Get-RestoreDialogFeatureDisplayLabel -FeatureId 'MissingFeature' -Features $script:Features | Should -Be 'MissingFeature'
-        Get-RestoreDialogFeatureDisplayLabel -FeatureId '' -Features $script:Features | Should -Be 'Unknown feature'
-    }
-
-    It 'identifies visible, automatically revertible features' {
-        Test-RestoreDialogFeatureCanAutoRevert -FeatureId 'RegistryFeature' -Features $script:Features | Should -BeTrue
-        Test-RestoreDialogFeatureCanAutoRevert -FeatureId 'CustomFeature' -Features $script:Features | Should -BeFalse
-        Test-RestoreDialogFeatureVisibleInOverview -FeatureId 'RegistryFeature' -Features $script:Features | Should -BeTrue
-        Test-RestoreDialogFeatureVisibleInOverview -FeatureId 'HiddenFeature' -Features $script:Features | Should -BeFalse
-    }
-
-    It 'deduplicates and combines forward and undo feature IDs' {
+    It 'splits visible features into reverted, reapplied and manual lists' {
         $backup = [PSCustomObject]@{
-            SelectedFeatures = @('RegistryFeature', 'registryfeature', '', 'CustomFeature')
-            SelectedUndoFeatures = @('CustomFeature', 'HiddenFeature', 'hiddenfeature')
+            SelectedFeatures = @('HiddenFeature', 'RegistryFeature', 'MissingFeature', 'CustomFeature')
+            SelectedUndoFeatures = @('SecondRegistryFeature', 'SecondCustomFeature')
         }
 
-        Get-SelectedForwardFeatureIdsFromBackup -SelectedBackup $backup | Should -Be @('RegistryFeature', 'CustomFeature')
-        Get-SelectedUndoFeatureIdsFromBackup -SelectedBackup $backup | Should -Be @('CustomFeature', 'HiddenFeature')
-        Get-CombinedSelectedFeatureIdsFromBackup -SelectedBackup $backup | Should -Be @('RegistryFeature', 'CustomFeature', 'HiddenFeature')
-        Get-SelectedFeatureIdsFromBackup -SelectedBackup $backup | Should -Be @('RegistryFeature', 'CustomFeature', 'HiddenFeature')
+        $lists = Get-RestoreBackupFeatureLists -SelectedBackup $backup -Features $script:Features
+
+        $lists.Reverted.DisplayText | Should -Be '- Registry feature'
+        $lists.Reapplied.DisplayText | Should -Be '- Second registry feature'
+        $lists.NonRevertible.DisplayText | Should -Be @('- Custom feature', '- Second custom feature')
     }
 
-    It 'separates visible feature labels into revertible and manual lists' {
-        $lists = Get-RestoreBackupFeatureLists -SelectedFeatureIds @('RegistryFeature', 'CustomFeature', 'HiddenFeature', 'MissingFeature') -Features $script:Features
+    It 'lists a feature that was both applied and undone once, as reverted' {
+        $backup = [PSCustomObject]@{
+            SelectedFeatures = @('RegistryFeature', 'CustomFeature')
+            SelectedUndoFeatures = @('registryfeature', 'customfeature')
+        }
 
-        $lists.Revertible.DisplayText | Should -Be '- Registry feature'
-        $lists.NonRevertible.DisplayText | Should -Be '- Custom feature'
+        $lists = Get-RestoreBackupFeatureLists -SelectedBackup $backup -Features $script:Features
+
+        $lists.Reverted | Should -HaveCount 1
+        $lists.Reapplied | Should -HaveCount 0
+        $lists.NonRevertible | Should -HaveCount 1
+    }
+
+    It 'returns empty arrays when there is nothing to show' {
+        $lists = Get-RestoreBackupFeatureLists -SelectedBackup ([PSCustomObject]@{ SelectedFeatures = @('MissingFeature'); SelectedUndoFeatures = @() }) -Features $script:Features
+
+        foreach ($list in 'Reverted', 'Reapplied', 'NonRevertible') {
+            $lists.$list -is [array] | Should -BeTrue
+            $lists.$list.Count | Should -Be 0
+        }
     }
 }

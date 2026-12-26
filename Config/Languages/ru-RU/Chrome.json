@@ -187,7 +187,6 @@
   "RestoreNoRestorableChangesError": "Выбранная резервная копия не содержит изменений, которые можно восстановить.",
   "RestoreSelectRegistryFileDialogTitle": "Выберите файл резервной копии реестра",
   "RestoreSelectStartMenuFileDialogTitle": "Выберите файл резервной копии меню «Пуск»",
-  "RestoreUnknownFeature": "Неизвестная функция",
   "RestoreTargetUnknown": "Неизвестно",
   "RestoreTargetDefaultUserProfile": "Профиль пользователя по умолчанию",
   "RestoreTargetCurrentUser": "Текущий пользователь",

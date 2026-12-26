@@ -333,9 +333,9 @@ function Convert-RegistryValueToSnapshot {
     $value = $RegistryKey.GetValue($ValueName, $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
     try {
         $normalizedValue = switch ($valueKind) {
-            # Prevent an empty byte sequence from being unrolled to $null by the switch pipeline.
+            # The leading comma keeps empty and single-item lists as arrays, which the switch would otherwise unroll.
             ([Microsoft.Win32.RegistryValueKind]::Binary) { if ($null -eq $value) { ,@() } else { ,@($value | ForEach-Object { [int]$_ }) } }
-            ([Microsoft.Win32.RegistryValueKind]::MultiString) { @($value) }
+            ([Microsoft.Win32.RegistryValueKind]::MultiString) { if ($null -eq $value) { ,@() } else { ,@($value) } }
             ([Microsoft.Win32.RegistryValueKind]::DWord) { [BitConverter]::ToUInt32([BitConverter]::GetBytes([int32]$value), 0) }
             ([Microsoft.Win32.RegistryValueKind]::QWord) { [BitConverter]::ToUInt64([BitConverter]::GetBytes([int64]$value), 0) }
             default { if ($null -ne $value) { [string]$value } else { $null } }

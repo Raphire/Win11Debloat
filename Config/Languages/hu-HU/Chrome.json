@@ -185,7 +185,6 @@
   "RestoreNoRestorableChangesError": "A kijelölt biztonsági mentés nem tartalmaz visszaállítható módosításokat.",
   "RestoreSelectRegistryFileDialogTitle": "Beállításjegyzék biztonsági mentési fájljának kiválasztása",
   "RestoreSelectStartMenuFileDialogTitle": "Start menü biztonsági mentési fájljának kiválasztása",
-  "RestoreUnknownFeature": "Ismeretlen funkció",
   "RestoreTargetUnknown": "Ismeretlen",
   "RestoreTargetDefaultUserProfile": "Alapértelmezett felhasználói profil",
   "RestoreTargetCurrentUser": "Jelenlegi felhasználó",

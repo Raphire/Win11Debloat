@@ -268,7 +268,7 @@ Describe 'Restore executable warning dialog' {
     It 'offers cancellation by default and includes source and executable details' {
         Mock Show-MessageBox { 'Cancel' }
         $result = Show-RestoreBackupWindow
-        $result.RestoredRegistry | Should -BeFalse
+        $result.RegistryMayHaveChanged | Should -BeFalse
         Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter {
             $DefaultResult -eq 'Cancel' -and $Button -eq 'OKCancel' -and $Icon -eq 'Warning' -and
             $Message -like '*Do not restore registry backups obtained from unofficial sources*' -and
@@ -280,7 +280,71 @@ Describe 'Restore executable warning dialog' {
     It 'continues only when the warning is explicitly accepted' {
         Mock Show-MessageBox { 'OK' }
         $result = Show-RestoreBackupWindow
-        $result.RestoredRegistry | Should -BeTrue
+        $result.RegistryMayHaveChanged | Should -BeTrue
         Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter { $DefaultResult -eq 'Cancel' }
+    }
+}
+
+Describe 'Show-RestoreBackupWindow registry results' {
+    BeforeAll {
+        Add-Type -AssemblyName PresentationFramework
+        . (Join-Path $PSScriptRoot '..\Scripts\GUI\Show-MessageBox.ps1')
+        . (Join-Path $PSScriptRoot '..\Scripts\GUI\Show-RestoreBackupDialog.ps1')
+        . (Join-Path $PSScriptRoot '..\Scripts\GUI\Show-RestoreBackupWindow.ps1')
+    }
+
+    BeforeEach {
+        $script:Params = @{}
+        $script:SkippedEntryCount = 0
+        Mock Write-Host {}
+        Mock Write-Error {}
+        Mock Show-MessageBox { 'OK' }
+        Mock Show-RestoreBackupDialog {
+            @{ Result = 'RestoreRegistry'; Backup = [PSCustomObject]@{ Target = 'DefaultUserProfile'; SkippedEntryCount = $script:SkippedEntryCount } }
+        }
+        Mock Restore-RegistryBackupState { [PSCustomObject]@{ Result = $true } }
+    }
+
+    It 'reports success when nothing was skipped' {
+        (Show-RestoreBackupWindow).RegistryMayHaveChanged | Should -BeTrue
+
+        Should -Invoke Show-MessageBox -Times 1 -Exactly
+        Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter { $Icon -eq 'Success' -and $Message -notlike '*skipped*' }
+    }
+
+    It 'warns with the number of skipped entries (<Count>, WhatIf: <WhatIf>)' -ForEach @(
+        @{ Count = 1; WhatIf = $false; Expected = 'Registry backup restored successfully*1 registry entry in the backup was skipped*' }
+        @{ Count = 3; WhatIf = $false; Expected = 'Registry backup restored successfully*3 registry entries in the backup were skipped*' }
+        @{ Count = 3; WhatIf = $true; Expected = '`[WhatIf`]*3 registry entries in the backup were skipped*' }
+    ) {
+        $script:SkippedEntryCount = $Count
+        if ($WhatIf) { $script:Params['WhatIf'] = $true }
+
+        (Show-RestoreBackupWindow).RegistryMayHaveChanged | Should -Be (-not $WhatIf)
+
+        Should -Invoke Show-MessageBox -Times 1 -Exactly
+        Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter { $Icon -eq 'Warning' -and $Message -like $Expected }
+    }
+
+    It 'reports a possible registry change and the skipped entries after some keys failed to restore' {
+        $script:SkippedEntryCount = 3
+        Mock Restore-RegistryBackupState {
+            $restoreError = [System.InvalidOperationException]::new('Registry restore finished with 1 failed key(s).')
+            $restoreError.Data['RegistryRestoreFailureCount'] = 1
+            throw $restoreError
+        }
+
+        (Show-RestoreBackupWindow).RegistryMayHaveChanged | Should -BeTrue
+
+        Should -Invoke Show-MessageBox -Times 1 -Exactly
+        Should -Invoke Show-MessageBox -Times 1 -Exactly -ParameterFilter {
+            $Icon -eq 'Error' -and $Message -like '*failed for 1 key.*3 registry entries in the backup were skipped*'
+        }
+    }
+
+    It 'reports no registry change when the restore was refused beforehand' {
+        Mock Restore-RegistryBackupState { throw 'Validation failed' }
+
+        (Show-RestoreBackupWindow).RegistryMayHaveChanged | Should -BeFalse
     }
 }

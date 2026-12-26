@@ -195,7 +195,6 @@
   "RestoreNoRestorableChangesError": "選択したバックアップには復元可能な変更が含まれていません。",
   "RestoreSelectRegistryFileDialogTitle": "レジストリ バックアップ ファイルの選択",
   "RestoreSelectStartMenuFileDialogTitle": "スタート メニュー バックアップ ファイルの選択",
-  "RestoreUnknownFeature": "不明な機能",
 
   "RestoreTargetUnknown": "不明",
   "RestoreTargetDefaultUserProfile": "既定のユーザー プロファイル",

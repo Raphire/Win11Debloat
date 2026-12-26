@@ -197,7 +197,6 @@
   "RestoreNoRestorableChangesError": "O backup selecionado não contém nenhuma alteração que possa ser restaurada.",
   "RestoreSelectRegistryFileDialogTitle": "Selecionar arquivo de backup do registro",
   "RestoreSelectStartMenuFileDialogTitle": "Selecionar arquivo de backup do Menu Iniciar",
-  "RestoreUnknownFeature": "Funcionalidade desconhecida",
 
   "RestoreTargetUnknown": "Desconhecido",
   "RestoreTargetDefaultUserProfile": "Perfil do usuário padrão",

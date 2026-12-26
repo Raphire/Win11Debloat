@@ -176,6 +176,38 @@ Describe 'Normalize-RegistryKeySnapshot' {
         $result.SubKeys[0].Values | Should -BeNullOrEmpty
     }
 
+    It 'repairs <Case> from a backup saved by an earlier version' -ForEach @(
+        @{ Case = 'an empty Binary value'; Kind = 'Binary'; Json = '{}'; Expected = @() }
+        @{ Case = 'a single-byte Binary value'; Kind = 'Binary'; Json = '5'; Expected = @(5) }
+        @{ Case = 'an empty MultiString value'; Kind = 'MultiString'; Json = '{}'; Expected = @() }
+    ) {
+        $snapshot = "{ `"Path`": `"HKEY_CURRENT_USER\\Software\\Example`", `"Exists`": true, `"Values`": [ { `"Name`": `"Value`", `"Exists`": true, `"Kind`": `"$Kind`", `"Data`": $Json } ] }" | ConvertFrom-Json
+
+        $data = (Normalize-RegistryKeySnapshot -Snapshot $snapshot).Values[0].Data
+
+        $data -is [array] | Should -BeTrue
+        $data.Count | Should -Be $Expected.Count
+        $data | Should -Be $(if ($Expected.Count -gt 0) { $Expected })
+        Test-RegistryValueDataMatchesKind -KindName $Kind -Data $data | Should -BeTrue
+    }
+
+    It 'still rejects <Kind> data <Json>, which no version saves' -ForEach @(
+        @{ Kind = 'Binary'; Json = 'null' }
+        @{ Kind = 'Binary'; Json = '256' }
+        @{ Kind = 'Binary'; Json = '"5"' }
+        @{ Kind = 'Binary'; Json = '{ "a": 1 }' }
+        @{ Kind = 'MultiString'; Json = 'null' }
+        @{ Kind = 'MultiString'; Json = '5' }
+        @{ Kind = 'MultiString'; Json = '{ "a": 1 }' }
+        @{ Kind = 'String'; Json = '{}' }
+    ) {
+        $snapshot = "{ `"Path`": `"HKEY_CURRENT_USER\\Software\\Example`", `"Exists`": true, `"Values`": [ { `"Name`": `"Value`", `"Exists`": true, `"Kind`": `"$Kind`", `"Data`": $Json } ] }" | ConvertFrom-Json
+
+        $value = (Normalize-RegistryKeySnapshot -Snapshot $snapshot).Values[0]
+
+        Test-RegistryValueDataMatchesKind -KindName $Kind -Data $value.Data | Should -BeFalse
+    }
+
     It 'rejects a snapshot without a registry path' {
         { Normalize-RegistryKeySnapshot -Snapshot ([PSCustomObject]@{ Exists = $true }) } |
             Should -Throw 'Backup validation failed: Registry key snapshot is missing Path.'
@@ -192,6 +224,111 @@ Describe 'Normalize-RegistryKeySnapshot' {
 
         { Normalize-RegistryKeySnapshot -Snapshot ([PSCustomObject]$propertiesWithPath) } |
             Should -Throw '*must define Exists as a Boolean*'
+    }
+}
+
+Describe 'Registry lookup tables' {
+    BeforeAll {
+        # The comparer of a normal hashtable follows the regional settings of the process, which a test
+        # can not change. It also ignores invisible characters, so that shows which comparer is used.
+        $script:InvisibleCharacter = [char]0x200D
+    }
+
+    It 'compares registry paths of plans like the registry does' {
+        $planMap = New-RegistryBackupAllowListPlanMap -CapturePlans @(
+            [PSCustomObject]@{ Path = 'HKEY_CURRENT_USER\Software\Win'; IncludeSubKeys = $false; CaptureAllValues = $false; AllowDeleteKey = $false; ValueNames = @('Example') }
+        )
+
+        Find-RegistryAllowListPlanMatch -NormalizedPath (Get-NormalizedRegistryPathKey -Path 'hkey_current_user\SOFTWARE\WIN') -PlanMap $planMap | Should -Not -BeNullOrEmpty
+        Find-RegistryAllowListPlanMatch -NormalizedPath (Get-NormalizedRegistryPathKey -Path "HKEY_CURRENT_USER\Software\Win$script:InvisibleCharacter") -PlanMap $planMap | Should -BeNullOrEmpty
+    }
+
+    It 'compares trusted registry paths and value names like the registry does' {
+        $regFile = Join-Path $TestDrive 'trusted.reg'
+        '' | Set-Content -LiteralPath $regFile
+        function Resolve-RegistryBackupUndoFilePath { param($Feature) }
+        function Get-RegFileOperations { param($regFilePath) }
+        Mock Get-RegistryFilePathForFeature { $regFile }
+        Mock Get-RegFileOperations {
+            [PSCustomObject]@{ OperationType = 'SetValue'; KeyPath = 'HKEY_CURRENT_USER\Software\Win\Run'; ValueName = 'Win'; ValueType = 'String'; ValueData = 'example.exe' }
+        }
+
+        $trustedValueMap = Get-RegistryBackupTrustedValueMap -Features @([PSCustomObject]@{ RegistryKey = 'trusted.reg' })
+
+        $pathKey = Get-NormalizedRegistryPathKey -Path 'HKEY_CURRENT_USER\Software\Win\Run'
+        $trustedValueMap.ContainsKey($pathKey.ToUpperInvariant()) | Should -BeTrue
+        $trustedValueMap.ContainsKey("$pathKey$script:InvisibleCharacter") | Should -BeFalse
+        $trustedValueMap[$pathKey].ContainsKey('WIN') | Should -BeTrue
+        $trustedValueMap[$pathKey].ContainsKey("Win$script:InvisibleCharacter") | Should -BeFalse
+    }
+}
+
+Describe 'Test-RegistryExecutableValueDataAllowed' {
+    It 'returns <Expected> for <Case>' -ForEach @(
+        @{ Case = 'the exact trusted value'; Data = 'example.exe'; Expected = $true }
+        @{ Case = 'an empty value'; Data = ''; Expected = $true }
+        @{ Case = 'the trusted value with an invisible character'; Data = "example$([char]0x200D).exe"; Expected = $false }
+        @{ Case = 'only an invisible character'; Data = "$([char]0x200D)"; Expected = $false }
+    ) {
+        $path = 'HKEY_CURRENT_USER\Software\Example\Run'
+        $trustedValueMap = @{ (Get-NormalizedRegistryPathKey -Path $path) = @{ Example = @([PSCustomObject]@{ ValueType = 'String'; ValueData = 'example.exe' }) } }
+
+        Test-RegistryExecutableValueDataAllowed -Snapshot ([PSCustomObject]@{ Name = 'Example'; Kind = 'String'; Data = $Data }) -Path $path -TrustedValueMap $trustedValueMap |
+            Should -Be $Expected
+    }
+}
+
+Describe 'Test-RegistryValueMayExecuteCode' {
+    It 'gives the same result for any letter case with <Culture> regional settings' -ForEach @(
+        @{ Culture = 'en-US' }
+        @{ Culture = 'tr-TR' }
+    ) {
+        # PowerShell caches the regular expressions of -match, so each culture needs its own process.
+        $checkScript = Join-Path $TestDrive 'check-culture.ps1'
+        @'
+param([string]$Culture, [string]$ScriptsPath)
+[System.Threading.Thread]::CurrentThread.CurrentCulture = $Culture
+. (Join-Path $ScriptsPath 'Helpers\Registry-PathHelpers.ps1')
+. (Join-Path $ScriptsPath 'Features\Registry-BackupValidation.ps1')
+$checks = @(
+    @{ Path = 'HKEY_CURRENT_USER\Software\Example\InprocServer32'; ValueName = '' }
+    @{ Path = 'HKEY_CURRENT_USER\Software\Example\InprocHandler32'; ValueName = '' }
+    @{ Path = 'HKEY_CURRENT_USER\Software\Example\Shell\Open\DdeExec'; ValueName = '' }
+    @{ Path = 'HKEY_CURRENT_USER\Software\Example\Shellex\ContextMenuHandlers\Example'; ValueName = '' }
+    @{ Path = 'HKEY_CURRENT_USER\Software\Classes\CLSID\Example'; ValueName = 'Example' }
+    @{ Path = 'HKEY_CURRENT_USER\Software\Example'; ValueName = 'ScriptletURL' }
+)
+@{
+    Culture = [System.Threading.Thread]::CurrentThread.CurrentCulture.Name
+    Missed = @(foreach ($check in $checks) {
+        foreach ($method in 'ToLowerInvariant', 'ToUpperInvariant') {
+            $path = $check.Path.$method()
+            $valueName = $check.ValueName.$method()
+            if (-not (Test-RegistryValueMayExecuteCode -Path $path -ValueName $valueName)) { "$path [$valueName]" }
+        }
+    })
+    NumericSetting = Test-RegistryValueMayExecuteCode -Path 'HKEY_CURRENT_USER\Software\Classes\CLSID\Example' -ValueName 'Example' -KindName 'DWord'
+} | ConvertTo-Json
+'@ | Set-Content -LiteralPath $checkScript -Encoding UTF8
+
+        $process = [System.Diagnostics.Process]::new()
+        $process.StartInfo.FileName = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+        $process.StartInfo.Arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$checkScript`" $Culture `"$(Join-Path $PSScriptRoot '..\Scripts')`""
+        $process.StartInfo.UseShellExecute = $false
+        $process.StartInfo.CreateNoWindow = $true
+        $process.StartInfo.RedirectStandardOutput = $true
+        try {
+            $null = $process.Start()
+            $output = $process.StandardOutput.ReadToEnd()
+            $process.WaitForExit()
+            $process.ExitCode | Should -Be 0
+        }
+        finally { $process.Dispose() }
+
+        $result = $output | ConvertFrom-Json
+        $result.Culture | Should -Be $Culture
+        $result.Missed | Should -BeNullOrEmpty
+        $result.NumericSetting | Should -BeFalse
     }
 }
 

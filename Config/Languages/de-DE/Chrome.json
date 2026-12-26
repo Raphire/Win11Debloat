@@ -185,7 +185,6 @@
   "RestoreNoRestorableChangesError": "Die ausgewählte Sicherung enthält keine Änderungen, die wiederhergestellt werden können.",
   "RestoreSelectRegistryFileDialogTitle": "Registrierungssicherungsdatei auswählen",
   "RestoreSelectStartMenuFileDialogTitle": "Startmenü-Sicherungsdatei auswählen",
-  "RestoreUnknownFeature": "Unbekannte Funktion",
   "RestoreTargetUnknown": "Unbekannt",
   "RestoreTargetDefaultUserProfile": "Standardbenutzerprofil",
   "RestoreTargetCurrentUser": "Aktueller Benutzer",

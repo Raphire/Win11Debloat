@@ -8,7 +8,8 @@
         deferring the uninstall, the setup entry is removed from the Default profile, so that new
         accounts do not get OneDrive either. The uninstall is then also scheduled for every other
         user that has OneDrive, because WinGet only uninstalls it for the account that runs it.
-        Both also happen when the uninstall fails or WinGet is missing.
+        Both also happen when the uninstall fails or WinGet is missing, but not when the run is
+        cancelled. The current user is only scheduled when WinGet could not search its source.
 
     .PARAMETER app
         The OneDrive WinGet package ID from Apps.json.

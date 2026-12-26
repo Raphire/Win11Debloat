@@ -1348,8 +1348,12 @@ Describe 'Remove-OneDrive' {
             $script:WingetDeferredRemovals['Microsoft.OneDrive'] | Should -Be 'OtherUsers'
         }
 
-        It 'changes no other profile when the run is cancelled during the direct uninstall' {
-            Mock Invoke-NonBlocking { $script:CancelRequested = $true; [PSCustomObject]@{ ExitCode = 0; Output = @() } }
+        It 'changes no other profile when the run is cancelled during a direct uninstall that <Case>' -ForEach @(
+            @{ Case = 'succeeds'; ExitCode = 0 }
+            @{ Case = 'WinGet refuses'; ExitCode = -1978335107 }
+        ) {
+            $script:exitCode = $ExitCode
+            Mock Invoke-NonBlocking { $script:CancelRequested = $true; [PSCustomObject]@{ ExitCode = $script:exitCode; Output = @() } }
 
             (Remove-OneDrive -app 'Microsoft.OneDrive').NeedsWinGetVerification | Should -BeTrue
 

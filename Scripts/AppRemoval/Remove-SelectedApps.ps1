@@ -229,6 +229,7 @@ function New-AppRemovalOutcome {
     WinGet can only uninstall for the account that runs it. The uninstall is scheduled for the next
     sign-in of the targeted users when another user is targeted, when WinGet refuses to uninstall a
     user-scope app as administrator, and when -User or -Sysprep is used.
+    Nothing is scheduled when the run was cancelled during the uninstall.
 
     .PARAMETER app
     The WinGet package ID to uninstall (e.g. 'Microsoft.BingNews').
@@ -321,7 +322,7 @@ function Remove-WinGetApp {
 
     $deferred = $false
     $scheduleSucceeded = $true
-    if (-not $SkipScheduling -and ($userScopeBlocked -or $targetsOtherProfile)) {
+    if (-not $SkipScheduling -and -not $script:CancelRequested -and ($userScopeBlocked -or $targetsOtherProfile)) {
         if (-not $userScopeBlocked) {
             $targetDescription = if ($runOnceTarget.AllUsers) { 'all users' } else { "user $($runOnceTarget.UserName)" }
             Write-Host "Adding RunOnce uninstall for $app for $targetDescription..."

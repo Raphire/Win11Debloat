@@ -58,6 +58,10 @@ function Write-FeatureHeader {
 <#
     .SYNOPSIS
         Applies RemoveApps: removes the apps selected through the Apps parameter.
+
+    .DESCRIPTION
+        Leaves out the apps that another selected feature removes for all users, so that no app is
+        removed for two different targets in one run.
 #>
 function Remove-UserSelectedApps {
     $applyText = Get-Translation -Key 'RemoveApps' -Field 'ApplyText' -Section 'Features'

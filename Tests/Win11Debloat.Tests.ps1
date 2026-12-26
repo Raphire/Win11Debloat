@@ -250,6 +250,7 @@ Describe 'Parameter handling and exit codes' {
 function Get-UserDirectory { param($userName) if ($userName -eq 'Missing') { throw 'Unable to find user directory path for user Missing' } }
 function Get-Translation { param($Key, $Field, $Section, $FormatArgs) $Key }
 function Get-FriendlyTargetUserName { 'all users' }
+function Get-TargetUserForAppRemoval { if ($behavior.UnknownAccount) { throw 'Unable to look up the account' } }
 function Generate-AppsList { @('One.App') }
 function Import-Settings { param($filePath, $expectedVersion) Add-Parameter 'DisableTelemetry' }
 function Save-Settings {}
@@ -414,6 +415,14 @@ $script:Features.NewerTweak.MinVersion = 26200
 
             $run.ExitCode | Should -Be 0
             $run.Text | Should -BeLike "*Custom Mode*Using -User bob*instead of -User Missing*Using -AppRemovalTarget bob*instead of AllUsers*removing 'One.App' for 'bob'*"
+        }
+
+        It 'stops before any change when the account for the app removal can not be looked up' {
+            $run = Invoke-Main @{ AppRemovalTarget = 'bob'; RemoveApps = $true; DisableTelemetry = $true; Silent = $true } @{ UnknownAccount = $true }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text | Should -BeLike '*Unable to look up the account*'
         }
 
         It 'checks that the user from a config exists' {

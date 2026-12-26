@@ -636,6 +636,7 @@ try {
         # 'AllUsers' / 'CurrentUser' are sentinel scope values, not real usernames - don't resolve them as a profile
         if ($appRemovalTargetValue -notin @('AllUsers', 'CurrentUser')) {
             Get-UserDirectory -userName $appRemovalTargetValue | Out-Null
+            Get-TargetUserForAppRemoval | Out-Null
         }
     }
 }

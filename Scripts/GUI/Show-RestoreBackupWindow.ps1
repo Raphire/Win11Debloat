@@ -1,17 +1,22 @@
 <#
     .SYNOPSIS
         Shows the backup-restore dialog and performs the selected restore.
+
+    .OUTPUTS
+        PSCustomObject
+        RegistryMayHaveChanged is also $true when the restore failed for only some registry keys.
 #>
 function Show-RestoreBackupWindow {
     param(
         [System.Windows.Window]$Owner = $null
     )
 
+    $skippedMessage = $null
     try {
         Write-Host 'Opening restore backup dialog.'
 
         $restoreResult = [PSCustomObject]@{
-            RestoredRegistry = $false
+            RegistryMayHaveChanged = $false
             RestoredStartMenu = $false
         }
 
@@ -30,25 +35,33 @@ function Show-RestoreBackupWindow {
                 throw 'Registry backup restore requested without a selected backup.'
             }
 
+            # Counted while loading the file, because the loaded backup no longer contains the skipped entries.
+            $skippedCount = [int]$backup.SkippedEntryCount
+            if ($skippedCount -gt 0) {
+                $skippedMessage = Get-Translation -Key 'RestoreRegistrySkippedEntries' -Count $skippedCount -FormatArgs @($skippedCount)
+            }
+
             Write-Host "User confirmed registry restore for $($backup.Target)."
             $confirmUntrustedValues = {
                 param($mismatches)
                 $details = @($mismatches | ForEach-Object {
                     $valueName = if ([string]::IsNullOrEmpty($_.Name)) { '(Default)' } else { $_.Name }
-                    Get-Translation -Key 'BackupExecutableMismatchDetails' -FormatArgs @($_.Path, $valueName, $_.Kind, ($_.Data | ConvertTo-Json -Compress -Depth 10))
+                    Get-Translation -Key 'BackupExecutableMismatchDetails' -FormatArgs @($_.Path, $valueName, $_.Kind, (ConvertTo-Json -InputObject $_.Data -Compress -Depth 10))
                 }) -join "`n`n"
                 $message = Get-Translation -Key 'BackupExecutableWarningMessage' -FormatArgs @($details)
                 return (Show-MessageBox -Owner $Owner -Title (Get-Translation -Key 'BackupExecutableWarningTitle') -Message $message -Button 'OKCancel' -Icon 'Warning' -DefaultResult 'Cancel' -Width 700) -eq 'OK'
             }
             $restoreOpResult = Restore-RegistryBackupState -Backup $backup -ConfirmUntrustedValues $confirmUntrustedValues
             if ($restoreOpResult -and $restoreOpResult.Result) {
-                $restoreResult.RestoredRegistry = $true
                 if ($script:Params.ContainsKey("WhatIf")) {
                     $successMessage = Get-Translation -Key 'RestoreRegistryWhatIfMessage'
                 }
                 else {
+                    $restoreResult.RegistryMayHaveChanged = $true
                     $successMessage = Get-Translation -Key 'RestoreRegistrySuccessMessage'
                 }
+
+                if ($skippedMessage) { $warningMessage = "$successMessage`n`n$skippedMessage" }
             }
         }
         elseif ($dialogResult.Result -eq 'Restore-StartMenu') {
@@ -116,10 +129,12 @@ function Show-RestoreBackupWindow {
         else {
             Get-Translation -Key 'RestoreOperationFailedMessage' -FormatArgs @($errorMessage)
         }
+        # Skipped entries only matter when the rest of the backup was restored.
+        if ($failureCount -gt 0 -and $skippedMessage) { $dialogMessage += "`n`n$skippedMessage" }
         Write-Error "Restore operation failed: $errorMessage" -ErrorAction Continue
         Show-MessageBox -Title (Get-Translation -Key 'RestoreOperationFailedTitle') -Message $dialogMessage -Icon Error
         return [PSCustomObject]@{
-            RestoredRegistry = $false
+            RegistryMayHaveChanged = $failureCount -gt 0
             RestoredStartMenu = $false
         }
     }

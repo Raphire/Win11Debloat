@@ -184,7 +184,6 @@
   "RestoreNoRestorableChangesError": "選取的備份不包含任何可還原的變更。",
   "RestoreSelectRegistryFileDialogTitle": "選取登錄檔備份檔案",
   "RestoreSelectStartMenuFileDialogTitle": "選取開始功能表備份檔案",
-  "RestoreUnknownFeature": "未知的功能",
   "RestoreTargetUnknown": "未知",
   "RestoreTargetDefaultUserProfile": "預設使用者設定檔",
   "RestoreTargetCurrentUser": "目前使用者",

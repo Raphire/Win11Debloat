@@ -196,7 +196,6 @@
   "RestoreNoRestorableChangesError": "The selected backup does not contain any changes that can be restored.",
   "RestoreSelectRegistryFileDialogTitle": "Select Registry Backup File",
   "RestoreSelectStartMenuFileDialogTitle": "Select Start Menu Backup File",
-  "RestoreUnknownFeature": "Unknown feature",
 
   "RestoreTargetUnknown": "Unknown",
   "RestoreTargetDefaultUserProfile": "Default user profile",
@@ -209,6 +208,8 @@
   "RestoreBackupRestoredTitle": "Backup Restored",
   "RestoreRegistryWhatIfMessage": "[WhatIf] Registry backup would be restored (no changes made).",
   "RestoreRegistrySuccessMessage": "Registry backup restored successfully. Some changes may require a restart to take effect.",
+  "RestoreRegistrySkippedEntries_one": "{0} registry entry in the backup was skipped, because this version of Win11Debloat does not support it. See console for details.",
+  "RestoreRegistrySkippedEntries_other": "{0} registry entries in the backup were skipped, because this version of Win11Debloat does not support them. See console for details.",
   "RestoreStartMenuFailedMessage": "Failed to restore the Start Menu backup.\n{0}",
   "RestoreStartMenuPartialSuccessMessage": "The Start Menu backup was successfully restored for {0} user(s).\nSome users could not be restored:\n{1}",
   "RestoreStartMenuWhatIfMessage": "[WhatIf] Start Menu backup would be restored (no changes made).",

@@ -185,7 +185,6 @@
   "RestoreNoRestorableChangesError": "La copia de seguridad seleccionada no contiene ningún cambio que se pueda restaurar.",
   "RestoreSelectRegistryFileDialogTitle": "Seleccionar archivo de copia de seguridad del registro",
   "RestoreSelectStartMenuFileDialogTitle": "Seleccionar archivo de copia de seguridad del menú Inicio",
-  "RestoreUnknownFeature": "Función desconocida",
   "RestoreTargetUnknown": "Desconocido",
   "RestoreTargetDefaultUserProfile": "Perfil de usuario predeterminado",
   "RestoreTargetCurrentUser": "Usuario actual",

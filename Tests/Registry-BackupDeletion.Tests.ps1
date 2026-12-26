@@ -119,7 +119,9 @@ Describe 'Registry backup deletion permissions' {
             })
         }
 
-        (ConvertTo-NormalizedRegistryBackup -Backup $backup).RegistryKeys | Should -BeNullOrEmpty
+        $normalized = ConvertTo-NormalizedRegistryBackup -Backup $backup
+        $normalized.RegistryKeys | Should -BeNullOrEmpty
+        $normalized.SkippedEntryCount | Should -Be 3
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like "*feature 'RetiredOne'*" }
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like "*feature 'RetiredTwo'*" }
         Should -Invoke Write-Warning -Times 3 -Exactly -ParameterFilter { $Message -like '*registry value*' }
@@ -227,6 +229,7 @@ Describe 'Registry backup deletion permissions' {
         $normalized.RegistryKeys | Should -HaveCount 1
         $normalized.RegistryKeys[0].Values.Name | Should -Be 'BraveVPNDisabled'
         $normalized.RegistryKeys[0].SubKeys | Should -BeNullOrEmpty
+        $normalized.SkippedEntryCount | Should -Be 2
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*HomepageLocation*' }
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*ExtensionInstallForcelist*' }
     }

@@ -184,7 +184,6 @@
   "RestoreNoRestorableChangesError": "所选备份中没有可恢复的更改。",
   "RestoreSelectRegistryFileDialogTitle": "选择注册表备份文件",
   "RestoreSelectStartMenuFileDialogTitle": "选择开始菜单备份文件",
-  "RestoreUnknownFeature": "未知功能",
   "RestoreTargetUnknown": "未知",
   "RestoreTargetDefaultUserProfile": "默认用户配置文件",
   "RestoreTargetCurrentUser": "当前用户",

@@ -196,7 +196,6 @@
   "RestoreNoRestorableChangesError": "Seçilen yedekte geri yüklenebilecek bir değişiklik yok.",
   "RestoreSelectRegistryFileDialogTitle": "Kayıt defteri yedek dosyasını seçin",
   "RestoreSelectStartMenuFileDialogTitle": "Başlat menüsü yedek dosyasını seçin",
-  "RestoreUnknownFeature": "Bilinmeyen özellik",
 
   "RestoreTargetUnknown": "Bilinmiyor",
   "RestoreTargetDefaultUserProfile": "Varsayılan kullanıcı profili",

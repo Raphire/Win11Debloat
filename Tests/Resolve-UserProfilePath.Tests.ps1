@@ -200,8 +200,8 @@ Describe 'Resolve-UserSid' {
 Describe 'Users with the same name on a domain-joined PC' {
     BeforeAll {
         $environment = @{ COMPUTERNAME = $env:COMPUTERNAME; USERDOMAIN = $env:USERDOMAIN }
-        $accounts = @{ 'PC\bob' = 'S-local'; 'CONTOSO\bob' = 'S-contoso'; 'FABRIKAM\bob' = 'S-fabrikam'; 'CONTOSO\bob.smith' = 'S-smith' }
-        $folders = @{ 'S-local' = 'C:\Users\bob'; 'S-contoso' = 'C:\Users\bob.CONTOSO'; 'S-fabrikam' = 'C:\Users\bob.FABRIKAM'; 'S-smith' = 'C:\Users\bob.smith' }
+        $accounts = @{ 'PC\bob' = 'S-local'; 'CONTOSO\bob' = 'S-contoso'; 'FABRIKAM\bob' = 'S-fabrikam'; 'CONTOSO\bob.smith' = 'S-smith'; 'CONTOSO\robert' = 'S-renamed' }
+        $folders = @{ 'S-local' = 'C:\Users\bob'; 'S-contoso' = 'C:\Users\bob.CONTOSO'; 'S-fabrikam' = 'C:\Users\bob.FABRIKAM'; 'S-smith' = 'C:\Users\bob.smith'; 'S-renamed' = 'C:\Users\bob' }
     }
 
     BeforeEach {
@@ -265,7 +265,29 @@ Describe 'Users with the same name on a domain-joined PC' {
 
         # The local bob never signed in
         Resolve-UserSid -UserName 'bob' | Should -Be 'S-contoso'
-        Get-QualifiedUserName -UserName 'bob' | Should -Be 'CONTOSO\bob'
+        # Another account could have this name, so apps are not removed without the full name
+        { Get-QualifiedUserName -UserName 'bob' } | Should -Throw '*Unable to look up the account*'
+    }
+
+    It 'does not use the folder bob of a user who is now called robert' {
+        $profiles = @('S-renamed')
+        # There is no other bob
+        $unreachable = @('CONTOSO\bob', 'PC\bob')
+
+        Resolve-UserProfileContext -UserName 'bob' | Should -BeNullOrEmpty
+        (Resolve-UserProfileContext -UserName 'CONTOSO\robert').ProfilePath | Should -Be 'C:\Users\bob'
+    }
+
+    It 'finds a user by the name of the profile folder' {
+        (Resolve-UserProfileContext -UserName 'bob.CONTOSO').UserSid | Should -Be 'S-contoso'
+    }
+
+    It 'uses a folder without a known owner' {
+        $profiles = @()
+        $unreachable = @('CONTOSO\bob', 'PC\bob')
+        Mock Test-Path { $LiteralPath -like '?:\Users' -or $LiteralPath -eq 'C:\Users\bob' }
+
+        (Resolve-UserProfileContext -UserName 'bob').ProfilePath | Should -Be 'C:\Users\bob'
     }
 
     It 'does not see bob.smith as bob' {
@@ -353,8 +375,9 @@ Describe 'Get-QualifiedUserName' {
         Get-QualifiedUserName -UserName 'bob' | Should -Be $expected
     }
 
-    It 'returns the given name when it can not be resolved' {
+    It 'returns the given name when it can not be resolved on a PC without a domain' {
         Mock Resolve-UserSid {}
+        Mock Test-MachineIsDomainJoined { $false }
 
         Get-QualifiedUserName -UserName 'bob' | Should -Be 'bob'
     }

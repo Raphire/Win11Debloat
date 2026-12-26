@@ -645,10 +645,12 @@ function Get-ProfileListEntry {
     .DESCRIPTION
         Last-resort heuristic: matches the profile folder name to recover a
         SID when name-resolution APIs fail. An exact folder name wins from
-        one with a domain suffix. Returns $null when nothing fits.
+        one with a domain suffix. Skips a folder that is known to belong to
+        another user, such as a renamed account. Returns $null when nothing
+        fits.
 
     .PARAMETER UserName
-        Bare user name to match against profile folder names.
+        Bare user name or profile folder name, such as bob or bob.CONTOSO.
 
     .OUTPUTS
         System.String
@@ -660,6 +662,10 @@ function Try-ResolveSidFromProfileList {
 
     return Get-ProfileListEntry |
         Where-Object { Test-ProfileFolderFitsUserName -FolderName $_.FolderName -UserName $UserName } |
+        Where-Object {
+            $domain, $accountUser = "$(Try-ResolveNameBySid -Sid $_.Sid)" -split '\\', 2
+            -not $accountUser -or $UserName -in $accountUser, "$accountUser.$domain"
+        } |
         Sort-Object { $_.FolderName -ine $UserName } |
         Select-Object -First 1 -ExpandProperty Sid
 }
@@ -883,8 +889,9 @@ function Resolve-UserSid {
     .DESCRIPTION
         SID-keyed registry data first (authoritative). On-disk path probing
         is only used for a bare name whose account can't be looked up
-        (deleted account, restricted context), because a folder with the
-        same name can belong to another account. Returns $null if not found.
+        (deleted account, restricted context), and only for a folder that
+        has no known owner, because a folder with the same name can belong
+        to another account. Returns $null if not found.
 
     .PARAMETER UserName
         User name whose profile context is required.
@@ -958,6 +965,9 @@ function Resolve-UserProfileContext {
         return $null
     }
 
+    # Resolve-UserSid already looked at these and found that they belong to other users
+    $ownedPaths = @(Get-ProfileListEntry | ForEach-Object { $_.Path })
+
     foreach ($rootPath in $rootPaths) {
         if (-not (Test-Path -LiteralPath $rootPath -PathType Container)) {
             continue
@@ -965,7 +975,7 @@ function Resolve-UserProfileContext {
 
         # Exact leaf match first (common case; avoids an unnecessary scan).
         $candidateUserPath = Join-Path $rootPath $candidateUserName
-        if (Test-Path -LiteralPath $candidateUserPath -PathType Container) {
+        if ($ownedPaths -notcontains $candidateUserPath -and (Test-Path -LiteralPath $candidateUserPath -PathType Container)) {
             return (New-ResolvedUserContext -UserName $candidateUserName -UserSid $userSid -ProfilePath $candidateUserPath)
         }
 
@@ -974,7 +984,7 @@ function Resolve-UserProfileContext {
         if (Test-MachineIsDomainJoined) {
             try {
                 foreach ($child in @(Get-ChildItem -LiteralPath $rootPath -Directory -ErrorAction SilentlyContinue)) {
-                    if (Test-ProfileFolderFitsUserName -FolderName $child.Name -UserName $candidateUserName) {
+                    if ($ownedPaths -notcontains $child.FullName -and (Test-ProfileFolderFitsUserName -FolderName $child.Name -UserName $candidateUserName)) {
                         return (New-ResolvedUserContext -UserName $candidateUserName -UserSid $userSid -ProfilePath $child.FullName)
                     }
                 }
@@ -995,8 +1005,8 @@ function Resolve-UserProfileContext {
     .DESCRIPTION
         Windows looks up a bare name on this PC first, while Resolve-UserSid can
         choose the domain account. The full name is the same account for both.
-        A local account can always be looked up, so when that fails on a
-        domain-joined PC, the name of the domain account is returned.
+        Throws when the full name of a bare name can't be looked up on a
+        domain-joined PC, because the bare name can be another account there.
 #>
 function Get-QualifiedUserName {
     param(
@@ -1007,7 +1017,8 @@ function Get-QualifiedUserName {
     $accountName = Try-ResolveNameBySid -Sid (Resolve-UserSid -UserName $UserName)
     if ($accountName) { return $accountName }
 
-    $domainSuffix = Get-ProfileFolderDomainSuffix
-    if ($domainSuffix -and -not (Test-UserNameIsQualified -UserName $UserName)) { return "$domainSuffix\$UserName" }
+    if ((Test-MachineIsDomainJoined) -and -not (Test-UserNameIsQualified -UserName $UserName)) {
+        throw "Unable to look up the account of user '$UserName', so apps can not be removed for this user. Check the connection to the domain and try again"
+    }
     return $UserName
 }

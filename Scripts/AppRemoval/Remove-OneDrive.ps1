@@ -66,7 +66,7 @@ function Remove-OneDrive {
         Also schedules it for the account that runs this script. By default only for other users.
 
     .OUTPUTS
-        System.Boolean. $false when the uninstall could not be scheduled for one of these users.
+        System.Boolean. $false when the profiles could not be checked, or when scheduling failed for one of these users.
 #>
 function Set-OneDriveUninstallForProfiles {
     param(

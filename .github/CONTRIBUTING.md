@@ -310,7 +310,7 @@ Windows Registry Editor Version 5.00
 
 If your feature only imports registry files or removes a fixed list of apps, it needs no custom logic: declare `RegistryKey`, `RegistryUndoKey` and `RemoveApps` in `Features.json`.
 
-For anything else, add a named function to `Scripts/Features/Feature-Actions.ps1` and set it as the feature's `ApplyFunction`. If it also needs custom undo logic, add a second function and set it as `UndoFunction`. These functions take no parameters, write their own progress header, support `-WhatIf` through `$script:Params` and return `$true` on success. Only functions listed in `Get-FeatureFunctionNames` can be used.
+For anything else, add a named function to `Scripts/Features/Feature-Actions.ps1` and set it as the feature's `ApplyFunction`. If it also needs custom undo logic, add a second function and set it as `UndoFunction`. These functions take no parameters, write their own progress header (unless the feature also has a registry file, because that import already writes one), support `-WhatIf` through `$script:Params` and return `$true` on success. Only functions listed in `Get-FeatureFunctionNames` can be used.
 
 #### 2. Add Feature to Features.json
 

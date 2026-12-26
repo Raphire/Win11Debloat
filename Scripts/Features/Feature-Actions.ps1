@@ -1,7 +1,8 @@
 # The functions that Features.json can name in ApplyFunction and UndoFunction, for work that a
 # registry file or a fixed RemoveApps list cannot express. Each one takes no parameters, reads its
-# target from $script:Params, writes its own progress header and returns $true on success. A function
-# may throw, for example when the target profile cannot be found; the caller reports that as a failure.
+# target from $script:Params and returns $true on success. It writes its own progress header, unless
+# the feature also imports a registry file, because that import already writes one. A function may
+# throw, for example when the target profile cannot be found; the caller reports that as a failure.
 
 <#
     .SYNOPSIS

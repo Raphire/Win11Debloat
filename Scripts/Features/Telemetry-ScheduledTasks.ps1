@@ -133,7 +133,6 @@ function Set-TelemetryScheduledTaskState {
     Disables the known telemetry scheduled tasks. See Set-TelemetryScheduledTaskState.
 #>
 function Disable-TelemetryScheduledTasks {
-    Write-Host "> Disabling telemetry scheduled tasks..."
     return Set-TelemetryScheduledTaskState -Action 'Disable'
 }
 
@@ -142,6 +141,5 @@ function Disable-TelemetryScheduledTasks {
     Enables the known telemetry scheduled tasks. See Set-TelemetryScheduledTaskState.
 #>
 function Enable-TelemetryScheduledTasks {
-    Write-Host "> Enabling telemetry scheduled tasks..."
     return Set-TelemetryScheduledTaskState -Action 'Enable'
 }

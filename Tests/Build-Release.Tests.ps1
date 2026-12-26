@@ -29,7 +29,7 @@ Describe 'Release packaging' {
     }
 
     It 'excludes development files and existing user data' {
-        foreach ($path in 'Tests', 'Tools', '.github', '.git', '.gitignore', 'Logs', 'Backups', 'LastUsedSettings.json', 'Config/LastUsedSettings.json') {
+        foreach ($path in 'Tests', 'Tools', '.github', '.git', '.gitattributes', '.gitignore', 'Logs', 'Backups', 'LastUsedSettings.json', 'Config/LastUsedSettings.json') {
             Test-Path -LiteralPath (Join-Path $packagePath $path) | Should -BeFalse
         }
     }

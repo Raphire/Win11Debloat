@@ -298,6 +298,12 @@ Describe 'Get-ValidatedAppList' {
         @(Get-ValidatedAppList -appsList @('hiddencity', 'flaregamesGmbH.RoyalRevolt', 'Flipboard')) |
             Should -Be @('HiddenCity', 'HiddenCityMysteryofShadows', 'flaregamesGmbH.RoyalRevolt', 'flaregamesGmbH.RoyalRevolt2', 'Flipboard')
     }
+
+    It 'returns every Copilot ID for <AppId>' -ForEach @(@{ AppId = 'XP9CXNGPPJ97XX' }, @{ AppId = 'Microsoft.Copilot' }, @{ AppId = 'arp\machine\x86\microsoft copilot' }) {
+        $script:AppsListFilePath = Join-Path $PSScriptRoot '..\Config\Apps.json'
+
+        @(Get-ValidatedAppList -appsList @($AppId)) | Should -Be @('XP9CXNGPPJ97XX', 'Microsoft.Copilot', 'ARP\Machine\X86\Microsoft Copilot')
+    }
 }
 
 Describe 'Import-AppDetailsFromJson' {
@@ -367,6 +373,23 @@ Describe 'Import-AppDetailsFromJson' {
         $apps | Should -HaveCount 1
         $apps[0].FriendlyName | Should -Be 'PC Manager'
         $apps[0].AppId | Should -Be @('Microsoft.PCManager', 'Microsoft.MicrosoftPCManager')
+    }
+
+    It 'lists Copilot as installed (<Expected>) for <Case>' -ForEach @(
+        @{ Case = 'the Store package'; Appx = 'Microsoft.Copilot'; Winget = @(); Expected = $true }
+        @{ Case = 'the Store package in the WinGet list'; Appx = 'Other.App'; Winget = 'MSIX\Microsoft.Copilot_0.25061.2.0_'; Expected = $true }
+        @{ Case = 'the desktop version'; Appx = 'Other.App'; Winget = 'ARP\Machine\X86\Microsoft Copilot'; Expected = $true }
+        @{ Case = 'the desktop version installed by WinGet'; Appx = 'Other.App'; Winget = 'XP9CXNGPPJ97XX'; Expected = $true }
+        @{ Case = 'only Microsoft 365 Copilot'; Appx = 'Microsoft.MicrosoftOfficeHub'; Winget = 'Microsoft.365Copilot'; Expected = $false }
+        @{ Case = 'only Microsoft 365 Copilot without a source'; Appx = 'Microsoft.MicrosoftOfficeHub'; Winget = 'MSIX\Microsoft.MicrosoftOfficeHub_19.2506.56051.0_'; Expected = $false }
+    ) {
+        $script:AppsListFilePath = Join-Path $PSScriptRoot '..\Config\Apps.json'
+        . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Test-AppInWingetList.ps1')
+        Mock Get-AppxPackage { [PSCustomObject]@{ Name = $Appx } }
+
+        $apps = @(Import-AppDetailsFromJson -OnlyInstalled -InstalledList @($Winget | ForEach-Object { [PSCustomObject]@{ Id = $_ } }))
+
+        @($apps | Where-Object FriendlyName -eq 'Microsoft Copilot').Count | Should -Be ([int]$Expected)
     }
 
     It 'loads presets and preserves their ID arrays' {

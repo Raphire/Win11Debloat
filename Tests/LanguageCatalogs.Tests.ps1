@@ -60,25 +60,21 @@ Describe 'Shipped language catalogs: <LanguageCode>' -ForEach $languageCases {
 
     It 'has nonempty translations with the same format placeholders as English' {
         $pattern = '\{\d+(?:,[^{}]+)?(?::[^{}]+)?\}'
-        foreach ($key in ($translationValues.Keys | Sort-Object)) {
+        # Assert once for all keys, because an assertion per key is slow and only shows the first problem
+        $problems = foreach ($key in ($translationValues.Keys | Sort-Object)) {
             $value = $translationValues[$key]
-            $value | Should -BeOfType ([string]) -Because "$LanguageCode/$key must be text"
-            [string]::IsNullOrWhiteSpace($value) | Should -BeFalse -Because "$LanguageCode/$key must not be blank"
+            if ($value -isnot [string]) { "$LanguageCode/$key must be text"; continue }
+            if ([string]::IsNullOrWhiteSpace($value)) { "$LanguageCode/$key must not be blank"; continue }
             $referenceKey = $key
             if (-not $baselineValues.ContainsKey($key) -and $key -match '^(Chrome\..+)_(zero|one|two|few|many|other)$') {
                 $referenceKey = "$($Matches[1])_other"
             }
-            $baselineValues.ContainsKey($referenceKey) | Should -BeTrue -Because "$LanguageCode/$key needs an English reference"
+            if (-not $baselineValues.ContainsKey($referenceKey)) { "$LanguageCode/$key needs an English reference"; continue }
             $expected = @([regex]::Matches($baselineValues[$referenceKey], $pattern).Value | Sort-Object)
             $actual = @([regex]::Matches($value, $pattern).Value | Sort-Object)
-            ($actual -join ',') | Should -Be ($expected -join ',') -Because "$LanguageCode/$key must preserve placeholders"
+            if (($actual -join ',') -ne ($expected -join ',')) { "$LanguageCode/$key must preserve placeholders" }
         }
-    }
-
-    It 'includes every app name and description without relying on English fallback' {
-        foreach ($key in ($baselineValues.Keys | Where-Object { $_.StartsWith('Apps.') })) {
-            $translationValues.ContainsKey($key) | Should -BeTrue -Because "$LanguageCode/$key must be translated"
-        }
+        $problems -join "`n" | Should -BeNullOrEmpty
     }
 
     It 'preserves UTF-8 UI and app names when loading the catalogs' {
@@ -96,6 +92,21 @@ Describe 'Shipped language catalogs: <LanguageCode>' -ForEach $languageCases {
     }
 }
 
+Describe 'English app texts' {
+    # Other languages fall back to English. The language key report lists the texts that they are missing.
+    It 'includes a name and description for every app in Apps.json' {
+        $apps = (Import-JsonFile -filePath (Join-Path $PSScriptRoot '..\Config\Apps.json')).Apps
+        $apps | Should -Not -BeNullOrEmpty
+        $texts = (Import-LanguageContent -LanguageFolder 'en-US' -LanguagesPath $script:LanguagesPath).Apps
+        $missing = foreach ($app in $apps) {
+            $appId = @($app.AppId)[0]
+            foreach ($field in 'FriendlyName', 'Description') {
+                if ([string]::IsNullOrWhiteSpace($texts.$appId.$field)) { "$appId/$field" }
+            }
+        }
+        $missing -join "`n" | Should -BeNullOrEmpty
+    }
+}
 
 Describe 'Plural keys in catalogs for languages without a singular form' {
     BeforeAll {

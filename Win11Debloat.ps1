@@ -436,6 +436,7 @@ if (-not $script:WingetInstalled) {
 . "$PSScriptRoot/Scripts/AppRemoval/Remove-SelectedApps.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Remove-OneDrive.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Remove-Edge.ps1"
+. "$PSScriptRoot/Scripts/AppRemoval/Remove-Copilot.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Get-WingetInstalledApps.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Test-AppInWingetList.ps1"
 

@@ -5,6 +5,8 @@ BeforeAll {
     }
     $script:Features = @((Get-CatalogJson 'Features.json').Features)
     $script:Apps = @((Get-CatalogJson 'Apps.json').Apps)
+    # A package name or WinGet ID, or the local ID that WinGet gives a program without one
+    $script:AppIdRule = '^([\w.-]+|ARP\\(Machine|User)\\(X86|X64|Arm64)\\[\w. -]+)$'
 
     . (Join-Path $repoRoot 'Scripts\AppRemoval\Get-PrimaryAppId.ps1')
     . (Join-Path $repoRoot 'Scripts\AppRemoval\Remove-SelectedApps.ps1')
@@ -88,10 +90,24 @@ Describe 'Features.json actions' {
             $feature.RemoveApps.Count | Should -BeGreaterThan 0 -Because $feature.FeatureId
             foreach ($id in $feature.RemoveApps) {
                 $id | Should -BeOfType [string]
-                $id | Should -Match '^[\w.-]+$' -Because $feature.FeatureId
+                $id | Should -Match $script:AppIdRule -Because $feature.FeatureId
             }
             @($feature.RemoveApps | Sort-Object -Unique).Count | Should -Be $feature.RemoveApps.Count -Because $feature.FeatureId
         }
+    }
+
+    It 'lists every ID of an app that a feature removes for all users' {
+        # Remove-UserSelectedApps compares single IDs, and would otherwise remove the others for another target
+        foreach ($feature in $script:Features | Where-Object RemoveAppsForAllUsers) {
+            foreach ($app in $script:Apps | Where-Object { @($_.AppId | Where-Object { $feature.RemoveApps -contains $_ }).Count }) {
+                foreach ($id in $app.AppId) { $feature.RemoveApps | Should -Contain $id -Because $feature.FeatureId }
+            }
+        }
+    }
+
+    It 'removes every Copilot ID in Apps.json with DisableCopilot, and nothing else' {
+        ($script:Features | Where-Object FeatureId -eq 'DisableCopilot').RemoveApps |
+            Should -Be ($script:Apps | Where-Object { $_.AppId -contains 'XP9CXNGPPJ97XX' }).AppId
     }
 
     It 'removes the same widget packages that applied-state detection checks' {
@@ -102,7 +118,7 @@ Describe 'Features.json actions' {
 Describe 'Apps.json removal functions' {
     It 'has no blank or wildcard app IDs' {
         foreach ($id in $script:Apps | ForEach-Object { $_.AppId }) {
-            $id | Should -Match '^[\w.-]+$'
+            $id | Should -Match $script:AppIdRule
         }
     }
 
@@ -141,11 +157,12 @@ Describe 'Apps.json removal functions' {
         @{ AppId = 'Microsoft.OneDrive'; Expected = 'Remove-OneDrive' }
         @{ AppId = 'Microsoft.Edge'; Expected = 'Remove-Edge' }
         @{ AppId = 'XPFFTQ037JWMHS'; Expected = 'Remove-Edge' }
-        @{ AppId = 'XP9CXNGPPJ97XX'; Expected = 'Remove-WinGetApp' }
+        @{ AppId = 'XP9CXNGPPJ97XX'; Expected = 'Remove-Copilot' }
         @{ AppId = 'Microsoft.BingSearch'; Expected = 'Remove-AppxApp' }
         @{ AppId = 'Microsoft.MicrosoftPCManager'; Expected = 'Remove-AppxApp' }
         @{ AppId = '5319275A.WhatsAppDesktop'; Expected = 'Remove-AppxApp' }
-        @{ AppId = 'Microsoft.Copilot'; Expected = 'Remove-AppxApp' }
+        @{ AppId = 'Microsoft.Copilot'; Expected = 'Remove-Copilot' }
+        @{ AppId = 'ARP\Machine\X86\Microsoft Copilot'; Expected = 'Remove-Copilot' }
     ) {
         $script:AppRemovalFunctionCache = $null
         $script:AppsListFilePath = Join-Path $repoRoot 'Config\Apps.json'

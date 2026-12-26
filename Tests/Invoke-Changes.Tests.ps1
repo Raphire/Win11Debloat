@@ -196,7 +196,7 @@ Describe 'Invoke-FeatureApply' {
 
     It 'runs registry-backed companion app removal for <FeatureId>' -ForEach @(
         @{ FeatureId = 'DisableBing'; ExpectedApps = @('Microsoft.BingSearch') }
-        @{ FeatureId = 'DisableCopilot'; ExpectedApps = @('Microsoft.Copilot', 'XP9CXNGPPJ97XX') }
+        @{ FeatureId = 'DisableCopilot'; ExpectedApps = @('XP9CXNGPPJ97XX', 'Microsoft.Copilot', 'ARP\Machine\X86\Microsoft Copilot') }
     ) {
         Invoke-FeatureApply -FeatureId $FeatureId
         Should -Invoke Import-RegistryFile -Times 1 -Exactly

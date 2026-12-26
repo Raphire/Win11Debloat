@@ -99,7 +99,9 @@ function Get-WingetInstalledApps {
                 try {
                     $row = & $toColumns $line
                     if ($versionStart -and $row.Length -gt $versionStart -and $row[$idStart] -ne ' ' -and
-                        $row[$idStart - 1] -eq ' ' -and $row[$versionStart - 1] -eq ' ') {
+                        $row[$idStart - 1] -eq ' ' -and $row[$versionStart - 1] -eq ' ' -and
+                        # A joined emoji shifts the row, which can put the end of the name and its padding in the ID
+                        $row.Substring($idStart, $versionStart - $idStart).Trim() -notmatch '\s{2}') {
                         $name = $row.Substring(0, $idStart).Replace("`0", '').Trim()
                         $id   = $row.Substring($idStart, $versionStart - $idStart).Replace("`0", '').Trim()
                     }

@@ -124,6 +124,16 @@ Describe 'Get-WingetInstalledApps' {
                 ([regex]::Unescape('\uC571\uC571\uC571\uC571 App') + ' MSIX\Contoso.Korean_1.0 1.0')
             )
         }
+        @{
+            # Four emoji joined into one, which takes two columns
+            Case = 'app with a joined emoji in its name'; Names = @('Contoso', [regex]::Unescape('\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC66 Family App')); Ids = @('Contoso.App', 'Contoso.Family')
+            Table = @(
+                'Name            Id                     Version'
+                '----------------------------------------------'
+                'Contoso         Contoso.App            1.0'
+                ([regex]::Unescape('\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC66 Family App') + '   Contoso.Family         1.0')
+            )
+        }
     ) {
         $script:table = $Table
         $script:WingetTestJob = New-WingetTestJob

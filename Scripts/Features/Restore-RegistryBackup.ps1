@@ -42,7 +42,8 @@ function Import-RegistryBackup {
         Validates the structure and content of the supplied backup and converts
         it into a normalized representation for the restore workflow. Executable
         content mismatches are returned in ExecutableValueWarnings for confirmation;
-        structural and authorization failures throw.
+        structural and authorization failures throw. SkippedEntryCount is the number of
+        registry entries that this version does not know and that RegistryKeys leaves out.
 
     .PARAMETER Backup
         The raw backup object (typically parsed from JSON) to normalize.
@@ -50,8 +51,8 @@ function Import-RegistryBackup {
     .OUTPUTS
         PSCustomObject
         A normalized backup with Version, BackupType, CreatedAt, CreatedBy,
-        ComputerName, Target, SelectedFeatures, SelectedUndoFeatures, and
-        RegistryKeys properties.
+        ComputerName, Target, SelectedFeatures, SelectedUndoFeatures, RegistryKeys,
+        ExecutableValueWarnings, and SkippedEntryCount properties.
 #>
 function ConvertTo-NormalizedRegistryBackup {
     param(
@@ -61,6 +62,7 @@ function ConvertTo-NormalizedRegistryBackup {
 
     $errors = New-Object System.Collections.Generic.List[string]
     $executableValueWarnings = New-Object 'System.Collections.Generic.List[object]'
+    $skippedEntries = New-Object 'System.Collections.Generic.List[string]'
 
     if (-not $Backup.PSObject.Properties['Version']) {
         $errors.Add((Get-Translation -Key 'BackupMissingProperty' -FormatArgs @('Version')))
@@ -146,7 +148,7 @@ function ConvertTo-NormalizedRegistryBackup {
             }
 
             if ($planErrors.Count -eq 0) {
-                $normalizedKeys = @(ConvertTo-CompatibleRegistryKeySnapshots -RegistryKeys @($normalizedKeys) -PlanMap $planMap)
+                $normalizedKeys = @(ConvertTo-CompatibleRegistryKeySnapshots -RegistryKeys @($normalizedKeys) -PlanMap $planMap -SkippedEntries $skippedEntries)
                 $allowListValidationErrors = @(Test-RegistryBackupAgainstAllowList -RegistryKeys @($normalizedKeys) -PlanMap $planMap -ExecutableValueWarnings $executableValueWarnings)
                 if ($allowListValidationErrors.Count -eq 0) {
                     Test-RegistryBackupSnapshotsCanBeRestored -RegistryKeys @($normalizedKeys)
@@ -185,6 +187,7 @@ function ConvertTo-NormalizedRegistryBackup {
         SelectedUndoFeatures = @($selectedUndoFeatures)
         RegistryKeys = @($normalizedKeys)
         ExecutableValueWarnings = @($executableValueWarnings.ToArray())
+        SkippedEntryCount = $skippedEntries.Count
     }
 }
 

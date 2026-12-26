@@ -237,6 +237,9 @@ function Invoke-AllChanges {
         throw "Win11Debloat is running as the SYSTEM account. Use the '-User' or '-Sysprep' parameter to target a specific user."
     }
 
+    # Stop before any change when the account for the app removal can not be looked up. The window only sets it after the checks at startup.
+    $null = Get-TargetUserForAppRemoval
+
     $script:AppRemovalFailures = 0
     $script:AppRemovalIssues = @{}
     $script:FeatureFailures = 0

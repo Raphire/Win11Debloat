@@ -185,7 +185,6 @@
   "RestoreNoRestorableChangesError": "La sauvegarde sélectionnée ne contient aucune modification pouvant être restaurée.",
   "RestoreSelectRegistryFileDialogTitle": "Sélectionner un fichier de sauvegarde du registre",
   "RestoreSelectStartMenuFileDialogTitle": "Sélectionner un fichier de sauvegarde du menu Démarrer",
-  "RestoreUnknownFeature": "Fonctionnalité inconnue",
   "RestoreTargetUnknown": "Inconnu",
   "RestoreTargetDefaultUserProfile": "Profil d'utilisateur par défaut",
   "RestoreTargetCurrentUser": "Utilisateur actuel",

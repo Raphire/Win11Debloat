@@ -229,7 +229,7 @@ function Invoke-MainWindowSession {
         $restoreBackupBtn.Add_Click({
             try {
                 $restoreResult = Show-RestoreBackupWindow -Owner $window
-                if ($restoreResult -and $restoreResult.RestoredRegistry -eq $true) {
+                if ($restoreResult -and $restoreResult.RegistryMayHaveChanged -eq $true) {
                     Update-CurrentTweakSystemState -Window $window
 
                     if ($ShowCurrentlyAppliedTweaksCheckBox -and $ShowCurrentlyAppliedTweaksCheckBox.IsChecked -eq $true) {

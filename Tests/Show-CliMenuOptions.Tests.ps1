@@ -10,6 +10,7 @@ BeforeAll {
     function Show-AppSelectionWindow { $false }
 
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-TargetUserForAppRemoval.ps1')
+    function Get-QualifiedUserName { param($UserName) $UserName }
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-FriendlyTargetUserName.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\CLI\Write-CliHeader.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\CLI\Write-PendingChanges.ps1')

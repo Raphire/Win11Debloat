@@ -480,8 +480,10 @@ function New-DynamicTweakControls {
         on the control (SystemState / SystemIndex), without changing what the user sees.
 
     .DESCRIPTION
-        Uses the tweak-state probe Show-MainWindow started at launch the first time, and a
-        fresh probe on later calls. Call Reset-TweaksToSystemState to show the recorded state.
+        Collects the tweak-state probe that Show-MainWindow started at launch, and reuses its
+        results on later calls: restoring a registry backup cannot change what the probe
+        reports, and running it again would freeze the window. Registry values are always read
+        again. Call Reset-TweaksToSystemState to show the recorded state.
 
     .PARAMETER Window
         The window that owns the generated tweak controls.
@@ -504,13 +506,12 @@ function Update-CurrentTweakSystemState {
         }
     }
 
-    # Use the probe Show-MainWindow started at launch once; later refreshes query the system again.
-    $probe = $script:PendingTweakStateProbe
-    $script:PendingTweakStateProbe = $null
-    if (-not $probe) { $probe = Start-TweakStateProbe }
-    $probeResults = Receive-TweakStateProbe -Probe $probe
+    if ($script:PendingTweakStateProbe) {
+        $script:TweakStateProbeResults = Receive-TweakStateProbe -Probe $script:PendingTweakStateProbe
+        $script:PendingTweakStateProbe = $null
+    }
 
-    Update-TweakControlSystemStates -Window $Window -GroupMap $groupMap -ProbeResults $probeResults
+    Update-TweakControlSystemStates -Window $Window -GroupMap $groupMap -ProbeResults $script:TweakStateProbeResults
 }
 
 <#

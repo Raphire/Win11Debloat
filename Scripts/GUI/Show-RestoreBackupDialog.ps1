@@ -250,30 +250,10 @@ function Show-RestoreBackupDialog {
                 }
             }
 
-            $selectedForwardFeatureIds = @(Get-SelectedForwardFeatureIdsFromBackup -SelectedBackup $SelectedBackup)
-            $selectedUndoFeatureIds = @(Get-SelectedUndoFeatureIdsFromBackup -SelectedBackup $SelectedBackup)
-
-            $seenForwardFeatureIds = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
-            foreach ($featureId in $selectedForwardFeatureIds) {
-                [void]$seenForwardFeatureIds.Add([string]$featureId)
-            }
-
-            $filteredUndoFeatureIds = New-Object System.Collections.Generic.List[string]
-            foreach ($featureId in $selectedUndoFeatureIds) {
-                if ($seenForwardFeatureIds.Contains([string]$featureId)) {
-                    continue
-                }
-
-                $filteredUndoFeatureIds.Add([string]$featureId)
-            }
-
-            $forwardFeatureLists = Get-RestoreBackupFeatureLists -SelectedFeatureIds $selectedForwardFeatureIds -Features $script:Features
-            $undoFeatureLists = Get-RestoreBackupFeatureLists -SelectedFeatureIds @($filteredUndoFeatureIds.ToArray()) -Features $script:Features
-            $combinedFeatureLists = Get-RestoreBackupFeatureLists -SelectedFeatureIds (Get-SelectedFeatureIdsFromBackup -SelectedBackup $SelectedBackup) -Features $script:Features
-
-            $revertibleFeaturesList = @($forwardFeatureLists.Revertible)
-            $reappliedFeaturesList = @($undoFeatureLists.Revertible)
-            $nonRevertibleFeaturesList = @($combinedFeatureLists.NonRevertible)
+            $featureLists = Get-RestoreBackupFeatureLists -SelectedBackup $SelectedBackup -Features $script:Features
+            $revertibleFeaturesList = $featureLists.Reverted
+            $reappliedFeaturesList = $featureLists.Reapplied
+            $nonRevertibleFeaturesList = $featureLists.NonRevertible
 
             if (@($SelectedBackup.RegistryKeys).Count -eq 0 -or
                 ($revertibleFeaturesList.Count -eq 0 -and $reappliedFeaturesList.Count -eq 0)) {

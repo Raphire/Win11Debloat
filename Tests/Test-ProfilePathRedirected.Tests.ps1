@@ -30,10 +30,8 @@ Describe 'Test-ProfilePathRedirected' {
     }
 
     It 'returns true when a part of the path cannot be inspected' {
-        New-Item -ItemType Directory -Path $script:localState -Force | Out-Null
-        Mock Get-Item { throw [System.UnauthorizedAccessException]::new('Access denied') }
-
-        Test-ProfilePathRedirected -Path (Join-Path $script:localState 'start2.bin') | Should -BeTrue
+        # An invalid name gives an error other than "not found"
+        Test-ProfilePathRedirected -Path "$script:localState\start|2.bin" | Should -BeTrue
     }
 
     It 'returns true for a path outside any profile AppData folder' {
@@ -51,5 +49,20 @@ Describe 'Test-ProfilePathRedirected' {
         New-Item -ItemType Junction -Path $script:junction -Target $script:target | Out-Null
 
         Test-ProfilePathRedirected -Path (Join-Path $script:localState 'start2.bin') | Should -BeTrue
+    }
+}
+
+Describe 'Assert-ProfilePathNotRedirected' {
+    It 'accepts normal paths' {
+        Mock Test-ProfilePathRedirected { $false }
+
+        { Assert-ProfilePathNotRedirected -Path 'C:\first', 'C:\second' } | Should -Not -Throw
+        Should -Invoke Test-ProfilePathRedirected -Times 2 -Exactly
+    }
+
+    It 'throws and names the path when any of the paths is redirected' {
+        Mock Test-ProfilePathRedirected { $Path -eq 'C:\second' }
+
+        { Assert-ProfilePathNotRedirected -Path 'C:\first', 'C:\second' } | Should -Throw "*'C:\second' is redirected*"
     }
 }

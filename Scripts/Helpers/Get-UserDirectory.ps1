@@ -45,8 +45,9 @@ function Get-UserDirectory {
         }
     }
     catch {
-        throw "Something went wrong when trying to find the user directory path for user $userName. Please ensure the user exists on this system. $($_.Exception.Message)"
+        throw "Something went wrong when trying to find the user directory path for user $userName. $($_.Exception.Message)"
     }
 
-    throw "Unable to find user directory path for user $userName"
+    $hint = if ((Test-UserNameIsQualified -UserName $userName) -and (Test-MachineIsDomainJoined)) { ". Without a connection to the domain, the user must have signed in since the last restart" }
+    throw "Unable to find user directory path for user $userName$hint"
 }

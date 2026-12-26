@@ -37,6 +37,8 @@ Describe 'Convert-RegistryValueToSnapshot' {
         @{ Case = 'null binary'; Kind = [Microsoft.Win32.RegistryValueKind]::Binary; Data = $null; Expected = @() }
         @{ Case = 'empty binary'; Kind = [Microsoft.Win32.RegistryValueKind]::Binary; Data = [byte[]]::new(0); Expected = @() }
         @{ Case = 'binary'; Kind = [Microsoft.Win32.RegistryValueKind]::Binary; Data = [byte[]](1, 255); Expected = @(1, 255) }
+        @{ Case = 'single-item multi-string'; Kind = [Microsoft.Win32.RegistryValueKind]::MultiString; Data = [string[]]@('one'); Expected = @('one') }
+        @{ Case = 'empty multi-string'; Kind = [Microsoft.Win32.RegistryValueKind]::MultiString; Data = [string[]]@(); Expected = @() }
         @{ Case = 'multi-string'; Kind = [Microsoft.Win32.RegistryValueKind]::MultiString; Data = [string[]]@('one', 'two'); Expected = @('one', 'two') }
         @{ Case = 'unsigned DWord'; Kind = [Microsoft.Win32.RegistryValueKind]::DWord; Data = -1; Expected = [uint32]::MaxValue }
         @{ Case = 'unsigned QWord'; Kind = [Microsoft.Win32.RegistryValueKind]::QWord; Data = -1L; Expected = [uint64]::MaxValue }
@@ -46,7 +48,7 @@ Describe 'Convert-RegistryValueToSnapshot' {
         $snapshot = Convert-RegistryValueToSnapshot -RegistryKey $key -ValueName 'Value'
         $snapshot.Exists | Should -BeTrue
         $snapshot.Kind | Should -Be $Kind.ToString()
-        if ($Kind -eq [Microsoft.Win32.RegistryValueKind]::Binary) {
+        if ($Kind -in @([Microsoft.Win32.RegistryValueKind]::Binary, [Microsoft.Win32.RegistryValueKind]::MultiString)) {
             $snapshot.Data -is [array] | Should -BeTrue
             $snapshot.Data.Count | Should -Be $Expected.Count
             if ($Expected.Count -gt 0) {

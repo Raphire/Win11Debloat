@@ -15,6 +15,7 @@ Describe 'Update-CurrentTweakSystemState' {
         $script:UiControlMappings = @{ Feature_One_Combo = @{ Type = 'feature'; FeatureId = 'One' } }
         $script:Features = @{ One = [PSCustomObject]@{ FeatureId = 'One' } }
         $script:PendingTweakStateProbe = $null
+        $script:TweakStateProbeResults = $null
         $script:ResultsSeenDuringUpdate = $null
 
         Mock Import-JsonFile { [PSCustomObject]@{ UiGroups = @([PSCustomObject]@{ GroupId = 'GroupOne' }) } }
@@ -23,17 +24,18 @@ Describe 'Update-CurrentTweakSystemState' {
         Mock Update-TweakControlSystemStates { $script:ResultsSeenDuringUpdate = $ProbeResults }
     }
 
-    It 'uses the probe started at launch once, then starts fresh probes' {
+    It 'collects the probe started at launch once and reuses its results on later refreshes' {
         $script:PendingTweakStateProbe = @{ Source = 'launch' }
 
         Update-CurrentTweakSystemState -Window $null
         $script:ResultsSeenDuringUpdate.Source | Should -Be 'launch'
         $script:PendingTweakStateProbe | Should -BeNullOrEmpty
-        Should -Invoke Start-TweakStateProbe -Times 0 -Exactly
 
+        $script:ResultsSeenDuringUpdate = $null
         Update-CurrentTweakSystemState -Window $null
-        $script:ResultsSeenDuringUpdate.Source | Should -Be 'fresh'
-        Should -Invoke Start-TweakStateProbe -Times 1 -Exactly
+        $script:ResultsSeenDuringUpdate.Source | Should -Be 'launch'
+        Should -Invoke Receive-TweakStateProbe -Times 1 -Exactly
+        Should -Invoke Start-TweakStateProbe -Times 0 -Exactly
         Should -Invoke Update-TweakControlSystemStates -Times 2 -Exactly -ParameterFilter { $GroupMap.ContainsKey('GroupOne') }
     }
 }

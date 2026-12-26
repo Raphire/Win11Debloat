@@ -185,7 +185,6 @@
   "RestoreNoRestorableChangesError": "De geselecteerde back-up bevat geen wijzigingen die je kunt terugdraaien.",
   "RestoreSelectRegistryFileDialogTitle": "Registerback-upbestand selecteren",
   "RestoreSelectStartMenuFileDialogTitle": "Back-upbestand van het Startmenu selecteren",
-  "RestoreUnknownFeature": "Onbekende functie",
   "RestoreTargetUnknown": "Onbekend",
   "RestoreTargetDefaultUserProfile": "Standaardgebruikersprofiel",
   "RestoreTargetCurrentUser": "Huidige gebruiker",

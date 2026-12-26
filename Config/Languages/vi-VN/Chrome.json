@@ -195,7 +195,6 @@
   "RestoreNoRestorableChangesError": "Bản sao lưu đã chọn không chứa thay đổi nào có thể khôi phục.",
   "RestoreSelectRegistryFileDialogTitle": "Chọn tệp sao lưu Sổ đăng ký",
   "RestoreSelectStartMenuFileDialogTitle": "Chọn tệp sao lưu menu Bắt đầu",
-  "RestoreUnknownFeature": "Tính năng không xác định",
 
   "RestoreTargetUnknown": "Không rõ",
   "RestoreTargetDefaultUserProfile": "Hồ sơ người dùng mặc định",

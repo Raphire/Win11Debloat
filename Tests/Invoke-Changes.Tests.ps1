@@ -700,6 +700,17 @@ Describe 'Invoke-AllChanges' {
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*One.App*' }
     }
 
+    It 'prevents every change when the account for the app removal can not be looked up' {
+        Mock Get-TargetUserForAppRemoval { throw 'Unable to look up the account' }
+        $script:Params['CreateRestorePoint'] = $true
+
+        { Invoke-AllChanges } | Should -Throw '*Unable to look up the account*'
+
+        foreach ($command in 'New-RegistrySettingsBackup', 'Invoke-SystemRestorePoint', 'Invoke-ApplyFeatures', 'Invoke-UndoFeatures') {
+            Should -Invoke $command -Times 0 -Exactly
+        }
+    }
+
     It 'rejects SYSTEM execution without an explicit user target' {
         Mock Test-RunningAsSystem { $true }
         { Invoke-AllChanges } | Should -Throw "Win11Debloat is running as the SYSTEM account*"

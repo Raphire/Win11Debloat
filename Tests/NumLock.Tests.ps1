@@ -152,7 +152,8 @@ Describe 'Num Lock at startup' {
         $screenKey = $script:root.Keys['.DEFAULT\Control Panel\Keyboard']
         $profile = if ($Target -eq 'CurrentUser:Alice') { 'HKEY_CURRENT_USER' } else { 'HKEY_USERS\Default' }
         foreach ($feature in $script:Features.Values) {
-            Test-RestoreDialogFeatureCanAutoRevert -FeatureId $feature.FeatureId -Features $script:Features | Should -BeTrue
+            $dialogBackup = [PSCustomObject]@{ SelectedFeatures = @($feature.FeatureId); SelectedUndoFeatures = @() }
+            (Get-RestoreBackupFeatureLists -SelectedBackup $dialogBackup -Features $script:Features).Reverted | Should -HaveCount 1
             $payload = Get-RegistryBackupPayload -SelectedFeatures @($feature) -CreatedAt (Get-Date)
             $backup = $payload | ConvertTo-Json -Depth 8 | ConvertFrom-Json
             $backup.Target | Should -Be $Target

@@ -68,10 +68,10 @@
       "RemovalFunction": "Remove-AppxApp"
     },
     {
-      "AppId": "XP9CXNGPPJ97XX",
+      "AppId": ["XP9CXNGPPJ97XX", "Microsoft.Copilot", "ARP\\Machine\\X86\\Microsoft Copilot"],
       "SelectedByDefault": true,
       "Recommendation": "safe",
-      "RemovalFunction": "Remove-WinGetApp"
+      "RemovalFunction": "Remove-Copilot"
     },
     {
       "AppId": "Microsoft.Windows.AIHub",

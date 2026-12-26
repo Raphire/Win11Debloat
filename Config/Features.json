@@ -508,8 +508,9 @@
       "RegistryKey": "Disable_Copilot.reg",
       "RegistryUndoKey": "Enable_Copilot.reg",
       "RemoveApps": [
+        "XP9CXNGPPJ97XX",
         "Microsoft.Copilot",
-        "XP9CXNGPPJ97XX"
+        "ARP\\Machine\\X86\\Microsoft Copilot"
       ],
       "RemoveAppsForAllUsers": true,
       "MinVersion": 22621,

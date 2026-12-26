@@ -181,6 +181,7 @@
   "RestoreInvalidBackupMessage": "Het geselecteerde bestand kon niet worden geladen:\n{0}",
   "RestoreNoBackupFoundTitle": "Geen back-up gevonden",
   "RestoreNoBackupFoundMessage": "Er is geen back-up van het Startmenu gevonden voor {0}. Schakel 'Automatisch een back-up van het Startmenu zoeken' uit om zelf een back-upbestand te kiezen.",
+  "RestoreNoRestorableChangesTitle": "Geen wijzigingen om terug te draaien",
   "RestoreNoRestorableChangesError": "De geselecteerde back-up bevat geen wijzigingen die je kunt terugdraaien.",
   "RestoreSelectRegistryFileDialogTitle": "Registerback-upbestand selecteren",
   "RestoreSelectStartMenuFileDialogTitle": "Back-upbestand van het Startmenu selecteren",

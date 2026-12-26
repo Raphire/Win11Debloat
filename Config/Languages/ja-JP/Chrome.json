@@ -191,6 +191,7 @@
   "RestoreInvalidBackupMessage": "選択したファイルを読み込めませんでした:\n{0}",
   "RestoreNoBackupFoundTitle": "バックアップが見つかりません",
   "RestoreNoBackupFoundMessage": "{0} のスタート メニュー バックアップ ファイルが見つかりませんでした。手動でバックアップ ファイルを選択するには、「スタート メニューのバックアップを自動検出する」のチェックを外してください。",
+  "RestoreNoRestorableChangesTitle": "復元できる変更はありません",
   "RestoreNoRestorableChangesError": "選択したバックアップには復元可能な変更が含まれていません。",
   "RestoreSelectRegistryFileDialogTitle": "レジストリ バックアップ ファイルの選択",
   "RestoreSelectStartMenuFileDialogTitle": "スタート メニュー バックアップ ファイルの選択",

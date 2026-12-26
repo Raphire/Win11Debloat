@@ -181,6 +181,7 @@
   "RestoreInvalidBackupMessage": "Le fichier sélectionné n'a pas pu être chargé :\n{0}",
   "RestoreNoBackupFoundTitle": "Aucune sauvegarde trouvée",
   "RestoreNoBackupFoundMessage": "Aucun fichier de sauvegarde du menu Démarrer n'a été trouvé pour {0}. Décochez « Rechercher automatiquement une sauvegarde du menu Démarrer » pour sélectionner manuellement un fichier de sauvegarde.",
+  "RestoreNoRestorableChangesTitle": "Aucune modification à restaurer",
   "RestoreNoRestorableChangesError": "La sauvegarde sélectionnée ne contient aucune modification pouvant être restaurée.",
   "RestoreSelectRegistryFileDialogTitle": "Sélectionner un fichier de sauvegarde du registre",
   "RestoreSelectStartMenuFileDialogTitle": "Sélectionner un fichier de sauvegarde du menu Démarrer",

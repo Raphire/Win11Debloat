@@ -238,6 +238,13 @@ function Show-RestoreBackupDialog {
                 [string]$SelectedBackupFilePath
             )
 
+            if (@($SelectedBackup.RegistryKeys).Count -eq 0) {
+                $message = Get-Translation -Key 'RestoreNoRestorableChangesError'
+                Write-Warning $message
+                Show-MessageBox -Owner $window -Title (Get-Translation -Key 'RestoreNoRestorableChangesTitle') -Message $message -Button 'OK' -Icon 'Error' | Out-Null
+                return $false
+            }
+
             $createdText = if ([string]::IsNullOrWhiteSpace($SelectedBackup.CreatedAt)) {
                 Get-Translation -Key 'RestoreCreatedUnknown'
             }
@@ -276,8 +283,7 @@ function Show-RestoreBackupDialog {
             $nonRevertibleFeaturesList = @($combinedFeatureLists.NonRevertible)
             Write-Host "Backup overview prepared. Reverted=$($revertibleFeaturesList.Count), ReApplied=$($reappliedFeaturesList.Count), NonRevertible=$($nonRevertibleFeaturesList.Count)"
 
-            if (@($SelectedBackup.RegistryKeys).Count -eq 0 -or
-                ($revertibleFeaturesList.Count -eq 0 -and $reappliedFeaturesList.Count -eq 0)) {
+            if ($revertibleFeaturesList.Count -eq 0 -and $reappliedFeaturesList.Count -eq 0) {
                 throw (Get-Translation -Key 'RestoreNoRestorableChangesError')
             }
 

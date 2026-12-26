@@ -181,6 +181,7 @@
   "RestoreInvalidBackupMessage": "A kijelölt fájlt nem sikerült betölteni:\n{0}",
   "RestoreNoBackupFoundTitle": "Nem található biztonsági mentés",
   "RestoreNoBackupFoundMessage": "Nem található Start menü biztonsági mentési fájl a következőhöz: {0}. A biztonsági mentési fájl kézi kiválasztásához szüntesse meg a 'Start menü biztonsági mentésének automatikus megkeresése' jelölését.",
+  "RestoreNoRestorableChangesTitle": "Nincs visszaállítható módosítás",
   "RestoreNoRestorableChangesError": "A kijelölt biztonsági mentés nem tartalmaz visszaállítható módosításokat.",
   "RestoreSelectRegistryFileDialogTitle": "Beállításjegyzék biztonsági mentési fájljának kiválasztása",
   "RestoreSelectStartMenuFileDialogTitle": "Start menü biztonsági mentési fájljának kiválasztása",

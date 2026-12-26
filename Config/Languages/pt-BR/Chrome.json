@@ -193,6 +193,7 @@
   "RestoreInvalidBackupMessage": "Não foi possível carregar o arquivo selecionado:\n{0}",
   "RestoreNoBackupFoundTitle": "Nenhum backup encontrado",
   "RestoreNoBackupFoundMessage": "Nenhum arquivo de backup do Menu Iniciar foi encontrado para {0}. Desmarque 'Encontrar automaticamente o backup do Menu Iniciar' para selecionar um arquivo de backup manualmente.",
+  "RestoreNoRestorableChangesTitle": "Nenhuma alteração para restaurar",
   "RestoreNoRestorableChangesError": "O backup selecionado não contém nenhuma alteração que possa ser restaurada.",
   "RestoreSelectRegistryFileDialogTitle": "Selecionar arquivo de backup do registro",
   "RestoreSelectStartMenuFileDialogTitle": "Selecionar arquivo de backup do Menu Iniciar",

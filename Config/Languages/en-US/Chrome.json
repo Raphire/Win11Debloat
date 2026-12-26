@@ -192,6 +192,7 @@
   "RestoreInvalidBackupMessage": "The selected file could not be loaded:\n{0}",
   "RestoreNoBackupFoundTitle": "No Backup Found",
   "RestoreNoBackupFoundMessage": "No Start Menu backup file was found for {0}. Uncheck 'Automatically find Start Menu backup' to select a backup file manually.",
+  "RestoreNoRestorableChangesTitle": "No Restorable Changes",
   "RestoreNoRestorableChangesError": "The selected backup does not contain any changes that can be restored.",
   "RestoreSelectRegistryFileDialogTitle": "Select Registry Backup File",
   "RestoreSelectStartMenuFileDialogTitle": "Select Start Menu Backup File",

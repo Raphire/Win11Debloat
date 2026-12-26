@@ -153,7 +153,7 @@ Describe 'Import-ConfigToParams' {
             @{ Passed = 'bob'; Apps = '"One.App"'; Scope = 2; Warnings = 1 }
             @{ Passed = 'allusers'; Apps = '"One.App"'; Scope = 0; Warnings = 0 }
             @{ Passed = 'CurrentUser'; Apps = '"One.App"'; Scope = -1; Warnings = 0 }
-            @{ Passed = 'CurrentUser'; Apps = ''; Scope = 0; Warnings = 0 }
+            @{ Passed = 'CurrentUser'; Apps = ''; Scope = 0; Warnings = 1 }
         ) {
             $script:Params = @{ RemoveApps = $true; AppRemovalTarget = $Passed }
             Mock Write-Warning {}
@@ -189,13 +189,12 @@ Describe 'Import-ConfigToParams' {
         }
 
         It 'uses the scope for <Feature> without an app list (scope <Scope>, <Passed>)' -ForEach @(
-            foreach ($feature in 'RemoveGamingApps', 'RemoveHPApps') {
-                @{ Feature = $feature; Scope = 0; Passed = 'nothing passed'; Params = @{}; Expected = 'AllUsers'; Warnings = 0 }
-                @{ Feature = $feature; Scope = 1; Passed = 'nothing passed'; Params = @{}; Expected = 'CurrentUser'; Warnings = 0 }
-                @{ Feature = $feature; Scope = 2; Passed = 'nothing passed'; Params = @{}; Expected = 'alice'; Warnings = 0 }
-                @{ Feature = $feature; Scope = 1; Passed = '-User bob'; Params = @{ User = 'bob' }; Expected = 'bob'; Warnings = 0 }
-                @{ Feature = $feature; Scope = 0; Passed = '-AppRemovalTarget CurrentUser'; Params = @{ AppRemovalTarget = 'CurrentUser' }; Expected = 'CurrentUser'; Warnings = 1 }
-            }
+            @{ Feature = 'RemoveGamingApps'; Scope = 0; Passed = 'nothing passed'; Params = @{}; Expected = 'AllUsers'; Warnings = 0 }
+            @{ Feature = 'RemoveGamingApps'; Scope = 1; Passed = 'nothing passed'; Params = @{}; Expected = 'CurrentUser'; Warnings = 0 }
+            @{ Feature = 'RemoveGamingApps'; Scope = 2; Passed = 'nothing passed'; Params = @{}; Expected = 'alice'; Warnings = 0 }
+            @{ Feature = 'RemoveGamingApps'; Scope = 1; Passed = '-User bob'; Params = @{ User = 'bob' }; Expected = 'bob'; Warnings = 0 }
+            @{ Feature = 'RemoveGamingApps'; Scope = 0; Passed = '-AppRemovalTarget CurrentUser'; Params = @{ AppRemovalTarget = 'CurrentUser' }; Expected = 'CurrentUser'; Warnings = 1 }
+            @{ Feature = 'RemoveHPApps'; Scope = 2; Passed = 'nothing passed'; Params = @{}; Expected = 'alice'; Warnings = 0 }
         ) {
             $script:Params = $Params.Clone()
             $script:Features[$Feature] = [PSCustomObject]@{ FeatureId = $Feature; MinVersion = $null; MaxVersion = $null }

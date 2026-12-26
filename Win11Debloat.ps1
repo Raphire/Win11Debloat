@@ -604,10 +604,15 @@ if ($script:Params.ContainsKey("User") -and $script:Params.ContainsKey("Sysprep"
     Wait-ForKeyPress -ExitCode 1
 }
 
+# Sysprep is for new users, who still get the apps when they are only removed for an existing user
+if ($script:Params.ContainsKey("Sysprep") -and $script:Params.ContainsKey("AppRemovalTarget") -and $script:Params["AppRemovalTarget"] -ne "AllUsers") {
+    Write-Error "Apps can only be removed for all users in Sysprep mode, but the app removal target is '$($script:Params["AppRemovalTarget"])', no changes were made. Set -AppRemovalTarget to AllUsers"
+    Wait-ForKeyPress -ExitCode 1
+}
+
 # The current user is the account that runs the script, not the targeted user, which can also come from the config
-if ($script:Params["AppRemovalTarget"] -eq "CurrentUser" -and ($script:Params.ContainsKey("User") -or $script:Params.ContainsKey("Sysprep"))) {
-    $changesTarget = if ($script:Params.ContainsKey("User")) { "user '$($script:Params["User"])'" } else { "the Default profile (Sysprep)" }
-    Write-Error "The changes target $changesTarget, but the app removal target is 'CurrentUser', no changes were made. Set -AppRemovalTarget to AllUsers$(if ($script:Params.ContainsKey("User")) { " or to the targeted user" })"
+if ($script:Params.ContainsKey("User") -and $script:Params["AppRemovalTarget"] -eq "CurrentUser") {
+    Write-Error "The changes target user '$($script:Params["User"])', but the app removal target is 'CurrentUser', no changes were made. Set -AppRemovalTarget to AllUsers or to the targeted user"
     Wait-ForKeyPress -ExitCode 1
 }
 

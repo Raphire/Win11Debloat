@@ -53,10 +53,9 @@ function Get-ConfigDeploymentFlag {
         Imports valid application, tweak, and deployment selections from a configuration JSON file into active parameters.
 
     .DESCRIPTION
-        Warns about tweaks that this PC does not support. Throws when the file cannot be used, when it contains
-        apps while the -Apps parameter is already active, or when it removes apps for one user while -Sysprep is active
-        without -AppRemovalTarget. The active -User, -Sysprep and -AppRemovalTarget parameters take precedence over the
-        file, with a warning when they replace another choice.
+        Warns about tweaks that this PC does not support. Throws when the file cannot be used, or when it contains
+        apps while the -Apps parameter is already active. The active -User, -Sysprep and -AppRemovalTarget parameters
+        take precedence over the file, with a warning when they replace another choice.
 #>
 function Import-ConfigToParams {
     param (
@@ -201,9 +200,6 @@ function Import-ConfigToParams {
                 # Every exported config has a scope, so without apps in the file it is not a choice that gets replaced
                 $passedScope = "$($script:Params['AppRemovalTarget'])".Trim()
                 if ($appIds.Count -gt 0 -and $passedScope -ne $configScope) { Write-Warning "Using -AppRemovalTarget $passedScope from the command line instead of $configScope from the config file." }
-            }
-            elseif ($passedTarget -eq '-Sysprep' -and $configScope -ne 'AllUsers') {
-                throw "The config file removes apps for one user only, which is not possible with -Sysprep, no changes were made. Add -AppRemovalTarget AllUsers to remove them for all users, or change the app removal scope in the config file: $resolvedConfigPath"
             }
             else {
                 # A scope that is limited to the target user of the file moves along with -User

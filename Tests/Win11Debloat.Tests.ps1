@@ -428,24 +428,47 @@ $script:Features.NewerTweak.MinVersion = 26200
     }
 
     Context 'Conflicting parameters' {
-        It 'refuses -AppRemovalTarget CurrentUser with <Name>' -ForEach @(
-            @{ Name = '-User'; Arguments = @{ User = 'bob' }; Target = "user 'bob'"; Advice = 'AllUsers or to the targeted user' }
-            @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true }; Target = 'the Default profile'; Advice = 'AllUsers' }
-            @{ Name = '-User and -RemoveApps'; Arguments = @{ User = 'bob'; RemoveApps = $true }; Target = "user 'bob'"; Advice = 'AllUsers or to the targeted user' }
-        ) {
-            $run = Invoke-Main ($Arguments + @{ AppRemovalTarget = 'CurrentUser'; DisableTelemetry = $true; Silent = $true })
+        It 'refuses -AppRemovalTarget CurrentUser with -User (apps: <RemoveApps>)' -ForEach @(@{ RemoveApps = $false }, @{ RemoveApps = $true }) {
+            $run = Invoke-Main @{ User = 'bob'; AppRemovalTarget = 'CurrentUser'; RemoveApps = $RemoveApps; DisableTelemetry = $true; Silent = $true }
 
             $run.ExitCode | Should -Be 1
             $run.Calls | Should -HaveCount 0
-            $run.Text | Should -BeLike "*changes target $Target*'CurrentUser'*Set -AppRemovalTarget to $Advice
-*"
+            $run.Text | Should -BeLike "*changes target user 'bob'*'CurrentUser'*AllUsers or to the targeted user*"
         }
 
-        It 'accepts -User with -AppRemovalTarget <Target>' -ForEach @(@{ Target = 'AllUsers' }, @{ Target = 'bob' }) {
-            $run = Invoke-Main @{ User = 'bob'; AppRemovalTarget = $Target; RemoveApps = $true; Silent = $true }
+        It 'refuses -Sysprep with -AppRemovalTarget <Target>' -ForEach @(@{ Target = 'CurrentUser' }, @{ Target = 'bob' }) {
+            $run = Invoke-Main @{ Sysprep = $true; AppRemovalTarget = $Target; RemoveApps = $true; Silent = $true }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text | Should -BeLike "*only be removed for all users in Sysprep mode*'$Target'*"
+        }
+
+        It 'accepts <Name> with -AppRemovalTarget <Target>' -ForEach @(
+            @{ Name = '-User'; Arguments = @{ User = 'bob' }; Target = 'AllUsers' }
+            @{ Name = '-User'; Arguments = @{ User = 'bob' }; Target = 'bob' }
+            @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true }; Target = 'AllUsers' }
+        ) {
+            $run = Invoke-Main ($Arguments + @{ AppRemovalTarget = $Target; RemoveApps = $true; Silent = $true })
 
             $run.ExitCode | Should -Be 0
             $run.Text | Should -BeLike "*removing 'Default' for '$Target'*"
+        }
+
+        It 'needs -AppRemovalTarget AllUsers for -Sysprep with a config that removes apps for <Target>' -ForEach @(
+            @{ Target = 'CurrentUser'; Index = 0; Scope = 1 }
+            @{ Target = 'alice'; Index = 1; Scope = 2 }
+        ) {
+            $config = New-Config $telemetry ('{ "Name": "UserSelectionIndex", "Value": ' + $Index + ' }, { "Name": "OtherUsername", "Value": "alice" }, { "Name": "AppRemovalScopeIndex", "Value": ' + $Scope + ' }') '"One.App"'
+
+            $refused = Invoke-Main @{ Sysprep = $true; Config = $config; Silent = $true }
+            $accepted = Invoke-Main @{ Sysprep = $true; AppRemovalTarget = 'AllUsers'; Config = $config; Silent = $true }
+
+            $refused.ExitCode | Should -Be 1
+            $refused.Calls | Should -HaveCount 0
+            $refused.Text | Should -BeLike "*Sysprep mode*'$Target'*Set -AppRemovalTarget to AllUsers*"
+            $accepted.ExitCode | Should -Be 0
+            $accepted.Text | Should -BeLike "*removing 'One.App' for 'AllUsers'*"
         }
 
         It 'refuses -Config with -<Preset>, also when the file is missing' -ForEach @(

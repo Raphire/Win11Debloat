@@ -1219,8 +1219,11 @@ Describe 'Set-RunOnceWingetTask' {
 }
 
 Describe 'Remove-OneDrive' {
+    AfterAll { $script:CancelRequested = $false }
+
     BeforeEach {
         $script:Params = @{}
+        $script:CancelRequested = $false
         $script:WingetInstalled = $true
         $script:WingetDeferredRemovals = @{}
         $script:operations = [System.Collections.Generic.List[string]]::new()
@@ -1316,6 +1319,24 @@ Describe 'Remove-OneDrive' {
             $script:WingetDeferredRemovals['Microsoft.OneDrive'] | Should -Be 'OtherUsers'
         }
 
+        It 'continues with the next user after a failure' {
+            $script:profiles[1].SID = 'S-1-5-21-0-0-0-1002'
+            $script:profiles += [PSCustomObject]@{ SID = 'S-1-5-18'; LocalPath = "$TestDrive\Other" }
+
+            (Remove-OneDrive -app 'Microsoft.OneDrive').Failed | Should -BeTrue
+
+            $script:operations | Should -Contain "$script:otherUser SetValue RunOnce\Uninstall_Microsoft.OneDrive"
+            $script:WingetDeferredRemovals['Microsoft.OneDrive'] | Should -Be 'OtherUsers'
+        }
+
+        It 'changes no other profile when the run is cancelled during the direct uninstall' {
+            Mock Invoke-NonBlocking { $script:CancelRequested = $true; [PSCustomObject]@{ ExitCode = 0; Output = @() } }
+
+            (Remove-OneDrive -app 'Microsoft.OneDrive').NeedsWinGetVerification | Should -BeTrue
+
+            $script:operations | Should -HaveCount 0
+        }
+
         It 'schedules nothing when no other user has OneDrive' {
             Remove-Item "$TestDrive\Other\AppData\Local\Microsoft\OneDrive\OneDrive.exe"
 
@@ -1336,6 +1357,7 @@ Describe 'Remove-OneDrive' {
             @{ Case = 'the uninstall cannot be scheduled'; Setup = { Mock Invoke-RegistryOperation { throw 'access denied' } -ParameterFilter { $Operation.OperationType -eq 'SetValue' } }; Warnings = 0 }
             @{ Case = 'the profiles cannot be listed'; Setup = { Mock Get-CimInstance { throw 'WMI is broken' } }; Warnings = 1 }
             @{ Case = 'the account of a profile with OneDrive is unknown'; Setup = { $script:profiles[1].SID = 'S-1-5-21-0-0-0-1002' }; Warnings = 1 }
+            @{ Case = 'a profile cannot be read'; Setup = { Mock Test-Path { throw 'access denied' } -ParameterFilter { $LiteralPath -like '*\Other\*' -and $ErrorAction -eq 'Stop' } }; Warnings = 1 }
         ) {
             . $Setup
 

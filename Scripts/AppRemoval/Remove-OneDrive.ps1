@@ -40,7 +40,8 @@ function Remove-OneDrive {
     $outcome = Remove-WinGetApp -app $app -targetUser $targetUser -DeferredOperations $deferredOperations | Select-Object -Last 1
 
     # A deferred uninstall needs no verification, and a failed one means that scheduling was tried.
-    if ($targetUser -eq 'AllUsers' -and $outcome.NeedsWinGetVerification -and -not $outcome.Failed) {
+    # Leave the other profiles alone when the run was cancelled during the direct uninstall.
+    if (-not $script:CancelRequested -and $targetUser -eq 'AllUsers' -and $outcome.NeedsWinGetVerification -and -not $outcome.Failed) {
         try {
             $null = Invoke-WithTargetUserHive -TargetUserName 'Default' -ArgumentObject $removeSetupEntry -ScriptBlock {
                 param($operation)
@@ -71,9 +72,7 @@ function Set-OneDriveUninstallForOtherUsers {
 
     $currentSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
     try {
-        $userProfiles = @(Get-CimInstance -ClassName Win32_UserProfile -Filter 'Special = FALSE' -ErrorAction Stop | Where-Object {
-            $_.SID -ne $currentSid -and (Test-Path -LiteralPath "$($_.LocalPath)\AppData\Local\Microsoft\OneDrive\OneDrive.exe")
-        })
+        $userProfiles = @(Get-CimInstance -ClassName Win32_UserProfile -Filter 'Special = FALSE' -ErrorAction Stop | Where-Object SID -ne $currentSid)
     }
     catch {
         Write-Warning "Unable to check which other users have OneDrive: $_"
@@ -83,6 +82,8 @@ function Set-OneDriveUninstallForOtherUsers {
     $succeeded = $true
     foreach ($userProfile in $userProfiles) {
         try {
+            # Stop on errors, so that a profile that cannot be read is not mistaken for one without OneDrive.
+            if (-not (Test-Path -LiteralPath "$($userProfile.LocalPath)\AppData\Local\Microsoft\OneDrive\OneDrive.exe" -ErrorAction Stop)) { continue }
             $userName = ([Security.Principal.SecurityIdentifier]$userProfile.SID).Translate([Security.Principal.NTAccount]).Value
             Write-Host "Adding RunOnce uninstall for $app for user $userName..."
             $target = [PSCustomObject]@{ AllUsers = $false; UserName = $userName }

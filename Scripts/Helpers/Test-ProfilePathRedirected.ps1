@@ -56,7 +56,8 @@ function Test-ProfilePathRedirected {
 
     .DESCRIPTION
         Call this directly before each change to a file or folder in a profile, so
-        that the change is not made when the check fails.
+        that the change is not made when the check fails. Also throws when a path
+        is not inside an AppData folder or cannot be inspected.
 
     .PARAMETER Path
         One or more full paths inside a user's AppData folder.

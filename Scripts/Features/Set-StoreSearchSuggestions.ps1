@@ -120,7 +120,7 @@ function Set-StoreSearchSuggestionsDisabled {
     EnableStoreSearchSuggestionsForAllUsers
 
     .OUTPUTS
-    System.Boolean. $true when all ACL changes succeed; otherwise $false. Throws when the Default profile cannot be found.
+    System.Boolean. $true when every database is deleted or absent, or the change is previewed; otherwise $false. Throws when the Default profile cannot be found.
 #>
 function Set-StoreSearchSuggestionsEnabledForAllUsers {
     $success = $true

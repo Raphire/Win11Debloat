@@ -77,22 +77,25 @@ function Set-StoreSearchSuggestionsDisabled {
 
     try {
         # This file doesn't exist in EEA (No Store app suggestions).
-        if (-not (Test-Path -Path $StoreAppsDatabase)) {
+        if (-not (Test-Path -LiteralPath $StoreAppsDatabase)) {
             Write-Host "Unable to find Store app database for user $userName, creating it now to prevent Windows from creating it later..." -ForegroundColor Yellow
 
             $storeDbDir = Split-Path -Path $StoreAppsDatabase -Parent
-            if (-not (Test-Path -Path $storeDbDir)) {
+            if (-not (Test-Path -LiteralPath $storeDbDir)) {
+                Assert-ProfilePathNotRedirected -Path $storeDbDir
                 New-Item -Path $storeDbDir -ItemType Directory -Force -ErrorAction Stop | Out-Null
             }
 
+            Assert-ProfilePathNotRedirected -Path $StoreAppsDatabase
             New-Item -Path $StoreAppsDatabase -ItemType File -Force -ErrorAction Stop | Out-Null
         }
 
         $AccountSid = [System.Security.Principal.SecurityIdentifier]::new('S-1-1-0') # 'EVERYONE' group
-        $Acl = Get-Acl -Path $StoreAppsDatabase -ErrorAction Stop
+        $Acl = Get-Acl -LiteralPath $StoreAppsDatabase -ErrorAction Stop
         $Ace = [System.Security.AccessControl.FileSystemAccessRule]::new($AccountSid, 'FullControl', 'Deny')
         $Acl.SetAccessRule($Ace) | Out-Null
-        Set-Acl -Path $StoreAppsDatabase -AclObject $Acl -ErrorAction Stop | Out-Null
+        Assert-ProfilePathNotRedirected -Path $StoreAppsDatabase
+        Set-Acl -LiteralPath $StoreAppsDatabase -AclObject $Acl -ErrorAction Stop | Out-Null
     }
     catch {
         Write-Warning "Failed to restrict ACL for store database '$StoreAppsDatabase': $($_.Exception.Message)"
@@ -109,8 +112,8 @@ function Set-StoreSearchSuggestionsDisabled {
 
     .DESCRIPTION
     Iterates over every existing user profile and the Default user profile,
-    removing the deny ACL from each user's Store app database file (store.db)
-    and then deleting the file. This restores the default Windows behavior
+    deleting each user's Store app database file (store.db) together with the
+    deny ACL on it. This restores the default Windows behavior
     where Store search suggestions appear in the start menu.
 
     .EXAMPLE
@@ -146,10 +149,8 @@ function Set-StoreSearchSuggestionsEnabledForAllUsers {
     Re-enables Microsoft Store search suggestions for a single user.
 
     .DESCRIPTION
-    Takes ownership of the specified Store app database file, removes any
-    EVERYONE deny FullControl ACL entries, and deletes the file. If the file
-    does not exist, no action is taken. Callers should handle the case where
-    the file is absent gracefully.
+    Deletes the specified Store app database file, including the EVERYONE deny
+    FullControl ACL entry on it. If the file does not exist, no action is taken.
 
     .PARAMETER StoreAppsDatabase
     The full path to the user's store.db file.
@@ -158,7 +159,7 @@ function Set-StoreSearchSuggestionsEnabledForAllUsers {
     EnableStoreSearchSuggestions -StoreAppsDatabase "$env:LOCALAPPDATA\Packages\Microsoft.WindowsStore_8wekyb3d8bbwe\LocalState\store.db"
 
     .OUTPUTS
-    System.Boolean. $true when the deny ACL is removed, the database is absent, or the change is previewed; otherwise $false.
+    System.Boolean. $true when the database is deleted or absent, or the change is previewed; otherwise $false.
 #>
 function Set-StoreSearchSuggestionsEnabled {
     param (
@@ -179,53 +180,16 @@ function Set-StoreSearchSuggestionsEnabled {
         return $false
     }
 
-    if (-not (Test-Path -Path $StoreAppsDatabase)) {
+    if (-not (Test-Path -LiteralPath $StoreAppsDatabase)) {
         Write-Host "Store app database not found for user $userName, nothing to undo"
         return $true
     }
 
-    # Ensure we can modify/delete the file even if restrictive ACLs were set.
-    $global:LASTEXITCODE = 0
-    takeown /F "$StoreAppsDatabase" /A | Out-Null
-    if ($LASTEXITCODE -ne 0) {
-        Write-Warning "Failed to take ownership of store database '$StoreAppsDatabase' while undoing Microsoft Store search suggestions. Exit code: $LASTEXITCODE"
-        return $false
-    }
-    icacls "$StoreAppsDatabase" /grant *S-1-5-32-544:F /C | Out-Null
-    if ($LASTEXITCODE -ne 0) {
-        Write-Warning "Failed to grant Administrators access to store database '$StoreAppsDatabase' while undoing Microsoft Store search suggestions. Exit code: $LASTEXITCODE"
-        return $false
-    }
-
-    $everyoneSid = [System.Security.Principal.SecurityIdentifier]::new('S-1-1-0') # 'EVERYONE' group
-
     try {
-        $acl = Get-Acl -Path $StoreAppsDatabase -ErrorAction Stop
-        $denyRules = @(
-            $acl.Access | Where-Object {
-                if ($_.AccessControlType -ne [System.Security.AccessControl.AccessControlType]::Deny) { return $false }
-                if (($_.FileSystemRights -band [System.Security.AccessControl.FileSystemRights]::FullControl) -eq 0) { return $false }
-                try {
-                    return ($_.IdentityReference.Translate([System.Security.Principal.SecurityIdentifier]) -eq $everyoneSid)
-                }
-                catch {
-                    return $false
-                }
-            }
-        )
-
-        foreach ($denyRule in $denyRules) {
-            $null = $acl.RemoveAccessRuleSpecific($denyRule)
-        }
-
-        Set-Acl -Path $StoreAppsDatabase -AclObject $acl -ErrorAction Stop | Out-Null
-    }
-    catch {
-        Write-Warning "Failed to normalize ACL for store database '$StoreAppsDatabase': $($_.Exception.Message)"
-    }
-
-    try {
-        Remove-Item -Path $StoreAppsDatabase -Force -ErrorAction Stop
+        Assert-ProfilePathNotRedirected -Path $StoreAppsDatabase
+        # The rights administrators have on the folder allow this despite the deny rule on the file.
+        # Remove-Item -Force would fail, because it changes the attributes of the file first.
+        [System.IO.File]::Delete($StoreAppsDatabase)
         Write-Host "Re-enabled Microsoft Store search suggestions for user $userName"
         return $true
     }

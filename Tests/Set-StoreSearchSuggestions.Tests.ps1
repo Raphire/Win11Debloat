@@ -1,24 +1,16 @@
 BeforeAll {
     function Get-UserDirectory { param($userName, $fileName) }
     function Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) }
-    function takeown { param([Parameter(ValueFromRemainingArguments)]$Arguments) }
-    function icacls { param([Parameter(ValueFromRemainingArguments)]$Arguments) }
     function New-TestStoreDatabaseAcl {
         param([object[]]$Access = @())
 
         $acl = [PSCustomObject]@{
             Access = $Access
             AddedRules = [System.Collections.Generic.List[object]]::new()
-            RemovedRules = [System.Collections.Generic.List[object]]::new()
         }
         $acl | Add-Member -MemberType ScriptMethod -Name SetAccessRule -Value {
             param($Rule)
             $this.AddedRules.Add($Rule)
-        }
-        $acl | Add-Member -MemberType ScriptMethod -Name RemoveAccessRuleSpecific -Value {
-            param($Rule)
-            $this.RemovedRules.Add($Rule)
-            return $true
         }
         return $acl
     }
@@ -114,7 +106,7 @@ Describe 'Set-StoreSearchSuggestionsDisabled' {
         Should -Invoke New-Item -Times 1 -Exactly -ParameterFilter { $ItemType -eq 'File' }
         Should -Invoke New-Item -Times 1 -Exactly -ParameterFilter { $Path -eq 'C:\Users\Alice\AppData\Local\Packages' -and $ItemType -eq 'Directory' -and $Force }
         Should -Invoke New-Item -Times 1 -Exactly -ParameterFilter { $Path -eq 'C:\Users\Alice\AppData\Local\Packages\store.db' -and $ItemType -eq 'File' -and $Force }
-        Should -Invoke Set-Acl -Times 1 -Exactly -ParameterFilter { $Path -eq 'C:\Users\Alice\AppData\Local\Packages\store.db' -and $AclObject -eq $acl }
+        Should -Invoke Set-Acl -Times 1 -Exactly -ParameterFilter { $LiteralPath -eq 'C:\Users\Alice\AppData\Local\Packages\store.db' -and $AclObject -eq $acl }
         $acl.AddedRules | Should -HaveCount 1
     }
 
@@ -166,77 +158,87 @@ Describe 'Set-StoreSearchSuggestionsDisabled' {
 Describe 'Set-StoreSearchSuggestionsEnabled' {
     BeforeEach {
         $script:Params = @{}
-        Mock Test-Path { $false }
-        Mock Get-Acl { throw 'A missing database should return before ACL access.' }
-        Mock Remove-Item { throw 'A missing database should not be removed.' }
         Mock Write-Host {}
+        Mock Write-Warning {}
+        $script:storeFolder = Join-Path $TestDrive ("Users\Alice-" + [guid]::NewGuid().ToString('N').Substring(0, 8) + '\AppData\Local\LocalState')
+        New-Item -ItemType Directory -Path $script:storeFolder -Force | Out-Null
+        $script:storeDatabase = Join-Path $script:storeFolder 'store.db'
     }
 
     It 'does nothing when the Store database does not exist' {
-        Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase 'C:\Users\Alice\AppData\Local\Packages\store.db' | Should -BeTrue
+        Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase $script:storeDatabase | Should -BeTrue
 
-        Should -Invoke Get-Acl -Times 0 -Exactly
-        Should -Invoke Remove-Item -Times 0 -Exactly
+        Should -Invoke Write-Warning -Times 0 -Exactly
     }
 
     It 'does not touch an existing database in WhatIf mode' {
         $script:Params = @{ WhatIf = $true }
-        Mock Test-Path { throw 'WhatIf should return before filesystem access.' }
-        Mock takeown { throw 'WhatIf should not take ownership.' }
-        Mock icacls { throw 'WhatIf should not change ACLs.' }
+        Set-Content -LiteralPath $script:storeDatabase -Value 'database'
 
-        Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase 'C:\Users\Alice\AppData\Local\Packages\store.db' | Should -BeTrue
+        Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase $script:storeDatabase | Should -BeTrue
 
-        Should -Invoke Test-Path -Times 0 -Exactly
-        Should -Invoke takeown -Times 0 -Exactly
-        Should -Invoke icacls -Times 0 -Exactly
+        Test-Path -LiteralPath $script:storeDatabase | Should -BeTrue
     }
 
-    It 'normalizes the ACL and removes an existing database' {
-        $acl = New-TestStoreDatabaseAcl
-        Mock Test-Path { $true }
-        Mock takeown {}
-        Mock icacls {}
-        Mock Get-Acl { $acl }
-        Mock Set-Acl {}
-        Mock Remove-Item {}
+    It 'removes a database that denies everyone access' {
+        Set-Content -LiteralPath $script:storeDatabase -Value 'database'
+        Set-StoreSearchSuggestionsDisabled -StoreAppsDatabase $script:storeDatabase | Should -BeTrue
+        { [System.IO.File]::ReadAllText($script:storeDatabase) } | Should -Throw
 
-        Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase 'C:\Users\Alice\AppData\Local\Packages\store.db' | Should -BeTrue
+        Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase $script:storeDatabase | Should -BeTrue
 
-        Should -Invoke takeown -Times 1 -Exactly
-        Should -Invoke icacls -Times 1 -Exactly
-        Should -Invoke Get-Acl -Times 1 -Exactly
-        Should -Invoke Set-Acl -Times 1 -Exactly
-        Should -Invoke Remove-Item -Times 1 -Exactly -ParameterFilter { $Path -eq 'C:\Users\Alice\AppData\Local\Packages\store.db' -and $Force -and $ErrorAction -eq 'Stop' }
-    }
-
-    It 'continues removing an existing database when ACL normalization fails' {
-        Mock Test-Path { $true }
-        Mock takeown {}
-        Mock icacls {}
-        Mock Get-Acl { throw 'access denied' }
-        Mock Set-Acl { throw 'Set-Acl must not run after Get-Acl fails.' }
-        Mock Remove-Item {}
-        Mock Write-Warning {}
-
-        Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase 'C:\Users\Alice\AppData\Local\Packages\store.db' | Should -BeTrue
-
-        Should -Invoke Write-Warning -Times 1 -Exactly
-        Should -Invoke Set-Acl -Times 0 -Exactly
-        Should -Invoke Remove-Item -Times 1 -Exactly
+        Test-Path -LiteralPath $script:storeDatabase | Should -BeFalse
     }
 
     It 'returns false when the database cannot be removed' {
-        $acl = New-TestStoreDatabaseAcl
-        Mock Test-Path { $true }
-        Mock takeown {}
-        Mock icacls {}
-        Mock Get-Acl { $acl }
-        Mock Set-Acl {}
-        Mock Remove-Item { throw 'database is locked' }
-        Mock Write-Warning {}
+        Set-Content -LiteralPath $script:storeDatabase -Value 'database'
+        $handle = [System.IO.File]::Open($script:storeDatabase, 'Open', 'Read', 'None')
+        try {
+            Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase $script:storeDatabase | Should -BeFalse
+        }
+        finally {
+            $handle.Dispose()
+        }
 
-        Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase 'C:\Users\Alice\AppData\Local\Packages\store.db' | Should -BeFalse
-        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -match 'Failed to remove.*database is locked' }
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -match 'Failed to remove' }
+    }
+}
+
+Describe 'Store folder check before each change' {
+    BeforeEach {
+        $script:Params = @{}
+        Mock Write-Host {}
+        Mock Write-Warning {}
+        Mock Get-Acl { New-TestStoreDatabaseAcl }
+        Mock Set-Acl {}
+        Mock New-Item {}
+        $script:storeDatabase = 'C:\Users\Alice\AppData\Local\LocalState\store.db'
+        $script:checks = 0
+    }
+
+    It 'stops when check <FailingCheck> fails while the database <State>' -ForEach @(
+        @{ FailingCheck = 2; State = 'and its folder are missing'; Exists = $false; NewItems = 0 }
+        @{ FailingCheck = 3; State = 'and its folder are missing'; Exists = $false; NewItems = 1 }
+        @{ FailingCheck = 4; State = 'and its folder are missing'; Exists = $false; NewItems = 2 }
+        @{ FailingCheck = 2; State = 'exists'; Exists = $true; NewItems = 0 }
+    ) {
+        Mock Test-Path { $Exists }
+        Mock Test-ProfilePathRedirected { $script:checks++; $script:checks -ge $FailingCheck }
+
+        Set-StoreSearchSuggestionsDisabled -StoreAppsDatabase $script:storeDatabase | Should -BeFalse
+
+        Should -Invoke New-Item -Times $NewItems -Exactly
+        Should -Invoke Set-Acl -Times 0 -Exactly
+    }
+
+    It 'does not remove the database when the folder changes after the first check' {
+        $database = Join-Path $TestDrive 'Users\Bob\AppData\Local\store.db'
+        [System.IO.Directory]::CreateDirectory((Split-Path $database)) | Out-Null
+        Set-Content -LiteralPath $database -Value 'database'
+        Mock Test-ProfilePathRedirected { $script:checks++; $script:checks -gt 1 }
+
+        Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase $database | Should -BeFalse
+
+        Test-Path -LiteralPath $database | Should -BeTrue
     }
 }

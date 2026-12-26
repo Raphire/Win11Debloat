@@ -58,6 +58,7 @@ function Replace-StartMenuForAllUsers {
     # Create folder if it doesn't exist
     if (-not (Test-Path -LiteralPath $defaultStartMenuPath)) {
         try {
+            Assert-ProfilePathNotRedirected -Path $defaultStartMenuPath
             New-Item $defaultStartMenuPath -ItemType Directory -Force -ErrorAction Stop | Out-Null
             Write-Host "Created LocalState folder for default user profile"
         }
@@ -165,16 +166,19 @@ function Replace-StartMenu {
                 $backupFileName = "Win11Debloat-StartBackup-$($backupTime.ToString('yyyyMMdd_HHmmss', $culture)).bak"
                 $backupBinFile = Join-Path $startMenuDir $backupFileName
 
+                Assert-ProfilePathNotRedirected -Path $startMenuBinFile, $backupBinFile
                 Copy-Item -LiteralPath $startMenuBinFile -Destination $backupBinFile -Force -ErrorAction Stop
                 Write-Verbose "Start menu backup for user $userName saved to $backupFileName"
             }
         }
         else {
             Write-Host "Unable to find original start2.bin file for user $userName, no backup was created for this user" -ForegroundColor Yellow
+            Assert-ProfilePathNotRedirected -Path $startMenuBinFile
             New-Item -ItemType File -Path $startMenuBinFile -Force -ErrorAction Stop | Out-Null
         }
 
         # Copy template file
+        Assert-ProfilePathNotRedirected -Path $startMenuBinFile
         Copy-Item -LiteralPath $startMenuTemplate -Destination $startMenuBinFile -Force -ErrorAction Stop
     }
     catch {
@@ -374,6 +378,35 @@ function Get-StartMenuBackupPath {
 
 <#
     .SYNOPSIS
+    Moves a start2.bin file to a safety copy in the same folder and returns the path of the copy.
+
+    .DESCRIPTION
+    The copy is named Win11Debloat-StartRestore-*.bak, so that it is never
+    found as a backup by an automatic restore. Throws when the file cannot be
+    moved or the name is already taken.
+#>
+function Move-StartMenuToSafetyCopy {
+    param(
+        [Parameter(Mandatory)]
+        [string]$StartMenuBinFile
+    )
+
+    $safetyCopyName = "Win11Debloat-StartRestore-$(Get-Date -Format 'yyyyMMdd_HHmmss').bak"
+    $safetyCopy = Join-Path (Split-Path $StartMenuBinFile -Parent) $safetyCopyName
+
+    # Moving would overwrite an earlier safety copy, or put the file inside a folder or linked folder
+    if (Test-Path -LiteralPath $safetyCopy) {
+        throw "The safety copy $safetyCopyName already exists."
+    }
+    Assert-ProfilePathNotRedirected -Path $StartMenuBinFile, $safetyCopy
+    Move-Item -LiteralPath $StartMenuBinFile -Destination $safetyCopy -Force -ErrorAction Stop
+
+    return $safetyCopy
+}
+
+
+<#
+    .SYNOPSIS
     Restores a user's start menu from a backup file.
 
     .DESCRIPTION
@@ -425,9 +458,6 @@ function Restore-StartMenuFromBackup {
             }
         }
     }
-    $restoreTimestamp = Get-Date -Format 'yyyyMMdd_HHmmss'
-    $restoreBackupFileName = "Win11Debloat-StartRestore-$restoreTimestamp.bak"
-    $currentBinBackup = Join-Path (Split-Path $StartMenuBinFile -Parent) $restoreBackupFileName
 
     if ([string]::IsNullOrWhiteSpace($backupBinFile)) {
         return [PSCustomObject]@{
@@ -474,16 +504,14 @@ function Restore-StartMenuFromBackup {
         }
     }
 
-    $movedAside = $false
+    $safetyCopy = $null
     try {
         if (Test-Path -LiteralPath $StartMenuBinFile) {
-            # Moving would overwrite an earlier safety copy, or put the file inside a folder or linked folder
-            if (Test-Path -LiteralPath $currentBinBackup) {
-                throw "The safety copy $restoreBackupFileName already exists."
-            }
-            Move-Item -LiteralPath $StartMenuBinFile -Destination $currentBinBackup -Force -ErrorAction Stop
-            $movedAside = $true
+            $safetyCopy = Move-StartMenuToSafetyCopy -StartMenuBinFile $StartMenuBinFile
         }
+
+        Assert-ProfilePathNotRedirected -Path $StartMenuBinFile
+        if ($checkBackupForLinks) { Assert-ProfilePathNotRedirected -Path $backupBinFile }
 
         # Literal, so that a name with [ ] cannot copy another file than the one checked above
         Copy-Item -LiteralPath $backupBinFile -Destination $StartMenuBinFile -Force -ErrorAction Stop
@@ -495,12 +523,13 @@ function Restore-StartMenuFromBackup {
     }
     catch {
         $failure = $_.Exception.Message
-        if ($movedAside) {
+        if ($safetyCopy) {
             try {
-                Move-Item -LiteralPath $currentBinBackup -Destination $StartMenuBinFile -Force -ErrorAction Stop
+                Assert-ProfilePathNotRedirected -Path $StartMenuBinFile, $safetyCopy
+                Move-Item -LiteralPath $safetyCopy -Destination $StartMenuBinFile -Force -ErrorAction Stop
             }
             catch {
-                $failure += " (the previous layout is kept in $restoreBackupFileName)"
+                $failure += " (the previous layout is kept in $(Split-Path $safetyCopy -Leaf))"
             }
         }
 
@@ -551,10 +580,10 @@ function Restore-StartMenu {
     Iterates over every existing user profile and restores each user's
     start2.bin from the latest backup in their LocalState folder. The Default
     user profile is restored from its own backup as well. When it has none, or
-    when BackupFilePath is given, its start2.bin file (which was previously
-    copied from a template) is removed instead, so that new profiles revert to
-    the system default start menu. It is left alone when its backups cannot be
-    read or the given backup file is not valid.
+    when BackupFilePath is given, its start2.bin file is moved to a
+    Win11Debloat-StartRestore-*.bak safety copy instead, so that new profiles
+    revert to the system default start menu. It is left alone when its backups
+    cannot be read or the given backup file is not valid.
 
     .PARAMETER BackupFilePath
     Path to the backup file to restore from. If omitted, automatically
@@ -639,7 +668,9 @@ function Restore-StartMenuForAllUsers {
             }
             else {
                 try {
-                    Remove-Item -LiteralPath $defaultStartMenuBinFile -Force -ErrorAction Stop
+                    # Without a backup, this layout may come from the PC maker or an administrator, so keep a copy
+                    $safetyCopy = Move-StartMenuToSafetyCopy -StartMenuBinFile $defaultStartMenuBinFile
+                    Write-Host "The previous start menu layout of the default user profile is kept in $safetyCopy"
                     $results += [PSCustomObject]@{
                         UserName = 'Default'
                         Result   = $true

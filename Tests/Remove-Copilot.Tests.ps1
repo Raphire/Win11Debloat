@@ -131,22 +131,26 @@ Describe 'Copilot removal in a run' {
         Should -Invoke Write-Error -Times 1 -Exactly
     }
 
-    It 'schedules nothing with -<Option> when <Case>, and still verifies it' -ForEach @(
+    It 'schedules only the local ID with -<Option> when <Case>' -ForEach @(
         foreach ($option in 'User', 'Sysprep') {
             @{ Option = $option; Case = 'the Store ID removed Copilot'; Store = 0; Local = -1978335212 }
             @{ Option = $option; Case = 'only the local ID removed Copilot'; Store = -1978335212; Local = 0 }
             @{ Option = $option; Case = 'Copilot was not installed'; Store = -1978335212; Local = -1978335212 }
+            @{ Option = $option; Case = 'WinGet reported success but Copilot remains installed'; Store = 0; Local = 0; Listed = 'ARP\Machine\X86\Microsoft Copilot' }
         }
     ) {
-        $script:Params[$Option] = 'Bob'
+        $script:Params[$Option] = if ($Option -eq 'User') { 'Bob' } else { $true }
         $script:storeExitCode = $Store
         $script:localExitCode = $Local
-        $script:output = @('Failed when searching source: msstore', 'Failed when searching source: winget')
+        if ($Listed) { $script:listAfter += $Listed }
 
         Invoke-AllChanges
 
-        Should -Invoke Set-RunOnceWingetTask -Times 0 -Exactly
-        Should -Invoke Get-WingetInstalledApps -Times 1 -Exactly
+        Should -Invoke Invoke-NonBlocking -Times 2 -Exactly
+        Should -Invoke Set-RunOnceWingetTask -Times 1 -Exactly
+        Should -Invoke Set-RunOnceWingetTask -Times 1 -Exactly -ParameterFilter { $Target.AllUsers -and $appId -eq 'ARP\Machine\X86\Microsoft Copilot' }
+        Should -Invoke Get-WingetInstalledApps -Times 0 -Exactly
+        $script:WingetDeferredRemovals.Keys | Should -Contain 'ARP\Machine\X86\Microsoft Copilot'
         $script:AppRemovalFailures | Should -Be 0
     }
 

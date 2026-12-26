@@ -32,12 +32,12 @@ function Remove-Copilot {
 
     $storeId = 'XP9CXNGPPJ97XX'
     if ($app -eq $storeId) {
-        if ($script:WingetInstalled) { $null = Remove-WinGetApp -app $app -targetUser $targetUser -Scheduling Never }
+        if ($script:WingetInstalled) { $null = Remove-WinGetApp -app $app -targetUser $targetUser -SkipScheduling }
         return (New-AppRemovalOutcome -AppId $app)
     }
 
     # The outcome is the last value, so stray output cannot get in the way of changing it.
-    $outcome = Remove-WinGetApp -app $app -targetUser $targetUser -Scheduling IfNeeded | Select-Object -Last 1
+    $outcome = Remove-WinGetApp -app $app -targetUser $targetUser | Select-Object -Last 1
     $outcome.DisplayName = 'Microsoft Copilot'
     # WinGet lists the desktop version by its Store ID when it installed that version itself.
     $outcome.InstalledIds = @($storeId, $app)

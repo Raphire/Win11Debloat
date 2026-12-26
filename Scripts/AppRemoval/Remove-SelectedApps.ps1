@@ -240,10 +240,8 @@ function New-AppRemovalOutcome {
     .PARAMETER DeferredOperations
     Extra registry operations for each profile when the uninstall is deferred.
 
-    .PARAMETER Scheduling
-    Always schedules the uninstall as described above. IfNeeded is for an app that is only ever
-    installed for the whole PC: it schedules nothing when the direct uninstall succeeded or did not
-    find the app, because that already covers every profile. Never schedules nothing at all.
+    .PARAMETER SkipScheduling
+    Skip the sign-in uninstall when another ID handles it for the same installation.
 
     .PARAMETER targetUser
     Target scope: "AllUsers", "CurrentUser", or a specific username. Defaults to the
@@ -259,8 +257,7 @@ function Remove-WinGetApp {
         [string]$app,
         [int]$TimeoutSeconds = 120,
         [object[]]$DeferredOperations = @(),
-        [ValidateSet('Always', 'IfNeeded', 'Never')]
-        [string]$Scheduling = 'Always',
+        [switch]$SkipScheduling,
         [string]$targetUser = (Get-TargetUserForAppRemoval)
     )
 
@@ -321,11 +318,10 @@ function Remove-WinGetApp {
 
     # APPINSTALLER_CLI_ERROR_NO_APPLICATIONS_FOUND (0x8A150014)
     $notFound = $exitCode -eq -1978335212
-    $removedForEveryone = $Scheduling -eq 'IfNeeded' -and ($exitCode -eq 0 -or ($notFound -and -not $sourceFailed))
 
     $deferred = $false
     $scheduleSucceeded = $true
-    if ($Scheduling -ne 'Never' -and ($userScopeBlocked -or ($targetsOtherProfile -and -not $removedForEveryone))) {
+    if (-not $SkipScheduling -and ($userScopeBlocked -or $targetsOtherProfile)) {
         if (-not $userScopeBlocked) {
             $targetDescription = if ($runOnceTarget.AllUsers) { 'all users' } else { "user $($runOnceTarget.UserName)" }
             Write-Host "Adding RunOnce uninstall for $app for $targetDescription..."

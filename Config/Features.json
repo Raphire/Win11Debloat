@@ -511,6 +511,7 @@
         "Microsoft.Copilot",
         "XP9CXNGPPJ97XX"
       ],
+      "RemoveAppsForAllUsers": true,
       "MinVersion": 22621,
       "MaxVersion": null
     },
@@ -623,6 +624,7 @@
       "RemoveApps": [
         "Microsoft.BingSearch"
       ],
+      "RemoveAppsForAllUsers": true,
       "MinVersion": null,
       "MaxVersion": null
     },
@@ -896,6 +898,7 @@
         "MicrosoftWindows.Client.WebExperience",
         "Microsoft.WidgetsPlatformRuntime"
       ],
+      "RemoveAppsForAllUsers": true,
       "DisableWhenApplied": true,
       "MinVersion": null,
       "MaxVersion": null

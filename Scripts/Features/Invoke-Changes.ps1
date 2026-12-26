@@ -6,7 +6,8 @@
         Runs the declared steps in order and stops at the first one that fails:
         1. RegistryKey: imports the .reg file.
         2. ApplyFunction: runs a function from Feature-Actions.ps1's allowlist.
-        3. RemoveApps: removes a fixed list of app packages.
+        3. RemoveApps: removes a fixed list of app packages, for all users when
+           RemoveAppsForAllUsers is set and otherwise for the app-removal target.
         Returns $true when every step succeeds; otherwise $false.
 #>
 function Invoke-FeatureApply {
@@ -41,7 +42,10 @@ function Invoke-FeatureApply {
             if (-not $succeeded) { return $false }
         }
 
-        if ($feature.RemoveApps) { return (Remove-SelectedApps @($feature.RemoveApps)) }
+        if ($feature.RemoveApps) {
+            $targetUser = if ($feature.RemoveAppsForAllUsers) { 'AllUsers' } else { Get-TargetUserForAppRemoval }
+            return (Remove-SelectedApps @($feature.RemoveApps) -targetUser $targetUser)
+        }
         return $true
     }
     catch {

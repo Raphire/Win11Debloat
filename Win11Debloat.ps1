@@ -430,6 +430,7 @@ if (-not $script:WingetInstalled) {
 ##################################################################################################################
 
 # App removal functions
+. "$PSScriptRoot/Scripts/AppRemoval/Test-ChromiumUninstallSuccess.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Invoke-ForceRemoveEdge.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Get-PrimaryAppId.ps1"
 . "$PSScriptRoot/Scripts/AppRemoval/Remove-SelectedApps.ps1"

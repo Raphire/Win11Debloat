@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Desabilitar Microsoft Copilot",
-      "ToolTip": "Isto desabilitará e desinstalará o Microsoft Copilot, o assistente de IA integrado do Windows.",
+      "ToolTip": "Isto desabilitará o Microsoft Copilot, o assistente de IA integrado do Windows, e o desinstalará para todos os usuários.",
       "ApplyText": "Desabilitando Microsoft Copilot",
       "UndoLabel": "Habilitar Microsoft Copilot",
       "ApplyUndoText": "Habilitando Microsoft Copilot"
@@ -190,7 +190,7 @@
     },
     "DisableBing": {
       "Label": "Desabilitar pesquisa web do Bing e integração do Copilot na pesquisa",
-      "ToolTip": "Isto desabilitará os resultados da pesquisa web do Bing e a integração do Copilot na experiência de pesquisa do Windows. Esta funcionalidade usa políticas, então algumas configurações podem aparecer esmaecidas ou exibir \"Gerenciado pela sua organização\".",
+      "ToolTip": "Isto desabilitará os resultados da pesquisa web do Bing e a integração do Copilot na pesquisa do Windows. Também removerá o app Bing Search para todos os usuários. Esta funcionalidade usa políticas, então algumas configurações podem aparecer esmaecidas ou exibir \"Gerenciado pela sua organização\".",
       "ApplyText": "Desabilitando pesquisa web do Bing e integração do Copilot na pesquisa do Windows",
       "UndoLabel": "Habilitar pesquisa web do Bing e integração do Copilot na pesquisa",
       "ApplyUndoText": "Habilitando pesquisa web do Bing e integração do Copilot na pesquisa do Windows"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "Desabilitar widgets na barra de tarefas e tela de bloqueio",
-      "ToolTip": "Isto desabilitará as funcionalidades de widgets no Windows, incluindo o botão de widgets na barra de tarefas e os widgets que podem aparecer na tela de bloqueio.",
+      "ToolTip": "Isto desabilitará os widgets na barra de tarefas e na tela de bloqueio, desinstalando os apps de widgets para todos os usuários.",
       "ApplyText": "Desabilitando widgets na barra de tarefas e tela de bloqueio"
     },
     "HideChat": {

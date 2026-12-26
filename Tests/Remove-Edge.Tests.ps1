@@ -11,6 +11,7 @@ BeforeAll {
     function Test-AppInWingetList { param($appId, $InstalledList) }
     function Reset-InstalledAppxNameCache {}
     function Get-FriendlyTargetUserName { 'all users' }
+    function Get-TargetUserForAppRemoval { 'AllUsers' }
     function Generate-AppsList { @('Microsoft.Edge', 'XPFFTQ037JWMHS') }
     function Get-Translation { param($Key, $Field, $Section, $FormatArgs) $Key }
 }

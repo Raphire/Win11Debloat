@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Microsoft Copilot deaktivieren",
-      "ToolTip": "Hiermit wird Microsoft Copilot, der integrierte KI-Assistent von Windows, deaktiviert und deinstalliert.",
+      "ToolTip": "Hiermit wird Microsoft Copilot, der integrierte KI-Assistent von Windows, deaktiviert und für alle Benutzer deinstalliert.",
       "ApplyText": "Microsoft Copilot wird deaktiviert",
       "UndoLabel": "Microsoft Copilot aktivieren",
       "ApplyUndoText": "Microsoft Copilot wird aktiviert"
@@ -190,7 +190,7 @@
     },
     "DisableBing": {
       "Label": "Bing-Websuche und Copilot-Integration in der Suche deaktivieren",
-      "ToolTip": "Hiermit werden Bing-Websuchergebnisse und die Copilot-Integration in der Windows-Suche ausgeschaltet. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
+      "ToolTip": "Hiermit werden Bing-Websuchergebnisse und die Copilot-Integration in der Windows-Suche ausgeschaltet. Außerdem wird die Bing-Suche-App für alle Benutzer entfernt. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Bing-Websuche und Copilot-Integration in der Windows-Suche werden deaktiviert",
       "UndoLabel": "Bing-Websuche und Copilot-Integration in der Suche aktivieren",
       "ApplyUndoText": "Bing-Websuche und Copilot-Integration in der Windows-Suche werden aktiviert"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "Widgets in Taskleiste und Sperrbildschirm deaktivieren",
-      "ToolTip": "Hiermit werden die Widgets-Funktionen in Windows deaktiviert, einschließlich der Widgets-Schaltfläche in der Taskleiste und der Widgets, die auf dem Sperrbildschirm angezeigt werden können.",
+      "ToolTip": "Hiermit werden Widgets in der Taskleiste und auf dem Sperrbildschirm deaktiviert, indem die Widget-Apps für alle Benutzer deinstalliert werden.",
       "ApplyText": "Widgets in Taskleiste und Sperrbildschirm werden deaktiviert"
     },
     "HideChat": {

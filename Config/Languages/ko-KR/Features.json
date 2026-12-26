@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Microsoft Copilot 사용 안 함",
-      "ToolTip": "Windows에 기본 제공되는 AI 도우미인 Microsoft Copilot을 사용하지 않도록 설정하고 제거합니다.",
+      "ToolTip": "Windows에 기본 제공되는 AI 도우미인 Microsoft Copilot을 사용하지 않도록 설정하고 모든 사용자에 대해 제거합니다.",
       "ApplyText": "Microsoft Copilot 사용 안 함 설정 중",
       "UndoLabel": "Microsoft Copilot 사용",
       "ApplyUndoText": "Microsoft Copilot 사용 설정 중"
@@ -190,7 +190,7 @@
     },
     "DisableBing": {
       "Label": "검색에서 Bing 웹 검색 및 Copilot 통합 사용 안 함",
-      "ToolTip": "Windows 검색 환경에서 Bing 웹 검색 결과와 Copilot 통합을 끕니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
+      "ToolTip": "Windows 검색에서 Bing 웹 검색 결과와 Copilot 통합을 끕니다. 또한 모든 사용자에 대해 Bing Search 앱을 제거합니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
       "ApplyText": "Windows 검색의 Bing 웹 검색 및 Copilot 통합 사용 안 함 설정 중",
       "UndoLabel": "검색에서 Bing 웹 검색 및 Copilot 통합 사용",
       "ApplyUndoText": "Windows 검색의 Bing 웹 검색 및 Copilot 통합 사용 설정 중"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "작업 표시줄 및 잠금 화면의 위젯 사용 안 함",
-      "ToolTip": "작업 표시줄의 위젯 단추와 잠금 화면에 표시될 수 있는 위젯을 포함하여 Windows의 위젯 기능을 사용하지 않도록 설정합니다.",
+      "ToolTip": "모든 사용자에 대해 위젯 관련 앱을 제거하여 작업 표시줄과 잠금 화면의 위젯을 사용하지 않도록 설정합니다.",
       "ApplyText": "작업 표시줄 및 잠금 화면의 위젯 사용 안 함 설정 중"
     },
     "HideChat": {

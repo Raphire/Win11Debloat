@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Microsoft Copilot を無効にする",
-      "ToolTip": "Windows に組み込まれている AI アシスタントである Microsoft Copilot を無効化し、アンインストールします。",
+      "ToolTip": "Windows に組み込まれている AI アシスタントである Microsoft Copilot を無効にし、すべてのユーザーからアンインストールします。",
       "ApplyText": "Microsoft Copilot を無効にしています",
       "UndoLabel": "Microsoft Copilot を有効にする",
       "ApplyUndoText": "Microsoft Copilot を有効にしています"
@@ -190,7 +190,7 @@
     },
     "DisableBing": {
       "Label": "検索での Bing Web 検索と Copilot 連携を無効にする",
-      "ToolTip": "Windows の検索エクスペリエンスにおける Bing Web 検索結果と Copilot 連携をオフにします。この機能はポリシーを使用するため、一部の設定が灰色で表示されたり、「組織によって管理されています」と表示されたりする場合があります。",
+      "ToolTip": "Windows 検索での Bing Web 検索結果と Copilot 連携をオフにします。また、Bing Search アプリをすべてのユーザーから削除します。この機能はポリシーを使用するため、一部の設定が灰色で表示されたり、「組織によって管理されています」と表示されたりする場合があります。",
       "ApplyText": "Windows 検索での Bing Web 検索と Copilot 連携を無効にしています",
       "UndoLabel": "検索での Bing Web 検索と Copilot 連携を有効にする",
       "ApplyUndoText": "Windows 検索での Bing Web 検索と Copilot 連携を有効にしています"
@@ -355,7 +355,7 @@
     },
     "DisableWidgets": {
       "Label": "タスク バーとロック画面のウィジェットを無効にする",
-      "ToolTip": "タスク バーのウィジェット ボタンやロック画面に表示されるウィジェットなど、Windows のウィジェット機能を無効にします。",
+      "ToolTip": "ウィジェット関連のアプリをすべてのユーザーからアンインストールし、タスク バーとロック画面のウィジェットを無効にします。",
       "ApplyText": "タスク バーとロック画面のウィジェットを無効にしています"
     },
     "HideChat": {

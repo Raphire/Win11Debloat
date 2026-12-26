@@ -112,29 +112,27 @@ Describe 'Import-ConfigToParams' {
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*: DisableRecall, DisableSnapLayouts, DisableModernStandbyNetworking' }
     }
 
-    It '<Result> a config for <ConfigTarget> with <Passed>' -ForEach @(
-        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Passed = '-User alice'; Params = @{ User = 'alice' } }
-        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
-        @{ Result = 'refuses'; ConfigTarget = 'Sysprep'; Index = 2; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'refuses'; ConfigTarget = 'Sysprep'; Index = 2; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
-        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Passed = 'no target'; Params = @{} }
-        @{ Result = 'accepts'; ConfigTarget = 'Sysprep'; Index = 2; Passed = 'no target'; Params = @{} }
-        @{ Result = 'accepts'; ConfigTarget = 'the current user'; Index = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
-        @{ Result = 'accepts'; ConfigTarget = 'the current user'; Index = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
+    It 'uses <Expected> for a config for <ConfigTarget> with <Passed> (warnings: <Warnings>)' -ForEach @(
+        @{ ConfigTarget = 'alice'; Index = 1; Passed = 'no target'; Params = @{}; Expected = 'User=alice'; Warnings = 0 }
+        @{ ConfigTarget = 'alice'; Index = 1; Passed = '-User bob'; Params = @{ User = 'bob' }; Expected = 'User=bob'; Warnings = 1 }
+        @{ ConfigTarget = 'alice'; Index = 1; Passed = '-User Alice'; Params = @{ User = 'Alice' }; Expected = 'User=Alice'; Warnings = 0 }
+        @{ ConfigTarget = 'alice'; Index = 1; Passed = '-Sysprep'; Params = @{ Sysprep = $true }; Expected = 'Sysprep=True'; Warnings = 1 }
+        @{ ConfigTarget = 'Sysprep'; Index = 2; Passed = 'no target'; Params = @{}; Expected = 'Sysprep=True'; Warnings = 0 }
+        @{ ConfigTarget = 'Sysprep'; Index = 2; Passed = '-User bob'; Params = @{ User = 'bob' }; Expected = 'User=bob'; Warnings = 1 }
+        @{ ConfigTarget = 'Sysprep'; Index = 2; Passed = '-Sysprep'; Params = @{ Sysprep = $true }; Expected = 'Sysprep=True'; Warnings = 0 }
+        @{ ConfigTarget = 'the current user'; Index = 0; Passed = '-User bob'; Params = @{ User = 'bob' }; Expected = 'User=bob'; Warnings = 0 }
+        @{ ConfigTarget = 'the current user'; Index = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true }; Expected = 'Sysprep=True'; Warnings = 0 }
     ) {
         $script:Params = $Params.Clone()
         $path = Join-Path $TestDrive 'target.json'
         Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ "Some.App" ], "Deployment": [ { "Name": "UserSelectionIndex", "Value": ' + $Index + ' }, { "Name": "OtherUsername", "Value": "alice" }, { "Name": "AppRemovalScopeIndex", "Value": 0 } ] }')
+        Mock Write-Warning {}
 
-        if ($Result -eq 'refuses') {
-            { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Throw '*already sets the target user*'
-        }
-        else {
-            { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Not -Throw
-        }
+        Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
 
-        foreach ($name in $Params.Keys) { $script:Params[$name] | Should -Be $Params[$name] }
+        @('User', 'Sysprep' | Where-Object { $script:Params.ContainsKey($_) } | ForEach-Object { "$_=$($script:Params[$_])" }) | Should -Be $Expected
+        $script:Params['AppRemovalTarget'] | Should -Be 'AllUsers'
+        Should -Invoke Write-Warning -Times $Warnings -Exactly
     }
 
     Context 'Apps and app removal target from the command line' {
@@ -149,38 +147,44 @@ Describe 'Import-ConfigToParams' {
             }
         }
 
-        It 'refuses -AppRemovalTarget <Passed> with a config that has apps and scope <Scope>' -ForEach @(
-            @{ Passed = 'CurrentUser'; Scope = 0 }
-            @{ Passed = 'AllUsers'; Scope = 0 }
-            @{ Passed = 'AllUsers'; Scope = 1 }
-            @{ Passed = 'bob'; Scope = 2 }
+        It 'uses -AppRemovalTarget <Passed> with <Apps> in a config with scope <Scope> (warnings: <Warnings>)' -ForEach @(
+            @{ Passed = 'CurrentUser'; Apps = '"One.App"'; Scope = 0; Warnings = 1 }
+            @{ Passed = 'AllUsers'; Apps = '"One.App"'; Scope = 1; Warnings = 1 }
+            @{ Passed = 'bob'; Apps = '"One.App"'; Scope = 2; Warnings = 1 }
+            @{ Passed = 'allusers'; Apps = '"One.App"'; Scope = 0; Warnings = 0 }
+            @{ Passed = 'CurrentUser'; Apps = '"One.App"'; Scope = -1; Warnings = 0 }
+            @{ Passed = 'CurrentUser'; Apps = ''; Scope = 0; Warnings = 0 }
         ) {
-            $script:Params = @{ AppRemovalTarget = $Passed }
+            $script:Params = @{ RemoveApps = $true; AppRemovalTarget = $Passed }
+            Mock Write-Warning {}
 
-            { Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' $Scope) -CurrentBuild 22631 } | Should -Throw '*-AppRemovalTarget can not be used*'
+            Import-ConfigToParams -ConfigPath (New-AppConfig $Apps $Scope) -CurrentBuild 22631 | Out-Null
 
             $script:Params['AppRemovalTarget'] | Should -Be $Passed
+            Should -Invoke Write-Warning -Times $Warnings -Exactly
         }
 
-        It 'uses <Expected> for a config with apps and scope <Scope>' -ForEach @(
-            @{ Scope = 0; Expected = 'AllUsers' }
-            @{ Scope = 1; Expected = 'CurrentUser' }
-            @{ Scope = 2; Expected = 'alice' }
+        It 'removes apps for <Expected> with scope <Scope> in the config and -User "<User>"' -ForEach @(
+            @{ Scope = 0; User = ''; Expected = 'AllUsers' }
+            @{ Scope = 1; User = ''; Expected = 'CurrentUser' }
+            @{ Scope = 2; User = ''; Expected = 'alice' }
+            @{ Scope = 0; User = 'bob'; Expected = 'AllUsers' }
+            @{ Scope = 1; User = 'bob'; Expected = 'bob' }
+            @{ Scope = 2; User = 'bob'; Expected = 'bob' }
         ) {
-            Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' $Scope) -CurrentBuild 22631 | Out-Null
+            if ($User) { $script:Params = @{ User = $User } }
+
+            Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' $Scope) -CurrentBuild 22631 -WarningAction SilentlyContinue | Out-Null
 
             $script:Params['AppRemovalTarget'] | Should -Be $Expected
         }
 
-        It 'keeps -AppRemovalTarget with a config that has no <Missing>' -ForEach @(
-            @{ Missing = 'scope'; Apps = '"One.App"'; Scope = -1 }
-            @{ Missing = 'apps'; Apps = ''; Scope = 0 }
-        ) {
-            $script:Params = @{ RemoveApps = $true; AppRemovalTarget = 'CurrentUser' }
+        It 'needs -AppRemovalTarget for -Sysprep with a config that removes apps for one user (scope <Scope>)' -ForEach @(@{ Scope = 1 }, @{ Scope = 2 }) {
+            $script:Params = @{ Sysprep = $true }
+            { Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' $Scope) -CurrentBuild 22631 -WarningAction SilentlyContinue } | Should -Throw '*not possible with -Sysprep*Add -AppRemovalTarget AllUsers*'
 
-            Import-ConfigToParams -ConfigPath (New-AppConfig $Apps $Scope) -CurrentBuild 22631 | Out-Null
-
-            $script:Params['AppRemovalTarget'] | Should -Be 'CurrentUser'
+            $script:Params = @{ Sysprep = $true; AppRemovalTarget = 'AllUsers' }
+            { Import-ConfigToParams -ConfigPath (New-AppConfig '"One.App"' $Scope) -CurrentBuild 22631 -WarningAction SilentlyContinue } | Should -Not -Throw
         }
 
         It 'refuses -Apps "<Passed>" with a config that has apps' -ForEach @(@{ Passed = 'Two.App' }, @{ Passed = 'One.App' }, @{ Passed = 'Default' }) {

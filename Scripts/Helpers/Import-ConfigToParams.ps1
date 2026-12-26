@@ -53,8 +53,9 @@ function Get-ConfigDeploymentFlag {
         Imports valid application, tweak, and deployment selections from a configuration JSON file into active parameters.
 
     .DESCRIPTION
-        Warns about tweaks that this PC does not support. Throws when the file cannot be used, or when it sets
-        something that is also set by the active -User, -Sysprep, -Apps or -AppRemovalTarget parameter.
+        Warns about tweaks that this PC does not support. Throws when the file cannot be used, or when it contains
+        apps while the -Apps parameter is already active. The active -User, -Sysprep and -AppRemovalTarget parameters
+        take precedence over the file, with a warning when they replace another choice.
 #>
 function Import-ConfigToParams {
     param (
@@ -170,40 +171,42 @@ function Import-ConfigToParams {
             $importedItems++
         }
 
-        # The current user is the default in every exported config, so it does not count as a choice
-        if ([int]$deploymentLookup['UserSelectionIndex'] -ne 0 -and ($script:Params.ContainsKey('User') -or $script:Params.ContainsKey('Sysprep'))) {
-            throw "The config file already sets the target user, so -User and -Sysprep can not be used, no changes were made. Remove the parameter, or change the target user in the config file: $resolvedConfigPath"
+        # The command line decides who the changes are for, the file is only used for what is not passed
+        $otherUserName = "$($deploymentLookup['OtherUsername'])".Trim()
+        $passedTarget = if ($script:Params.ContainsKey('Sysprep')) { '-Sysprep' } elseif ($script:Params.ContainsKey('User')) { "-User $("$($script:Params['User'])".Trim())" }
+        $configTarget = switch ([int]$deploymentLookup['UserSelectionIndex']) {
+            1 { "-User $otherUserName" }
+            2 { '-Sysprep' }
         }
-
-        if ($deploymentLookup.ContainsKey('UserSelectionIndex')) {
-            switch ([int]$deploymentLookup['UserSelectionIndex']) {
-                1 {
-                    $otherUserName = if ($deploymentLookup.ContainsKey('OtherUsername')) { "$($deploymentLookup['OtherUsername'])".Trim() } else { '' }
-                    if (-not [string]::IsNullOrWhiteSpace($otherUserName)) {
-                        Add-Parameter 'User' $otherUserName
-                        $importedItems++
-                    }
-                }
-                2 {
-                    Add-Parameter 'Sysprep'
-                    $importedItems++
-                }
+        if ($configTarget) {
+            $importedItems++
+            if ($passedTarget) {
+                if ($passedTarget -ne $configTarget) { Write-Warning "Using $passedTarget from the command line instead of $configTarget from the config file." }
             }
+            elseif ($configTarget -eq '-Sysprep') { Add-Parameter 'Sysprep' }
+            else { Add-Parameter 'User' $otherUserName }
         }
 
         # The scope only has an effect when apps are removed
         if ($deploymentLookup.ContainsKey('AppRemovalScopeIndex') -and $script:Params.ContainsKey('RemoveApps')) {
             $importedItems++
-            if (-not $script:Params.ContainsKey('AppRemovalTarget')) {
-                Add-Parameter 'AppRemovalTarget' $(switch ([int]$deploymentLookup['AppRemovalScopeIndex']) {
-                    0 { 'AllUsers' }
-                    1 { 'CurrentUser' }
-                    2 { "$($deploymentLookup['OtherUsername'])".Trim() }
-                })
+            # A scope that is limited to the target user of the file moves along with -User
+            $scopeIndex = [int]$deploymentLookup['AppRemovalScopeIndex']
+            $configScope = if ($scopeIndex -eq 0) { 'AllUsers' }
+                elseif ($script:Params.ContainsKey('User')) { "$($script:Params['User'])".Trim() }
+                elseif ($scopeIndex -eq 1) { 'CurrentUser' }
+                else { $otherUserName }
+
+            if ($script:Params.ContainsKey('AppRemovalTarget')) {
+                # Every exported config has a scope, so without apps in the file it is not a choice that gets replaced
+                $passedScope = "$($script:Params['AppRemovalTarget'])".Trim()
+                if ($appIds.Count -gt 0 -and $passedScope -ne $configScope) { Write-Warning "Using -AppRemovalTarget $passedScope from the command line instead of $configScope from the config file." }
             }
-            # Every exported config has a scope, so without apps in the file it does not count as a choice
-            elseif ($appIds.Count -gt 0) {
-                throw "The config file already sets for which users its apps are removed, so -AppRemovalTarget can not be used, no changes were made. Remove the -AppRemovalTarget parameter, or change the app removal scope in the config file: $resolvedConfigPath"
+            elseif ($passedTarget -eq '-Sysprep' -and $configScope -ne 'AllUsers') {
+                throw "The config file removes apps for one user only, which is not possible with -Sysprep, no changes were made. Add -AppRemovalTarget AllUsers to remove them for all users, or change the app removal scope in the config file: $resolvedConfigPath"
+            }
+            else {
+                Add-Parameter 'AppRemovalTarget' $configScope
             }
         }
     }

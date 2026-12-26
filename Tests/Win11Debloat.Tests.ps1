@@ -407,17 +407,13 @@ $script:Features.NewerTweak.MinVersion = 26200
             $run.Text | Should -BeLike '*-User and -Sysprep*'
         }
 
-        It 'refuses a config with a target user together with <Name>' -ForEach @(
-            @{ Name = '-User'; Arguments = @{ User = 'bob' } }
-            @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true } }
-        ) {
-            $config = New-Config $telemetry '{ "Name": "UserSelectionIndex", "Value": 1 }, { "Name": "OtherUsername", "Value": "alice" }'
+        It 'uses the command line instead of the user and scope in a config' {
+            $config = New-Config $telemetry '{ "Name": "UserSelectionIndex", "Value": 1 }, { "Name": "OtherUsername", "Value": "Missing" }, { "Name": "AppRemovalScopeIndex", "Value": 0 }' '"One.App"'
 
-            $run = Invoke-Main ($Arguments + @{ Config = $config; Silent = $true })
+            $run = Invoke-Main @{ User = 'bob'; AppRemovalTarget = 'bob'; Config = $config } @{} ''
 
-            $run.ExitCode | Should -Be 1
-            $run.Calls | Should -HaveCount 0
-            $run.Text | Should -BeLike '*already sets the target user*'
+            $run.ExitCode | Should -Be 0
+            $run.Text | Should -BeLike "*Custom Mode*Using -User bob*instead of -User Missing*Using -AppRemovalTarget bob*instead of AllUsers*removing 'One.App' for 'bob'*"
         }
 
         It 'checks that the user from a config exists' {
@@ -463,30 +459,22 @@ $script:Features.NewerTweak.MinVersion = 26200
             }
         }
 
-        It 'refuses <Name> with a config that already sets it' -ForEach @(
-            @{ Name = '-AppRemovalTarget'; Arguments = @{ AppRemovalTarget = 'CurrentUser' } }
-            @{ Name = '-Apps'; Arguments = @{ RemoveApps = $true; Apps = 'Two.App' } }
-        ) {
-            $config = New-Config $telemetry '{ "Name": "AppRemovalScopeIndex", "Value": 0 }' '"One.App"'
-
-            $run = Invoke-Main ($Arguments + @{ Config = $config; Silent = $true })
+        It 'refuses -Apps with a config that contains apps' {
+            $run = Invoke-Main @{ RemoveApps = $true; Apps = 'Two.App'; Config = (New-Config $telemetry '' '"One.App"'); Silent = $true }
 
             $run.ExitCode | Should -Be 1
             $run.Calls | Should -HaveCount 0
-            $run.Text | Should -BeLike "*$Name can not be used*"
+            $run.Text | Should -BeLike '*-Apps can not be used*'
         }
 
-        It 'refuses <Name> with a config that removes apps for the current user only' -ForEach @(
-            @{ Name = '-User'; Arguments = @{ User = 'bob' } }
-            @{ Name = '-Sysprep'; Arguments = @{ Sysprep = $true } }
-        ) {
-            $config = New-Config $telemetry '{ "Name": "UserSelectionIndex", "Value": 0 }, { "Name": "AppRemovalScopeIndex", "Value": 1 }' '"One.App"'
+        It 'refuses -AppRemovalTarget CurrentUser with a config for another user' {
+            $config = New-Config $telemetry '{ "Name": "UserSelectionIndex", "Value": 1 }, { "Name": "OtherUsername", "Value": "alice" }' '"One.App"'
 
-            $run = Invoke-Main ($Arguments + @{ Config = $config; Silent = $true })
+            $run = Invoke-Main @{ AppRemovalTarget = 'CurrentUser'; Config = $config; Silent = $true }
 
             $run.ExitCode | Should -Be 1
             $run.Calls | Should -HaveCount 0
-            $run.Text | Should -BeLike "*app removal target is 'CurrentUser'*"
+            $run.Text | Should -BeLike "*changes target user 'alice'*'CurrentUser'*"
         }
 
         It 'removes <Expected> for -RemoveApps without -Apps and a config <Case>' -ForEach @(

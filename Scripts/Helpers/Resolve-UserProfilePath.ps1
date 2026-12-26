@@ -256,8 +256,7 @@ function Test-MachineIsDomainJoined {
     .DESCRIPTION
         On domain-joined machines Windows writes profile folders as
         user.CONTOSO; knowing the suffix lets a bare name match that folder.
-        Excluded on workgroup (USERDOMAIN == COMPUTERNAME) to avoid false
-        matches. Returns '' when not applicable.
+        Excluded on workgroup to avoid false matches. Returns '' when not applicable.
 
     .OUTPUTS
         System.String
@@ -268,17 +267,18 @@ function Get-ProfileFolderDomainSuffix {
     }
 
     $domain = $env:USERDOMAIN
-    if ([string]::IsNullOrWhiteSpace($domain)) {
-        # USERDOMAIN can be empty in restricted contexts; fall back to the
-        # cached NetBIOS label (single-label, safe as a folder suffix).
+    if ([string]::IsNullOrWhiteSpace($domain) -or $domain -ieq $env:COMPUTERNAME) {
+        # USERDOMAIN is empty in restricted contexts and names this PC for a
+        # local administrator; fall back to the cached NetBIOS label
+        # (single-label, safe as a folder suffix).
         $domain = $script:MachineNetBiosDomain
     }
     if ([string]::IsNullOrWhiteSpace($domain)) {
         return ''
     }
 
-    # USERDOMAIN == COMPUTERNAME means effectively standalone; a suffix here
-    # would produce false matches instead of disambiguation.
+    # A suffix equal to the computer name would produce false matches
+    # instead of disambiguation.
     if ($domain -ieq $env:COMPUTERNAME) {
         return ''
     }
@@ -403,8 +403,10 @@ function Test-UserNameMatchesProfileLeaf {
 
     .DESCRIPTION
         Accepts any equivalent candidate form so restore works across
-        sessions and join states. Workgroup stays a strict normalized equality
-        check to avoid broadening validation where suffixes aren't meaningful.
+        sessions and join states. Accounts from different domains can share
+        a name, so matching names are different when their SIDs differ.
+        Workgroup stays a strict normalized equality check to avoid
+        broadening validation where suffixes aren't meaningful.
 
     .PARAMETER UserNameA
         First user name to compare.
@@ -441,7 +443,9 @@ function Test-UserNameMatch {
     foreach ($a in $candidatesA) {
         foreach ($b in $candidatesB) {
             if ($a -ieq $b) {
-                return $true
+                $sidA = Resolve-UserSid -UserName $UserNameA
+                $sidB = Resolve-UserSid -UserName $UserNameB
+                return (-not $sidA -or -not $sidB -or $sidA -eq $sidB)
             }
         }
     }
@@ -627,6 +631,7 @@ function Try-ResolveSidFromProfileList {
         return $null
     }
 
+    $similarSid = $null
     try {
         $profileListPath = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList'
         foreach ($sidKey in @(Get-ChildItem -LiteralPath $profileListPath -ErrorAction Stop)) {
@@ -638,13 +643,12 @@ function Try-ResolveSidFromProfileList {
                 $leafName = Normalize-UserLookupValue -Value (Split-Path -Leaf $expandedPath)
 
                 foreach ($candidate in $lookupCandidates) {
-                    if (Test-MachineIsDomainJoined) {
-                        if (Test-UserNameMatchesProfileLeaf -UserName $candidate -ProfileLeaf $leafName) {
-                            return $sidKey.PSChildName
-                        }
-                    }
-                    elseif ($leafName -ieq $candidate) {
+                    if ($leafName -ieq $candidate) {
                         return $sidKey.PSChildName
+                    }
+                    # bob also matches bob.CONTOSO, but both folders can exist
+                    if (-not $similarSid -and (Test-MachineIsDomainJoined) -and (Test-UserNameMatchesProfileLeaf -UserName $candidate -ProfileLeaf $leafName)) {
+                        $similarSid = $sidKey.PSChildName
                     }
                 }
             }
@@ -657,7 +661,7 @@ function Try-ResolveSidFromProfileList {
         # Fallback handled by caller.
     }
 
-    return $null
+    return $similarSid
 }
 
 <#
@@ -749,12 +753,26 @@ function Get-QualifiedProcessIdentityName {
 
 <#
     .SYNOPSIS
+        Test whether a user name says which domain or PC it belongs to.
+#>
+function Test-UserNameIsQualified {
+    param(
+        [string]$UserName
+    )
+
+    return $UserName.Contains('\') -or $UserName.Contains('@')
+}
+
+<#
+    .SYNOPSIS
         Resolve a user name to its SID.
 
     .DESCRIPTION
-        Always qualifies the input first (DOMAIN\user) and resolves that form;
-        never guesses from a bare name on domain-joined boxes to avoid
-        same-named local SAM shadowing.
+        A qualified name (DOMAIN\user, .\user or user@domain) only resolves
+        to exactly that account, and is never matched by its last part. On
+        domain-joined boxes a bare name can be a domain or a local account:
+        the one with a profile on this PC is used. Throws when both have a
+        profile, unless one of them is the current process identity.
 
     .PARAMETER UserName
         User name to resolve. May be bare, DOMAIN\user, or user@domain.
@@ -773,89 +791,71 @@ function Resolve-UserSid {
         return $null
     }
 
-    $hasQualifiedIdentity = $candidateUserName.Contains('\') -or $candidateUserName.Contains('@')
-    $localNameSegment = Get-LocalUserNameSegment -UserName $candidateUserName
-    $leafNameCandidates = @()
-    if ($hasQualifiedIdentity -and -not [string]::IsNullOrWhiteSpace($localNameSegment) -and $localNameSegment -ine $candidateUserName) {
-        $leafNameCandidates = @($localNameSegment)
+    # Windows does not translate the .\user form
+    if ($candidateUserName.StartsWith('.\')) {
+        $candidateUserName = $env:COMPUTERNAME + $candidateUserName.Substring(1)
     }
 
-    # Unqualified inputs probe both the bare name and (for qualified inputs) the
-    # local leaf segment; qualified inputs pin to the caller's full form only.
-    $lookupCandidates = if ($hasQualifiedIdentity) {
-        @($candidateUserName)
-    }
-    else {
-        @($candidateUserName) + $leafNameCandidates | Select-Object -Unique
-    }
-
-    $profileHeuristicCandidates = if ($leafNameCandidates.Count -gt 0) {
-        $leafNameCandidates
-    }
-    else {
-        @($candidateUserName)
-    }
-
-    $cachedSid = Get-CachedResolvedUserSid -Candidates $lookupCandidates
+    $cachedSid = Get-CachedResolvedUserSid -Candidates @($candidateUserName)
     if ($cachedSid) {
         return $cachedSid
     }
 
-    # Step 1: derive the qualified form(s) to resolve; never guess from a bare
-    # name on domain-joined boxes (local SAM nameshare risk).
-    $qualifiedNamesToTry = New-Object 'System.Collections.Generic.List[string]'
-
-    if ($hasQualifiedIdentity) {
-        # Caller already qualified; honor verbatim.
-        [void]$qualifiedNamesToTry.Add($candidateUserName)
+    # Every result is cached under the given name only, because the names
+    # below can belong to different accounts.
+    if (Test-UserNameIsQualified -UserName $candidateUserName) {
+        $resolvedSid = Try-ResolveSidByNtAccount -UserName $candidateUserName
+        Set-ResolvedUserSidCache -Candidates @($candidateUserName) -Sid $resolvedSid
+        return $resolvedSid
     }
-    elseif (Test-MachineIsDomainJoined) {
-        # Prefer process identity (authoritative), then USERDOMAIN\input.
-        $processQualifiedName = Get-QualifiedProcessIdentityName -Candidate $candidateUserName
-        if (-not [string]::IsNullOrWhiteSpace($processQualifiedName)) {
-            [void]$qualifiedNamesToTry.Add($processQualifiedName)
-        }
 
+    # Step 1: derive the name(s) to resolve; never guess from a bare name on
+    # domain-joined boxes (local SAM nameshare risk).
+    $processQualifiedName = $null
+    $namesToTry = if (Test-MachineIsDomainJoined) {
+        # Prefer process identity (authoritative), then the domain, then this PC.
+        $processQualifiedName = Get-QualifiedProcessIdentityName -Candidate $candidateUserName
+        $processQualifiedName
         $domainSuffix = Get-ProfileFolderDomainSuffix
-        if (-not [string]::IsNullOrWhiteSpace($domainSuffix)) {
-            $domainQualifiedName = "$domainSuffix\$candidateUserName"
-            if (-not ($qualifiedNamesToTry -contains $domainQualifiedName)) {
-                [void]$qualifiedNamesToTry.Add($domainQualifiedName)
-            }
-        }
+        if (-not [string]::IsNullOrWhiteSpace($domainSuffix)) { "$domainSuffix\$candidateUserName" }
+        "$env:COMPUTERNAME\$candidateUserName"
     }
     else {
         # Workgroup: bare name is unambiguous.
-        [void]$qualifiedNamesToTry.Add($candidateUserName)
+        $candidateUserName
     }
 
-    # Step 2: resolve qualified form(s) via NTAccount.Translate.
-    foreach ($qualifiedName in $qualifiedNamesToTry) {
-        $resolvedSid = Try-ResolveSidByNtAccount -UserName $qualifiedName
-        if ($resolvedSid) {
-            $allCacheKeys = @($candidateUserName) + $qualifiedNamesToTry | Select-Object -Unique
-            Set-ResolvedUserSidCache -Candidates $allCacheKeys -Sid $resolvedSid
-            return $resolvedSid
-        }
+    # Step 2: resolve them via NTAccount.Translate. A domain user who never
+    # signed in here must not hide a local user with the same name.
+    $resolvedSids = @(foreach ($name in $namesToTry) { Try-ResolveSidByNtAccount -UserName $name })
+    $sidsWithProfile = @($resolvedSids |
+        Where-Object { Test-Path -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$_" } |
+        Select-Object -Unique)
+    if ($sidsWithProfile.Count -gt 1 -and -not $processQualifiedName) {
+        throw "Both a local and a domain user are named '$candidateUserName'. Use the full name instead: $(($namesToTry | Where-Object { $_ }) -join ' or ')"
+    }
+    $resolvedSid = $sidsWithProfile | Select-Object -First 1
+    if (-not $resolvedSid) { $resolvedSid = $resolvedSids | Select-Object -First 1 }
+    if ($resolvedSid) {
+        Set-ResolvedUserSidCache -Candidates @($candidateUserName) -Sid $resolvedSid
+        return $resolvedSid
     }
 
     # Step 3: local SAM fallback (workgroup only; skipped on domain to avoid
     # nameshare shadowing).
     if (-not (Test-MachineIsDomainJoined)) {
-        $resolvedSid = Try-ResolveSidByLocalLookup -Candidates $lookupCandidates
+        $resolvedSid = Try-ResolveSidByLocalLookup -Candidates @($candidateUserName)
         if ($resolvedSid) {
-            $allCacheKeys = @($candidateUserName) + $qualifiedNamesToTry | Select-Object -Unique
-            Set-ResolvedUserSidCache -Candidates $allCacheKeys -Sid $resolvedSid
+            Set-ResolvedUserSidCache -Candidates @($candidateUserName) -Sid $resolvedSid
             return $resolvedSid
         }
     }
 
     # Step 4: ProfileList leaf heuristic (last resort; disambiguates by
     # on-disk folder name, suffix-aware on domain boxes).
-    $resolvedSid = Try-ResolveSidFromProfileList -Candidates $profileHeuristicCandidates
+    $resolvedSid = Try-ResolveSidFromProfileList -Candidates @($candidateUserName)
     if ($resolvedSid) {
-        $allCacheKeys = @($candidateUserName) + $qualifiedNamesToTry | Select-Object -Unique
-        Set-ResolvedUserSidCache -Candidates $allCacheKeys -Sid $resolvedSid
+        Set-ResolvedUserSidCache -Candidates @($candidateUserName) -Sid $resolvedSid
         return $resolvedSid
     }
 
@@ -867,10 +867,10 @@ function Resolve-UserSid {
         Resolve a user name to a full profile context (name, SID, path).
 
     .DESCRIPTION
-        SID-keyed registry data first (authoritative), then on-disk path
-        probing so resolution still succeeds when the account or SID can't be
-        looked up (deleted account, restricted context). Returns $null if not
-        found.
+        SID-keyed registry data first (authoritative). On-disk path probing
+        is only used for a bare name whose account can't be looked up
+        (deleted account, restricted context), because a folder with the
+        same name can belong to another account. Returns $null if not found.
 
     .PARAMETER UserName
         User name whose profile context is required.
@@ -936,8 +936,12 @@ function Resolve-UserProfileContext {
             }
         }
         catch {
-            # Fall through to legacy path probing.
+            # The account has no known profile on this PC.
         }
+    }
+
+    if ($userSid -or (Test-UserNameIsQualified -UserName $candidateUserName)) {
+        return $null
     }
 
     foreach ($rootPath in $rootPaths) {
@@ -968,4 +972,28 @@ function Resolve-UserProfileContext {
     }
 
     return $null
+}
+
+<#
+    .SYNOPSIS
+        Return the full (DOMAIN\user or PC\user) name of a user.
+
+    .DESCRIPTION
+        Windows looks up a bare name on this PC first, while Resolve-UserSid can
+        choose the domain account. The full name is the same account for both.
+        Returns the name unchanged when it can't be resolved.
+#>
+function Get-QualifiedUserName {
+    param(
+        [Parameter(Mandatory)]
+        [string]$UserName
+    )
+
+    try {
+        $sid = [System.Security.Principal.SecurityIdentifier](Resolve-UserSid -UserName $UserName)
+        return $sid.Translate([System.Security.Principal.NTAccount]).Value
+    }
+    catch {
+        return $UserName
+    }
 }

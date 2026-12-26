@@ -194,3 +194,126 @@ Describe 'Resolve-UserSid' {
         { Invoke-DoEvents } | Should -Not -Throw
     }
 }
+
+Describe 'Users with the same name on a domain-joined PC' {
+    BeforeAll {
+        $environment = @{ COMPUTERNAME = $env:COMPUTERNAME; USERDOMAIN = $env:USERDOMAIN }
+        $accounts = @{ 'PC\bob' = 'S-local'; 'CONTOSO\bob' = 'S-contoso'; 'FABRIKAM\bob' = 'S-fabrikam' }
+        $folders = @{ 'S-local' = 'C:\Users\bob'; 'S-contoso' = 'C:\Users\bob.CONTOSO' }
+    }
+
+    BeforeEach {
+        $script:ResolvedUserSidCache = @{}
+        $script:MachineNetBiosDomain = 'CONTOSO'
+        $env:COMPUTERNAME = 'PC'
+        $env:USERDOMAIN = 'CONTOSO'
+        $runBy = 'CONTOSO\admin'
+        $profiles = @('S-local', 'S-contoso')
+
+        Mock Test-MachineIsDomainJoined { $true }
+        Mock Get-QualifiedProcessIdentityName { if ($Candidate -eq ($runBy -split '\\')[1]) { $runBy } }
+        Mock Try-ResolveSidByNtAccount { $accounts[$UserName] }
+        Mock Get-CimInstance {}
+        Mock Get-ChildItem {
+            foreach ($sid in $profiles) {
+                if ($LiteralPath -like 'Registry::*') { [PSCustomObject]@{ PSPath = "ProfileList\$sid"; PSChildName = $sid } }
+                else { [PSCustomObject]@{ Name = Split-Path $folders[$sid] -Leaf; FullName = $folders[$sid] } }
+            }
+        }
+        Mock Get-ItemPropertyValue { $folders[(Split-Path $LiteralPath -Leaf)] }
+        Mock Test-Path {
+            if ($LiteralPath -like 'Registry::*') { $profiles -contains ($LiteralPath -split '\\')[-1] }
+            else { $LiteralPath -like '?:\Users' -or @($profiles | ForEach-Object { $folders[$_] }) -contains $LiteralPath }
+        }
+    }
+
+    AfterEach {
+        foreach ($name in $environment.Keys) { [System.Environment]::SetEnvironmentVariable($name, $environment[$name]) }
+    }
+
+    It 'resolves <Name> to its own account' -ForEach @(
+        @{ Name = 'CONTOSO\bob'; Sid = 'S-contoso'; Folder = 'C:\Users\bob.CONTOSO' }
+        @{ Name = 'PC\bob'; Sid = 'S-local'; Folder = 'C:\Users\bob' }
+        @{ Name = '.\bob'; Sid = 'S-local'; Folder = 'C:\Users\bob' }
+    ) {
+        $context = Resolve-UserProfileContext -UserName $Name
+
+        $context.UserSid | Should -Be $Sid
+        $context.ProfilePath | Should -Be $Folder
+    }
+
+    It 'refuses a bare name when both a local and a domain user have a profile' {
+        { Resolve-UserProfileContext -UserName 'bob' } | Should -Throw "*local and a domain user are named 'bob'*CONTOSO\bob or PC\bob"
+        { Get-UserDirectory -userName 'bob' } | Should -Throw '*Use the full name*'
+    }
+
+    It 'uses the user who runs the script for their own bare name (<Runner>)' -ForEach @(
+        @{ Runner = 'CONTOSO\bob'; Sid = 'S-contoso' }
+        @{ Runner = 'PC\bob'; Sid = 'S-local' }
+    ) {
+        $runBy = $Runner
+
+        Resolve-UserSid -UserName 'bob' | Should -Be $Sid
+    }
+
+    It 'does not use the profile of the local bob for <Name>, <Case>' -ForEach @(
+        @{ Name = 'CONTOSO\bob'; Case = 'who never signed in' }
+        @{ Name = 'FABRIKAM\bob'; Case = 'who never signed in' }
+        @{ Name = 'CONTSO\bob'; Case = 'which does not exist' }
+        @{ Name = 'bob@fabrikam.com'; Case = 'which can not be looked up' }
+    ) {
+        $profiles = @('S-local')
+
+        Resolve-UserProfileContext -UserName $Name | Should -BeNullOrEmpty
+    }
+
+    It 'finds the local bob by name when the domain bob never signed in' {
+        $profiles = @('S-local')
+
+        $context = Resolve-UserProfileContext -UserName 'bob'
+
+        $context.UserSid | Should -Be 'S-local'
+        $context.ProfilePath | Should -Be 'C:\Users\bob'
+    }
+
+    It 'keeps the domain bob apart after bob was looked up by the local bob' {
+        $runBy = 'PC\bob'
+
+        Resolve-UserSid -UserName 'bob' | Should -Be 'S-local'
+        Resolve-UserSid -UserName 'CONTOSO\bob' | Should -Be 'S-contoso'
+    }
+
+    It 'finds a domain user by name when a local administrator runs the script' {
+        $env:USERDOMAIN = 'PC'
+        $runBy = 'PC\admin'
+        $profiles = @('S-contoso')
+
+        (Resolve-UserProfileContext -UserName 'bob').UserSid | Should -Be 'S-contoso'
+    }
+
+    It 'compares <A> and <B> as <Expected>' -ForEach @(
+        @{ A = 'CONTOSO\bob'; B = 'FABRIKAM\bob'; Expected = $false }
+        @{ A = 'PC\bob'; B = 'bob'; Expected = $false }
+        @{ A = 'CONTOSO\bob'; B = 'bob'; Expected = $true }
+        @{ A = 'bob.CONTOSO'; B = 'bob'; Expected = $true }
+    ) {
+        $runBy = 'CONTOSO\bob'
+
+        Test-UserNameMatch -UserNameA $A -UserNameB $B | Should -Be $Expected
+    }
+}
+
+Describe 'Get-QualifiedUserName' {
+    It 'returns the full name of the resolved account' {
+        Mock Resolve-UserSid { 'S-1-5-18' }
+        $expected = ([System.Security.Principal.SecurityIdentifier]'S-1-5-18').Translate([System.Security.Principal.NTAccount]).Value
+
+        Get-QualifiedUserName -UserName 'bob' | Should -Be $expected
+    }
+
+    It 'returns the given name when it can not be resolved' {
+        Mock Resolve-UserSid {}
+
+        Get-QualifiedUserName -UserName 'bob' | Should -Be 'bob'
+    }
+}

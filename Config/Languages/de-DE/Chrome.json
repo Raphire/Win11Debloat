@@ -181,6 +181,7 @@
   "RestoreInvalidBackupMessage": "Die ausgewählte Datei konnte nicht geladen werden:\n{0}",
   "RestoreNoBackupFoundTitle": "Keine Sicherung gefunden",
   "RestoreNoBackupFoundMessage": "Für {0} wurde keine Startmenü-Sicherungsdatei gefunden. Deaktivieren Sie „Startmenü-Sicherung automatisch suchen“, um eine Sicherungsdatei manuell auszuwählen.",
+  "RestoreNoRestorableChangesTitle": "Keine wiederherstellbaren Änderungen",
   "RestoreNoRestorableChangesError": "Die ausgewählte Sicherung enthält keine Änderungen, die wiederhergestellt werden können.",
   "RestoreSelectRegistryFileDialogTitle": "Registrierungssicherungsdatei auswählen",
   "RestoreSelectStartMenuFileDialogTitle": "Startmenü-Sicherungsdatei auswählen",

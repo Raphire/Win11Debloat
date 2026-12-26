@@ -180,6 +180,7 @@
   "RestoreInvalidBackupMessage": "無法載入選取的檔案：\n{0}",
   "RestoreNoBackupFoundTitle": "找不到備份",
   "RestoreNoBackupFoundMessage": "找不到 {0} 的開始功能表備份檔案。請取消勾選「自動尋找開始功能表備份」，改為手動選取備份檔案。",
+  "RestoreNoRestorableChangesTitle": "沒有可還原的變更",
   "RestoreNoRestorableChangesError": "選取的備份不包含任何可還原的變更。",
   "RestoreSelectRegistryFileDialogTitle": "選取登錄檔備份檔案",
   "RestoreSelectStartMenuFileDialogTitle": "選取開始功能表備份檔案",

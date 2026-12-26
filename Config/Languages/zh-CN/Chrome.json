@@ -180,6 +180,7 @@
   "RestoreInvalidBackupMessage": "无法加载所选文件：\n{0}",
   "RestoreNoBackupFoundTitle": "未找到备份",
   "RestoreNoBackupFoundMessage": "未找到{0}的开始菜单备份文件。取消勾选“自动查找开始菜单备份”可手动选择备份文件。",
+  "RestoreNoRestorableChangesTitle": "没有可恢复的更改",
   "RestoreNoRestorableChangesError": "所选备份中没有可恢复的更改。",
   "RestoreSelectRegistryFileDialogTitle": "选择注册表备份文件",
   "RestoreSelectStartMenuFileDialogTitle": "选择开始菜单备份文件",

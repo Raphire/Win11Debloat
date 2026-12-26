@@ -238,6 +238,13 @@ function Show-RestoreBackupDialog {
                 [string]$SelectedBackupFilePath
             )
 
+            if (@($SelectedBackup.RegistryKeys).Count -eq 0) {
+                $message = Get-Translation -Key 'RestoreNoRestorableChangesError'
+                Write-Warning $message
+                Show-MessageBox -Owner $window -Title (Get-Translation -Key 'RestoreNoRestorableChangesTitle') -Message $message -Button 'OK' -Icon 'Error' | Out-Null
+                return $false
+            }
+
             $createdText = if ([string]::IsNullOrWhiteSpace($SelectedBackup.CreatedAt)) {
                 Get-Translation -Key 'RestoreCreatedUnknown'
             }

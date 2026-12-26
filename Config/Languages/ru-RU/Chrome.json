@@ -183,6 +183,7 @@
   "RestoreInvalidBackupMessage": "Не удалось загрузить выбранный файл:\n{0}",
   "RestoreNoBackupFoundTitle": "Резервная копия не найдена",
   "RestoreNoBackupFoundMessage": "Файл резервной копии меню «Пуск» для {0} не найден. Чтобы выбрать файл резервной копии вручную, снимите флажок «Автоматически найти резервную копию меню „Пуск“».",
+  "RestoreNoRestorableChangesTitle": "Нет изменений для восстановления",
   "RestoreNoRestorableChangesError": "Выбранная резервная копия не содержит изменений, которые можно восстановить.",
   "RestoreSelectRegistryFileDialogTitle": "Выберите файл резервной копии реестра",
   "RestoreSelectStartMenuFileDialogTitle": "Выберите файл резервной копии меню «Пуск»",

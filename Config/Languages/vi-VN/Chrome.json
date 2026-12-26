@@ -191,6 +191,7 @@
   "RestoreInvalidBackupMessage": "Không thể đọc tệp đã chọn:\n{0}",
   "RestoreNoBackupFoundTitle": "Không tìm thấy bản sao lưu",
   "RestoreNoBackupFoundMessage": "Không tìm thấy tệp sao lưu menu Bắt đầu cho {0}. Bỏ chọn 'Tự động tìm bản sao lưu menu Bắt đầu' để chọn tệp sao lưu thủ công.",
+  "RestoreNoRestorableChangesTitle": "Không có thay đổi nào để khôi phục",
   "RestoreNoRestorableChangesError": "Bản sao lưu đã chọn không chứa thay đổi nào có thể khôi phục.",
   "RestoreSelectRegistryFileDialogTitle": "Chọn tệp sao lưu Sổ đăng ký",
   "RestoreSelectStartMenuFileDialogTitle": "Chọn tệp sao lưu menu Bắt đầu",

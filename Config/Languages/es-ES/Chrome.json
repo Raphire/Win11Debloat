@@ -181,6 +181,7 @@
   "RestoreInvalidBackupMessage": "No se ha podido cargar el archivo seleccionado:\n{0}",
   "RestoreNoBackupFoundTitle": "No hay copia de seguridad",
   "RestoreNoBackupFoundMessage": "No se encontró ningún archivo de copia de seguridad del menú Inicio para {0}. Desactive la opción «Buscar automáticamente la copia de seguridad del menú Inicio» para seleccionar un archivo manualmente.",
+  "RestoreNoRestorableChangesTitle": "No hay cambios que restaurar",
   "RestoreNoRestorableChangesError": "La copia de seguridad seleccionada no contiene ningún cambio que se pueda restaurar.",
   "RestoreSelectRegistryFileDialogTitle": "Seleccionar archivo de copia de seguridad del registro",
   "RestoreSelectStartMenuFileDialogTitle": "Seleccionar archivo de copia de seguridad del menú Inicio",

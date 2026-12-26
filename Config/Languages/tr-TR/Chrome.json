@@ -192,6 +192,7 @@
   "RestoreInvalidBackupMessage": "Seçilen dosya yüklenemedi:\n{0}",
   "RestoreNoBackupFoundTitle": "Yedek bulunamadı",
   "RestoreNoBackupFoundMessage": "{0} için Başlat menüsü yedek dosyası bulunamadı. Yedek dosyasını el ile seçmek için 'Başlat menüsü yedeğini otomatik bul' seçeneğinin işaretini kaldırın.",
+  "RestoreNoRestorableChangesTitle": "Geri yüklenebilecek değişiklik yok",
   "RestoreNoRestorableChangesError": "Seçilen yedekte geri yüklenebilecek bir değişiklik yok.",
   "RestoreSelectRegistryFileDialogTitle": "Kayıt defteri yedek dosyasını seçin",
   "RestoreSelectStartMenuFileDialogTitle": "Başlat menüsü yedek dosyasını seçin",

@@ -92,7 +92,9 @@ function Import-ConfigToParams {
     }
 
     $importedItems = 0
-    $appIds = @()
+    # Features that remove apps for the app removal target. Other tweaks, such as DisableWidgets, always remove their apps for all users.
+    $appRemovalFeatures = 'RemoveApps', 'RemoveGamingApps', 'RemoveHPApps'
+    $configRemovesApps = $false
 
     if ($configJson.Apps) {
         $appIds = @(
@@ -109,6 +111,7 @@ function Import-ConfigToParams {
 
             Add-Parameter 'RemoveApps'
             Add-Parameter 'Apps' ($appIds -join ',')
+            $configRemovesApps = $true
             $importedItems++
         }
     }
@@ -134,6 +137,7 @@ function Import-ConfigToParams {
             }
 
             Add-Parameter $setting.Name $true
+            if ($setting.Name -in $appRemovalFeatures) { $configRemovesApps = $true }
             $importedItems++
         }
 
@@ -188,7 +192,7 @@ function Import-ConfigToParams {
         }
 
         # The scope only has an effect when apps are removed
-        if ($deploymentLookup.ContainsKey('AppRemovalScopeIndex') -and $script:Params.ContainsKey('RemoveApps')) {
+        if ($deploymentLookup.ContainsKey('AppRemovalScopeIndex') -and ($appRemovalFeatures | Where-Object { $script:Params.ContainsKey($_) })) {
             $importedItems++
             $configScope = switch ([int]$deploymentLookup['AppRemovalScopeIndex']) {
                 0 { 'AllUsers' }
@@ -199,7 +203,7 @@ function Import-ConfigToParams {
             if ($script:Params.ContainsKey('AppRemovalTarget')) {
                 # Every exported config has a scope, so without apps in the file it is not a choice that gets replaced
                 $passedScope = "$($script:Params['AppRemovalTarget'])".Trim()
-                if ($appIds.Count -gt 0 -and $passedScope -ne $configScope) { Write-Warning "Using -AppRemovalTarget $passedScope from the command line instead of $configScope from the config file." }
+                if ($configRemovesApps -and $passedScope -ne $configScope) { Write-Warning "Using -AppRemovalTarget $passedScope from the command line instead of $configScope from the config file." }
             }
             else {
                 # A scope that is limited to the target user of the file moves along with -User

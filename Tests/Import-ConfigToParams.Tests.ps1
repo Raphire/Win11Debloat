@@ -188,6 +188,52 @@ Describe 'Import-ConfigToParams' {
             Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*-AppRemovalTarget AllUsers*instead of alice*' }
         }
 
+        It 'uses the scope for <Feature> without an app list (scope <Scope>, <Passed>)' -ForEach @(
+            foreach ($feature in 'RemoveGamingApps', 'RemoveHPApps') {
+                @{ Feature = $feature; Scope = 0; Passed = 'nothing passed'; Params = @{}; Expected = 'AllUsers'; Warnings = 0 }
+                @{ Feature = $feature; Scope = 1; Passed = 'nothing passed'; Params = @{}; Expected = 'CurrentUser'; Warnings = 0 }
+                @{ Feature = $feature; Scope = 2; Passed = 'nothing passed'; Params = @{}; Expected = 'alice'; Warnings = 0 }
+                @{ Feature = $feature; Scope = 1; Passed = '-User bob'; Params = @{ User = 'bob' }; Expected = 'bob'; Warnings = 0 }
+                @{ Feature = $feature; Scope = 0; Passed = '-AppRemovalTarget CurrentUser'; Params = @{ AppRemovalTarget = 'CurrentUser' }; Expected = 'CurrentUser'; Warnings = 1 }
+            }
+        ) {
+            $script:Params = $Params.Clone()
+            $script:Features[$Feature] = [PSCustomObject]@{ FeatureId = $Feature; MinVersion = $null; MaxVersion = $null }
+            $path = New-AppConfig '' $Scope
+            Set-Content -LiteralPath $path -Encoding UTF8 -Value ((Get-Content -LiteralPath $path -Raw) -replace 'DisableTelemetry', $Feature)
+            Mock Write-Warning {}
+
+            Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
+
+            $script:Params['AppRemovalTarget'] | Should -Be $Expected
+            Should -Invoke Write-Warning -Times $Warnings -Exactly
+        }
+
+        It 'uses the scope of a config without apps for -RemoveGamingApps from the command line' {
+            $script:Params = @{ RemoveGamingApps = $true }
+
+            Import-ConfigToParams -ConfigPath (New-AppConfig '' 2) -CurrentBuild 22631 | Out-Null
+
+            $script:Params['AppRemovalTarget'] | Should -Be 'alice'
+        }
+
+        It 'does not import a scope when only a tweak removes apps' {
+            $script:Features['DisableBing'] = [PSCustomObject]@{ FeatureId = 'DisableBing'; MinVersion = $null; MaxVersion = $null }
+            $path = New-AppConfig '' 2
+            Set-Content -LiteralPath $path -Encoding UTF8 -Value ((Get-Content -LiteralPath $path -Raw) -replace 'DisableTelemetry', 'DisableBing')
+
+            Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
+
+            $script:Params.ContainsKey('AppRemovalTarget') | Should -BeFalse
+        }
+
+        It 'knows every feature with its own app list' {
+            $catalog = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\Config\Features.json') -Raw -Encoding UTF8 | ConvertFrom-Json).Features
+
+            @($catalog | Where-Object { $_.RemoveApps } | ForEach-Object { $_.FeatureId } | Sort-Object) |
+                Should -Be @('DisableBing', 'DisableCopilot', 'DisableWidgets', 'RemoveGamingApps', 'RemoveHPApps') -Because 'a new feature must be added to $appRemovalFeatures in Import-ConfigToParams, unless it removes its apps for all users'
+        }
+
         It 'refuses -Apps "<Passed>" with a config that has apps' -ForEach @(@{ Passed = 'Two.App' }, @{ Passed = 'One.App' }, @{ Passed = 'Default' }) {
             $script:Params = @{ Apps = $Passed }
 

@@ -273,7 +273,7 @@ $script:ModernStandbySupported = $true
 $script:WingetInstalled = -not $behavior.NoWinGet
 $script:SavedSettingsFilePath = $savedSettingsPath
 $script:Features = @{}
-foreach ($id in 'DisableTelemetry', 'NewerTweak') { $script:Features[$id] = [PSCustomObject]@{ FeatureId = $id; MinVersion = $null; MaxVersion = $null } }
+foreach ($id in 'DisableTelemetry', 'NewerTweak', 'RemoveGamingApps') { $script:Features[$id] = [PSCustomObject]@{ FeatureId = $id; MinVersion = $null; MaxVersion = $null } }
 $script:Features.NewerTweak.MinVersion = 26200
 '@
             Get-MainScriptText '^\$script:ControlParams =' '^\$script:ControlParams ='
@@ -499,6 +499,18 @@ $script:Features.NewerTweak.MinVersion = 26200
             $run.ExitCode | Should -Be 1
             $run.Calls | Should -HaveCount 0
             $run.Text | Should -BeLike "*changes target user 'alice'*'CurrentUser'*"
+        }
+
+        It 'limits RemoveGamingApps to the user in the config, and refuses it with -Sysprep' {
+            $config = New-Config '{ "Name": "RemoveGamingApps", "Value": true }' '{ "Name": "UserSelectionIndex", "Value": 1 }, { "Name": "OtherUsername", "Value": "bob" }, { "Name": "AppRemovalScopeIndex", "Value": 2 }'
+
+            $run = Invoke-Main @{ Config = $config; Silent = $true }
+            $sysprep = Invoke-Main @{ Config = $config; Sysprep = $true; Silent = $true }
+
+            $run.ExitCode | Should -Be 0
+            $run.Text | Should -BeLike "*removing '' for 'bob'*"
+            $sysprep.ExitCode | Should -Be 1
+            $sysprep.Calls | Should -HaveCount 0
         }
 
         It 'removes <Expected> for -RemoveApps without -Apps and a config <Case>' -ForEach @(

@@ -1338,9 +1338,14 @@ Describe 'Remove-OneDrive' {
             $script:WingetDeferredRemovals['Microsoft.OneDrive'] | Should -Be 'OtherUsers'
         }
 
-        It 'continues with the next user after a failure' {
-            $script:profiles[1].SID = 'S-1-5-21-0-0-0-1002'
+        It 'continues with the next user after <Case>' -ForEach @(
+            @{ Case = 'an unknown account'; FirstSid = 'S-1-5-21-0-0-0-1002' }
+            @{ Case = 'a failed registry write'; FirstSid = 'S-1-5-19' }
+        ) {
+            $script:profiles[1].SID = $FirstSid
             $script:profiles += [PSCustomObject]@{ SID = 'S-1-5-18'; LocalPath = "$TestDrive\Other" }
+            $script:firstUser = ([Security.Principal.SecurityIdentifier]'S-1-5-19').Translate([Security.Principal.NTAccount]).Value
+            Mock Invoke-WithTargetUserHive { throw 'hive in use' } -ParameterFilter { $TargetUserName -eq $script:firstUser }
 
             (Remove-OneDrive -app 'Microsoft.OneDrive').Failed | Should -BeTrue
 
@@ -1351,7 +1356,9 @@ Describe 'Remove-OneDrive' {
         It 'changes no other profile when the run is cancelled during a direct uninstall that <Case>' -ForEach @(
             @{ Case = 'succeeds'; ExitCode = 0 }
             @{ Case = 'WinGet refuses'; ExitCode = -1978335107 }
+            @{ Case = 'succeeds with -Sysprep'; ExitCode = 0; Options = @{ Sysprep = $true } }
         ) {
+            if ($Options) { $script:Params = $Options }
             $script:exitCode = $ExitCode
             Mock Invoke-NonBlocking { $script:CancelRequested = $true; [PSCustomObject]@{ ExitCode = $script:exitCode; Output = @() } }
 
@@ -1496,6 +1503,16 @@ Describe 'AllUsers deferred WinGet profile enumeration' {
         $result.UserNames.Count | Should -Be 2
         $result.UserNames | Should -Contain 'Default'
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*S-1-5-21-0-0-0-1001*will not be scheduled*' }
+    }
+
+    It 'returns failure for a profile that cannot be read' {
+        Mock Test-Path { throw 'access denied' } -ParameterFilter { $LiteralPath -like '*\Resolved\*' -and $ErrorAction -eq 'Stop' }
+
+        $result = Get-RunOnceWingetTargetUserNames
+
+        $result.Success | Should -BeFalse
+        $result.UserNames | Should -Be @('Default')
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*S-1-5-18*will not be scheduled*access denied*' }
     }
 
     It 'returns failure when profile enumeration fails' {

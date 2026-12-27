@@ -633,12 +633,12 @@ function Get-RunOnceWingetTarget {
     .DESCRIPTION
     Lists resolvable accounts with non-special profiles containing NTUSER.DAT.
     Includes Default so the task also applies to profiles created later.
-    Profiles whose SIDs cannot be resolved are skipped with a warning and mark
-    the result incomplete.
+    Profiles that cannot be read or whose SIDs cannot be resolved are skipped with a
+    warning and mark the result incomplete.
 
     .OUTPUTS
     System.Management.Automation.PSCustomObject. UserNames contains account names
-    and Default. Success is false if enumeration or any SID translation fails.
+    and Default. Success is false if enumeration, reading a profile or any SID translation fails.
 #>
 function Get-RunOnceWingetTargetUserNames {
     $targetUsers = New-Object 'System.Collections.Generic.List[string]'
@@ -652,20 +652,19 @@ function Get-RunOnceWingetTargetUserNames {
                 continue
             }
 
-            $hivePath = Join-Path $userProfile.LocalPath 'NTUSER.DAT'
-            if (-not (Test-Path -LiteralPath $hivePath)) { continue }
-
             $sid = [string]$userProfile.SID
             if ($seenSids.ContainsKey($sid)) { continue }
 
             try {
+                # Stop on errors, so that a profile that cannot be read is not skipped silently.
+                if (-not (Test-Path -LiteralPath (Join-Path $userProfile.LocalPath 'NTUSER.DAT') -ErrorAction Stop)) { continue }
                 $accountName = ([System.Security.Principal.SecurityIdentifier]$sid).Translate(
                     [System.Security.Principal.NTAccount]
                 ).Value
             }
             catch {
                 $allSucceeded = $false
-                Write-Warning "The deferred AllUsers WinGet uninstall may be incomplete: unable to resolve account name for profile SID '$sid'. This profile will not be scheduled. $_"
+                Write-Warning "The deferred AllUsers WinGet uninstall may be incomplete: unable to read the profile or resolve the account name for SID '$sid'. This profile will not be scheduled. $_"
                 continue
             }
 

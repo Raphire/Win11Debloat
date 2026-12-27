@@ -99,6 +99,44 @@ Describe 'Test-FeatureApplied - special features' {
     }
 }
 
+Describe 'Test-FeatureApplied - Store search suggestions' {
+    BeforeAll {
+        # Compare with the real catalog entry and registry file
+        . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-RegFileOperations.ps1')
+        . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Registry-PathHelpers.ps1')
+        $catalog = Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\Config\Features.json') -Raw | ConvertFrom-Json
+        $script:storeFeature = $catalog.Features | Where-Object FeatureId -eq 'DisableStoreSearchSuggestions'
+    }
+
+    BeforeEach {
+        $script:Params = @{}
+        $script:RegfilesPath = Join-Path $PSScriptRoot '..\Regfiles'
+        $script:Features = @{ DisableStoreSearchSuggestions = $script:storeFeature }
+    }
+
+    It 'returns <Expected> when store.db is blocked: <Blocked>, and the setting is: <Setting>' -ForEach @(
+        @{ Blocked = $false; Setting = 0; Expected = $true }
+        @{ Blocked = $false; Setting = 1; Expected = $false }
+        @{ Blocked = $false; Setting = $null; Expected = $false }
+        @{ Blocked = $false; Setting = 'missing key'; Expected = $false }
+        @{ Blocked = $true; Setting = 0; Expected = $true }
+        @{ Blocked = $true; Setting = 1; Expected = $true }
+        @{ Blocked = $true; Setting = $null; Expected = $true }
+    ) {
+        $key = if ($Setting -eq 'missing key') { $null }
+        elseif ($null -eq $Setting) { New-CurrentStateRegistryKey }
+        else {
+            New-CurrentStateRegistryKey -Values @{ IsStoreSuggestionsEnabled = $Setting } -Kinds @{ IsStoreSuggestionsEnabled = [Microsoft.Win32.RegistryValueKind]::DWord }
+        }
+        $root = [PSCustomObject]@{ Key = $key }
+        $root | Add-Member ScriptMethod OpenSubKey { param($path, $writable) if ($path -eq 'Software\Microsoft\Windows\CurrentVersion\SearchSettings') { $this.Key } }
+        Mock Get-RegistryRootKey { $root }
+        Mock Test-StoreSearchSuggestionsDisabled { $Blocked }
+
+        Test-FeatureApplied -FeatureId 'DisableStoreSearchSuggestions' | Should -Be $Expected
+    }
+}
+
 Describe 'Test-FeatureApplied - registry preconditions' {
     BeforeEach {
         $script:Params = @{}

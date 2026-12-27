@@ -14,6 +14,7 @@ BeforeAll {
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Registry-BackupValidation.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Restore-RegistryApplyState.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Restore-RegistryBackup.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\GUI\Restore-BackupDialogFeatureLists.ps1')
     function Test-RunningAsSystem { $false }
     $script:LanguagesPath = Join-Path $PSScriptRoot '..\Config\Languages'
     $script:Lang = Import-LanguageFile -LanguageCode 'en-US'
@@ -76,5 +77,62 @@ Describe 'Registry backup from capture to restore' {
             }
         }
         finally { $key.Close() }
+    }
+
+    It 'backs up and restores the Store search setting after <Action>, for <Target>' -ForEach @(
+        @{ Action = 'apply'; Target = "CurrentUser:$env:USERNAME"; UserHive = $false; Before = $null }
+        @{ Action = 'apply'; Target = "CurrentUser:$env:USERNAME"; UserHive = $false; Before = 1 }
+        @{ Action = 'undo'; Target = "CurrentUser:$env:USERNAME"; UserHive = $false; Before = 0 }
+        @{ Action = 'apply'; Target = 'User:bob'; UserHive = $true; Before = $null }
+        @{ Action = 'apply'; Target = 'DefaultUserProfile'; UserHive = $true; Before = $null }
+    ) {
+        $script:Params = @{}
+        $script:RegistryBackupsPath = Join-Path $TestDrive 'Backups'
+        $script:RegfilesPath = Join-Path $PSScriptRoot '..\Regfiles'
+        $script:Features = @{}
+        foreach ($feature in (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\Config\Features.json') -Raw | ConvertFrom-Json).Features) {
+            $script:Features[$feature.FeatureId] = $feature
+        }
+        # Every hive points to the test key, so that the real registry file cannot change the real setting.
+        $script:hiveRoot = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey("$script:TestSubKey\Hive")
+        Mock Get-RegistryRootKey { $script:hiveRoot }
+        Mock Invoke-WithLoadedRestoreHive { & $ScriptBlock $ArgumentObject }
+        Mock Test-TargetUserName { [PSCustomObject]@{ IsValid = $true } }
+        Mock Get-RegistryBackupTargetDescription { $Target }
+        Mock Test-UserNameMatch { $true }
+        Mock Write-Host {}
+
+        $feature = $script:Features['DisableStoreSearchSuggestions']
+        $prefix = if ($UserHive) { 'default\' } else { '' }
+        $settingPath = "${prefix}Software\Microsoft\Windows\CurrentVersion\SearchSettings"
+        try {
+            $key = $script:hiveRoot.CreateSubKey($settingPath)
+            $key.SetValue('IsWebSuggestionsEnabled', 1, 'DWord')
+            if ($null -ne $Before) { $key.SetValue('IsStoreSuggestionsEnabled', $Before, 'DWord') }
+
+            $backupPath = if ($Action -eq 'apply') { New-RegistrySettingsBackup -ActionableKeys @($feature.FeatureId) }
+            else {
+                New-RegistrySettingsBackup -ActionableKeys @() -ExtraFeatures @([PSCustomObject]@{
+                    FeatureId = $feature.FeatureId; RegistryKey = (Resolve-UndoRegFilePath $feature.RegistryUndoKey)
+                })
+            }
+            $backupPath | Should -Not -BeNullOrEmpty
+            $key.SetValue('IsStoreSuggestionsEnabled', $(if ($Action -eq 'apply') { 0 } else { 1 }), 'DWord')
+
+            $backup = Import-RegistryBackup -FilePath $backupPath
+            $backup.SkippedEntryCount | Should -Be 0
+            $lists = Get-RestoreBackupFeatureLists -SelectedBackup $backup -Features $script:Features
+            $lists.NonRevertible | Should -HaveCount 0
+            $(if ($Action -eq 'apply') { $lists.Reverted } else { $lists.Reapplied }) | Should -HaveCount 1
+            (Restore-RegistryBackupState -Backup $backup).Result | Should -BeTrue
+
+            $key.GetValue('IsStoreSuggestionsEnabled') | Should -Be $Before
+            $key.GetValue('IsWebSuggestionsEnabled') | Should -Be 1
+        }
+        finally {
+            if ($key) { $key.Close() }
+            $script:hiveRoot.Close()
+            [Microsoft.Win32.Registry]::CurrentUser.DeleteSubKeyTree("$script:TestSubKey\Hive", $false)
+        }
     }
 }

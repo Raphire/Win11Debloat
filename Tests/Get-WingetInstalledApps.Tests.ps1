@@ -47,41 +47,43 @@ Describe 'Get-WingetInstalledApps' {
         Should -Invoke Remove-Job -Times 1 -Exactly -ParameterFilter { -not $Force }
     }
 
-    It 'returns an empty collection for a valid table with no data rows' {
+    It 'rejects the entire inventory for <Case>' -ForEach @(
+        @{ Case = 'no rows'; Rows = @() }
+        @{ Case = 'only a malformed row'; Rows = @('malformed-row') }
+        @{ Case = 'a partial table'; Rows = @('Contoso App  Contoso.App  1.0', 'malformed-row') }
+        @{ Case = 'a missing ID with a source'; Rows = @('Contoso App               1.0      winget') }
+        @{ Case = 'a missing version with a source'; Rows = @('Contoso App  Contoso.App           winget') }
+        @{ Case = 'a shifted ID with a missing version and a source'; Rows = @(('{0,-14}{1,-12}{2,-12}winget' -f 'Other', 'Other.App', '')) }
+        @{ Case = 'a missing version'; Rows = @('Contoso App  Contoso.App') }
+        @{ Case = 'a missing version after a double space in the name'; Rows = @('Contoso App  Contoso.App  1.0', 'Some  App    Microsoft.Ed') }
+        @{ Case = 'a version shifted into the ID field'; Rows = @('Microsoft Edge Microsoft.Edge  131.0   winget') }
+        @{ Case = 'a version joined to the ID'; Rows = @('Microsoft Edge  Microsoft.Edge 131.0   winget') }
+        @{ Case = 'a version joined to an aligned ID'; Rows = @(('{0,-13}{1,-13}winget' -f 'Contoso App', 'Test.App 1.0')) }
+    ) {
+        $script:table = @('Name         Id           Version', '---------------------------------') + $Rows
         $script:WingetTestJob = New-WingetTestJob
         Mock Start-Job { $script:WingetTestJob }
         Mock Wait-Job { $script:WingetTestJob }
-        Mock Receive-Job {
-            @(
-                'Name                              Id                              Version'
-                '-----------------------------------------------------------------------'
-            )
-        }
+        Mock Receive-Job { $script:table }
 
-        $result = @(Get-WingetInstalledApps)
-
-        $result | Should -HaveCount 1
-        @($result[0]).Count | Should -Be 0
+        $null -eq (Get-WingetInstalledApps) | Should -BeTrue
     }
 
-    It 'parses valid rows and skips malformed rows' {
-        $script:WingetTestJob = New-WingetTestJob
-        Mock Start-Job { $script:WingetTestJob }
-        Mock Wait-Job { $script:WingetTestJob }
-        Mock Receive-Job {
-            @(
-                'Name                              Id                              Version'
-                '-----------------------------------------------------------------------'
-                'Contoso App                       Contoso.App                     1.0'
-                'malformed-row'
-                'Fabrikam Tools                    Fabrikam.Tools                  2.0'
-            )
+    It 'rejects valid-looking output when winget list exits with an error inside the job' {
+        $script:startJobCommand = Get-Command Start-Job -CommandType Cmdlet
+        Mock Start-Job {
+            $script:WingetTestJob = & $script:startJobCommand -ScriptBlock $ScriptBlock -InitializationScript {
+                function winget {
+                    $global:LASTEXITCODE = 1
+                    'Name         Id           Version'
+                    '---------------------------------'
+                    'Contoso App  Contoso.App  1.0'
+                }
+            }
+            $script:WingetTestJob
         }
 
-        $result = @(Get-WingetInstalledApps)[0]
-
-        $result | Should -HaveCount 2
-        $result.Id | Should -Be @('Contoso.App', 'Fabrikam.Tools')
+        $null -eq (Get-WingetInstalledApps) | Should -BeTrue
     }
 
     It 'parses localized headers and long Unicode display names' {
@@ -122,6 +124,26 @@ Describe 'Get-WingetInstalledApps' {
                 '-----------------------------------------'
                 'Contoso      Contoso.App             1.0'
                 ([regex]::Unescape('\uC571\uC571\uC571\uC571 App') + ' MSIX\Contoso.Korean_1.0 1.0')
+            )
+        }
+        @{
+            # Older WinGet versions shorten long IDs
+            Case = 'app with a shortened ID'; Names = @('Contoso', 'Solitaire'); Ids = @('Contoso.App', "MSIX\Contoso.Sol$([char]0x2026)")
+            Table = @(
+                'Name      Id                Version'
+                '-----------------------------------'
+                'Contoso   Contoso.App       1.0'
+                "Solitaire MSIX\Contoso.Sol$([char]0x2026) 4.2"
+            )
+        }
+        @{
+            # A star is one character that takes two columns
+            Case = 'app with a star in its name'; Names = @('Contoso', "$([char]0x2B50) Notes"); Ids = @('Contoso.App', 'Contoso.Notes')
+            Table = @(
+                'Name     Id            Version'
+                '------------------------------'
+                'Contoso  Contoso.App   1.0'
+                "$([char]0x2B50) Notes Contoso.Notes 1.0"
             )
         }
         @{

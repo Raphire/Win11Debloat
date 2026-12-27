@@ -36,6 +36,22 @@ function Remove-Copilot {
         return (New-AppRemovalOutcome -AppId $app)
     }
 
+    # The default selection includes the desktop ID even on PCs without desktop Copilot.
+    # Its ARP ID names the machine-wide 32-bit uninstall key. Only skip a confirmed absence.
+    if (-not $script:WingetInstalled -and -not $script:Params.ContainsKey('User') -and
+        -not $script:Params.ContainsKey('Sysprep') -and -not (Get-RunOnceWingetTarget -targetUser $targetUser).IsOtherUser) {
+        $software = if ([Environment]::Is64BitProcess) { 'SOFTWARE\WOW6432Node' } else { 'SOFTWARE' }
+        try {
+            $null = Get-Item -LiteralPath "HKLM:\$software\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Copilot" -ErrorAction Stop
+        }
+        catch [System.Management.Automation.ItemNotFoundException] {
+            return (New-AppRemovalOutcome -AppId $app)
+        }
+        catch {
+            Write-Verbose "Could not check the desktop Copilot uninstall entry: $_"
+        }
+    }
+
     # The outcome is the last value, so stray output cannot get in the way of changing it.
     $outcome = Remove-WinGetApp -app $app -targetUser $targetUser | Select-Object -Last 1
     $outcome.DisplayName = 'Microsoft Copilot'

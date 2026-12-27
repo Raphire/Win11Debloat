@@ -140,7 +140,7 @@
     "Description": "Програма для карт та навігації (підтримку припинено)"
   },
   "Microsoft.WindowsSoundRecorder": {
-    "FriendlyName": "Запис голосу",
+    "FriendlyName": "Звукозаписувач",
     "Description": "Запис та відтворення аудіо з мікрофона"
   },
   "Microsoft.XboxApp": {
@@ -148,7 +148,7 @@
     "Description": "Стара програма-компаньйон консолі Xbox (підтримку припинено)"
   },
   "Microsoft.ZuneVideo": {
-    "FriendlyName": "Фільми й телепередачі",
+    "FriendlyName": "Фільми й телепрограми",
     "Description": "Програма для відтворення придбаного відеоконтенту (нові покупки та оренда припинені)"
   },
   "MicrosoftCorporationII.MicrosoftFamily": {
@@ -348,7 +348,7 @@
     "Description": "Ігрова програма Xbox для Windows, потрібна для встановлення деяких ігор для ПК"
   },
   "Microsoft.GetHelp": {
-    "FriendlyName": "Отримати довідку",
+    "FriendlyName": "Помічник",
     "Description": "Потрібна для деяких засобів усунення несправностей Windows 11 та звернень до підтримки"
   },
   "Microsoft.M365Companions": {
@@ -384,7 +384,7 @@
     "Description": "Клієнт віддаленого робочого столу (версія Microsoft Store; підтримку припинено)"
   },
   "Microsoft.ScreenSketch": {
-    "FriendlyName": "Ножиці",
+    "FriendlyName": "Засіб захоплення фрагментів",
     "Description": "Створення, коментування, збереження та поширення знімків екрана"
   },
   "Microsoft.StartExperiencesApp": {

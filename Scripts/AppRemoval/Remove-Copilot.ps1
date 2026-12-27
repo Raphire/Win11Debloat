@@ -11,6 +11,9 @@
         that ID is scheduled for a sign-in too: Windows runs all scheduled uninstalls at the same time, so
         a second one would only show a second admin prompt.
 
+        When WinGet is missing, a direct removal of the desktop version only fails if its uninstall
+        entry exists or cannot be checked.
+
     .PARAMETER app
         One of the Copilot package IDs from Apps.json.
 

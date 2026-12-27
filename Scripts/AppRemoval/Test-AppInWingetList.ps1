@@ -82,6 +82,9 @@ function Test-AppInWingetList {
 
     .PARAMETER InstalledList
     An array of PSCustomObject from Get-WingetInstalledApps.
+
+    .OUTPUTS
+    System.Boolean. $true when the app cannot be ruled out.
 #>
 function Test-AppInShortenedWingetId {
     param(

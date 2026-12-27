@@ -790,6 +790,19 @@ Describe 'Invoke-AllChanges' {
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*Microsoft.OneDrive*' }
     }
 
+    It 'keeps an unverified removal when the uninstall is only scheduled for other users' {
+        $script:Params = @{ CustomApply = $true }
+        $script:UndoParams = @{}
+        Mock Invoke-ApplyFeatures {
+            $script:WingetDeferredRemovals = @{ 'Microsoft.OneDrive' = 'OtherUsers' }
+            $script:AppRemovalIssues = @{ 'Microsoft.OneDrive' = 'Unverified' }
+        }
+
+        Invoke-AllChanges
+
+        $script:AppRemovalVerificationUnavailable | Should -BeTrue
+    }
+
     It 'warns when app removals could not be verified' {
         $script:Params = @{ CustomApply = $true }
         $script:UndoParams = @{}

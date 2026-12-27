@@ -229,6 +229,7 @@ function New-AppRemovalOutcome {
     WinGet can only uninstall for the account that runs it. The uninstall is scheduled for the next
     sign-in of the targeted users when another user is targeted, when WinGet refuses to uninstall a
     user-scope app as administrator, and when -User or -Sysprep is used.
+    Nothing is scheduled when the run was cancelled during the uninstall.
 
     .PARAMETER app
     The WinGet package ID to uninstall (e.g. 'Microsoft.BingNews').
@@ -321,7 +322,7 @@ function Remove-WinGetApp {
 
     $deferred = $false
     $scheduleSucceeded = $true
-    if (-not $SkipScheduling -and ($userScopeBlocked -or $targetsOtherProfile)) {
+    if (-not $SkipScheduling -and -not $script:CancelRequested -and ($userScopeBlocked -or $targetsOtherProfile)) {
         if (-not $userScopeBlocked) {
             $targetDescription = if ($runOnceTarget.AllUsers) { 'all users' } else { "user $($runOnceTarget.UserName)" }
             Write-Host "Adding RunOnce uninstall for $app for $targetDescription..."
@@ -632,12 +633,12 @@ function Get-RunOnceWingetTarget {
     .DESCRIPTION
     Lists resolvable accounts with non-special profiles containing NTUSER.DAT.
     Includes Default so the task also applies to profiles created later.
-    Profiles whose SIDs cannot be resolved are skipped with a warning and mark
-    the result incomplete.
+    Profiles that cannot be read or whose SIDs cannot be resolved are skipped with a
+    warning and mark the result incomplete.
 
     .OUTPUTS
     System.Management.Automation.PSCustomObject. UserNames contains account names
-    and Default. Success is false if enumeration or any SID translation fails.
+    and Default. Success is false if enumeration, reading a profile or any SID translation fails.
 #>
 function Get-RunOnceWingetTargetUserNames {
     $targetUsers = New-Object 'System.Collections.Generic.List[string]'
@@ -651,20 +652,19 @@ function Get-RunOnceWingetTargetUserNames {
                 continue
             }
 
-            $hivePath = Join-Path $userProfile.LocalPath 'NTUSER.DAT'
-            if (-not (Test-Path -LiteralPath $hivePath)) { continue }
-
             $sid = [string]$userProfile.SID
             if ($seenSids.ContainsKey($sid)) { continue }
 
             try {
+                # Stop on errors, so that a profile that cannot be read is not skipped silently.
+                if (-not (Test-Path -LiteralPath (Join-Path $userProfile.LocalPath 'NTUSER.DAT') -ErrorAction Stop)) { continue }
                 $accountName = ([System.Security.Principal.SecurityIdentifier]$sid).Translate(
                     [System.Security.Principal.NTAccount]
                 ).Value
             }
             catch {
                 $allSucceeded = $false
-                Write-Warning "The deferred AllUsers WinGet uninstall may be incomplete: unable to resolve account name for profile SID '$sid'. This profile will not be scheduled. $_"
+                Write-Warning "The deferred AllUsers WinGet uninstall may be incomplete: unable to read the profile or resolve the account name for SID '$sid'. This profile will not be scheduled. $_"
                 continue
             }
 

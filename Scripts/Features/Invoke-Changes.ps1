@@ -377,6 +377,8 @@ function Invoke-AllChanges {
         if ($issues[$primaryId] -ne 'Failed') { $issues[$primaryId] = $script:AppRemovalIssues[$id] }
     }
     foreach ($id in $script:WingetDeferredRemovals.Keys) {
+        # The current user is not covered by an uninstall that is only scheduled for other users.
+        if ($script:WingetDeferredRemovals[$id] -eq 'OtherUsers') { continue }
         $primaryId = Get-PrimaryAppId $id
         if ($issues[$primaryId] -eq 'Unverified') { $issues.Remove($primaryId) }
     }

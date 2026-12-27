@@ -810,3 +810,122 @@ Describe 'Start menu folder check before each change' {
         Test-Path -LiteralPath (Join-Path $script:otherFolder 'New') | Should -BeFalse
     }
 }
+
+Describe 'Start menu file replaced by a folder' {
+    BeforeEach {
+        $script:Params = @{}
+        Mock Write-Host {}
+        Mock Write-Warning {}
+        $script:usersRoot = Join-Path $TestDrive ([guid]::NewGuid().ToString('N').Substring(0, 8) + '\Users')
+        $script:localState = Join-Path $script:usersRoot 'Alice\AppData\Local\LocalState'
+        $script:defaultState = Join-Path $script:usersRoot 'Default\AppData\Local\LocalState'
+        $script:startMenuFile = Join-Path $script:localState 'start2.bin'
+        $script:defaultFile = Join-Path $script:defaultState 'start2.bin'
+        $script:templateFile = Join-Path $TestDrive 'template.bin'
+        New-Item -ItemType Directory -Path $script:localState, $script:defaultState -Force | Out-Null
+        Set-Content -LiteralPath $script:templateFile -Value 'template'
+        Mock Get-UserDirectory { param($userName) Join-Path $script:usersRoot "$userName\AppData\Local\LocalState" }
+
+        function Get-AllNames([string]$Folder) { @(Get-ChildItem -LiteralPath $Folder -Recurse | Sort-Object FullName).Name }
+    }
+
+    It 'does not replace the layout of a single user' {
+        New-Item -ItemType Directory -Path $script:startMenuFile | Out-Null
+
+        Replace-StartMenu -startMenuBinFile $script:startMenuFile -startMenuTemplate $script:templateFile | Should -BeFalse
+
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like 'Failed to replace Start Menu*start2.bin*is a folder instead of a file*' }
+        Get-AllNames $script:localState | Should -Be 'start2.bin'
+    }
+
+    It 'reports a failure for all users when only <Case> has the folder, and still replaces the other one' -ForEach @(
+        @{ Case = 'another user' }
+        @{ Case = 'the Default profile' }
+    ) {
+        $folder, $file = if ($Case -eq 'another user') { $script:startMenuFile, $script:defaultFile } else { $script:defaultFile, $script:startMenuFile }
+        New-Item -ItemType Directory -Path $folder | Out-Null
+        Set-Content -LiteralPath $file -Value 'current'
+
+        Replace-StartMenuForAllUsers -startMenuTemplate $script:templateFile | Should -BeFalse
+
+        Get-AllNames (Split-Path $folder -Parent) | Should -Be 'start2.bin'
+        Get-Content -LiteralPath $file | Should -Be 'template'
+    }
+
+    It 'does not restore a layout from the <Case> backup' -ForEach @(
+        @{ Case = 'automatically found'; Explicit = $false }
+        @{ Case = 'chosen'; Explicit = $true }
+    ) {
+        New-Item -ItemType Directory -Path $script:startMenuFile | Out-Null
+        $backupName = 'Win11Debloat-StartBackup-20260101_120000.bak'
+        Set-Content -LiteralPath (Join-Path $script:localState $backupName) -Value 'backup'
+        $chosen = if ($Explicit) { $script:templateFile } else { $null }
+
+        $result = Restore-StartMenuFromBackup -StartMenuBinFile $script:startMenuFile -BackupFilePath $chosen
+
+        $result.Result | Should -BeFalse
+        $result.Message | Should -Match 'is a folder instead of a file'
+        Get-AllNames $script:localState | Should -Be 'start2.bin', $backupName
+    }
+
+    It 'does not restore the Default profile <Case>' -ForEach @(
+        @{ Case = 'with a backup'; HasBackup = $true }
+        @{ Case = 'without a backup'; HasBackup = $false }
+    ) {
+        $script:AssetsPath = Join-Path $TestDrive 'Assets'
+        New-Item -ItemType Directory -Path (Join-Path $script:AssetsPath 'Start') -Force | Out-Null
+        Set-Content -LiteralPath (Join-Path $script:AssetsPath 'Start\start2.bin') -Value 'blank'
+        New-Item -ItemType Directory -Path $script:defaultFile | Out-Null
+        $expected = @('start2.bin')
+        if ($HasBackup) {
+            $expected += 'Win11Debloat-StartBackup-20260101_120000.bak'
+            Set-Content -LiteralPath (Join-Path $script:defaultState $expected[1]) -Value 'backup'
+        }
+
+        $result = @(Restore-StartMenuForAllUsers)[-1]
+
+        $result.Result | Should -BeFalse
+        $result.Message | Should -Match 'is a folder instead of a file'
+        Get-AllNames $script:defaultState | Should -Be $expected
+    }
+
+    It 'checks again before the template is copied' {
+        Set-Content -LiteralPath $script:startMenuFile -Value 'current'
+        Mock Copy-Item {
+            [System.IO.File]::Move($script:startMenuFile, $Destination)
+            New-Item -ItemType Directory -Path $script:startMenuFile | Out-Null
+        } -ParameterFilter { $Destination -like '*Win11Debloat-StartBackup-*' }
+
+        Replace-StartMenu -startMenuBinFile $script:startMenuFile -startMenuTemplate $script:templateFile | Should -BeFalse
+
+        Get-ChildItem -LiteralPath $script:startMenuFile | Should -BeNullOrEmpty
+    }
+
+    It 'does not put a backup into a folder with the name of the backup' {
+        Set-Content -LiteralPath $script:startMenuFile -Value 'current'
+        Mock Join-Path {
+            $path = "$Path\$ChildPath"
+            New-Item -ItemType Directory -Path $path | Out-Null
+            $path
+        } -ParameterFilter { $ChildPath -like 'Win11Debloat-StartBackup-*' }
+
+        Replace-StartMenu -startMenuBinFile $script:startMenuFile -startMenuTemplate $script:templateFile | Should -BeFalse
+
+        Get-Content -LiteralPath $script:startMenuFile | Should -Be 'current'
+        @(Get-AllNames $script:localState) | Should -HaveCount 2
+    }
+
+    It 'neither restores nor moves back a layout into a folder that appears after the safety copy' {
+        Set-Content -LiteralPath $script:startMenuFile -Value 'current'
+        Mock Move-Item {
+            [System.IO.File]::Move($LiteralPath, $Destination)
+            New-Item -ItemType Directory -Path $script:startMenuFile | Out-Null
+        } -ParameterFilter { $Destination -like '*Win11Debloat-StartRestore-*' }
+
+        $result = Restore-StartMenuFromBackup -StartMenuBinFile $script:startMenuFile -BackupFilePath $script:templateFile
+
+        $result.Result | Should -BeFalse
+        $result.Message | Should -Match 'is a folder.*the previous layout is kept in Win11Debloat-StartRestore-'
+        Get-ChildItem -LiteralPath $script:startMenuFile | Should -BeNullOrEmpty
+    }
+}

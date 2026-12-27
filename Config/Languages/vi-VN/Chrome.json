@@ -318,6 +318,7 @@
   "UsernameValidationEmpty": "Hãy nhập tên người dùng",
   "UsernameValidationOwnUsername": "Không thể nhập tên người dùng của chính bạn; hãy dùng tùy chọn 'Người dùng hiện tại'",
   "UsernameValidationNotFound": "Không tìm thấy người dùng; hãy nhập tên người dùng hợp lệ",
+  "UsernameValidationAmbiguous": "Có nhiều tài khoản trùng tên này; hãy nhập tên đầy đủ ({0}\\{1} hoặc MIỀN\\{1})",
   "UsernameValidationFound": "Đã tìm thấy người dùng: {0}",
 
   "RestorePointFailedTitle": "Tạo điểm khôi phục thất bại",

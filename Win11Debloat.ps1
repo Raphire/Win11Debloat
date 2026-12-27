@@ -626,6 +626,14 @@ if ($script:Params.ContainsKey("Sysprep") -and $WinVersion -lt 22000) {
     Wait-ForKeyPress -ExitCode 1
 }
 
+# Other code uses * as a user name for all users
+foreach ($userParameter in 'User', 'AppRemovalTarget') {
+    if ($script:Params[$userParameter] -match '[*?]') {
+        Write-Error "The user name '$($script:Params[$userParameter])' for -$userParameter can not contain * or ?, no changes were made"
+        Wait-ForKeyPress -ExitCode 1
+    }
+}
+
 # Ensure that the target profiles exist, if Sysprep, User or AppRemovalTarget parameter was provided
 try {
     if ($script:Params.ContainsKey("Sysprep")) {

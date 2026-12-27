@@ -303,6 +303,7 @@
   "UsernameValidationEmpty": "Inserisci un nome utente",
   "UsernameValidationOwnUsername": "Non puoi inserire il tuo nome utente; usa invece l'opzione 'Utente corrente'",
   "UsernameValidationNotFound": "Utente non trovato; inserisci un nome utente valido",
+  "UsernameValidationAmbiguous": "Più account hanno questo nome; inserisci il nome completo ({0}\\{1} o DOMINIO\\{1})",
   "UsernameValidationFound": "Utente trovato: {0}",
   "RestorePointFailedTitle": "Creazione del punto di ripristino non riuscita",
   "RestorePointFailedMessage": "Impossibile creare un punto di ripristino del sistema. Vuoi continuare senza un punto di ripristino?",

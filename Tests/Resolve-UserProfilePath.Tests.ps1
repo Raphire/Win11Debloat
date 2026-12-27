@@ -1,7 +1,10 @@
 BeforeAll {
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Resolve-UserProfilePath.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Test-UserProfileExists.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Test-TargetUserName.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-UserDirectory.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-JsonFile.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-LanguageFile.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Test-ModernStandbySupport.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Invoke-RestartExplorer.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Threading\Invoke-DoEvents.ps1')
@@ -208,7 +211,12 @@ Describe 'Resolve-UserSid' {
 
 Describe 'Users with the same name on a domain-joined PC' {
     BeforeAll {
-        $environment = @{ COMPUTERNAME = $env:COMPUTERNAME; USERDOMAIN = $env:USERDOMAIN }
+        # Loaded here, because the file checks are mocked in the tests
+        $script:LanguagesPath = Join-Path $PSScriptRoot '..\Config\Languages'
+        $languages = @{}
+        foreach ($language in (Get-ChildItem -LiteralPath $script:LanguagesPath -Directory).Name) { $languages[$language] = Import-LanguageFile -LanguageCode $language }
+
+        $environment = @{ COMPUTERNAME = $env:COMPUTERNAME; USERDOMAIN = $env:USERDOMAIN; USERNAME = $env:USERNAME }
         $accounts = @{ 'PC\bob' = 'S-local'; 'CONTOSO\bob' = 'S-contoso'; 'FABRIKAM\bob' = 'S-fabrikam'; 'CONTOSO\bob.smith' = 'S-smith'; 'CONTOSO\robert' = 'S-renamed' }
         $folders = @{ 'S-local' = 'C:\Users\bob'; 'S-contoso' = 'C:\Users\bob.CONTOSO'; 'S-fabrikam' = 'C:\Users\bob.FABRIKAM'; 'S-smith' = 'C:\Users\bob.smith'; 'S-renamed' = 'C:\Users\bob' }
     }
@@ -218,6 +226,7 @@ Describe 'Users with the same name on a domain-joined PC' {
         $script:MachineNetBiosDomain = 'CONTOSO'
         $env:COMPUTERNAME = 'PC'
         $env:USERDOMAIN = 'CONTOSO'
+        $env:USERNAME = 'admin'
         $runBy = 'CONTOSO\admin'
         $profiles = @('S-local', 'S-contoso')
 
@@ -268,6 +277,46 @@ Describe 'Users with the same name on a domain-joined PC' {
 
         { Resolve-UserProfileContext -UserName 'bob' } | Should -Throw "More than one user named 'bob' has a profile on this PC: $Users. Use the full name*"
         { Get-UserDirectory -userName 'bob' } | Should -Throw '*Use the full name*'
+    }
+
+    It 'asks for the full name when more than one user has a profile, in <Language>' -ForEach @(
+        (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot '..\Config\Languages') -Directory | ForEach-Object { @{ Language = $_.Name } })
+    ) {
+        $script:Lang = $languages[$Language]
+        Mock Write-Error {}
+        Mock Write-Warning {}
+
+        $result = Test-TargetUserName -UserName ' bob '
+
+        $result.IsValid | Should -BeFalse
+        $result.UserName | Should -Be 'bob'
+        $result.Message | Should -Be ($script:Lang.Chrome.UsernameValidationAmbiguous -f 'PC', 'bob')
+        $result.Message | Should -Match '\bPC\\bob\b.*\w\\bob\b'
+        Should -Invoke Write-Error -Times 0 -Exactly
+        Should -Invoke Write-Warning -Times 0 -Exactly
+    }
+
+    It 'accepts the full name <Name> when more than one user has a profile' -ForEach @(@{ Name = 'PC\bob' }, @{ Name = 'CONTOSO\bob' }) {
+        Mock Get-Translation { $Key }
+
+        $result = Test-TargetUserName -UserName $Name
+
+        $result.IsValid | Should -BeTrue
+        $result.Message | Should -Be 'UsernameValidationFound'
+    }
+
+    It 'still reports <Case> as a user that was not found' -ForEach @(
+        @{ Case = 'an unknown name'; Failure = $null }
+        @{ Case = 'another lookup error'; Failure = 'More than one user, but another error' }
+    ) {
+        Mock Get-Translation { $Key }
+        Mock Write-Error {}
+        Mock Resolve-UserProfileContext { if ($Failure) { throw $Failure } }
+
+        $result = Test-TargetUserName -UserName 'carol'
+
+        $result.IsValid | Should -BeFalse
+        $result.Message | Should -Be 'UsernameValidationNotFound'
     }
 
     It 'finds the domain bob by profile folder when the domain is out of reach' {

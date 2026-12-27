@@ -1,3 +1,4 @@
+# Throws an error with the ID 'AmbiguousUserName' when several users with a profile have this name
 function Test-UserProfileExists {
     param (
         [string]$userName
@@ -35,6 +36,7 @@ function Test-UserProfileExists {
 
     }
     catch {
+        if ($_.FullyQualifiedErrorId -eq 'AmbiguousUserName') { throw }
         Write-Error "Something went wrong when trying to find the user directory path for user $lookupName. $($_.Exception.Message)"
     }
 

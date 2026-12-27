@@ -303,6 +303,7 @@
   "UsernameValidationEmpty": "Escriba un nombre de usuario",
   "UsernameValidationOwnUsername": "No se puede escribir su propio nombre de usuario; use la opción «Usuario actual»",
   "UsernameValidationNotFound": "Usuario no encontrado; escriba un nombre de usuario válido",
+  "UsernameValidationAmbiguous": "Varias cuentas tienen este nombre; escriba el nombre completo ({0}\\{1} o DOMINIO\\{1})",
   "UsernameValidationFound": "Usuario encontrado: {0}",
   "RestorePointFailedTitle": "Error al crear el punto de restauración",
   "RestorePointFailedMessage": "No se ha podido crear un punto de restauración. ¿Desea continuar sin un punto de restauración?",

@@ -303,6 +303,7 @@
   "UsernameValidationEmpty": "Voer een gebruikersnaam in",
   "UsernameValidationOwnUsername": "Dit is je eigen gebruikersnaam. Kies hiervoor de optie 'Huidige gebruiker'",
   "UsernameValidationNotFound": "Gebruiker niet gevonden. Voer een geldige gebruikersnaam in.",
+  "UsernameValidationAmbiguous": "Meerdere accounts hebben deze naam. Voer de volledige naam in ({0}\\{1} of DOMEIN\\{1}).",
   "UsernameValidationFound": "Gebruiker gevonden: {0}",
   "RestorePointFailedTitle": "Systeemherstelpunt maken mislukt",
   "RestorePointFailedMessage": "Er kon geen systeemherstelpunt worden gemaakt. Wil je doorgaan zonder herstelpunt?",

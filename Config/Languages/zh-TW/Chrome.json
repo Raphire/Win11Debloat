@@ -296,6 +296,7 @@
   "UsernameValidationEmpty": "請輸入使用者名稱",
   "UsernameValidationOwnUsername": "無法輸入自己的使用者名稱，請改用「目前使用者」選項",
   "UsernameValidationNotFound": "找不到使用者，請輸入有效的使用者名稱",
+  "UsernameValidationAmbiguous": "多個帳戶使用此名稱，請輸入完整名稱（{0}\\{1} 或 網域\\{1}）",
   "UsernameValidationFound": "找到使用者：{0}",
   "RestorePointFailedTitle": "建立還原點失敗",
   "RestorePointFailedMessage": "無法建立系統還原點。您要在沒有還原點的情況下繼續嗎？",

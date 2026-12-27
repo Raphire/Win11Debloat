@@ -303,6 +303,7 @@
   "UsernameValidationEmpty": "Adjon meg felhasználónevet",
   "UsernameValidationOwnUsername": "Nem adhatja meg a saját felhasználónevét, használja helyette a 'Jelenlegi felhasználó' lehetőséget",
   "UsernameValidationNotFound": "A felhasználó nem található, adjon meg érvényes felhasználónevet",
+  "UsernameValidationAmbiguous": "Több fióknak is ez a neve, adja meg a teljes nevet ({0}\\{1} vagy TARTOMÁNY\\{1})",
   "UsernameValidationFound": "A felhasználó megtalálva: {0}",
   "RestorePointFailedTitle": "A visszaállítási pont létrehozása sikertelen",
   "RestorePointFailedMessage": "Nem sikerült létrehozni a rendszer-visszaállítási pontot. Szeretné visszaállítási pont nélkül folytatni?",

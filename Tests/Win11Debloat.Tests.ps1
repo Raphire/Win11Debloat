@@ -462,6 +462,37 @@ $script:Features.NewerTweak.MinVersion = 26200
         }
     }
 
+    Context 'User names with wildcard characters' {
+        It 'refuses -<Parameter> <Name>' -ForEach @(
+            foreach ($parameter in 'User', 'AppRemovalTarget') {
+                foreach ($name in '*', ' * ', 'bo?', 'CONTOSO\*') { @{ Parameter = $parameter; Name = $name } }
+            }
+        ) {
+            $run = Invoke-Main @{ $Parameter = $Name; RemoveApps = $true; DisableTelemetry = $true; Silent = $true }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text.Contains("The user name '$Name' for -$Parameter can not contain * or ?") | Should -BeTrue
+        }
+
+        It 'refuses the name in a config as <Case>' -ForEach @(
+            @{ Case = 'target user'; Index = 1; Scope = 0; Parameter = 'User' }
+            @{ Case = 'target user and app removal target'; Index = 1; Scope = 2; Parameter = 'User' }
+        ) {
+            $config = New-Config $telemetry ('{ "Name": "UserSelectionIndex", "Value": ' + $Index + ' }, { "Name": "OtherUsername", "Value": "*" }, { "Name": "AppRemovalScopeIndex", "Value": ' + $Scope + ' }') '"One.App"'
+
+            $run = Invoke-Main @{ Config = $config; Silent = $true }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -HaveCount 0
+            $run.Text.Contains("The user name '*' for -$Parameter can not contain * or ?") | Should -BeTrue
+        }
+
+        It 'accepts -AppRemovalTarget <_>' -ForEach 'AllUsers', 'CurrentUser', 'bob' {
+            (Invoke-Main @{ AppRemovalTarget = $_; RemoveApps = $true; Silent = $true }).ExitCode | Should -Be 0
+        }
+    }
+
     Context 'Conflicting parameters' {
         It 'refuses -AppRemovalTarget CurrentUser with -User (apps: <RemoveApps>)' -ForEach @(@{ RemoveApps = $false }, @{ RemoveApps = $true }) {
             $run = Invoke-Main @{ User = 'bob'; AppRemovalTarget = 'CurrentUser'; RemoveApps = $RemoveApps; DisableTelemetry = $true; Silent = $true }

@@ -167,6 +167,7 @@ function Replace-StartMenu {
                 $backupBinFile = Join-Path $startMenuDir $backupFileName
 
                 Assert-ProfilePathNotRedirected -Path $startMenuBinFile, $backupBinFile
+                Assert-StartMenuPathNotFolder -Path $startMenuBinFile, $backupBinFile
                 Copy-Item -LiteralPath $startMenuBinFile -Destination $backupBinFile -Force -ErrorAction Stop
                 Write-Verbose "Start menu backup for user $userName saved to $backupFileName"
             }
@@ -179,6 +180,7 @@ function Replace-StartMenu {
 
         # Copy template file
         Assert-ProfilePathNotRedirected -Path $startMenuBinFile
+        Assert-StartMenuPathNotFolder -Path $startMenuBinFile
         Copy-Item -LiteralPath $startMenuTemplate -Destination $startMenuBinFile -Force -ErrorAction Stop
     }
     catch {
@@ -378,6 +380,28 @@ function Get-StartMenuBackupPath {
 
 <#
     .SYNOPSIS
+    Throws when one of the paths is a folder.
+
+    .DESCRIPTION
+    Call this directly before copying or moving a file to a path, because a
+    file that is copied or moved to a folder ends up inside that folder.
+#>
+function Assert-StartMenuPathNotFolder {
+    param(
+        [Parameter(Mandatory)]
+        [string[]]$Path
+    )
+
+    foreach ($filePath in $Path) {
+        if (Test-Path -LiteralPath $filePath -PathType Container) {
+            throw "'$filePath' is a folder instead of a file."
+        }
+    }
+}
+
+
+<#
+    .SYNOPSIS
     Moves a start2.bin file to a safety copy in the same folder and returns the path of the copy.
 
     .DESCRIPTION
@@ -399,6 +423,7 @@ function Move-StartMenuToSafetyCopy {
         throw "The safety copy $safetyCopyName already exists."
     }
     Assert-ProfilePathNotRedirected -Path $StartMenuBinFile, $safetyCopy
+    Assert-StartMenuPathNotFolder -Path $StartMenuBinFile, $safetyCopy
     Move-Item -LiteralPath $StartMenuBinFile -Destination $safetyCopy -Force -ErrorAction Stop
 
     return $safetyCopy
@@ -512,6 +537,7 @@ function Restore-StartMenuFromBackup {
 
         Assert-ProfilePathNotRedirected -Path $StartMenuBinFile
         if ($checkBackupForLinks) { Assert-ProfilePathNotRedirected -Path $backupBinFile }
+        Assert-StartMenuPathNotFolder -Path $StartMenuBinFile, $backupBinFile
 
         # Literal, so that a name with [ ] cannot copy another file than the one checked above
         Copy-Item -LiteralPath $backupBinFile -Destination $StartMenuBinFile -Force -ErrorAction Stop
@@ -526,6 +552,7 @@ function Restore-StartMenuFromBackup {
         if ($safetyCopy) {
             try {
                 Assert-ProfilePathNotRedirected -Path $StartMenuBinFile, $safetyCopy
+                Assert-StartMenuPathNotFolder -Path $StartMenuBinFile
                 Move-Item -LiteralPath $safetyCopy -Destination $StartMenuBinFile -Force -ErrorAction Stop
             }
             catch {

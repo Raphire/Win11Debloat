@@ -1,0 +1,658 @@
+{
+  "Clipchamp.Clipchamp": {
+    "FriendlyName": "Microsoft Clipchamp",
+    "Description": "Створення та редагування відео з обрізанням, субтитрами та аудіо"
+  },
+  "Microsoft.3DBuilder": {
+    "FriendlyName": "3D Builder",
+    "Description": "Базова програма для 3D-моделювання (підтримку припинено)"
+  },
+  "Microsoft.549981C3F5F10": {
+    "FriendlyName": "Cortana",
+    "Description": "Голосовий помічник Microsoft Cortana (підтримку припинено)"
+  },
+  "Microsoft.BingFinance": {
+    "FriendlyName": "Гроші",
+    "Description": "Програма для фінансових новин та відстеження ринків від Microsoft"
+  },
+  "Microsoft.BingFoodAndDrink": {
+    "FriendlyName": "MSN Food & Drink",
+    "Description": "Рецепти та новини про їжу (підтримку припинено)"
+  },
+  "Microsoft.BingHealthAndFitness": {
+    "FriendlyName": "MSN Health & Fitness",
+    "Description": "Відстеження здоров'я та фітнесу і новини (підтримку припинено)"
+  },
+  "Microsoft.BingNews": {
+    "FriendlyName": "Новини",
+    "Description": "Персоналізовані стрічки новин та сповіщення про термінові новини"
+  },
+  "Microsoft.BingSports": {
+    "FriendlyName": "MSN Sports",
+    "Description": "Спортивні новини та результати матчів (підтримку припинено)"
+  },
+  "Microsoft.BingTranslator": {
+    "FriendlyName": "Microsoft Translator",
+    "Description": "Програма-перекладач від Microsoft (підтримку припинено)"
+  },
+  "Microsoft.BingTravel": {
+    "FriendlyName": "MSN Travel",
+    "Description": "Планування подорожей та новини туризму (підтримку припинено)"
+  },
+  "Microsoft.BingWeather": {
+    "FriendlyName": "Погода",
+    "Description": "Програма прогнозу погоди від Microsoft"
+  },
+  "XP9CXNGPPJ97XX": {
+    "FriendlyName": "Microsoft Copilot",
+    "Description": "ШІ-помічник для відповідей на запитання, написання текстів і створення зображень"
+  },
+  "Microsoft.Windows.AIHub": {
+    "FriendlyName": "Copilot+ AI Hub",
+    "Description": "Ознайомлення з функціями та програмами ШІ для ПК Copilot+"
+  },
+  "Microsoft.PCManager": {
+    "FriendlyName": "PC Manager",
+    "Description": "Інструмент Microsoft PC Manager для очищення та оптимізації системи (часто попередньо встановлений)"
+  },
+  "Microsoft.Getstarted": {
+    "FriendlyName": "Поради",
+    "Description": "Поради та посібники з використання функцій Windows (застаріла)"
+  },
+  "Microsoft.Messaging": {
+    "FriendlyName": "Повідомлення оператора",
+    "Description": "Отримання SMS про тарифний план і рахунки на ПК з підтримкою мобільної мережі; не підтримує надсилання повідомлень"
+  },
+  "Microsoft.Microsoft3DViewer": {
+    "FriendlyName": "Засіб перегляду 3D",
+    "Description": "Програма для перегляду 3D-моделей (підтримку припинено)"
+  },
+  "Microsoft.MicrosoftJournal": {
+    "FriendlyName": "Журнал",
+    "Description": "Рукописні нотатки та ескізи за допомогою цифрового пера"
+  },
+  "Microsoft.MicrosoftOfficeHub": {
+    "FriendlyName": "Microsoft 365 Copilot",
+    "Description": "Чат зі ШІ, створення контенту, пошук файлів і доступ до програм Microsoft 365"
+  },
+  "Microsoft.MicrosoftPowerBIForWindows": {
+    "FriendlyName": "Power BI",
+    "Description": "Клієнт сервісу бізнес-аналітики (підтримку припинено)"
+  },
+  "Microsoft.MicrosoftSolitaireCollection": {
+    "FriendlyName": "Косинка та казуальні ігри",
+    "Description": "Збірка карткових пасьянсів"
+  },
+  "Microsoft.MicrosoftStickyNotes": {
+    "FriendlyName": "Нотатки",
+    "Description": "Створення нотаток на робочому столі та їх синхронізація між пристроями"
+  },
+  "Microsoft.MixedReality.Portal": {
+    "FriendlyName": "Портал змішаної реальності",
+    "Description": "Портал для гарнітур Windows Mixed Reality (застаріла)"
+  },
+  "Microsoft.NetworkSpeedTest": {
+    "FriendlyName": "Network Speed Test",
+    "Description": "Вимірювання швидкості завантаження, віддачі та затримки мережі"
+  },
+  "Microsoft.Office.OneNote": {
+    "FriendlyName": "OneNote для Windows 10",
+    "Description": "Програма для цифрових нотаток (версія UWP; підтримку припинено)"
+  },
+  "Microsoft.Office.Sway": {
+    "FriendlyName": "Sway",
+    "Description": "Створення та поширення інтерактивних презентацій, звітів та історій"
+  },
+  "Microsoft.OneConnect": {
+    "FriendlyName": "Мобільні плани",
+    "Description": "Вибір мобільного тарифного плану для сумісного ПК із підтримуваною SIM-карткою"
+  },
+  "Microsoft.Print3D": {
+    "FriendlyName": "Print 3D",
+    "Description": "Підготовка 3D-моделей до друку (застаріла)"
+  },
+  "Microsoft.PowerAutomateDesktop": {
+    "FriendlyName": "Power Automate",
+    "Description": "Автоматизація повторюваних завдань на ПК за допомогою робочих процесів"
+  },
+  "Microsoft.SkypeApp": {
+    "FriendlyName": "Skype",
+    "Description": "Програма для спілкування Skype, версія UWP (підтримку припинено)"
+  },
+  "Microsoft.Todos": {
+    "FriendlyName": "Microsoft To Do",
+    "Description": "Програма для списків справ та керування завданнями"
+  },
+  "Microsoft.Windows.DevHome": {
+    "FriendlyName": "Dev Home",
+    "Description": "Панель розробника та утиліта налаштування інструментів (підтримку припинено)"
+  },
+  "Microsoft.WindowsAlarms": {
+    "FriendlyName": "Годинник",
+    "Description": "Програма для будильників, таймерів, секундоміра та сеансів фокусування"
+  },
+  "Microsoft.WindowsFeedbackHub": {
+    "FriendlyName": "Центр відгуків",
+    "Description": "Програма для надсилання відгуків Microsoft про Windows"
+  },
+  "Microsoft.WindowsMaps": {
+    "FriendlyName": "Карти",
+    "Description": "Програма для карт та навігації (підтримку припинено)"
+  },
+  "Microsoft.WindowsSoundRecorder": {
+    "FriendlyName": "Запис голосу",
+    "Description": "Запис та відтворення аудіо з мікрофона"
+  },
+  "Microsoft.XboxApp": {
+    "FriendlyName": "Компаньйон консолі Xbox",
+    "Description": "Стара програма-компаньйон консолі Xbox (підтримку припинено)"
+  },
+  "Microsoft.ZuneVideo": {
+    "FriendlyName": "Фільми й телепередачі",
+    "Description": "Програма для відтворення придбаного відеоконтенту (нові покупки та оренда припинені)"
+  },
+  "MicrosoftCorporationII.MicrosoftFamily": {
+    "FriendlyName": "Родина",
+    "Description": "Програма для керування екранним часом родини, фільтрами контенту та звітами про активність"
+  },
+  "MicrosoftCorporationII.QuickAssist": {
+    "FriendlyName": "Швидка допомога",
+    "Description": "Спільний доступ до екрана та віддалене керування для усунення несправностей ПК"
+  },
+  "MicrosoftTeams": {
+    "FriendlyName": "Microsoft Teams (стара версія)",
+    "Description": "Застарілий клієнт Teams для особистих чатів та дзвінків"
+  },
+  "MSTeams": {
+    "FriendlyName": "Microsoft Teams (нова версія)",
+    "Description": "Чати, дзвінки та наради для робочих, навчальних і особистих облікових записів"
+  },
+  "ACGMediaPlayer": {
+    "FriendlyName": "ACG Player",
+    "Description": "Відтворення локального аудіо та відео із субтитрами та потоковою передачею DLNA"
+  },
+  "ActiproSoftwareLLC": {
+    "FriendlyName": "Програми Actipro (Code Writer)",
+    "Description": "Програми Actipro, зокрема текстовий редактор та редактор коду Code Writer"
+  },
+  "AdobeSystemsIncorporated.AdobeCreativeCloudExpress": {
+    "FriendlyName": "Adobe Express",
+    "Description": "Програма для дизайну від Adobe для створення дописів у соцмережах, листівок і відео"
+  },
+  "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
+    "FriendlyName": "Adobe Express Photos",
+    "Description": "Редагування фото, видалення об'єктів і фону та додавання анотацій до знімків екрана"
+  },
+  "Amazon.com.Amazon": {
+    "FriendlyName": "Amazon",
+    "Description": "Програма для покупок на Amazon"
+  },
+  "AmazonVideo.PrimeVideo": {
+    "FriendlyName": "Prime Video",
+    "Description": "Програма потокового сервісу Amazon Prime Video"
+  },
+  "Asphalt8Airborne": {
+    "FriendlyName": "Asphalt 8: Airborne",
+    "Description": "Аркадні перегони на автомобілях і мотоциклах із багатокористувацьким режимом"
+  },
+  "AutodeskSketchBook": {
+    "FriendlyName": "Autodesk SketchBook",
+    "Description": "Застаріла програма для малювання та скетчингу від Autodesk (підтримку припинено)"
+  },
+  "CaesarsSlotsFreeCasino": {
+    "FriendlyName": "Caesars Casino - Casino Slots Game",
+    "Description": "Гра в ігрові автомати казино"
+  },
+  "COOKINGFEVER": {
+    "FriendlyName": "Cooking Fever",
+    "Description": "Гра про кулінарію та керування рестораном на час"
+  },
+  "CyberLinkMediaSuiteEssentials": {
+    "FriendlyName": "CyberLink Media Suite",
+    "Description": "Мультимедійний пакет програм (часто попередньо встановлюється виробниками ПК)"
+  },
+  "DisneyMagicKingdoms": {
+    "FriendlyName": "Disney Magic Kingdoms",
+    "Description": "Гра з будівництва тематичного парку Disney"
+  },
+  "Disney.37853FC22B2CE": {
+    "FriendlyName": "Disney+",
+    "Description": "Програма потокового сервісу Disney+"
+  },
+  "DrawboardPDF": {
+    "FriendlyName": "Drawboard PDF",
+    "Description": "Перегляд, редагування та коментування PDF-документів пером, дотиком або мишею"
+  },
+  "Duolingo-LearnLanguagesforFree": {
+    "FriendlyName": "Duolingo",
+    "Description": "Програма для вивчення іноземних мов"
+  },
+  "FACEBOOK.FACEBOOK": {
+    "FriendlyName": "Facebook",
+    "Description": "Програма соціальної мережі Facebook"
+  },
+  "FarmVille2CountryEscape": {
+    "FriendlyName": "FarmVille 2: Country Escape",
+    "Description": "Гра-симулятор ферми"
+  },
+  "Flipboard": {
+    "FriendlyName": "Flipboard",
+    "Description": "Агрегатор новин і соціальних мереж у форматі журналу"
+  },
+  "HiddenCity": {
+    "FriendlyName": "Hidden City: Hidden Object Adventure",
+    "Description": "Пригодницька гра-головоломка з пошуку прихованих предметів"
+  },
+  "HULULLC.HULUPLUS": {
+    "FriendlyName": "Hulu",
+    "Description": "Програма потокового сервісу Hulu"
+  },
+  "iHeartRadio": {
+    "FriendlyName": "iHeart: Radio, Music, Podcasts",
+    "Description": "Прослуховування онлайн-радіо, музики та подкастів"
+  },
+  "Facebook.Instagram": {
+    "FriendlyName": "Instagram",
+    "Description": "Програма соціальної мережі Instagram"
+  },
+  "king.com.BubbleWitch3Saga": {
+    "FriendlyName": "Bubble Witch 3 Saga",
+    "Description": "Гра-головоломка зі стрільбою бульбашками та магічними завданнями"
+  },
+  "king.com.CandyCrushSaga": {
+    "FriendlyName": "Candy Crush Saga",
+    "Description": "Гра-головоломка «три в ряд» із цукерками"
+  },
+  "king.com.CandyCrushSodaSaga": {
+    "FriendlyName": "Candy Crush Soda Saga",
+    "Description": "Головоломки «три в ряд» з рівнями на тему газованих напоїв та ігровими режимами"
+  },
+  "LinkedInforWindows": {
+    "FriendlyName": "LinkedIn",
+    "Description": "Програма професійної мережі LinkedIn"
+  },
+  "MarchofEmpires": {
+    "FriendlyName": "March of Empires",
+    "Description": "Стратегічна гра"
+  },
+  "4DF9E0F8.Netflix": {
+    "FriendlyName": "Netflix",
+    "Description": "Програма потокового сервісу Netflix"
+  },
+  "NYTCrossword": {
+    "FriendlyName": "NYT Crossword",
+    "Description": "Програма з кросвордами від New York Times"
+  },
+  "OneCalendar": {
+    "FriendlyName": "One Calendar",
+    "Description": "Перегляд та керування календарями з кількох облікових записів в одному місці"
+  },
+  "PandoraMediaInc": {
+    "FriendlyName": "Pandora",
+    "Description": "Програма потокової музики Pandora"
+  },
+  "PhototasticCollage": {
+    "FriendlyName": "Phototastic Collage",
+    "Description": "Програма для створення фотоколажів"
+  },
+  "PicsArt-PhotoStudio": {
+    "FriendlyName": "Picsart - Photo Studio",
+    "Description": "Програма для редагування фотографій та творчості"
+  },
+  "PolarrPhotoEditorAcademicEdition": {
+    "FriendlyName": "Polarr Pro Photo Editor",
+    "Description": "Редагування фото з фільтрами, корекцією кольору та вибірковими масками"
+  },
+  "flaregamesGmbH.RoyalRevolt": {
+    "FriendlyName": "Royal Revolt! / Royal Revolt 2",
+    "Description": "Екшн-стратегія: ведіть війська та застосовуйте закляття для захоплення замків"
+  },
+  "Sidia.LiveWallpaper": {
+    "FriendlyName": "Samsung Live Wallpaper",
+    "Description": "Статичні та анімовані шпалери для ноутбуків Samsung Galaxy Book"
+  },
+  "SlingTV": {
+    "FriendlyName": "Sling TV",
+    "Description": "Програма потокового телебачення в прямому ефірі"
+  },
+  "SpotifyAB.SpotifyMusic": {
+    "FriendlyName": "Spotify",
+    "Description": "Прослуховування музики й подкастів та керування плейлистами"
+  },
+  "BytedancePte.Ltd.TikTok": {
+    "FriendlyName": "TikTok",
+    "Description": "Програма для коротких відео TikTok"
+  },
+  "TuneInRadio": {
+    "FriendlyName": "TuneIn Radio",
+    "Description": "Прослуховування онлайн-радіо, спорту, новин та подкастів"
+  },
+  "5319275A.WhatsAppDesktop": {
+    "FriendlyName": "WhatsApp",
+    "Description": "Месенджер від Meta з голосовими та відеодзвінками"
+  },
+  "WinZipUniversal": {
+    "FriendlyName": "WinZip Universal",
+    "Description": "Утиліта для стиснення та розпакування файлів (версія UWP)"
+  },
+  "Microsoft.BingSearch": {
+    "FriendlyName": "Microsoft Bing",
+    "Description": "Інтегрує вебпошук Microsoft Bing у пошук Windows"
+  },
+  "Microsoft.Edge": {
+    "FriendlyName": "Microsoft Edge",
+    "Description": "Стандартний браузер Windows. ПОПЕРЕДЖЕННЯ: видалення цієї програми також видаляє єдиний браузер із Пісочниці Windows (Windows Sandbox) і може вплинути на інші програми"
+  },
+  "Microsoft.GamingApp": {
+    "FriendlyName": "XBOX",
+    "Description": "Ігрова програма Xbox для Windows, потрібна для встановлення деяких ігор для ПК"
+  },
+  "Microsoft.GetHelp": {
+    "FriendlyName": "Отримати довідку",
+    "Description": "Потрібна для деяких засобів усунення несправностей Windows 11 та звернень до підтримки"
+  },
+  "Microsoft.M365Companions": {
+    "FriendlyName": "Microsoft 365 Companions",
+    "Description": "Компаньйони на панелі завдань для календарів, контактів і файлів Microsoft 365 (виводиться з експлуатації)"
+  },
+  "Microsoft.MSPaint": {
+    "FriendlyName": "Paint 3D",
+    "Description": "Програма для 3D-малювання (підтримку припинено)"
+  },
+  "Microsoft.OneDrive": {
+    "FriendlyName": "OneDrive",
+    "Description": "Синхронізація та резервне копіювання файлів у хмарному сховищі OneDrive"
+  },
+  "Microsoft.OutlookForWindows": {
+    "FriendlyName": "Outlook",
+    "Description": "Поштовий клієнт і календар для облікових записів Microsoft та інших підтримуваних сервісів"
+  },
+  "Microsoft.Paint": {
+    "FriendlyName": "Paint",
+    "Description": "Малювання, обрізання, зміна розміру та редагування зображень"
+  },
+  "Microsoft.People": {
+    "FriendlyName": "Люди",
+    "Description": "Зберігає та впорядковує контакти для Пошти й Календаря (підтримку припинено)"
+  },
+  "MicrosoftCorporationII.Windows365": {
+    "FriendlyName": "Windows App",
+    "Description": "Клієнт віддаленого робочого столу та хмарних ПК (замінює програму «Віддалений робочий стіл»)"
+  },
+  "Microsoft.RemoteDesktop": {
+    "FriendlyName": "Віддалений робочий стіл",
+    "Description": "Клієнт віддаленого робочого столу (версія Microsoft Store; підтримку припинено)"
+  },
+  "Microsoft.ScreenSketch": {
+    "FriendlyName": "Ножиці",
+    "Description": "Створення, коментування, збереження та поширення знімків екрана"
+  },
+  "Microsoft.StartExperiencesApp": {
+    "FriendlyName": "Start Experiences App",
+    "Description": "Ця програма забезпечує роботу віджетів Windows (Моя стрічка)"
+  },
+  "Microsoft.SurfaceHub": {
+    "FriendlyName": "Surface",
+    "Description": "Налаштування та підтримка пристроїв Surface, зокрема керування розумним заряджанням на підтримуваних моделях"
+  },
+  "Microsoft.Whiteboard": {
+    "FriendlyName": "Microsoft Whiteboard",
+    "Description": "Цифрова інтерактивна дошка для спільної роботи"
+  },
+  "Microsoft.Windows.Photos": {
+    "FriendlyName": "Фотографії",
+    "Description": "Перегляд і впорядкування фотографій та відео, а також редагування зображень"
+  },
+  "Microsoft.WindowsCalculator": {
+    "FriendlyName": "Калькулятор",
+    "Description": "Звичайні, інженерні та графічні обчислення, а також конвертація величин"
+  },
+  "Microsoft.WindowsCamera": {
+    "FriendlyName": "Камера",
+    "Description": "Фотографування та запис відео за допомогою вбудованої або підключеної камери"
+  },
+  "Microsoft.windowscommunicationsapps": {
+    "FriendlyName": "Пошта та календар",
+    "Description": "Набір програм «Пошта та календар» (підтримку припинено)"
+  },
+  "Microsoft.WindowsNotepad": {
+    "FriendlyName": "Блокнот",
+    "Description": "Створення та редагування звичайних текстових файлів, нотаток і скриптів"
+  },
+  "Microsoft.WindowsStore": {
+    "FriendlyName": "Microsoft Store",
+    "Description": "Встановлення та оновлення програм і ігор для Windows. Попередження: видалення Store може ускладнити встановлення та відновлення програм"
+  },
+  "Microsoft.WindowsTerminal": {
+    "FriendlyName": "Термінал",
+    "Description": "Стандартна програма термінала у Windows 11 (Командний рядок, PowerShell, WSL). ПОПЕРЕДЖЕННЯ: не видаляйте, якщо ви запустили Win11Debloat із Windows Terminal, оскільки це призведе до збою скрипту."
+  },
+  "Microsoft.Xbox.TCUI": {
+    "FriendlyName": "Xbox Live (TCUI)",
+    "Description": "Забезпечує картки профілю Xbox, запрошення та інші внутрішньоігрові інтерфейси Xbox"
+  },
+  "Microsoft.XboxGameOverlay": {
+    "FriendlyName": "Xbox Game Overlay",
+    "Description": "Ігровий оверлей, який є частиною Xbox Game Bar. Потрібен для деяких ігор. Попередження: видалення цієї програми може знизити продуктивність в іграх на ПК з певними сучасними процесорами."
+  },
+  "Microsoft.XboxGamingOverlay": {
+    "FriendlyName": "Game Bar",
+    "Description": "Надає внутрішньоігровий оверлей та інтеграцію із сервісами Xbox. Потрібна для деяких ігор. Попередження: видалення цієї програми може знизити продуктивність в іграх на ПК з певними сучасними процесорами."
+  },
+  "Microsoft.XboxIdentityProvider": {
+    "FriendlyName": "Xbox Identity Provider",
+    "Description": "Платформа входу в Xbox, потрібна для деяких ігор та сервісів Xbox"
+  },
+  "Microsoft.XboxSpeechToTextOverlay": {
+    "FriendlyName": "Game Speech Window",
+    "Description": "Перетворення мовлення на текст і тексту на мовлення для чату в підтримуваних іграх. Попередження: цей компонент Windows може бути складно перевстановити після видалення"
+  },
+  "Microsoft.YourPhone": {
+    "FriendlyName": "Зв'язок зі смартфоном",
+    "Description": "Підключення телефона Android або iPhone для отримання сповіщень, перегляду повідомлень і здійснення дзвінків на ПК"
+  },
+  "Microsoft.ZuneMusic": {
+    "FriendlyName": "Медіапрогравач",
+    "Description": "Відтворення локальних аудіо- та відеофайлів і впорядкування музичної бібліотеки"
+  },
+  "MicrosoftWindows.CrossDevice": {
+    "FriendlyName": "Мобільні пристрої",
+    "Description": "Інтеграція мобільних пристроїв із Провідником та функціями камери"
+  },
+  "MicrosoftWindows.Client.WebExperience": {
+    "FriendlyName": "Віджети Windows",
+    "Description": "Допомагає доставляти та оновлювати певні функції, як-от Віджети, через Microsoft Store"
+  },
+  "Microsoft.WidgetsPlatformRuntime": {
+    "FriendlyName": "Widgets Platform Runtime",
+    "Description": "Середовище виконання, необхідне для роботи віджетів Windows"
+  },
+  "AD2F1837.OMENCommandCenter": {
+    "FriendlyName": "HP OMEN Gaming Hub",
+    "Description": "Ігровий центр HP для моніторингу продуктивності та налаштування пристрою"
+  },
+  "AcerIncorporated.AcerCareCenterS": {
+    "FriendlyName": "Acer Care Center",
+    "Description": "Інформація про пристрій Acer, діагностика та інструменти обслуговування"
+  },
+  "B9ECED6F.ASUSPCAssistant": {
+    "FriendlyName": "MyASUS",
+    "Description": "Налаштування, діагностика та підтримка пристроїв ASUS, включно з керуванням батареєю та вентиляторами на підтримуваних моделях"
+  },
+  "B9ECED6F.Glidex": {
+    "FriendlyName": "ASUS GlideX",
+    "Description": "Програма ASUS для спільного використання екрана та передачі файлів між пристроями"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare": {
+    "FriendlyName": "Samsung Quick Share",
+    "Description": "Програма Samsung для обміну файлами між пристроями поблизу"
+  },
+  "9426MICRO-STARINTERNATION.MSICenter": {
+    "FriendlyName": "MSI Center",
+    "Description": "Налаштування пристроїв MSI та моніторинг продуктивності"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.PCGallery": {
+    "FriendlyName": "Samsung Gallery",
+    "Description": "Галерея фотографій і відео Samsung"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungFlux": {
+    "FriendlyName": "Samsung Flow",
+    "Description": "Зв'язок смартфона Samsung із ПК, обмін файлами та синхронізація сповіщень"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungNotes": {
+    "FriendlyName": "Samsung Notes",
+    "Description": "Нотатки, рукописне введення та коментування PDF на підтримуваних Galaxy Book"
+  },
+  "B9ECED6F.ScreenPadMaster": {
+    "FriendlyName": "ASUS ScreenXpert",
+    "Description": "Керування вікнами ASUS та елементами ScreenPad на підтримуваних моделях"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungStudio": {
+    "FriendlyName": "Samsung Studio",
+    "Description": "Програма для редагування відео від Samsung"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungScreenRecording": {
+    "FriendlyName": "Samsung Screen recorder",
+    "Description": "Запис екрана та вебкамери на підтримуваних Galaxy Book"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.Bixby": {
+    "FriendlyName": "Samsung Bixby",
+    "Description": "Голосові команди для програм, файлів і налаштувань на підтримуваних Galaxy Book"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome": {
+    "FriendlyName": "Samsung Galaxy Book Experience",
+    "Description": "Панель запуску програм і посібники з функцій для Galaxy Book"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows": {
+    "FriendlyName": "Samsung SmartThings",
+    "Description": "Програма Samsung для підключення, моніторингу та керування пристроями розумного дому"
+  },
+  "SAMSUNGELECTRONICSCoLtd.MultiControl": {
+    "FriendlyName": "Samsung Multi control",
+    "Description": "Спільне використання клавіатури та миші Samsung на сумісних пристроях Galaxy"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SecondScreen": {
+    "FriendlyName": "Samsung Second screen",
+    "Description": "Програма Samsung для використання сумісного планшета Galaxy як додаткового дисплея ПК"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.PENUP": {
+    "FriendlyName": "Samsung PENUP",
+    "Description": "Програма Samsung для малювання та розфарбовування"
+  },
+  "9426MICRO-STARINTERNATION.BusinessCenter": {
+    "FriendlyName": "MSI Center Pro",
+    "Description": "Налаштування, діагностика та оптимізація продуктивності пристроїв MSI"
+  },
+  "AcerIncorporated.AcerRegistration": {
+    "FriendlyName": "Acer Product Registration",
+    "Description": "Програма реєстрації продуктів Acer"
+  },
+  "E0469640.SmartAppearance": {
+    "FriendlyName": "Lenovo Smart Appearance",
+    "Description": "Ефекти камери та покращення відеодзвінків від Lenovo"
+  },
+  "LGElectronics.LGMonitorApp": {
+    "FriendlyName": "LG Monitor App Installer",
+    "Description": "Встановлює сумісні утиліти для моніторів LG. Windows Update може повторно встановити цю програму після підключення монітора LG"
+  },
+  "AD2F1837.HPAIExperienceCenter": {
+    "FriendlyName": "HP AI Experience Center",
+    "Description": "Програма HP, попередньо встановлена на окремих ПК HP AI"
+  },
+  "AD2F1837.HPConnectedMusic": {
+    "FriendlyName": "HP Connected Music",
+    "Description": "Застаріла програма HP для локальної музики, бібліотек iTunes і потокових сервісів"
+  },
+  "AD2F1837.HPConnectedPhotopoweredbySnapfish": {
+    "FriendlyName": "HP Connected Photo",
+    "Description": "Застаріла програма HP для синхронізації фото, обміну через Snapfish і замовлення друку"
+  },
+  "AD2F1837.HPDesktopSupportUtilities": {
+    "FriendlyName": "HP Desktop Support Utilities",
+    "Description": "Відображає модель ПК HP, серійний номер та інформацію про BIOS"
+  },
+  "AD2F1837.HPEasyClean": {
+    "FriendlyName": "HP Easy Clean",
+    "Description": "Тимчасово вимикає пристрої введення для очищення"
+  },
+  "AD2F1837.HPFileViewer": {
+    "FriendlyName": "HP File Viewer",
+    "Description": "Засіб перегляду файлів HP; підтримувані формати не підтверджено"
+  },
+  "AD2F1837.HPJumpStarts": {
+    "FriendlyName": "HP JumpStarts",
+    "Description": "Налаштування ПК HP, реєстрація продукту та рекомендації програм"
+  },
+  "AD2F1837.HPPCHardwareDiagnosticsWindows": {
+    "FriendlyName": "HP PC Hardware Diagnostics Windows",
+    "Description": "Перевіряє обладнання ПК, наприклад пам'ять і накопичувач, для виявлення несправностей"
+  },
+  "AD2F1837.HPPowerManager": {
+    "FriendlyName": "HP Power Manager",
+    "Description": "Моніторинг стану батареї та керування параметрами заряджання на підтримуваних ноутбуках HP"
+  },
+  "AD2F1837.HPPrinterControl": {
+    "FriendlyName": "HP Smart",
+    "Description": "Друк, сканування та керування підтримуваними принтерами HP"
+  },
+  "AD2F1837.HPPrivacySettings": {
+    "FriendlyName": "HP PC Privacy Settings",
+    "Description": "Керування параметрами приватності та передачі даних для програм HP"
+  },
+  "AD2F1837.HPQuickDrop": {
+    "FriendlyName": "HP QuickDrop",
+    "Description": "Фірмове ПЗ HP для швидкої передачі файлів між пристроями (підтримку припинено)"
+  },
+  "AD2F1837.HPQuickTouch": {
+    "FriendlyName": "HP QuickTouch",
+    "Description": "Компонент HP QuickTouch; точне призначення не підтверджено"
+  },
+  "AD2F1837.HPRegistration": {
+    "FriendlyName": "HP Registration",
+    "Description": "Фірмове ПЗ HP для реєстрації продукту"
+  },
+  "AD2F1837.HPSupportAssistant": {
+    "FriendlyName": "HP Support Assistant",
+    "Description": "Фірмове ПЗ HP для підтримки, оновлень і усунення несправностей"
+  },
+  "AD2F1837.HPSureShieldAI": {
+    "FriendlyName": "HP Sure Shield AI",
+    "Description": "Утиліта HP; точне призначення не підтверджено"
+  },
+  "AD2F1837.HPSystemInformation": {
+    "FriendlyName": "HP System Information",
+    "Description": "Відображає модель ПК HP, серійний номер та інформацію про BIOS"
+  },
+  "AD2F1837.HPWelcome": {
+    "FriendlyName": "HP Welcome",
+    "Description": "Програма привітання та підтримки HP"
+  },
+  "AD2F1837.HPWorkWell": {
+    "FriendlyName": "HP WorkWell",
+    "Description": "Нагадування про перерви, вправи для розтяжки та поради для здоровішої роботи за ПК (підтримку припинено)"
+  },
+  "AD2F1837.myHP": {
+    "FriendlyName": "HP",
+    "Description": "Налаштування пристроїв HP, підтримка та функції принтера на підтримуваних пристроях"
+  },
+  "E046963F.LenovoCompanion": {
+    "FriendlyName": "Lenovo Vantage",
+    "Description": "Фірмовий центр керування Lenovo для налаштувань пристрою, оновлень і підтримки"
+  },
+  "LenovoCompanyLimited.LenovoVantageService": {
+    "FriendlyName": "Lenovo Vantage Service",
+    "Description": "Фоновий компонент служби для Lenovo Vantage"
+  },
+  "DellInc.DellSupportAssistforPCs": {
+    "FriendlyName": "Dell SupportAssist",
+    "Description": "Фірмовий інструмент Dell для підтримки, діагностики та оновлень"
+  },
+  "DellInc.DellDigitalDelivery": {
+    "FriendlyName": "Dell Digital Delivery",
+    "Description": "Фірмове ПЗ Dell для доставки попередньо придбаних програм (підтримку припинено)"
+  },
+  "DellInc.DellMobileConnect": {
+    "FriendlyName": "Dell Mobile Connect",
+    "Description": "Підключення смартфонів Android та iPhone до ПК Dell (підтримку припинено)"
+  }
+}

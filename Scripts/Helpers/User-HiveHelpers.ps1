@@ -96,6 +96,32 @@ function Resolve-LoadedTargetUserHiveContext {
         -WasLoadedByScript $false)
 }
 
+<#
+    .SYNOPSIS
+        Runs a script block while the registry hive of a user is loaded.
+
+    .DESCRIPTION
+        Uses the hive under the user's SID when Windows has already loaded it. Otherwise loads it
+        as HKEY_USERS\Default and unloads it afterwards, also when the script block fails. A failed
+        unload is tried up to four times, with garbage collection and a 250 ms pause in between,
+        and only the last failure gives a warning. Throws when the hive cannot be loaded.
+
+    .PARAMETER TargetUserName
+        The user whose hive is needed, or Default for the default user profile.
+
+    .PARAMETER ScriptBlock
+        The work to run. It receives ArgumentObject as its first argument.
+
+    .PARAMETER ArgumentObject
+        Optional object passed to the script block.
+
+    .PARAMETER PassHiveContext
+        Also passes the hive context to the script block, as its second argument. It contains the
+        mount name and whether the hive was already loaded.
+
+    .OUTPUTS
+        The output of the script block.
+#>
 function Invoke-WithTargetUserHive {
     param(
         [Parameter(Mandatory)]

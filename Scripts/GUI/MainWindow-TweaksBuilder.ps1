@@ -809,6 +809,13 @@ function Test-SearchMatch {
         $Text.IndexOf($SearchText, [System.StringComparison]::OrdinalIgnoreCase) -ge 0
 }
 
+<#
+    .SYNOPSIS
+        Checks whether any option of a dropdown contains the search text, using Test-SearchMatch.
+
+    .OUTPUTS
+        System.Boolean. $true when at least one option matches.
+#>
 function Test-ComboBoxContainsMatch {
     param ([System.Windows.Controls.ComboBox]$ComboBox, [string]$SearchText)
 

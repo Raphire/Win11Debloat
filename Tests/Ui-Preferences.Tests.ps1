@@ -166,9 +166,12 @@ Describe 'UI preference persistence and theme resolution' {
         Save-UiPreferences -Preferences @{Theme='Dark'; Language='it-IT'} -Path "$TestDrive/turkish.json"
 
         # PowerShell caches the compiled pattern for the first culture that uses it, so this needs a new process.
-        $command = "[Threading.Thread]::CurrentThread.CurrentCulture = 'tr-TR'; . '$script:RepoRoot/Scripts/GUI/Ui-Preferences.ps1'; " +
-            "(Get-UiPreferences -Path '$TestDrive/turkish.json').Language"
-        & powershell.exe -NoProfile -ExecutionPolicy Bypass -Command $command | Should -Be 'it-IT'
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -Command {
+            param($preferencesScript, $preferencesFile)
+            [Threading.Thread]::CurrentThread.CurrentCulture = 'tr-TR'
+            . $preferencesScript
+            (Get-UiPreferences -Path $preferencesFile).Language
+        } -Args "$script:RepoRoot/Scripts/GUI/Ui-Preferences.ps1", "$TestDrive/turkish.json" | Should -Be 'it-IT'
     }
     It 'ignores unsupported preferences' {
         '{"Theme":"Unknown","Language":"../other"}' | Set-Content "$TestDrive/invalid.json"

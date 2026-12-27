@@ -31,7 +31,7 @@
   "HomeTabHeader": "Home",
   "HomeTitle": "Welcome to Win11Debloat",
   "HomeSubtitle": "Your clean Windows experience is just a few clicks away!",
-  "HomeUserQuestion": "What user do you want to apply changes to?",
+  "HomeUserQuestion": "Which user do you want to apply changes to?",
   "HomeUserSelectionAutomationName": "Apply Changes To",
   "HomeUserOptionCurrentUser": "Current User",
   "HomeUserOptionOtherUser": "Other User",
@@ -366,11 +366,11 @@
   "BackupValueMustNotDefineKind": "Backup value '{0}' must not define Kind when Exists is false.",
 
   "StartMenuNoBackupFoundForUser": "No start menu backup file found for user {0}.",
-  "StartMenuWhatIfRestoredForUser": "[WhatIf] Restored start menu for user {0}.",
+  "StartMenuWhatIfRestoredForUser": "[WhatIf] Would restore start menu for user {0}.",
   "StartMenuRestoredForUser": "Restored start menu for user {0}.",
   "StartMenuRestoreFailedForUser": "Failed to restore start menu for user {0}. {1}",
   "StartMenuBackupNotVerifiedForUser": "Failed to restore start menu for user {0}. The backup file could not be verified.",
-  "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] Removed start2.bin for the default user profile.",
+  "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] Would remove start2.bin for the default user profile.",
   "StartMenuRemovedDefaultProfile": "Removed start2.bin for the default user profile.",
   "StartMenuRemoveFailedDefaultProfile": "Failed to remove start2.bin for the default user profile. {0}",
   "StartMenuNoUserLocationsFound": "No user start menu locations were found."

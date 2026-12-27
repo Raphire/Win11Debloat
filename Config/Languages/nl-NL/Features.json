@@ -22,7 +22,7 @@
     },
     "DisableTelemetry": {
       "Label": "Telemetrie, tracking en gerichte advertenties uitschakelen",
-      "ToolTip": "Schakelt onder meer telemetrie, diagnostische gegevensverzameling, activiteitengeschiedenis, het bijhouden van gestarte apps en gerichte advertenties uit. Zo ontvangt Microsoft minder gegevens over je apparaat en het gebruik ervan. Bij Windows Insider kunnen updates worden geblokkeerd totdat je optionele diagnostische gegevens weer inschakelt.",
+      "ToolTip": "Schakelt onder meer telemetrie, diagnostische gegevensverzameling, Windows Foutrapportage, activiteitengeschiedenis, het bijhouden van gestarte apps en gerichte advertenties uit. Zo ontvangt Microsoft minder gegevens over je apparaat en het gebruik ervan. Bij Windows Insider kunnen updates worden geblokkeerd totdat je optionele diagnostische gegevens weer inschakelt. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Telemetrie en diagnostische gegevensverzameling uitschakelen",
       "UndoLabel": "Telemetrie, tracking en gerichte advertenties inschakelen",
       "ApplyUndoText": "Telemetrie en diagnostische gegevensverzameling inschakelen"
@@ -36,7 +36,7 @@
     },
     "DisableSuggestions": {
       "Label": "Tips en aanbevelingen in Windows uitschakelen",
-      "ToolTip": "Verwijdert veel storende meldingen, herinneringen, advertenties en andere onderbrekingen uit Windows. Voorkomt ook dat aanbevolen apps automatisch worden geïnstalleerd.",
+      "ToolTip": "Verwijdert veel storende meldingen, herinneringen, advertenties en andere onderbrekingen uit Windows. Voorkomt ook dat aanbevolen apps automatisch worden geïnstalleerd. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Tips, aanbevelingen en advertenties in Windows uitschakelen",
       "UndoLabel": "Tips en aanbevelingen in Windows inschakelen",
       "ApplyUndoText": "Tips, aanbevelingen en advertenties in Windows inschakelen"
@@ -104,14 +104,14 @@
     },
     "DisableCopilot": {
       "Label": "Microsoft Copilot uitschakelen",
-      "ToolTip": "Schakelt Microsoft Copilot, de ingebouwde AI-assistent van Windows, uit en verwijdert de app voor alle gebruikers.",
+      "ToolTip": "Schakelt Microsoft Copilot, de ingebouwde AI-assistent van Windows, uit en verwijdert de app voor alle gebruikers. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Microsoft Copilot uitschakelen",
       "UndoLabel": "Microsoft Copilot inschakelen",
       "ApplyUndoText": "Microsoft Copilot inschakelen"
     },
     "DisableRecall": {
       "Label": "Windows Recall uitschakelen",
-      "ToolTip": "Schakelt Windows Recall uit, een AI-functie die snel toegang biedt tot recent gebruikte bestanden, apps en activiteiten. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
+      "ToolTip": "Schakelt Windows Recall uit, een AI-functie die momentopnamen van je scherm opslaat, zodat je eerdere activiteiten kunt doorzoeken. Opgeslagen momentopnamen worden verwijderd. Ook Click to Do wordt uitgeschakeld. Deze functie stelt acties voor die je kunt uitvoeren op tekst en afbeeldingen op je scherm. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Windows Recall uitschakelen",
       "UndoLabel": "Windows Recall inschakelen",
       "ApplyUndoText": "Windows Recall inschakelen"
@@ -176,7 +176,7 @@
     },
     "DisableStartPhoneLink": {
       "Label": "Telefoonkoppeling in het Startmenu uitschakelen",
-      "ToolTip": "Verwijdert Telefoonkoppeling integratie uit het Startmenu als je een mobiel apparaat aan je pc hebt gekoppeld.",
+      "ToolTip": "Verwijdert de integratie van Telefoonkoppeling uit het Startmenu als je een mobiel apparaat aan je pc hebt gekoppeld.",
       "ApplyText": "Telefoonkoppeling in het Startmenu uitschakelen",
       "UndoLabel": "Telefoonkoppeling in het Startmenu inschakelen",
       "ApplyUndoText": "Telefoonkoppeling in het Startmenu inschakelen"
@@ -204,14 +204,14 @@
     },
     "DisableSettings365Ads": {
       "Label": "Microsoft 365 Copilot-advertenties in Instellingen verbergen",
-      "ToolTip": "Schakelt de Microsoft 365 Copilot-advertenties op de startpagina van Instellingen uit.",
+      "ToolTip": "Schakelt de Microsoft 365 Copilot-advertenties op de startpagina van Instellingen uit. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Microsoft 365 Copilot-advertenties op de startpagina van Instellingen uitschakelen",
       "UndoLabel": "Microsoft 365 Copilot-advertenties op de startpagina van Instellingen tonen",
       "ApplyUndoText": "Microsoft 365 Copilot-advertenties op de startpagina van Instellingen inschakelen"
     },
     "DisableSettingsHome": {
       "Label": "De startpagina van Instellingen verbergen",
-      "ToolTip": "Verwijdert de startpagina uit de app Instellingen.",
+      "ToolTip": "Verwijdert de startpagina uit de app Instellingen. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "De startpagina van Instellingen uitschakelen",
       "UndoLabel": "De startpagina van Instellingen tonen",
       "ApplyUndoText": "De startpagina van Instellingen inschakelen"
@@ -360,7 +360,7 @@
     },
     "HideChat": {
       "Label": "Het Chat-pictogram (Nu vergaderen) op de taakbalk verbergen",
-      "ToolTip": "Schakelt het Chat-pictogram (Nu vergaderen) op de taakbalk uit.",
+      "ToolTip": "Schakelt het Chat-pictogram (Nu vergaderen) op de taakbalk uit. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Het Chat-pictogram op de taakbalk verbergen",
       "UndoLabel": "Het Chat-pictogram (Nu vergaderen) op de taakbalk tonen",
       "ApplyUndoText": "Het Chat-pictogram op de taakbalk tonen"
@@ -402,7 +402,7 @@
     },
     "DisableModernStandbyNetworking": {
       "Label": "Netwerkverbinding tijdens Modern Standby uitschakelen",
-      "ToolTip": "Apparaten met Modern Standby blijven standaard met het netwerk verbonden als ze in de slaapstand staan. Door deze verbinding uit te schakelen, kan de accu langer meegaan.",
+      "ToolTip": "Apparaten met Modern Standby blijven standaard met het netwerk verbonden als ze in de slaapstand staan. Door deze verbinding uit te schakelen, kan de accu langer meegaan. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Netwerkverbinding tijdens Modern Standby uitschakelen",
       "UndoLabel": "Netwerkverbinding tijdens Modern Standby inschakelen",
       "ApplyUndoText": "Netwerkverbinding tijdens Modern Standby inschakelen"
@@ -549,28 +549,28 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Automatische herstarts na updates voorkomen zolang een gebruiker is aangemeld",
-      "ToolTip": "Voorkomt dat Windows na updates automatisch opnieuw opstart zolang er een gebruiker is aangemeld. Windows kan alsnog automatisch opnieuw opstarten als de deadline voor een update is bereikt.",
+      "ToolTip": "Voorkomt dat Windows na updates automatisch opnieuw opstart zolang er een gebruiker is aangemeld. Windows wordt ook ingesteld om updates automatisch te downloaden en volgens een schema te installeren. Windows kan alsnog automatisch opnieuw opstarten als de deadline voor een update is bereikt. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Automatische herstarts na updates voorkomen zolang een gebruiker is aangemeld",
       "UndoLabel": "Automatische herstarts na updates toestaan zolang een gebruiker is aangemeld",
       "ApplyUndoText": "Automatische herstarts na updates toestaan zolang een gebruiker is aangemeld"
     },
     "DisableDriverUpdates": {
       "Label": "Stuurprogramma-updates via Windows Update uitschakelen",
-      "ToolTip": "Voorkomt dat Windows automatisch stuurprogramma-updates downloadt en installeert via reguliere Windows-kwaliteitsupdates. Windows kan nog steeds automatisch stuurprogramma's voor nieuwe apparaten installeren. Stuurprogramma's die zijn opgenomen in beveiligingsupdates, essentiële updates of functie-updates kunnen nog steeds worden geïnstalleerd.",
+      "ToolTip": "Voorkomt dat Windows automatisch stuurprogramma-updates downloadt en installeert via reguliere Windows-kwaliteitsupdates. Windows kan nog steeds automatisch stuurprogramma's voor nieuwe apparaten installeren. Stuurprogramma's die zijn opgenomen in beveiligingsupdates, essentiële updates of functie-updates kunnen nog steeds worden geïnstalleerd. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Stuurprogramma-updates via Windows Update uitschakelen",
       "UndoLabel": "Stuurprogramma-updates via Windows Update inschakelen",
       "ApplyUndoText": "Stuurprogramma-updates via Windows Update inschakelen"
     },
     "DisableDeliveryOptimization": {
-      "Label": "Update downloads van andere pc's blokkeren",
+      "Label": "Uitwisselen van updates met andere pc's uitschakelen",
       "ToolTip": "Voorkomt dat je pc updates uitwisselt met andere pc's op het lokale netwerk of internet.",
-      "ApplyText": "Update downloads van andere pc's blokkeren",
-      "UndoLabel": "Update downloads van andere pc's toestaan",
-      "ApplyUndoText": "Update downloads van andere pc's toestaan"
+      "ApplyText": "Uitwisselen van updates met andere pc's uitschakelen",
+      "UndoLabel": "Uitwisselen van updates met andere pc's inschakelen",
+      "ApplyUndoText": "Uitwisselen van updates met andere pc's inschakelen"
     },
     "DisableDeviceAutoAppDownload": {
       "Label": "Automatische installatie van apps van apparaten en fabrikanten voorkomen",
-      "ToolTip": "Voorkomt dat Windows stilletjes extra apps installeert wanneer je bepaalde apparaten aansluit, zoals beeldschermen of muizen, en voorkomt dat pc-fabrikanten automatisch hun eigen software installeren, zoals Armoury Crate of Lenovo Vantage. Je apparaten blijven gewoon werken en apps die al geïnstalleerd zijn, worden niet verwijderd. Voor sommige oudere apparaten moet je de software mogelijk handmatig installeren, en antidiefstalsoftware die in sommige laptops is ingebouwd, werkt niet meer.",
+      "ToolTip": "Voorkomt dat Windows stilletjes extra apps installeert wanneer je bepaalde apparaten aansluit, zoals beeldschermen of muizen, en voorkomt dat pc-fabrikanten automatisch hun eigen software installeren, zoals Armoury Crate of Lenovo Vantage. Je apparaten blijven gewoon werken en apps die al geïnstalleerd zijn, worden niet verwijderd. Voor sommige oudere apparaten moet je de software mogelijk handmatig installeren, en antidiefstalsoftware die in sommige laptops is ingebouwd, werkt niet meer. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "ApplyText": "Automatische installatie van apps van apparaten en fabrikanten voorkomen",
       "UndoLabel": "Automatische installatie van apps van apparaten en fabrikanten toestaan",
       "ApplyUndoText": "Automatische installatie van apps van apparaten en fabrikanten toestaan"
@@ -631,9 +631,9 @@
     "DisableExplorerPreloading": {
       "Label": "Vooraf laden van Verkenner uitschakelen",
       "ToolTip": "Windows laadt Verkenner vooraf zodat deze sneller opent. Dit kost ook geheugen als er geen Verkenner-vensters openstaan. Als je dit uitschakelt, kan het geheugengebruik afnemen, maar kan het langer duren voordat Verkenner opent.",
-      "ApplyText": "Vooraf laden van Verkenner wordt uitgeschakeld",
+      "ApplyText": "Vooraf laden van Verkenner uitschakelen",
       "UndoLabel": "Vooraf laden van Verkenner inschakelen",
-      "ApplyUndoText": "Vooraf laden van Verkenner wordt ingeschakeld"
+      "ApplyUndoText": "Vooraf laden van Verkenner inschakelen"
     },
     "DisableBraveBloat": {
       "Label": "Extra functies in Brave uitschakelen (AI, crypto enz.)",
@@ -643,11 +643,11 @@
       "ApplyUndoText": "AI, cryptowallet, News, Rewards, Talk en VPN in Brave inschakelen"
     },
     "DisableLockScreen": {
-      "Label": "Vergrendelscherm uitschakelen",
-      "ToolTip": "Sla het vergrendelscherm over en ga direct naar het aanmeldscherm wanneer je de pc opstart, uit slaapstand haalt of vergrendelt. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
-      "ApplyText": "Vergrendelscherm uitschakelen",
-      "UndoLabel": "Vergrendelscherm inschakelen",
-      "ApplyUndoText": "Vergrendelscherm inschakelen"
+      "Label": "Vergrendelingsscherm uitschakelen",
+      "ToolTip": "Sla het vergrendelingsscherm over en ga direct naar het aanmeldscherm wanneer je de pc opstart, uit slaapstand haalt of vergrendelt. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
+      "ApplyText": "Vergrendelingsscherm uitschakelen",
+      "UndoLabel": "Vergrendelingsscherm inschakelen",
+      "ApplyUndoText": "Vergrendelingsscherm inschakelen"
     },
     "EnableWindowsSandbox": {
       "Label": "Windows Sandbox inschakelen",
@@ -658,7 +658,7 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Windows-subsysteem voor Linux inschakelen",
-      "ToolTip": "Met het Windows-subsysteem voor Linux kun je een Linux-omgeving rechtstreeks in Windows gebruiken, zonder een virtuele machine.",
+      "ToolTip": "Met het Windows-subsysteem voor Linux kun je een Linux-omgeving rechtstreeks in Windows gebruiken, zonder een aparte virtuele machine. Dit schakelt ook Virtual Machine Platform in. Als je dit ongedaan maakt, wordt dat weer uitgeschakeld.",
       "ApplyText": "Windows-subsysteem voor Linux inschakelen",
       "UndoLabel": "Windows-subsysteem voor Linux uitschakelen",
       "ApplyUndoText": "Windows-subsysteem voor Linux uitschakelen"
@@ -720,7 +720,7 @@
     },
     "DesktopSpotlight": {
       "Label": "Windows-spotlight op het bureaublad",
-      "ToolTip": "Kies een wisselende bureaubladachtergrond met of zonder de snelkoppeling 'Meer informatie over deze afbeelding', of schakel Windows-spotlight uit.",
+      "ToolTip": "Kies een wisselende bureaubladachtergrond met of zonder de snelkoppeling 'Meer informatie over deze afbeelding', of schakel Windows-spotlight uit. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
       "Values": {
         "EnableDesktopSpotlight": "Achtergrond met snelkoppeling (standaard)",
         "HideDesktopSpotlightIcon": "Achtergrond zonder snelkoppeling",
@@ -766,7 +766,7 @@
     },
     "ClearStart": {
       "Label": "Vastgemaakte apps in het Startmenu",
-      "ToolTip": "Verwijdert alle vastgemaakte apps uit het Startmenu voor de gekozen gebruikers.",
+      "ToolTip": "Maakt alle vastgemaakte apps los van het Startmenu voor de gekozen gebruikers.",
       "Values": {
         "ClearStart": "Verwijderen voor de geselecteerde gebruiker",
         "ClearStartAllUsers": "Verwijderen voor alle gebruikers"

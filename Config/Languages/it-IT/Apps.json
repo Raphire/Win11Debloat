@@ -9,7 +9,7 @@
   },
   "Microsoft.549981C3F5F10": {
     "FriendlyName": "Cortana",
-    "Description": "Assistente vocale Microsoft Cortana (discontinuato)"
+    "Description": "Assistente vocale Microsoft Cortana (non più supportato)"
   },
   "Microsoft.BingFinance": {
     "FriendlyName": "MSN Money",
@@ -17,11 +17,11 @@
   },
   "Microsoft.BingFoodAndDrink": {
     "FriendlyName": "MSN Food & Drink",
-    "Description": "Ricette e notizie sul cibo (discontinuato)"
+    "Description": "Ricette e notizie sul cibo (app non più supportata)"
   },
   "Microsoft.BingHealthAndFitness": {
     "FriendlyName": "MSN Health & Fitness",
-    "Description": "Monitoraggio e notizie su salute e fitness (discontinuato)"
+    "Description": "Monitoraggio e notizie su salute e fitness (app non più supportata)"
   },
   "Microsoft.BingNews": {
     "FriendlyName": "Microsoft News: le ultime notizie in tempo reale",
@@ -29,15 +29,15 @@
   },
   "Microsoft.BingSports": {
     "FriendlyName": "MSN Sports",
-    "Description": "Notizie e risultati sportivi (discontinuato)"
+    "Description": "Notizie e risultati sportivi (app non più supportata)"
   },
   "Microsoft.BingTranslator": {
     "FriendlyName": "Microsoft Translator",
-    "Description": "App di traduzione di Microsoft per Windows (discontinuata)"
+    "Description": "App di traduzione di Microsoft per Windows (non più supportata)"
   },
   "Microsoft.BingTravel": {
     "FriendlyName": "MSN Travel",
-    "Description": "Pianificazione di viaggi e notizie (discontinuato)"
+    "Description": "Pianificazione di viaggi e notizie (app non più supportata)"
   },
   "Microsoft.BingWeather": {
     "FriendlyName": "MSN Meteo",
@@ -77,7 +77,7 @@
   },
   "Microsoft.MicrosoftPowerBIForWindows": {
     "FriendlyName": "Power BI",
-    "Description": "Client del servizio di analisi aziendale (discontinuato)"
+    "Description": "Client del servizio di analisi aziendale (non più supportato)"
   },
   "Microsoft.MicrosoftSolitaireCollection": {
     "FriendlyName": "Solitaire & Casual Games",
@@ -117,7 +117,7 @@
   },
   "Microsoft.SkypeApp": {
     "FriendlyName": "Skype",
-    "Description": "App di comunicazione Skype, versione Universal Windows Platform (discontinuata)"
+    "Description": "App di comunicazione Skype, versione Universal Windows Platform (non più supportata)"
   },
   "Microsoft.Todos": {
     "FriendlyName": "Microsoft To Do",
@@ -125,7 +125,7 @@
   },
   "Microsoft.Windows.DevHome": {
     "FriendlyName": "Dev Home",
-    "Description": "Dashboard per sviluppatori e utilità per la configurazione degli strumenti (discontinuata)"
+    "Description": "Dashboard per sviluppatori e utilità per la configurazione degli strumenti (non più supportata)"
   },
   "Microsoft.WindowsAlarms": {
     "FriendlyName": "Orologio",
@@ -145,7 +145,7 @@
   },
   "Microsoft.XboxApp": {
     "FriendlyName": "Xbox Console Companion",
-    "Description": "Vecchia app Xbox Console Companion (discontinuata)"
+    "Description": "Vecchia app Xbox Console Companion (non più supportata)"
   },
   "Microsoft.ZuneVideo": {
     "FriendlyName": "Film e TV",
@@ -197,7 +197,7 @@
   },
   "AutodeskSketchBook": {
     "FriendlyName": "Autodesk SketchBook",
-    "Description": "App precedente di Autodesk per disegnare e creare schizzi (non più supportato)"
+    "Description": "App precedente di Autodesk per disegnare e creare schizzi (non più supportata)"
   },
   "CaesarsSlotsFreeCasino": {
     "FriendlyName": "Caesars Casino - Casino Slots Game",
@@ -373,7 +373,7 @@
   },
   "Microsoft.People": {
     "FriendlyName": "Microsoft People",
-    "Description": "Salva e organizza i contatti per Posta e Calendario (discontinuata)"
+    "Description": "Salva e organizza i contatti per Posta e Calendario (app non più supportata)"
   },
   "MicrosoftCorporationII.Windows365": {
     "FriendlyName": "Windows App",
@@ -460,7 +460,7 @@
     "Description": "Integrazione dei dispositivi mobili con Esplora file e le funzionalità della fotocamera"
   },
   "MicrosoftWindows.Client.WebExperience": {
-    "FriendlyName": "Windows Web Experience Pack",
+    "FriendlyName": "Widget di Windows",
     "Description": "Contribuisce a fornire e aggiornare determinate funzionalità, come i Widget, tramite Microsoft Store"
   },
   "Microsoft.WidgetsPlatformRuntime": {

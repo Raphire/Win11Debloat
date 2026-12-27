@@ -97,7 +97,7 @@
   },
   "Microsoft.Office.OneNote": {
     "FriendlyName": "OneNote for Windows 10",
-    "Description": "UWP(유니버설 Windows 플랫폼) 버전의 디지털 노트 필기 앱입니다."
+    "Description": "지원이 중단된 UWP(유니버설 Windows 플랫폼) 버전의 디지털 노트 필기 앱입니다."
   },
   "Microsoft.Office.Sway": {
     "FriendlyName": "Sway",

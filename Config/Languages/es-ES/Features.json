@@ -22,7 +22,7 @@
     },
     "DisableTelemetry": {
       "Label": "Deshabilitar la telemetría, el seguimiento y los anuncios personalizados",
-      "ToolTip": "Este ajuste deshabilita la telemetría, la recopilación de datos de diagnóstico, el historial de actividad, el seguimiento del inicio de aplicaciones, los anuncios personalizados y mucho más. Limita los datos que se envían a Microsoft sobre el dispositivo y su uso. Si es usuario de Windows Insider, es posible que las actualizaciones se bloqueen hasta que se vuelva a activar la recopilación opcional de datos de diagnóstico.",
+      "ToolTip": "Este ajuste deshabilita la telemetría, la recopilación de datos de diagnóstico, el Informe de errores de Windows, el historial de actividad, el seguimiento del inicio de aplicaciones, los anuncios personalizados y mucho más. Limita los datos que se envían a Microsoft sobre el dispositivo y su uso. Si es usuario de Windows Insider, es posible que las actualizaciones se bloqueen hasta que se vuelva a activar la recopilación opcional de datos de diagnóstico. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando la telemetría y la recopilación de datos de diagnóstico",
       "UndoLabel": "Habilitar la telemetría, el seguimiento y los anuncios personalizados",
       "ApplyUndoText": "Habilitando la telemetría y la recopilación de datos de diagnóstico"
@@ -36,7 +36,7 @@
     },
     "DisableSuggestions": {
       "Label": "Deshabilitar los consejos, los trucos y el contenido sugerido en todo Windows",
-      "ToolTip": "Este ajuste elimina muchas distracciones molestas de Windows, como notificaciones, recordatorios, anuncios y otras interrupciones. También impide la instalación automática de las aplicaciones sugeridas.",
+      "ToolTip": "Este ajuste elimina muchas distracciones molestas de Windows, como notificaciones, recordatorios, anuncios y otras interrupciones. También impide la instalación automática de las aplicaciones sugeridas. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando consejos, trucos, sugerencias y anuncios en todo Windows",
       "UndoLabel": "Habilitar los consejos, los trucos y el contenido sugerido en todo Windows",
       "ApplyUndoText": "Habilitando consejos, trucos, sugerencias y anuncios en todo Windows"
@@ -56,11 +56,11 @@
       "ApplyUndoText": "Habilitando los servicios de ubicación de Windows y el acceso de las aplicaciones a la ubicación"
     },
     "DisableFindMyDevice": {
-      "Label": "Deshabilitar el seguimiento de ubicación de Buscar mi dispositivo",
-      "ToolTip": "Desactivará la función «Buscar mi dispositivo», que envía periódicamente la ubicación del dispositivo a Microsoft. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
-      "ApplyText": "Deshabilitando el seguimiento de ubicación de Buscar mi dispositivo",
-      "UndoLabel": "Habilitar el seguimiento de ubicación de Buscar mi dispositivo",
-      "ApplyUndoText": "Habilitando el seguimiento de ubicación de Buscar mi dispositivo"
+      "Label": "Deshabilitar el seguimiento de ubicación de Encontrar mi dispositivo",
+      "ToolTip": "Desactivará la función «Encontrar mi dispositivo», que envía periódicamente la ubicación del dispositivo a Microsoft. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
+      "ApplyText": "Deshabilitando el seguimiento de ubicación de Encontrar mi dispositivo",
+      "UndoLabel": "Habilitar el seguimiento de ubicación de Encontrar mi dispositivo",
+      "ApplyUndoText": "Habilitando el seguimiento de ubicación de Encontrar mi dispositivo"
     },
     "DisableLockscreenTips": {
       "Label": "Deshabilitar los consejos y trucos de la pantalla de bloqueo",
@@ -76,17 +76,17 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "Deshabilitar el fondo de escritorio de Contenido destacado de Windows",
-      "ToolTip": "Desactiva la Contenido destacado de Windows como fondo de escritorio, que muestra imágenes rotativas y puede mostrar consejos y datos curiosos. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
+      "ToolTip": "Desactiva Contenido destacado de Windows como fondo de escritorio, que muestra imágenes rotativas y puede mostrar consejos y datos curiosos. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando el fondo de escritorio de Contenido destacado de Windows",
       "UndoLabel": "Habilitar el fondo de escritorio de Contenido destacado de Windows",
       "ApplyUndoText": "Restaurando el fondo de escritorio de Contenido destacado de Windows y su acceso directo"
     },
     "HideDesktopSpotlightIcon": {
       "Label": "Ocultar el acceso directo de escritorio «Más información sobre esta imagen»",
-      "ToolTip": "Oculta el acceso directo de escritorio «Más información sobre esta imagen» y mantiene la rotación del fondo de pantalla de Contenido destacado de Windows. No deshabilita la Contenido destacado de Windows.",
-      "ApplyText": "Ocultando el acceso directo de escritorio «Más información sobre esta imagen» de la Contenido destacado de Windows",
+      "ToolTip": "Oculta el acceso directo de escritorio «Más información sobre esta imagen» y mantiene la rotación del fondo de pantalla de Contenido destacado de Windows. No deshabilita Contenido destacado de Windows.",
+      "ApplyText": "Ocultando el acceso directo de escritorio «Más información sobre esta imagen» de Contenido destacado de Windows",
       "UndoLabel": "Mostrar el acceso directo de escritorio «Más información sobre esta imagen»",
-      "ApplyUndoText": "Mostrando el acceso directo de escritorio «Más información sobre esta imagen» de la Contenido destacado de Windows"
+      "ApplyUndoText": "Mostrando el acceso directo de escritorio «Más información sobre esta imagen» de Contenido destacado de Windows"
     },
     "DisableEdgeAds": {
       "Label": "Deshabilitar los anuncios, las sugerencias y la fuente de noticias en Microsoft Edge",
@@ -104,14 +104,14 @@
     },
     "DisableCopilot": {
       "Label": "Deshabilitar Microsoft Copilot",
-      "ToolTip": "Deshabilitará Microsoft Copilot, el asistente de IA integrado de Windows, y lo desinstalará para todos los usuarios.",
+      "ToolTip": "Deshabilitará Microsoft Copilot, el asistente de IA integrado de Windows, y lo desinstalará para todos los usuarios. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando Microsoft Copilot",
       "UndoLabel": "Habilitar Microsoft Copilot",
       "ApplyUndoText": "Habilitando Microsoft Copilot"
     },
     "DisableRecall": {
       "Label": "Deshabilitar Recuerdos (Recall)",
-      "ToolTip": "Deshabilitará Recuerdos (Recall), una función basada en IA que proporciona acceso rápido a los archivos, aplicaciones y actividades usados recientemente. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
+      "ToolTip": "Deshabilitará Recuerdos (Recall), una función basada en IA que guarda instantáneas de la pantalla para que pueda buscar en su actividad anterior. Las instantáneas guardadas se eliminan. También desactiva Click to Do, que sugiere acciones para el texto y las imágenes de la pantalla. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando Recuerdos (Recall)",
       "UndoLabel": "Habilitar Recuerdos (Recall)",
       "ApplyUndoText": "Habilitando Recuerdos (Recall)"
@@ -204,14 +204,14 @@
     },
     "DisableSettings365Ads": {
       "Label": "Ocultar los anuncios de Microsoft 365 Copilot en la página principal de Configuración",
-      "ToolTip": "Desactivará los anuncios de Microsoft 365 Copilot que aparecen en la página principal de la aplicación Configuración.",
+      "ToolTip": "Desactivará los anuncios de Microsoft 365 Copilot que aparecen en la página principal de la aplicación Configuración. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando los anuncios de Microsoft 365 Copilot en la página principal de Configuración",
       "UndoLabel": "Mostrar los anuncios de Microsoft 365 Copilot en la página principal de Configuración",
       "ApplyUndoText": "Habilitando los anuncios de Microsoft 365 Copilot en la página principal de Configuración"
     },
     "DisableSettingsHome": {
       "Label": "Ocultar la página «Inicio» de Configuración",
-      "ToolTip": "Quita la página «Inicio» de la aplicación Configuración.",
+      "ToolTip": "Quita la página «Inicio» de la aplicación Configuración. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando la página Inicio de Configuración",
       "UndoLabel": "Mostrar la página «Inicio» de Configuración",
       "ApplyUndoText": "Habilitando la página Inicio de Configuración"
@@ -266,7 +266,7 @@
       "ApplyUndoText": "Activando la mejora de precisión del puntero"
     },
     "DisableStickyKeys": {
-      "Label": "Deshabilitar el atajo de teclado de Teclas especiales (Mayús 5 veces)",
+      "Label": "Deshabilitar el método abreviado de teclado de Teclas especiales (Mayús 5 veces)",
       "ToolTip": "Impedirá que aparezca el cuadro de diálogo de Teclas especiales al pulsar la tecla Mayús cinco veces seguidas.",
       "ApplyText": "Deshabilitando el método abreviado de teclado de Teclas especiales",
       "UndoLabel": "Habilitar el método abreviado de teclado de Teclas especiales (Mayús 5 veces)",
@@ -350,8 +350,8 @@
       "Label": "Ocultar el botón «Vista de tareas» de la barra de tareas",
       "ToolTip": "Deshabilitará el botón «Vista de tareas» de la barra de tareas, que permite ver todas las ventanas abiertas y los escritorios virtuales.",
       "ApplyText": "Ocultando el botón Vista de tareas de la barra de tareas",
-      "UndoLabel": "Mostrar el botón «Vista de tareas» de la barra de tareas",
-      "ApplyUndoText": "Mostrando el botón Vista de tareas de la barra de tareas"
+      "UndoLabel": "Mostrar el botón «Vista de tareas» en la barra de tareas",
+      "ApplyUndoText": "Mostrando el botón Vista de tareas en la barra de tareas"
     },
     "DisableWidgets": {
       "Label": "Deshabilitar los widgets en la barra de tareas y la pantalla de bloqueo",
@@ -360,10 +360,10 @@
     },
     "HideChat": {
       "Label": "Ocultar el icono de Chat (Reunirse ahora) de la barra de tareas",
-      "ToolTip": "Deshabilitará el icono de Chat (Reunirse ahora) de la barra de tareas.",
+      "ToolTip": "Deshabilitará el icono de Chat (Reunirse ahora) de la barra de tareas. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Ocultando el icono de chat de la barra de tareas",
-      "UndoLabel": "Mostrar el icono de Chat (Reunirse ahora) de la barra de tareas",
-      "ApplyUndoText": "Mostrando el icono de chat de la barra de tareas"
+      "UndoLabel": "Mostrar el icono de Chat (Reunirse ahora) en la barra de tareas",
+      "ApplyUndoText": "Mostrando el icono de chat en la barra de tareas"
     },
     "DisableStorageSense": {
       "Label": "Deshabilitar la limpieza automática de disco de Sensor de almacenamiento",
@@ -374,10 +374,10 @@
     },
     "DisableEdgeStartup": {
       "Label": "Impedir que Microsoft Edge se inicie en segundo plano con Windows",
-      "ToolTip": "Desactiva el inicio rápido y el modo en segundo plano para todos los usuarios. Edge no se precarga al iniciar sesión y las aplicaciones y extensiones dejan de ejecutarse al cerrarlo. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
-      "ApplyText": "Desactivando el inicio rápido y el modo en segundo plano de Microsoft Edge",
+      "ToolTip": "Desactiva el impulso de inicio (Startup Boost) y el modo en segundo plano para todos los usuarios. Edge no se precarga al iniciar sesión y las aplicaciones y extensiones dejan de ejecutarse al cerrarlo. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
+      "ApplyText": "Desactivando el impulso de inicio (Startup Boost) y el modo en segundo plano de Microsoft Edge",
       "UndoLabel": "Permitir que Microsoft Edge se inicie en segundo plano con Windows",
-      "ApplyUndoText": "Eliminando las directivas de inicio rápido y modo en segundo plano de Microsoft Edge"
+      "ApplyUndoText": "Eliminando las directivas de impulso de inicio (Startup Boost) y modo en segundo plano de Microsoft Edge"
     },
     "DisableStartupDelay": {
       "Label": "Deshabilitar el retraso de las aplicaciones de inicio",
@@ -395,14 +395,14 @@
     },
     "DisableBitlockerAutoEncryption": {
       "Label": "Deshabilitar el cifrado automático de dispositivos de BitLocker",
-      "ToolTip": "En los dispositivos compatibles, Windows 11 habilita automáticamente el cifrado de dispositivos BitLocker. Si se deshabilita, se desactivará el cifrado automático del dispositivo, aunque puede habilitar manualmente el cifrado BitLocker si lo desea. Las unidades que ya estén cifradas con BitLocker seguirán cifradas al aplicar este ajuste.",
+      "ToolTip": "En los dispositivos compatibles, Windows 11 habilita automáticamente el cifrado de dispositivos BitLocker. Este ajuste desactiva el cifrado automático del dispositivo, aunque puede habilitar manualmente el cifrado BitLocker si lo desea. Las unidades que ya estén cifradas con BitLocker seguirán cifradas al aplicar este ajuste.",
       "ApplyText": "Deshabilitando el cifrado automático de dispositivos de BitLocker",
       "UndoLabel": "Habilitar el cifrado automático de dispositivos de BitLocker",
       "ApplyUndoText": "Habilitando el cifrado automático de dispositivos de BitLocker"
     },
     "DisableModernStandbyNetworking": {
       "Label": "Deshabilitar la conectividad de red de Suspensión moderna",
-      "ToolTip": "De forma predeterminada, los dispositivos compatibles con Suspensión moderna mantienen la conectividad de red en modo de suspensión. Deshabilitar la conectividad de red durante la Suspensión moderna puede ayudar a ahorrar batería.",
+      "ToolTip": "De forma predeterminada, los dispositivos compatibles con Suspensión moderna mantienen la conectividad de red en modo de suspensión. Deshabilitar la conectividad de red durante la Suspensión moderna puede ayudar a ahorrar batería. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando la conectividad de red durante la Suspensión moderna",
       "UndoLabel": "Habilitar la conectividad de red de Suspensión moderna",
       "ApplyUndoText": "Habilitando la conectividad de red durante la Suspensión moderna"
@@ -415,11 +415,11 @@
       "ApplyUndoText": "Deshabilitando la opción «Finalizar tarea» en el menú contextual de la barra de tareas"
     },
     "EnableLastActiveClick": {
-      "Label": "Habilitar el comportamiento «Último clic activo» para las aplicaciones de la barra de tareas",
+      "Label": "Abrir la última ventana activa al hacer clic en una aplicación de la barra de tareas",
       "ToolTip": "Cuando está habilitado, al hacer clic en una aplicación de la barra de tareas se cambiará a la última ventana activa de esa aplicación, en lugar de mostrar solo la vista previa en miniatura.",
-      "ApplyText": "Habilitando el comportamiento «Último clic activo» en el área de aplicaciones de la barra de tareas",
-      "UndoLabel": "Deshabilitar el comportamiento «Último clic activo» para las aplicaciones de la barra de tareas",
-      "ApplyUndoText": "Deshabilitando el comportamiento «Último clic activo» en el área de aplicaciones de la barra de tareas"
+      "ApplyText": "Habilitando la apertura de la última ventana activa al hacer clic en una aplicación de la barra de tareas",
+      "UndoLabel": "Mostrar la vista previa en miniatura al hacer clic en una aplicación de la barra de tareas",
+      "ApplyUndoText": "Habilitando la vista previa en miniatura al hacer clic en una aplicación de la barra de tareas"
     },
     "CombineTaskbarAlways": {
       "Label": "Combinar siempre los botones de la barra de tareas y ocultar las etiquetas en la pantalla principal",
@@ -528,7 +528,7 @@
     },
     "DisableTransparency": {
       "Label": "Deshabilitar los efectos de transparencia",
-      "ToolTip": "Deshabilitará los efectos de transparencia en Windows y en las interfaces, lo que puede ayudar a mejorar el rendimiento en hardware antiguo.",
+      "ToolTip": "Deshabilitará los efectos de transparencia en Windows, lo que puede ayudar a mejorar el rendimiento en hardware antiguo.",
       "ApplyText": "Deshabilitando los efectos de transparencia",
       "UndoLabel": "Habilitar los efectos de transparencia",
       "ApplyUndoText": "Habilitando los efectos de transparencia"
@@ -549,14 +549,14 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Impedir los reinicios automáticos después de las actualizaciones mientras haya una sesión iniciada",
-      "ToolTip": "Impide que Windows se reinicie automáticamente después de las actualizaciones mientras haya algún usuario con la sesión iniciada. Windows aún puede reiniciarse automáticamente si vence el plazo de una actualización.",
+      "ToolTip": "Impide que Windows se reinicie automáticamente después de las actualizaciones mientras haya algún usuario con la sesión iniciada. También configura Windows para descargar las actualizaciones automáticamente e instalarlas según una programación. Windows aún puede reiniciarse automáticamente si vence el plazo de una actualización. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Impidiendo los reinicios automáticos después de las actualizaciones mientras haya una sesión iniciada",
       "UndoLabel": "Permitir los reinicios automáticos después de las actualizaciones mientras haya una sesión iniciada",
       "ApplyUndoText": "Permitiendo los reinicios automáticos después de las actualizaciones mientras haya una sesión iniciada"
     },
     "DisableDriverUpdates": {
       "Label": "Desactivar las actualizaciones de controladores mediante Windows Update",
-      "ToolTip": "Impide que Windows descargue e instale automáticamente actualizaciones de controladores mediante las actualizaciones de calidad habituales de Windows. Windows puede seguir instalando controladores automáticamente para los dispositivos nuevos. Los controladores incluidos en las actualizaciones de seguridad, críticas o de características pueden seguir instalándose.",
+      "ToolTip": "Impide que Windows descargue e instale automáticamente actualizaciones de controladores mediante las actualizaciones de calidad habituales de Windows. Windows puede seguir instalando controladores automáticamente para los dispositivos nuevos. Los controladores incluidos en las actualizaciones de seguridad, críticas o de características pueden seguir instalándose. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Desactivando las actualizaciones de controladores mediante Windows Update",
       "UndoLabel": "Activar las actualizaciones de controladores mediante Windows Update",
       "ApplyUndoText": "Activando las actualizaciones de controladores mediante Windows Update"
@@ -570,7 +570,7 @@
     },
     "DisableDeviceAutoAppDownload": {
       "Label": "Impedir la instalación automática de aplicaciones de dispositivos y fabricantes",
-      "ToolTip": "Impide que Windows instale silenciosamente aplicaciones complementarias al conectar determinados dispositivos, como monitores o ratones, e impide que los fabricantes de PC instalen automáticamente su propio software, como Armoury Crate o Lenovo Vantage. Los dispositivos seguirán funcionando con normalidad y las aplicaciones ya instaladas no se eliminan. Puede que sea necesario instalar manualmente el software de algunos dispositivos antiguos, y el software antirrobo integrado en algunos portátiles dejará de funcionar.",
+      "ToolTip": "Impide que Windows instale silenciosamente aplicaciones complementarias al conectar determinados dispositivos, como monitores o ratones, e impide que los fabricantes de PC instalen automáticamente su propio software, como Armoury Crate o Lenovo Vantage. Los dispositivos seguirán funcionando con normalidad y las aplicaciones ya instaladas no se eliminan. Puede que sea necesario instalar manualmente el software de algunos dispositivos antiguos, y el software antirrobo integrado en algunos portátiles dejará de funcionar. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Impidiendo la instalación automática de aplicaciones de dispositivos y fabricantes",
       "UndoLabel": "Permitir la instalación automática de aplicaciones de dispositivos y fabricantes",
       "ApplyUndoText": "Permitiendo la instalación automática de aplicaciones de dispositivos y fabricantes"
@@ -644,7 +644,7 @@
     },
     "DisableLockScreen": {
       "Label": "Deshabilitar la pantalla de bloqueo",
-      "ToolTip": "Omite la pantalla de bloqueo y ve directamente a la pantalla de inicio de sesión al iniciar, reactivar o bloquear el equipo. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
+      "ToolTip": "Omite la pantalla de bloqueo y pasa directamente a la pantalla de inicio de sesión al iniciar, reactivar o bloquear el equipo. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "ApplyText": "Deshabilitando la pantalla de bloqueo",
       "UndoLabel": "Habilitar la pantalla de bloqueo",
       "ApplyUndoText": "Habilitando la pantalla de bloqueo"
@@ -658,7 +658,7 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Habilitar el Subsistema de Windows para Linux",
-      "ToolTip": "El Subsistema de Windows para Linux permite ejecutar un entorno Linux directamente en Windows sin necesidad de una máquina virtual.",
+      "ToolTip": "El Subsistema de Windows para Linux permite ejecutar un entorno Linux directamente en Windows sin necesidad de una máquina virtual independiente. También activa la Plataforma de máquina virtual, que se vuelve a desactivar al deshacer este ajuste.",
       "ApplyText": "Habilitando el Subsistema de Windows para Linux",
       "UndoLabel": "Deshabilitar el Subsistema de Windows para Linux",
       "ApplyUndoText": "Deshabilitando el Subsistema de Windows para Linux"
@@ -720,7 +720,7 @@
     },
     "DesktopSpotlight": {
       "Label": "Contenido destacado de Windows en el escritorio",
-      "ToolTip": "Este ajuste controla la opción de fondo de escritorio de Contenido destacado de Windows. Mantenga el fondo de pantalla rotativo con o sin el acceso directo «Más información sobre esta imagen», o deshabilite por completo la Contenido destacado de Windows.",
+      "ToolTip": "Este ajuste controla la opción de fondo de escritorio de Contenido destacado de Windows. Mantenga el fondo de pantalla rotativo con o sin el acceso directo «Más información sobre esta imagen», o deshabilite por completo Contenido destacado de Windows. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
       "Values": {
         "EnableDesktopSpotlight": "Mostrar el acceso directo «Más información sobre esta imagen» (predeterminado)",
         "HideDesktopSpotlightIcon": "Ocultar el acceso directo «Más información sobre esta imagen»",
@@ -766,7 +766,7 @@
     },
     "ClearStart": {
       "Label": "Quitar todas las aplicaciones ancladas del menú Inicio",
-      "ToolTip": "Este ajuste permite quitar rápidamente todas las aplicaciones ancladas del menú Inicio.",
+      "ToolTip": "Este ajuste permite desanclar rápidamente todas las aplicaciones ancladas del menú Inicio.",
       "Values": {
         "ClearStart": "Quitar para el usuario seleccionado",
         "ClearStartAllUsers": "Quitar para todos los usuarios"

@@ -329,7 +329,7 @@
   },
   "5319275A.WhatsAppDesktop": {
     "FriendlyName": "WhatsApp",
-    "Description": "Meta’nın sesli ve görüntülü arama özellikli mesajlaşma uygulaması"
+    "Description": "Meta'nın sesli ve görüntülü arama özellikli mesajlaşma uygulaması"
   },
   "WinZipUniversal": {
     "FriendlyName": "WinZip Universal",
@@ -460,8 +460,8 @@
     "Description": "Dosya Gezgini ve kamera özellikleriyle mobil cihaz tümleştirmesi"
   },
   "MicrosoftWindows.Client.WebExperience": {
-    "FriendlyName": "Windows Widget’ları (Web Deneyimi Paketi)",
-    "Description": "Pencere öğeleri gibi Windows özelliklerinin Microsoft Store üzerinden sunulmasını ve güncelleştirilmesini sağlayan bileşen"
+    "FriendlyName": "Windows pencere öğeleri (Web Deneyimi Paketi)",
+    "Description": "Pencere öğeleri (widget'lar) gibi Windows özelliklerinin Microsoft Store üzerinden sunulmasını ve güncelleştirilmesini sağlayan bileşen"
   },
   "Microsoft.WidgetsPlatformRuntime": {
     "FriendlyName": "Widgets Platform Runtime",

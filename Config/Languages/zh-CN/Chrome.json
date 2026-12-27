@@ -194,6 +194,7 @@
   "RestoreBackupRestoredTitle": "备份已恢复",
   "RestoreRegistryWhatIfMessage": "[模拟运行] 将恢复注册表备份（未进行任何更改）。",
   "RestoreRegistrySuccessMessage": "注册表备份已成功恢复。部分更改可能需要重启后才能生效。",
+  "RestoreRegistrySkippedEntries_other": "已跳过备份中的 {0} 个注册表条目，因为此版本的 Win11Debloat 不支持这些条目。详情请查看控制台。",
   "RestoreStartMenuFailedMessage": "恢复开始菜单备份失败。\n{0}",
   "RestoreStartMenuPartialSuccessMessage": "已成功为 {0} 位用户恢复开始菜单备份。\n以下用户未能恢复：\n{1}",
   "RestoreStartMenuWhatIfMessage": "[模拟运行] 将恢复开始菜单备份（未进行任何更改）。",

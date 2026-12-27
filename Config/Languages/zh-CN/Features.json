@@ -22,7 +22,7 @@
     },
     "DisableTelemetry": {
       "Label": "禁用遥测、跟踪和个性化广告",
-      "ToolTip": "禁用遥测、诊断数据收集、活动历史记录、应用启动跟踪、个性化广告等功能，减少发送给 Microsoft 的设备和使用数据。如果你参加了 Windows 预览体验计划，可能需要重新开启可选诊断数据收集才能继续获取更新。",
+      "ToolTip": "禁用遥测、诊断数据收集、Windows 错误报告、活动历史记录、应用启动跟踪、个性化广告等功能，减少发送给 Microsoft 的设备和使用数据。如果你参加了 Windows 预览体验计划，可能需要重新开启可选诊断数据收集才能继续获取更新。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用遥测和诊断数据收集",
       "UndoLabel": "启用遥测、跟踪和个性化广告",
       "ApplyUndoText": "正在启用遥测和诊断数据收集"
@@ -36,7 +36,7 @@
     },
     "DisableSuggestions": {
       "Label": "禁用 Windows 中的提示、技巧和推荐内容",
-      "ToolTip": "移除 Windows 中的多种干扰内容，包括通知、提醒、广告及其他干扰，同时阻止自动安装推荐应用。",
+      "ToolTip": "移除 Windows 中的多种干扰内容，包括通知、提醒、广告及其他干扰，同时阻止自动安装推荐应用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 中的提示、技巧、推荐内容和广告",
       "UndoLabel": "启用 Windows 中的提示、技巧和推荐内容",
       "ApplyUndoText": "正在启用 Windows 中的提示、技巧、推荐内容和广告"
@@ -104,14 +104,14 @@
     },
     "DisableCopilot": {
       "Label": "禁用 Microsoft Copilot",
-      "ToolTip": "禁用 Windows 内置的 AI 助手 Microsoft Copilot，并为所有用户卸载该应用。",
+      "ToolTip": "禁用 Windows 内置的 AI 助手 Microsoft Copilot，并为所有用户卸载该应用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Microsoft Copilot",
       "UndoLabel": "启用 Microsoft Copilot",
       "ApplyUndoText": "正在启用 Microsoft Copilot"
     },
     "DisableRecall": {
       "Label": "禁用 Windows 回顾（Recall）",
-      "ToolTip": "禁用 Windows 回顾（Recall）。该AI功能可快速访问最近使用的文件、应用和活动。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "禁用 Windows 回顾（Recall）。该AI功能会保存屏幕快照，方便你搜索过去的活动。已保存的快照将被删除。同时关闭“Click to Do”，该功能会为屏幕上的文本和图像提供操作建议。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 回顾（Recall）",
       "UndoLabel": "启用 Windows 回顾（Recall）",
       "ApplyUndoText": "正在启用 Windows 回顾（Recall）"
@@ -138,7 +138,7 @@
       "ApplyUndoText": "正在启用 Game Bar 集成"
     },
     "ClearStart": {
-      "Label": "仅取消当前用户开始菜单中所有应用的固定",
+      "Label": "仅取消所选用户开始菜单中所有应用的固定",
       "ApplyText": "正在取消开始菜单中所有应用的固定"
     },
     "ClearStartAllUsers": {
@@ -146,7 +146,7 @@
       "ApplyText": "正在取消所有用户开始菜单中所有应用的固定"
     },
     "ReplaceStart": {
-      "Label": "仅使用提供的模板文件替换当前用户的开始菜单布局",
+      "Label": "使用提供的模板文件，仅替换所选用户的开始菜单布局",
       "ApplyText": "正在替换开始菜单布局"
     },
     "ReplaceStartAllUsers": {
@@ -168,11 +168,11 @@
       "ApplyUndoText": "正在启用开始菜单的“所有应用”区域"
     },
     "DisableStartWebView2": {
-      "Label": "禁用 WebView2 以优化Windows 搜索的内存使用",
-      "ToolTip": "通过阻止Windows 搜索使用 WebView2 来减少内存占用。此设置适用于所有用户。",
-      "ApplyText": "正在禁用Windows 搜索中的 WebView2",
-      "UndoLabel": "恢复Windows 搜索的默认行为",
-      "ApplyUndoText": "正在恢复Windows 搜索的默认行为"
+      "Label": "禁用 WebView2 以优化 Windows 搜索的内存使用",
+      "ToolTip": "通过阻止 Windows 搜索使用 WebView2 来减少内存占用。此设置适用于所有用户。",
+      "ApplyText": "正在禁用 Windows 搜索中的 WebView2",
+      "UndoLabel": "恢复 Windows 搜索的默认行为",
+      "ApplyUndoText": "正在恢复 Windows 搜索的默认行为"
     },
     "DisableStartPhoneLink": {
       "Label": "禁用开始菜单中的手机连接集成",
@@ -204,14 +204,14 @@
     },
     "DisableSettings365Ads": {
       "Label": "隐藏“设置”主页的 Microsoft 365 Copilot 广告",
-      "ToolTip": "关闭“设置”主页中的 Microsoft 365 Copilot 广告。",
+      "ToolTip": "关闭“设置”主页中的 Microsoft 365 Copilot 广告。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用“设置”主页的 Microsoft 365 Copilot 广告",
       "UndoLabel": "显示“设置”主页的 Microsoft 365 Copilot 广告",
       "ApplyUndoText": "正在启用“设置”主页的 Microsoft 365 Copilot 广告"
     },
     "DisableSettingsHome": {
       "Label": "隐藏“设置”的“主页”页面",
-      "ToolTip": "移除“设置”应用中的“主页”页面。",
+      "ToolTip": "移除“设置”应用中的“主页”页面。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用“设置”主页",
       "UndoLabel": "显示“设置”的“主页”页面",
       "ApplyUndoText": "正在启用“设置”主页"
@@ -360,7 +360,7 @@
     },
     "HideChat": {
       "Label": "隐藏任务栏上的聊天（立即开会）图标",
-      "ToolTip": "禁用任务栏上的聊天（立即开会）图标。",
+      "ToolTip": "禁用任务栏上的聊天（立即开会）图标。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在隐藏任务栏上的聊天图标",
       "UndoLabel": "显示任务栏上的聊天（立即开会）图标",
       "ApplyUndoText": "正在显示任务栏上的聊天图标"
@@ -380,11 +380,11 @@
       "ApplyUndoText": "正在删除 Microsoft Edge 启动增强和后台模式策略"
     },
     "DisableStartupDelay": {
-      "Label": "取消启动应用运行前的等待时间",
+      "Label": "让开机自启动应用不再延迟启动",
       "ToolTip": "取消随 Windows 自动启动的应用的等待时间，让这些应用更早启动。在较旧或性能较低的设备上，这可能会导致 Windows 在登录后的响应速度变慢。",
-      "ApplyText": "正在取消启动应用运行前的等待时间",
-      "UndoLabel": "恢复启动应用运行前的默认等待时间",
-      "ApplyUndoText": "正在恢复启动应用运行前的默认等待时间"
+      "ApplyText": "正在设置开机自启动应用不再延迟启动",
+      "UndoLabel": "恢复开机自启动应用的默认启动延迟",
+      "ApplyUndoText": "正在恢复开机自启动应用的默认启动延迟"
     },
     "DisableFastStartup": {
       "Label": "禁用快速启动",
@@ -395,14 +395,14 @@
     },
     "DisableBitlockerAutoEncryption": {
       "Label": "禁用 BitLocker 自动设备加密",
-      "ToolTip": "Windows 11 会在支持的设备上自动启用 BitLocker 设备加密。禁用后将停止自动加密，但仍可按需手动启用 BitLocker。已使用 BitLocker 加密的驱动器会保持加密状态。",
+      "ToolTip": "Windows 11 会在支持的设备上自动启用 BitLocker 设备加密。此设置会关闭设备自动加密，但仍可按需手动启用 BitLocker。已使用 BitLocker 加密的驱动器会保持加密状态。",
       "ApplyText": "正在禁用 BitLocker 自动设备加密",
       "UndoLabel": "启用 BitLocker 自动设备加密",
       "ApplyUndoText": "正在启用 BitLocker 自动设备加密"
     },
     "DisableModernStandbyNetworking": {
       "Label": "禁用现代待机期间的网络连接",
-      "ToolTip": "支持现代待机的设备默认在睡眠期间保持网络连接。禁用现代待机期间的网络连接有助于节省电量。",
+      "ToolTip": "支持现代待机的设备默认在睡眠期间保持网络连接。禁用现代待机期间的网络连接有助于节省电量。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用现代待机期间的网络连接",
       "UndoLabel": "启用现代待机期间的网络连接",
       "ApplyUndoText": "正在启用现代待机期间的网络连接"
@@ -543,20 +543,20 @@
     "DisableUpdateASAP": {
       "Label": "关闭“在最新更新可用后立即获取”",
       "ToolTip": "避免让你的电脑成为首批接收非安全更新的设备。电脑之后仍会收到这些更新。",
-      "ApplyText": "正在阻止 Windows 在最新更新可用后立即获取",
-      "UndoLabel": "允许在最新更新可用后立即获取",
-      "ApplyUndoText": "正在允许 Windows 在最新更新可用后立即获取"
+      "ApplyText": "正在关闭“在最新更新可用后立即获取”",
+      "UndoLabel": "开启“在最新更新可用后立即获取”",
+      "ApplyUndoText": "正在开启“在最新更新可用后立即获取”"
     },
     "PreventUpdateAutoReboot": {
       "Label": "用户已登录时阻止更新后自动重启",
-      "ToolTip": "当有用户登录时，阻止 Windows 在更新后自动重启。到达更新截止时间时，Windows 仍可能自动重启。",
+      "ToolTip": "当有用户登录时，阻止 Windows 在更新后自动重启。此设置还会将 Windows 配置为自动下载更新并按计划安装。到达更新截止时间时，Windows 仍可能自动重启。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在阻止用户已登录时更新后自动重启",
       "UndoLabel": "用户已登录时允许更新后自动重启",
       "ApplyUndoText": "正在允许用户已登录时更新后自动重启"
     },
     "DisableDriverUpdates": {
       "Label": "禁用通过 Windows 更新进行的驱动程序更新",
-      "ToolTip": "阻止 Windows 通过常规 Windows 质量更新自动下载和安装驱动程序更新。Windows 仍可自动为新设备安装驱动程序。安全更新、关键更新或功能更新中包含的驱动程序仍可能被安装。",
+      "ToolTip": "阻止 Windows 通过常规 Windows 质量更新自动下载和安装驱动程序更新。Windows 仍可自动为新设备安装驱动程序。安全更新、关键更新或功能更新中包含的驱动程序仍可能被安装。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在禁用通过 Windows 更新进行的驱动程序更新",
       "UndoLabel": "启用通过 Windows 更新进行的驱动程序更新",
       "ApplyUndoText": "正在启用通过 Windows 更新进行的驱动程序更新"
@@ -570,7 +570,7 @@
     },
     "DisableDeviceAutoAppDownload": {
       "Label": "阻止自动安装设备和制造商应用",
-      "ToolTip": "连接显示器或鼠标等某些设备时，阻止 Windows 静默安装配套应用，并阻止电脑制造商自动安装其自有软件，例如 Armoury Crate 或 Lenovo Vantage。设备仍可正常工作，已安装的应用不会被删除。部分较旧的设备可能需要手动安装其软件，并且某些笔记本电脑内置的防盗软件将无法再使用。",
+      "ToolTip": "连接显示器或鼠标等某些设备时，阻止 Windows 静默安装配套应用，并阻止电脑制造商自动安装其自有软件，例如 Armoury Crate 或 Lenovo Vantage。设备仍可正常工作，已安装的应用不会被删除。部分较旧的设备可能需要手动安装其软件，并且某些笔记本电脑内置的防盗软件将无法再使用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "ApplyText": "正在阻止自动安装设备和制造商应用",
       "UndoLabel": "允许自动安装设备和制造商应用",
       "ApplyUndoText": "正在允许自动安装设备和制造商应用"
@@ -658,7 +658,7 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "启用适用于 Linux 的 Windows 子系统",
-      "ToolTip": "适用于 Linux 的 Windows 子系统（WSL）可直接在 Windows 上运行 Linux 环境，无需另建虚拟机。",
+      "ToolTip": "适用于 Linux 的 Windows 子系统（WSL）可直接在 Windows 上运行 Linux 环境，无需另建虚拟机。此设置还会启用虚拟机平台，撤销时会再次将其禁用。",
       "ApplyText": "正在启用适用于 Linux 的 Windows 子系统",
       "UndoLabel": "禁用适用于 Linux 的 Windows 子系统",
       "ApplyUndoText": "正在禁用适用于 Linux 的 Windows 子系统"
@@ -720,7 +720,7 @@
     },
     "DesktopSpotlight": {
       "Label": "Windows 聚焦桌面背景",
-      "ToolTip": "设置 Windows 聚焦桌面背景。可以保留轮换壁纸并选择是否显示“了解此图片”快捷方式，也可以完全禁用 Windows 聚焦。",
+      "ToolTip": "设置 Windows 聚焦桌面背景。可以保留轮换壁纸并选择是否显示“了解此图片”快捷方式，也可以完全禁用 Windows 聚焦。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
       "Values": {
         "EnableDesktopSpotlight": "显示“了解此图片”快捷方式（默认）",
         "HideDesktopSpotlightIcon": "隐藏“了解此图片”快捷方式",

@@ -22,7 +22,7 @@
     },
     "DisableTelemetry": {
       "Label": "Telemetria, követés és célzott hirdetések letiltása",
-      "ToolTip": "Ez a beállítás letiltja a telemetriát, a diagnosztikai adatok gyűjtését, a tevékenységelőzményeket, az alkalmazásindítások követését, a célzott hirdetéseket és egyebeket. Korlátozza az eszközéről és a használatáról a Microsoftnak küldött adatokat. Ha Windows Insider-tag, a frissítések blokkolva lehetnek, amíg vissza nem kapcsolja az opcionális diagnosztikai adatgyűjtést.",
+      "ToolTip": "Ez a beállítás letiltja a telemetriát, a diagnosztikai adatok gyűjtését, a Windows hibajelentést, a tevékenységelőzményeket, az alkalmazásindítások követését, a célzott hirdetéseket és egyebeket. Korlátozza az eszközéről és a használatáról a Microsoftnak küldött adatokat. Ha Windows Insider-tag, a frissítések blokkolva lehetnek, amíg vissza nem kapcsolja az opcionális diagnosztikai adatgyűjtést. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Telemetria és diagnosztikai adatgyűjtés letiltása",
       "UndoLabel": "Telemetria, követés és célzott hirdetések engedélyezése",
       "ApplyUndoText": "Telemetria és diagnosztikai adatgyűjtés engedélyezése"
@@ -36,7 +36,7 @@
     },
     "DisableSuggestions": {
       "Label": "Tippek, trükkök és javasolt tartalmak letiltása a Windows egészében",
-      "ToolTip": "Ez a beállítás számos zavaró elemet eltávolít a Windowsból, például értesítéseket, emlékeztetőket, hirdetéseket és egyéb megszakításokat. Megakadályozza az ajánlott alkalmazások automatikus telepítését is.",
+      "ToolTip": "Ez a beállítás számos zavaró elemet eltávolít a Windowsból, például értesítéseket, emlékeztetőket, hirdetéseket és egyéb megszakításokat. Megakadályozza az ajánlott alkalmazások automatikus telepítését is. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Tippek, trükkök, javaslatok és hirdetések letiltása a Windows egészében",
       "UndoLabel": "Tippek, trükkök és javasolt tartalmak engedélyezése a Windows egészében",
       "ApplyUndoText": "Tippek, trükkök, javaslatok és hirdetések engedélyezése a Windows egészében"
@@ -57,7 +57,7 @@
     },
     "DisableFindMyDevice": {
       "Label": "'Eszköz keresése' helykövetés letiltása",
-      "ToolTip": "Kikapcsolja 'Eszköz keresése' funkciót, amely rendszeresen elküldi az eszköz tartózkodási helyét a Microsoftnak. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
+      "ToolTip": "Kikapcsolja az 'Eszköz keresése' funkciót, amely rendszeresen elküldi az eszköz tartózkodási helyét a Microsoftnak. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "'Eszköz keresése' helykövetés letiltása",
       "UndoLabel": "'Eszköz keresése' helykövetés engedélyezése",
       "ApplyUndoText": "'Eszköz keresése' helykövetés engedélyezése"
@@ -104,14 +104,14 @@
     },
     "DisableCopilot": {
       "Label": "Microsoft Copilot letiltása",
-      "ToolTip": "Letiltja a Microsoft Copilotot, a Windows beépített MI-asszisztensét, és minden felhasználónál eltávolítja.",
+      "ToolTip": "Letiltja a Microsoft Copilotot, a Windows beépített MI-asszisztensét, és minden felhasználónál eltávolítja. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Microsoft Copilot letiltása",
       "UndoLabel": "Microsoft Copilot engedélyezése",
       "ApplyUndoText": "Microsoft Copilot engedélyezése"
     },
     "DisableRecall": {
       "Label": "Windows Recall letiltása",
-      "ToolTip": "Letiltja a Windows Recall funkciót, egy MI-alapú funkciót, amely gyors hozzáférést biztosít a nemrég használt fájlokhoz, alkalmazásokhoz és tevékenységekhez. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
+      "ToolTip": "Letiltja a Windows Recall funkciót, egy MI-alapú funkciót, amely pillanatképeket ment a képernyőről, hogy kereshessen a korábbi tevékenységeiben. A mentett pillanatképek törlődnek. A Click to Do funkciót is kikapcsolja, amely műveleteket javasol a képernyőn látható szövegekhez és képekhez. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Windows Recall letiltása",
       "UndoLabel": "Windows Recall engedélyezése",
       "ApplyUndoText": "Windows Recall engedélyezése"
@@ -204,14 +204,14 @@
     },
     "DisableSettings365Ads": {
       "Label": "Microsoft 365 Copilot hirdetések elrejtése a Gépház Kezdőlapján",
-      "ToolTip": "Kikapcsolja a Gépház Kezdőlapján megjelenő Microsoft 365 Copilot hirdetéseket.",
+      "ToolTip": "Kikapcsolja a Gépház Kezdőlapján megjelenő Microsoft 365 Copilot hirdetéseket. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Microsoft 365 Copilot hirdetések letiltása a Gépház Kezdőlapján",
       "UndoLabel": "Microsoft 365 Copilot hirdetések megjelenítése a Gépház Kezdőlapján",
       "ApplyUndoText": "Microsoft 365 Copilot hirdetések engedélyezése a Gépház Kezdőlapján"
     },
     "DisableSettingsHome": {
       "Label": "Gépház 'Kezdőlap' oldalának elrejtése",
-      "ToolTip": "Eltávolítja a 'Kezdőlap' oldalt a Gépház alkalmazásból.",
+      "ToolTip": "Eltávolítja a 'Kezdőlap' oldalt a Gépház alkalmazásból. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Gépház Kezdőlapjának letiltása",
       "UndoLabel": "Gépház 'Kezdőlap' oldalának megjelenítése",
       "ApplyUndoText": "Gépház Kezdőlapjának engedélyezése"
@@ -360,7 +360,7 @@
     },
     "HideChat": {
       "Label": "Csevegés (Azonnali értekezlet) ikon elrejtése a tálcán",
-      "ToolTip": "Letiltja a tálcán található Csevegés (Azonnali értekezlet) ikont.",
+      "ToolTip": "Letiltja a tálcán található Csevegés (Azonnali értekezlet) ikont. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Csevegés ikon elrejtése a tálcáról",
       "UndoLabel": "Csevegés (Azonnali értekezlet) ikon megjelenítése a tálcán",
       "ApplyUndoText": "Csevegés ikon megjelenítése a tálcán"
@@ -394,15 +394,15 @@
       "ApplyUndoText": "Gyors rendszerindítás engedélyezése"
     },
     "DisableBitlockerAutoEncryption": {
-      "Label": "BitLocker automatikus eszköz-titkosítás letiltása",
-      "ToolTip": "Az ezt támogató eszközökön a Windows 11 automatikusan engedélyezi a BitLocker eszköz-titkosítást. Ennek letiltása kikapcsolja az eszköz automatikus titkosítását, de igény esetén továbbra is manuálisan engedélyezheti a BitLocker-titkosítást. A BitLockerrel már titkosított meghajtók a beállítás alkalmazása után is titkosítva maradnak.",
-      "ApplyText": "BitLocker automatikus eszköz-titkosítás letiltása",
-      "UndoLabel": "BitLocker automatikus eszköz-titkosítás engedélyezése",
-      "ApplyUndoText": "BitLocker automatikus eszköz-titkosítás engedélyezése"
+      "Label": "BitLocker automatikus eszköztitkosítás letiltása",
+      "ToolTip": "Az ezt támogató eszközökön a Windows 11 automatikusan engedélyezi a BitLocker eszköztitkosítást. Ez a beállítás kikapcsolja az eszköz automatikus titkosítását, de igény esetén továbbra is manuálisan engedélyezheti a BitLocker-titkosítást. A BitLockerrel már titkosított meghajtók a beállítás alkalmazása után is titkosítva maradnak.",
+      "ApplyText": "BitLocker automatikus eszköztitkosítás letiltása",
+      "UndoLabel": "BitLocker automatikus eszköztitkosítás engedélyezése",
+      "ApplyUndoText": "BitLocker automatikus eszköztitkosítás engedélyezése"
     },
     "DisableModernStandbyNetworking": {
       "Label": "Modern Standby hálózati kapcsolat letiltása",
-      "ToolTip": "Alapértelmezés szerint a Modern Standby funkciót támogató eszközök alvó módban is fenntartják a hálózati kapcsolatot. A hálózati kapcsolat letiltása Modern Standby alatt segíthet az akkumulátoridő meghosszabbításában.",
+      "ToolTip": "Alapértelmezés szerint a Modern Standby funkciót támogató eszközök alvó módban is fenntartják a hálózati kapcsolatot. A hálózati kapcsolat letiltása Modern Standby alatt segíthet az akkumulátoridő meghosszabbításában. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Hálózati kapcsolat letiltása Modern Standby alatt",
       "UndoLabel": "Modern Standby hálózati kapcsolat engedélyezése",
       "ApplyUndoText": "Hálózati kapcsolat engedélyezése Modern Standby alatt"
@@ -415,43 +415,43 @@
       "ApplyUndoText": "'Feladat befejezése' lehetőség letiltása a tálca jobb kattintásos menüjében"
     },
     "EnableLastActiveClick": {
-      "Label": "'Utolsó aktív kattintás' viselkedés engedélyezése a tálcaalkalmazásokhoz",
+      "Label": "Tálcaalkalmazásra kattintva az utolsó aktív ablak megnyitása",
       "ToolTip": "Engedélyezve a tálcán egy alkalmazásra kattintva az alkalmazás utolsó aktív ablakára vált, ahelyett, hogy csak a miniatűr előnézetet mutatná.",
-      "ApplyText": "'Utolsó aktív kattintás' viselkedés engedélyezése a tálca alkalmazásterületén",
-      "UndoLabel": "'Utolsó aktív kattintás' viselkedés letiltása a tálcaalkalmazásoknál",
-      "ApplyUndoText": "'Utolsó aktív kattintás' viselkedés letiltása a tálca alkalmazásterületén"
+      "ApplyText": "Tálcaalkalmazásra kattintva az utolsó aktív ablak megnyitásának engedélyezése",
+      "UndoLabel": "Tálcaalkalmazásra kattintva a miniatűr előnézet megjelenítése",
+      "ApplyUndoText": "Tálcaalkalmazásra kattintva a miniatűr előnézet megjelenítésének engedélyezése"
     },
     "CombineTaskbarAlways": {
-      "Label": "Tálcagombok mindig egyesítése és feliratok elrejtése a fő kijelzőn",
-      "ApplyText": "Fő kijelző tálcájának beállítása a gombok mindig egyesítésére és a feliratok elrejtésére"
+      "Label": "Tálcagombok állandó egyesítése és feliratok elrejtése a fő kijelzőn",
+      "ApplyText": "Fő kijelző tálcájának beállítása a gombok állandó egyesítésére és a feliratok elrejtésére"
     },
     "CombineMMTaskbarAlways": {
-      "Label": "Tálcagombok mindig egyesítése és feliratok elrejtése a másodlagos kijelzőkön",
-      "ApplyText": "Másodlagos kijelzők tálcájának beállítása a gombok mindig egyesítésére és a feliratok elrejtésére"
+      "Label": "Tálcagombok állandó egyesítése és feliratok elrejtése a másodlagos kijelzőkön",
+      "ApplyText": "Másodlagos kijelzők tálcájának beállítása a gombok állandó egyesítésére és a feliratok elrejtésére"
     },
     "CombineTaskbarWhenFull": {
       "Label": "Tálcagombok egyesítése és feliratok elrejtése, ha a tálca megtelt, a fő kijelzőn",
       "ApplyText": "Fő kijelző tálcájának beállítása a gombok egyesítésére és a feliratok elrejtésére csak akkor, ha a tálca megtelt",
-      "UndoLabel": "Tálcagombok mindig egyesítése és feliratok elrejtése a fő kijelzőn",
-      "ApplyUndoText": "Fő kijelző tálcájának beállítása a gombok mindig egyesítésére és a feliratok elrejtésére"
+      "UndoLabel": "Tálcagombok állandó egyesítése és feliratok elrejtése a fő kijelzőn",
+      "ApplyUndoText": "Fő kijelző tálcájának beállítása a gombok állandó egyesítésére és a feliratok elrejtésére"
     },
     "CombineMMTaskbarWhenFull": {
       "Label": "Tálcagombok egyesítése és feliratok elrejtése, ha a tálca megtelt, a másodlagos kijelzőkön",
       "ApplyText": "Másodlagos kijelzők tálcájának beállítása a gombok egyesítésére és a feliratok elrejtésére csak akkor, ha a tálca megtelt",
-      "UndoLabel": "Tálcagombok mindig egyesítése és feliratok elrejtése a másodlagos kijelzőkön",
-      "ApplyUndoText": "Másodlagos kijelzők tálcájának beállítása a gombok mindig egyesítésére és a feliratok elrejtésére"
+      "UndoLabel": "Tálcagombok állandó egyesítése és feliratok elrejtése a másodlagos kijelzőkön",
+      "ApplyUndoText": "Másodlagos kijelzők tálcájának beállítása a gombok állandó egyesítésére és a feliratok elrejtésére"
     },
     "CombineTaskbarNever": {
       "Label": "Tálcagombok egyesítésének mellőzése és feliratok megjelenítése a fő kijelzőn",
-      "ApplyText": "Fő kijelző tálcájának beállítása a gombok soha nem egyesítésére és a feliratok megjelenítésére",
-      "UndoLabel": "Tálcagombok mindig egyesítése és feliratok elrejtése a fő kijelzőn",
-      "ApplyUndoText": "Fő kijelző tálcájának beállítása a gombok mindig egyesítésére és a feliratok elrejtésére"
+      "ApplyText": "Fő kijelző tálcájának beállítása a gombok egyesítésének mellőzésére és a feliratok megjelenítésére",
+      "UndoLabel": "Tálcagombok állandó egyesítése és feliratok elrejtése a fő kijelzőn",
+      "ApplyUndoText": "Fő kijelző tálcájának beállítása a gombok állandó egyesítésére és a feliratok elrejtésére"
     },
     "CombineMMTaskbarNever": {
       "Label": "Tálcagombok egyesítésének mellőzése és feliratok megjelenítése a másodlagos kijelzőkön",
-      "ApplyText": "Másodlagos kijelzők tálcájának beállítása a gombok soha nem egyesítésére és a feliratok megjelenítésére",
-      "UndoLabel": "Tálcagombok mindig egyesítése és feliratok elrejtése a másodlagos kijelzőkön",
-      "ApplyUndoText": "Másodlagos kijelzők tálcájának beállítása a gombok mindig egyesítésére és a feliratok elrejtésére"
+      "ApplyText": "Másodlagos kijelzők tálcájának beállítása a gombok egyesítésének mellőzésére és a feliratok megjelenítésére",
+      "UndoLabel": "Tálcagombok állandó egyesítése és feliratok elrejtése a másodlagos kijelzőkön",
+      "ApplyUndoText": "Másodlagos kijelzők tálcájának beállítása a gombok állandó egyesítésére és a feliratok elrejtésére"
     },
     "MMTaskbarModeAll": {
       "Label": "Alkalmazásikonok megjelenítése minden tálcán",
@@ -528,7 +528,7 @@
     },
     "DisableTransparency": {
       "Label": "Átlátszósági effektusok letiltása",
-      "ToolTip": "Letiltja az átlátszósági effektusokat a Windowsban és a felületeken, ami segíthet a teljesítmény javításában régebbi hardveren.",
+      "ToolTip": "Letiltja az átlátszósági effektusokat a Windowsban, ami segíthet a teljesítmény javításában régebbi hardveren.",
       "ApplyText": "Átlátszósági effektusok letiltása",
       "UndoLabel": "Átlátszósági effektusok engedélyezése",
       "ApplyUndoText": "Átlátszósági effektusok engedélyezése"
@@ -549,17 +549,17 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Automatikus újraindítás megakadályozása frissítések után bejelentkezett állapotban",
-      "ToolTip": "Megakadályozza, hogy a Windows automatikusan újrainduljon a frissítések után, amíg egy felhasználó be van jelentkezve. A Windows továbbra is automatikusan újraindulhat, ha eléri a frissítési határidőt.",
+      "ToolTip": "Megakadályozza, hogy a Windows automatikusan újrainduljon a frissítések után, amíg egy felhasználó be van jelentkezve. Emellett úgy állítja be a Windowst, hogy automatikusan letöltse és ütemezetten telepítse a frissítéseket. A Windows továbbra is automatikusan újraindulhat, ha eléri a frissítési határidőt. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Automatikus újraindítás megakadályozása frissítések után bejelentkezett állapotban",
       "UndoLabel": "Automatikus újraindítás engedélyezése frissítések után bejelentkezett állapotban",
       "ApplyUndoText": "Automatikus újraindítás engedélyezése frissítések után bejelentkezett állapotban"
     },
     "DisableDriverUpdates": {
-      "Label": "Illesztőprogram-frissítések letiltása a Windows Update-en keresztül",
-      "ToolTip": "Megakadályozza, hogy a Windows automatikusan letöltse és telepítse az illesztőprogram-frissítéseket a szokásos Windows minőségi frissítéseken keresztül. A Windows továbbra is automatikusan telepítheti az illesztőprogramokat új eszközökhöz. A biztonsági, kritikus vagy funkciófrissítésekben található illesztőprogramok továbbra is települhetnek.",
-      "ApplyText": "Illesztőprogram-frissítések letiltása a Windows Update-en keresztül",
-      "UndoLabel": "Illesztőprogram-frissítések engedélyezése a Windows Update-en keresztül",
-      "ApplyUndoText": "Illesztőprogram-frissítések engedélyezése a Windows Update-en keresztül"
+      "Label": "A Windows Update-en keresztüli illesztőprogram-frissítések letiltása",
+      "ToolTip": "Megakadályozza, hogy a Windows automatikusan letöltse és telepítse az illesztőprogram-frissítéseket a szokásos Windows minőségi frissítéseken keresztül. A Windows továbbra is automatikusan telepítheti az illesztőprogramokat új eszközökhöz. A biztonsági, kritikus vagy funkciófrissítésekben található illesztőprogramok továbbra is települhetnek. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
+      "ApplyText": "A Windows Update-en keresztüli illesztőprogram-frissítések letiltása",
+      "UndoLabel": "A Windows Update-en keresztüli illesztőprogram-frissítések engedélyezése",
+      "ApplyUndoText": "A Windows Update-en keresztüli illesztőprogram-frissítések engedélyezése"
     },
     "DisableDeliveryOptimization": {
       "Label": "Letöltött frissítések más számítógépekkel való megosztásának letiltása",
@@ -570,7 +570,7 @@
     },
     "DisableDeviceAutoAppDownload": {
       "Label": "Eszköz- és gyártói alkalmazások automatikus telepítésének megakadályozása",
-      "ToolTip": "Megakadályozza, hogy a Windows csendben társalkalmazásokat telepítsen bizonyos eszközök, például monitorok vagy egerek csatlakoztatásakor, és megakadályozza, hogy a számítógépgyártók automatikusan telepítsék saját szoftvereiket, például az Armoury Crate-et vagy a Lenovo Vantage-t. Az eszközök továbbra is a várt módon működnek, és a már telepített alkalmazások nem kerülnek eltávolításra. Egyes régebbi eszközök szoftverét manuálisan kellhet telepíteni, és egyes laptopokba épített lopásgátló szoftverek sem fognak működni.",
+      "ToolTip": "Megakadályozza, hogy a Windows csendben társalkalmazásokat telepítsen bizonyos eszközök, például monitorok vagy egerek csatlakoztatásakor, és megakadályozza, hogy a számítógépgyártók automatikusan telepítsék saját szoftvereiket, például az Armoury Crate-et vagy a Lenovo Vantage-t. Az eszközök továbbra is a várt módon működnek, és a már telepített alkalmazások nem kerülnek eltávolításra. Egyes régebbi eszközök szoftverét manuálisan kellhet telepíteni, és egyes laptopokba épített lopásgátló szoftverek sem fognak működni. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "ApplyText": "Eszköz- és gyártói alkalmazások automatikus telepítésének megakadályozása",
       "UndoLabel": "Eszköz- és gyártói alkalmazások automatikus telepítésének engedélyezése",
       "ApplyUndoText": "Eszköz- és gyártói alkalmazások automatikus telepítésének engedélyezése"
@@ -631,9 +631,9 @@
     "DisableExplorerPreloading": {
       "Label": "A Fájlkezelő előzetes betöltésének letiltása",
       "ToolTip": "A Windows előre betölti a Fájlkezelőt, hogy gyorsabban megnyíljon. Ez akkor is memóriát foglal, ha a Fájlkezelő összes ablaka zárva van. A letiltás csökkentheti a memóriahasználatot, de a Fájlkezelő lassabban nyílhat meg.",
-      "ApplyText": "A Fájlkezelő előzetes betöltésének letiltása folyamatban",
+      "ApplyText": "A Fájlkezelő előzetes betöltésének letiltása",
       "UndoLabel": "A Fájlkezelő előzetes betöltésének engedélyezése",
-      "ApplyUndoText": "A Fájlkezelő előzetes betöltésének engedélyezése folyamatban"
+      "ApplyUndoText": "A Fájlkezelő előzetes betöltésének engedélyezése"
     },
     "DisableBraveBloat": {
       "Label": "Felesleges funkciók letiltása a Brave böngészőben (MI, Crypto stb.)",
@@ -658,7 +658,7 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Linuxos Windows-alrendszer engedélyezése",
-      "ToolTip": "A Linuxos Windows-alrendszer lehetővé teszi Linux környezet közvetlen futtatását Windowson virtuális gép nélkül.",
+      "ToolTip": "A Linuxos Windows-alrendszer lehetővé teszi Linux környezet közvetlen futtatását Windowson külön virtuális gép nélkül. Ez a virtuálisgép-platformot is bekapcsolja, a visszavonás pedig újra kikapcsolja.",
       "ApplyText": "Linuxos Windows-alrendszer engedélyezése",
       "UndoLabel": "Linuxos Windows-alrendszer letiltása",
       "ApplyUndoText": "Linuxos Windows-alrendszer letiltása"
@@ -720,7 +720,7 @@
     },
     "DesktopSpotlight": {
       "Label": "Windows Reflektorfény az asztalon",
-      "ToolTip": "Ez a beállítás a Windows Reflektorfény asztali háttér beállítását szabályozza. Tartsa meg a váltakozó háttérképet a 'További információ a képről' parancsikonnal vagy anélkül, vagy tiltsa le teljesen a Windows Reflektorfény funkciót.",
+      "ToolTip": "Ez a beállítás a Windows Reflektorfény asztali háttér beállítását szabályozza. Tartsa meg a váltakozó háttérképet a 'További információ a képről' parancsikonnal vagy anélkül, vagy tiltsa le teljesen a Windows Reflektorfény funkciót. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "Values": {
         "EnableDesktopSpotlight": "'További információ a képről' parancsikon megjelenítése (alapértelmezett)",
         "HideDesktopSpotlightIcon": "'További információ a képről' parancsikon elrejtése",
@@ -766,7 +766,7 @@
     },
     "ClearStart": {
       "Label": "Rögzített alkalmazások eltávolítása a Start menüből",
-      "ToolTip": "Ez a beállítás lehetővé teszi az összes rögzített alkalmazás gyors eltávolítását a Start menüből.",
+      "ToolTip": "Ezzel a beállítással gyorsan feloldhatja az összes alkalmazás rögzítését a Start menüben.",
       "Values": {
         "ClearStart": "Eltávolítás a kiválasztott felhasználónál",
         "ClearStartAllUsers": "Eltávolítás minden felhasználónál"
@@ -804,7 +804,7 @@
     },
     "StartAllAppsView": {
       "Label": "Start menü 'Minden alkalmazás' nézete",
-      "ToolTip": "Ez a beállítás lehetővé teszi a Start menü 'Minden alkalmazás' szakasz elrendezésének módosítását vagy teljes elrejtését. A szakasz elrejtése megnehezítheti a telepített alkalmazások megtalálását a rendszeren. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
+      "ToolTip": "Ezzel a beállítással módosíthatja a Start menü 'Minden alkalmazás' szakaszának elrendezését, vagy teljesen elrejtheti a szakaszt. A szakasz elrejtése megnehezítheti a telepített alkalmazások megtalálását a rendszeren. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
       "Values": {
         "DisableStartAllApps": "Elrejtés",
         "StartAllAppsCategory": "Kategória (alapértelmezett)",

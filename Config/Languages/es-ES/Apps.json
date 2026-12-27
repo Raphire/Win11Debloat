@@ -197,7 +197,7 @@
   },
   "AutodeskSketchBook": {
     "FriendlyName": "Autodesk SketchBook",
-    "Description": "Antigua aplicación de dibujo y bocetos de Autodesk (descatalogado)"
+    "Description": "Antigua aplicación de dibujo y bocetos de Autodesk (descatalogada)"
   },
   "CaesarsSlotsFreeCasino": {
     "FriendlyName": "Caesars Casino - Casino Slots Game",
@@ -425,7 +425,7 @@
   },
   "Microsoft.WindowsTerminal": {
     "FriendlyName": "Terminal",
-    "Description": "Aplicación de terminal predeterminada en Windows 11 (Símbolo del sistema, PowerShell, WSL). ADVERTENCIA: no la desinstales si has iniciado Win11Debloat desde Terminal Windows, ya que esto hará que el script falle."
+    "Description": "Aplicación de terminal predeterminada en Windows 11 (Símbolo del sistema, PowerShell, WSL). ADVERTENCIA: no la desinstale si ha iniciado Win11Debloat desde Terminal Windows, ya que esto hará que el script falle."
   },
   "Microsoft.Xbox.TCUI": {
     "FriendlyName": "Xbox Live (TCUI)",

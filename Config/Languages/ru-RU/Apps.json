@@ -377,7 +377,7 @@
   },
   "MicrosoftCorporationII.Windows365": {
     "FriendlyName": "Windows App",
-    "Description": "Клиент для удалённых рабочих столов и облачных ПК (замена приложения «Удалённый рабочий стол»)"
+    "Description": "Клиент для удаленных рабочих столов и облачных ПК (замена приложения «Удаленный рабочий стол»)"
   },
   "Microsoft.RemoteDesktop": {
     "FriendlyName": "Удаленный рабочий стол",
@@ -425,7 +425,7 @@
   },
   "Microsoft.WindowsTerminal": {
     "FriendlyName": "Терминал",
-    "Description": "Приложение терминала по умолчанию в Windows 11 (командная строка, PowerShell, WSL). ВНИМАНИЕ: не удаляйте его, если вы запустили Win11Debloat из Терминала Windows, так как это приведёт к сбою скрипта."
+    "Description": "Приложение терминала по умолчанию в Windows 11 (командная строка, PowerShell, WSL). ВНИМАНИЕ: не удаляйте его, если вы запустили Win11Debloat из Терминала Windows, так как это приведет к сбою скрипта."
   },
   "Microsoft.Xbox.TCUI": {
     "FriendlyName": "Xbox Live (TCUI)",

@@ -207,6 +207,7 @@
   "RestoreBackupRestoredTitle": "バックアップが復元されました",
   "RestoreRegistryWhatIfMessage": "[WhatIf] レジストリ バックアップが復元されます (変更は行われていません)。",
   "RestoreRegistrySuccessMessage": "レジストリ バックアップが正常に復元されました。一部の変更を有効にするには再起動が必要な場合があります。",
+  "RestoreRegistrySkippedEntries_other": "このバージョンの Win11Debloat ではサポートされていないため、バックアップ内の {0} 件のレジストリ エントリをスキップしました。詳細はコンソールを確認してください。",
   "RestoreStartMenuFailedMessage": "スタート メニュー バックアップの復元に失敗しました。\n{0}",
   "RestoreStartMenuPartialSuccessMessage": "{0} 人のユーザーのスタート メニュー バックアップが正常に復元されました。\n一部のユーザーは復元できませんでした:\n{1}",
   "RestoreStartMenuWhatIfMessage": "[WhatIf] スタート メニュー バックアップが復元されます (変更は行われていません)。",
@@ -358,11 +359,11 @@
   "BackupValueMustNotDefineKind": "バックアップ値「{0}」では、Exists が false のときに Kind を定義することはできません。",
 
   "StartMenuNoBackupFoundForUser": "ユーザー {0} のスタート メニュー バックアップ ファイルが見つかりませんでした。",
-  "StartMenuWhatIfRestoredForUser": "[WhatIf] ユーザー {0} のスタート メニューを復元しました。",
+  "StartMenuWhatIfRestoredForUser": "[WhatIf] ユーザー {0} のスタート メニューが復元されます。",
   "StartMenuRestoredForUser": "ユーザー {0} のスタート メニューを復元しました。",
   "StartMenuRestoreFailedForUser": "ユーザー {0} のスタート メニューの復元に失敗しました。{1}",
   "StartMenuBackupNotVerifiedForUser": "ユーザー {0} のスタート メニューの復元に失敗しました。バックアップ ファイルを検証できませんでした。",
-  "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] 既定のユーザー プロファイルの start2.bin を削除しました。",
+  "StartMenuWhatIfRemovedDefaultProfile": "[WhatIf] 既定のユーザー プロファイルの start2.bin が削除されます。",
   "StartMenuRemovedDefaultProfile": "既定のユーザー プロファイルの start2.bin を削除しました。",
   "StartMenuRemoveFailedDefaultProfile": "既定のユーザー プロファイルの start2.bin の削除に失敗しました。{0}",
   "StartMenuNoUserLocationsFound": "ユーザーのスタート メニューの場所が見つかりませんでした。"

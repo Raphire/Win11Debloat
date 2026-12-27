@@ -22,7 +22,7 @@
     },
     "DisableTelemetry": {
       "Label": "Telemetrie, Tracking und personalisierte Werbung deaktivieren",
-      "ToolTip": "Diese Einstellung deaktiviert Telemetrie, die Erfassung von Diagnosedaten, den Aktivitätsverlauf, die Nachverfolgung von App-Starts, personalisierte Werbung und mehr. Dadurch werden die Daten begrenzt, die über Ihr Gerät und Ihre Nutzung an Microsoft gesendet werden. Wenn Sie Windows Insider sind, werden Updates möglicherweise blockiert, bis die optionale Erfassung von Diagnosedaten wieder aktiviert wird.",
+      "ToolTip": "Diese Einstellung deaktiviert Telemetrie, die Erfassung von Diagnosedaten, die Windows-Fehlerberichterstattung, den Aktivitätsverlauf, die Nachverfolgung von App-Starts, personalisierte Werbung und mehr. Dadurch werden die Daten begrenzt, die über Ihr Gerät und Ihre Nutzung an Microsoft gesendet werden. Wenn Sie Windows Insider sind, werden Updates möglicherweise blockiert, bis die optionale Erfassung von Diagnosedaten wieder aktiviert wird. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Telemetrie und Diagnosedatenerfassung werden deaktiviert",
       "UndoLabel": "Telemetrie, Tracking und personalisierte Werbung aktivieren",
       "ApplyUndoText": "Telemetrie und Diagnosedatenerfassung werden aktiviert"
@@ -36,7 +36,7 @@
     },
     "DisableSuggestions": {
       "Label": "Tipps, Tricks und vorgeschlagene Inhalte in ganz Windows deaktivieren",
-      "ToolTip": "Diese Einstellung entfernt viele störende Ablenkungen aus Windows. Dazu gehören Benachrichtigungen, Erinnerungen, Werbung und andere Unterbrechungen. Außerdem wird die automatische Installation vorgeschlagener Apps verhindert.",
+      "ToolTip": "Diese Einstellung entfernt viele störende Ablenkungen aus Windows. Dazu gehören Benachrichtigungen, Erinnerungen, Werbung und andere Unterbrechungen. Außerdem wird die automatische Installation vorgeschlagener Apps verhindert. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Tipps, Tricks, Vorschläge und Werbung in ganz Windows werden deaktiviert",
       "UndoLabel": "Tipps, Tricks und vorgeschlagene Inhalte in ganz Windows aktivieren",
       "ApplyUndoText": "Tipps, Tricks, Vorschläge und Werbung in ganz Windows werden aktiviert"
@@ -104,14 +104,14 @@
     },
     "DisableCopilot": {
       "Label": "Microsoft Copilot deaktivieren",
-      "ToolTip": "Hiermit wird Microsoft Copilot, der integrierte KI-Assistent von Windows, deaktiviert und für alle Benutzer deinstalliert.",
+      "ToolTip": "Hiermit wird Microsoft Copilot, der integrierte KI-Assistent von Windows, deaktiviert und für alle Benutzer deinstalliert. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Microsoft Copilot wird deaktiviert",
       "UndoLabel": "Microsoft Copilot aktivieren",
       "ApplyUndoText": "Microsoft Copilot wird aktiviert"
     },
     "DisableRecall": {
       "Label": "Windows Recall deaktivieren",
-      "ToolTip": "Hiermit wird Windows Recall deaktiviert, eine KI-gestützte Funktion, die schnellen Zugriff auf zuletzt verwendete Dateien, Apps und Aktivitäten bietet. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
+      "ToolTip": "Hiermit wird Windows Recall deaktiviert, eine KI-gestützte Funktion, die Momentaufnahmen Ihres Bildschirms speichert, damit Sie Ihre bisherigen Aktivitäten durchsuchen können. Bereits gespeicherte Momentaufnahmen werden gelöscht. Außerdem wird Click to Do deaktiviert, das Aktionen für Texte und Bilder auf dem Bildschirm vorschlägt. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Windows Recall wird deaktiviert",
       "UndoLabel": "Windows Recall aktivieren",
       "ApplyUndoText": "Windows Recall wird aktiviert"
@@ -154,10 +154,10 @@
       "ApplyText": "Startmenü wird für alle Benutzer ersetzt"
     },
     "DisableStartRecommended": {
-      "Label": "Empfohlenen Bereich im Startmenü ausblenden",
+      "Label": "Bereich „Empfohlen“ im Startmenü ausblenden",
       "ToolTip": "Hiermit wird der Bereich „Empfohlen“ im Startmenü ausgeblendet, der kürzlich hinzugefügte Apps, zuletzt geöffnete Dateien und App-Empfehlungen anzeigt. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Bereich „Empfohlen“ im Startmenü wird deaktiviert",
-      "UndoLabel": "Empfohlenen Bereich im Startmenü anzeigen",
+      "UndoLabel": "Bereich „Empfohlen“ im Startmenü anzeigen",
       "ApplyUndoText": "Bereich „Empfohlen“ im Startmenü wird aktiviert"
     },
     "DisableStartAllApps": {
@@ -204,14 +204,14 @@
     },
     "DisableSettings365Ads": {
       "Label": "Microsoft 365 Copilot-Werbung auf der Startseite der Einstellungen ausblenden",
-      "ToolTip": "Hiermit wird die Microsoft 365 Copilot-Werbung ausgeschaltet, die auf der Startseite der Einstellungen angezeigt wird.",
+      "ToolTip": "Hiermit wird die Microsoft 365 Copilot-Werbung ausgeschaltet, die auf der Startseite der Einstellungen angezeigt wird. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Microsoft 365 Copilot-Werbung auf der Startseite der Einstellungen wird deaktiviert",
       "UndoLabel": "Microsoft 365 Copilot-Werbung auf der Startseite der Einstellungen anzeigen",
       "ApplyUndoText": "Microsoft 365 Copilot-Werbung auf der Startseite der Einstellungen wird aktiviert"
     },
     "DisableSettingsHome": {
       "Label": "Startseite der Einstellungen ausblenden",
-      "ToolTip": "Entfernt die Seite „Startseite“ aus der Einstellungen-App.",
+      "ToolTip": "Entfernt die Seite „Startseite“ aus der Einstellungen-App. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Startseite der Einstellungen wird deaktiviert",
       "UndoLabel": "Startseite der Einstellungen anzeigen",
       "ApplyUndoText": "Startseite der Einstellungen wird aktiviert"
@@ -360,7 +360,7 @@
     },
     "HideChat": {
       "Label": "Chat-Symbol (Jetzt besprechen) in der Taskleiste ausblenden",
-      "ToolTip": "Hiermit wird das Chat-Symbol (Jetzt besprechen) in der Taskleiste deaktiviert.",
+      "ToolTip": "Hiermit wird das Chat-Symbol (Jetzt besprechen) in der Taskleiste deaktiviert. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Chat-Symbol wird aus der Taskleiste ausgeblendet",
       "UndoLabel": "Chat-Symbol (Jetzt besprechen) in der Taskleiste anzeigen",
       "ApplyUndoText": "Chat-Symbol wird in der Taskleiste angezeigt"
@@ -395,31 +395,31 @@
     },
     "DisableBitlockerAutoEncryption": {
       "Label": "Automatische BitLocker-Geräteverschlüsselung deaktivieren",
-      "ToolTip": "Auf Geräten, die dies unterstützen, aktiviert Windows 11 automatisch die BitLocker-Geräteverschlüsselung. Wenn Sie dies deaktivieren, wird die automatische Verschlüsselung des Geräts ausgeschaltet; Sie können die BitLocker-Verschlüsselung bei Bedarf jedoch weiterhin manuell aktivieren. Laufwerke, die bereits mit BitLocker verschlüsselt sind, bleiben verschlüsselt, wenn diese Einstellung angewendet wird.",
+      "ToolTip": "Auf Geräten, die dies unterstützen, aktiviert Windows 11 automatisch die BitLocker-Geräteverschlüsselung. Diese Einstellung schaltet die automatische Verschlüsselung des Geräts aus; Sie können die BitLocker-Verschlüsselung bei Bedarf jedoch weiterhin manuell aktivieren. Laufwerke, die bereits mit BitLocker verschlüsselt sind, bleiben verschlüsselt, wenn diese Einstellung angewendet wird.",
       "ApplyText": "Automatische BitLocker-Geräteverschlüsselung wird deaktiviert",
       "UndoLabel": "Automatische BitLocker-Geräteverschlüsselung aktivieren",
       "ApplyUndoText": "Automatische BitLocker-Geräteverschlüsselung wird aktiviert"
     },
     "DisableModernStandbyNetworking": {
       "Label": "Netzwerkverbindung im modernen Standbymodus deaktivieren",
-      "ToolTip": "Standardmäßig behalten Geräte, die den modernen Standbymodus unterstützen, während des modernen Standbymodus die Netzwerkverbindung bei. Das Deaktivieren der Netzwerkverbindung während des modernen Standbymodus kann helfen, Akkuleistung zu sparen.",
+      "ToolTip": "Standardmäßig behalten Geräte, die den modernen Standbymodus unterstützen, während des modernen Standbymodus die Netzwerkverbindung bei. Das Deaktivieren der Netzwerkverbindung während des modernen Standbymodus kann helfen, Akkuleistung zu sparen. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Netzwerkverbindung während des modernen Standbymodus wird deaktiviert",
       "UndoLabel": "Netzwerkverbindung im modernen Standbymodus aktivieren",
       "ApplyUndoText": "Netzwerkverbindung während des modernen Standbymodus wird aktiviert"
     },
     "EnableEndTask": {
       "Label": "Option „Task beenden“ im Kontextmenü der Taskleiste anzeigen",
-      "ToolTip": "Wenn aktiviert, wird dem Kontextmenü per Rechtsklick für Apps in der Taskleiste eine Option „Task beenden“ hinzugefügt, mit der Sie Apps schnell schließen können.",
+      "ToolTip": "Fügt dem Kontextmenü von Apps in der Taskleiste die Option „Task beenden“ hinzu, mit der Sie das Schließen von Apps schnell erzwingen können.",
       "ApplyText": "Option „Task beenden“ im Rechtsklickmenü der Taskleiste wird aktiviert",
       "UndoLabel": "Option „Task beenden“ im Kontextmenü der Taskleiste ausblenden",
       "ApplyUndoText": "Option „Task beenden“ im Rechtsklickmenü der Taskleiste wird deaktiviert"
     },
     "EnableLastActiveClick": {
-      "Label": "Verhalten „Zuletzt aktiv angeklickt“ für Taskleisten-Apps aktivieren",
+      "Label": "Zuletzt aktives Fenster beim Klick auf Taskleisten-Apps öffnen",
       "ToolTip": "Wenn aktiviert, wechselt ein Klick auf eine App in der Taskleiste zum zuletzt aktiven Fenster dieser App, anstatt nur die Miniaturvorschau anzuzeigen.",
-      "ApplyText": "Verhalten „Zuletzt aktiv angeklickt“ im Taskleisten-App-Bereich wird aktiviert",
-      "UndoLabel": "Verhalten „Zuletzt aktiv angeklickt“ für Taskleisten-Apps deaktivieren",
-      "ApplyUndoText": "Verhalten „Zuletzt aktiv angeklickt“ im Taskleisten-App-Bereich wird deaktiviert"
+      "ApplyText": "Öffnen des zuletzt aktiven Fensters beim Klick auf Taskleisten-Apps wird aktiviert",
+      "UndoLabel": "Miniaturvorschau beim Klick auf Taskleisten-Apps anzeigen",
+      "ApplyUndoText": "Miniaturvorschau beim Klick auf Taskleisten-Apps wird aktiviert"
     },
     "CombineTaskbarAlways": {
       "Label": "Taskleisten-Schaltflächen auf dem Hauptbildschirm immer kombinieren und Bezeichnungen ausblenden",
@@ -528,7 +528,7 @@
     },
     "DisableTransparency": {
       "Label": "Transparenzeffekte deaktivieren",
-      "ToolTip": "Hiermit werden Transparenzeffekte in Windows und Benutzeroberflächen deaktiviert. Dies kann die Leistung auf älterer Hardware verbessern.",
+      "ToolTip": "Hiermit werden Transparenzeffekte in Windows deaktiviert. Dies kann die Leistung auf älterer Hardware verbessern.",
       "ApplyText": "Transparenzeffekte werden deaktiviert",
       "UndoLabel": "Transparenzeffekte aktivieren",
       "ApplyUndoText": "Transparenzeffekte werden aktiviert"
@@ -549,14 +549,14 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Automatische Neustarts nach Updates bei aktiver Anmeldung verhindern",
-      "ToolTip": "Verhindert, dass Windows nach Updates automatisch neu startet, solange ein Benutzer angemeldet ist. Wenn die Frist für ein Update abläuft, kann Windows dennoch automatisch neu starten.",
+      "ToolTip": "Verhindert, dass Windows nach Updates automatisch neu startet, solange ein Benutzer angemeldet ist. Außerdem wird Windows so konfiguriert, dass Updates automatisch heruntergeladen und nach Zeitplan installiert werden. Wenn die Frist für ein Update abläuft, kann Windows dennoch automatisch neu starten. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Automatische Neustarts nach Updates bei aktiver Anmeldung werden verhindert",
       "UndoLabel": "Automatische Neustarts nach Updates bei aktiver Anmeldung zulassen",
       "ApplyUndoText": "Automatische Neustarts nach Updates bei aktiver Anmeldung werden zugelassen"
     },
     "DisableDriverUpdates": {
       "Label": "Treiberupdates über Windows Update deaktivieren",
-      "ToolTip": "Verhindert, dass Windows Treiberupdates über reguläre Windows-Qualitätsupdates automatisch herunterlädt und installiert. Windows kann weiterhin automatisch Treiber für neue Geräte installieren. Treiber, die in Sicherheitsupdates, kritischen Updates oder Funktionsupdates enthalten sind, können weiterhin installiert werden.",
+      "ToolTip": "Verhindert, dass Windows Treiberupdates über reguläre Windows-Qualitätsupdates automatisch herunterlädt und installiert. Windows kann weiterhin automatisch Treiber für neue Geräte installieren. Treiber, die in Sicherheitsupdates, kritischen Updates oder Funktionsupdates enthalten sind, können weiterhin installiert werden. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Treiberupdates über Windows Update werden deaktiviert",
       "UndoLabel": "Treiberupdates über Windows Update aktivieren",
       "ApplyUndoText": "Treiberupdates über Windows Update werden aktiviert"
@@ -570,14 +570,14 @@
     },
     "DisableDeviceAutoAppDownload": {
       "Label": "Automatische Installation von Geräte- und Hersteller-Apps verhindern",
-      "ToolTip": "Verhindert, dass Windows beim Anschließen bestimmter Geräte, etwa Monitore oder Mäuse, stillschweigend Begleit-Apps installiert, und verhindert, dass PC-Hersteller automatisch eigene Software wie Armoury Crate oder Lenovo Vantage installieren. Ihre Geräte funktionieren weiterhin wie erwartet, und bereits installierte Apps werden nicht entfernt. Bei einigen älteren Geräten muss die zugehörige Software möglicherweise manuell installiert werden, und in manche Laptops integrierte Diebstahlschutz-Software funktioniert nicht mehr.",
+      "ToolTip": "Verhindert, dass Windows beim Anschließen bestimmter Geräte, etwa Monitore oder Mäuse, stillschweigend Begleit-Apps installiert, und verhindert, dass PC-Hersteller automatisch eigene Software wie Armoury Crate oder Lenovo Vantage installieren. Ihre Geräte funktionieren weiterhin wie erwartet, und bereits installierte Apps werden nicht entfernt. Bei einigen älteren Geräten muss die zugehörige Software möglicherweise manuell installiert werden, und in manche Laptops integrierte Diebstahlschutz-Software funktioniert nicht mehr. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "ApplyText": "Automatische Installation von Geräte- und Hersteller-Apps wird verhindert",
       "UndoLabel": "Automatische Installation von Geräte- und Hersteller-Apps zulassen",
       "ApplyUndoText": "Automatische Installation von Geräte- und Hersteller-Apps wird zugelassen"
     },
     "ForceRemoveEdge": {
-      "Label": "Microsoft Edge gewaltsam deinstallieren. NICHT EMPFOHLEN!",
-      "ApplyText": "Microsoft Edge wird gewaltsam deinstalliert"
+      "Label": "Deinstallation von Microsoft Edge erzwingen. NICHT EMPFOHLEN!",
+      "ApplyText": "Deinstallation von Microsoft Edge wird erzwungen"
     },
     "HideOnedrive": {
       "Label": "„OneDrive“ im Navigationsbereich ausblenden",
@@ -658,7 +658,7 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Windows-Subsystem für Linux aktivieren",
-      "ToolTip": "Das Windows-Subsystem für Linux ermöglicht es Ihnen, eine Linux-Umgebung direkt unter Windows auszuführen, ohne eine virtuelle Maschine zu benötigen.",
+      "ToolTip": "Das Windows-Subsystem für Linux ermöglicht es Ihnen, eine Linux-Umgebung direkt unter Windows auszuführen, ohne eine separate virtuelle Maschine zu benötigen. Dabei wird auch die VM-Plattform aktiviert und beim Rückgängigmachen wieder deaktiviert.",
       "ApplyText": "Windows-Subsystem für Linux wird aktiviert",
       "UndoLabel": "Windows-Subsystem für Linux deaktivieren",
       "ApplyUndoText": "Windows-Subsystem für Linux wird deaktiviert"
@@ -712,7 +712,7 @@
   "UiGroups": {
     "NumLock": {
       "Label": "Num-Lock beim Start",
-      "ToolTip": "Legt den Num-Lock-Status für das ausgewählte Profil und den Anmeldebildschirm aller Benutzer fest. Andere Feststelltasten bleiben unverändert.",
+      "ToolTip": "Legt den Num-Lock-Status für das ausgewählte Profil und den Anmeldebildschirm aller Benutzer fest. Andere Sperrtasten bleiben unverändert.",
       "Values": {
         "EnableNumLock": "Aktiviert",
         "DisableNumLock": "Deaktiviert"
@@ -720,7 +720,7 @@
     },
     "DesktopSpotlight": {
       "Label": "Windows-Blickpunkt auf dem Desktop",
-      "ToolTip": "Diese Einstellung steuert die Option für den Desktophintergrund mit Windows-Blickpunkt. Behalten Sie die wechselnde Hintergrundbildrotation mit oder ohne die Verknüpfung „Informationen zu diesem Bild“ bei, oder deaktivieren Sie Windows-Blickpunkt vollständig.",
+      "ToolTip": "Diese Einstellung steuert die Option für den Desktophintergrund mit Windows-Blickpunkt. Behalten Sie die wechselnde Hintergrundbildrotation mit oder ohne die Verknüpfung „Informationen zu diesem Bild“ bei, oder deaktivieren Sie Windows-Blickpunkt vollständig. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
       "Values": {
         "EnableDesktopSpotlight": "Verknüpfung „Informationen zu diesem Bild“ anzeigen (Standard)",
         "HideDesktopSpotlightIcon": "Verknüpfung „Informationen zu diesem Bild“ ausblenden",
@@ -766,7 +766,7 @@
     },
     "ClearStart": {
       "Label": "Angeheftete Apps aus dem Startmenü entfernen",
-      "ToolTip": "Mit dieser Einstellung können Sie schnell alle angehefteten Apps aus dem Startmenü entfernen.",
+      "ToolTip": "Mit dieser Einstellung können Sie schnell alle angehefteten Apps vom Startmenü lösen.",
       "Values": {
         "ClearStart": "Für den ausgewählten Benutzer entfernen",
         "ClearStartAllUsers": "Für alle Benutzer entfernen"

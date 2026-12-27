@@ -1,0 +1,44 @@
+﻿{
+  "PrivacyAds": {
+    "Label": "Конфіденційність і реклама"
+  },
+  "System": {
+    "Label": "Система"
+  },
+  "StartMenuSearch": {
+    "Label": "Меню «Пуск» і пошук"
+  },
+  "AI": {
+    "Label": "ШІ"
+  },
+  "WindowsUpdate": {
+    "Label": "Windows Update"
+  },
+  "Taskbar": {
+    "Label": "Панель завдань"
+  },
+  "Browsers": {
+    "Label": "Браузери"
+  },
+  "FileExplorer": {
+    "Label": "Провідник"
+  },
+  "KeyboardMouse": {
+    "Label": "Клавіатура й миша"
+  },
+  "Appearance": {
+    "Label": "Оформлення"
+  },
+  "Gaming": {
+    "Label": "Ігри"
+  },
+  "WindowsFeatures": {
+    "Label": "Компоненти Windows"
+  },
+  "Multitasking": {
+    "Label": "Багатозадачність"
+  },
+  "Other": {
+    "Label": "Інше"
+  }
+}

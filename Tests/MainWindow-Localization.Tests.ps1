@@ -43,6 +43,25 @@ BeforeAll {
     }
 }
 
+Describe 'Support links' {
+    It 'uses the correct support URL and icon for <LanguageCode>' -ForEach @(
+        @{ LanguageCode = 'uk-UA'; Url = 'https://redcross.org.ua/donate/' }
+        @{ LanguageCode = 'ru-RU'; Url = 'https://redcross.org.ua/en/donate/' }
+        @{ LanguageCode = 'en-US'; Url = 'https://ko-fi.com/raphire' }
+    ) {
+        $script:Lang = Import-LanguageFile -LanguageCode $LanguageCode
+        Get-SupportLinkUrl | Should -BeExactly $Url
+        $icon = [System.Windows.Controls.TextBlock]::new()
+        Set-SupportLinkIcon -Icon $icon
+        if ($LanguageCode -eq 'en-US') {
+            $icon.Text | Should -Be ([string][char]0xEB52)
+        }
+        else {
+            $icon.Background | Should -BeOfType [System.Windows.Media.DrawingBrush]
+        }
+    }
+}
+
 Describe 'Tweak category identifiers' {
     It 'uses the defined CategoryId for controls and presets when it differs from Name' {
         $script:Lang = Import-LanguageFile -LanguageCode 'en-US'

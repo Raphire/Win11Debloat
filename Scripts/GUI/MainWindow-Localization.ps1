@@ -30,15 +30,16 @@ function Update-WindowLanguageResources {
         Returns the support destination for the active interface language.
 #>
 function Get-SupportLinkUrl {
-    if ($script:Lang.LanguageCode -eq 'ru-RU') {
-        return 'https://redcross.org.ua/en/donate/'
+    switch ($script:Lang.LanguageCode) {
+        'uk-UA' { return 'https://redcross.org.ua/donate/' }
+        'ru-RU' { return 'https://redcross.org.ua/en/donate/' }
+        default { return 'https://ko-fi.com/raphire' }
     }
-    return 'https://ko-fi.com/raphire'
 }
 
 <#
     .SYNOPSIS
-        Shows the Ukrainian flag for Russian, or the creator support heart otherwise.
+        Shows the Ukrainian flag for Ukrainian and Russian, or the creator support heart otherwise.
 
     .PARAMETER Icon
         The support link's icon TextBlock, when present in the window.
@@ -47,7 +48,7 @@ function Set-SupportLinkIcon {
     param([System.Windows.Controls.TextBlock]$Icon)
 
     if ($null -eq $Icon) { return }
-    if ($script:Lang.LanguageCode -eq 'ru-RU') {
+    if ($script:Lang.LanguageCode -in 'uk-UA', 'ru-RU') {
         # Draw the flag directly so it also renders on Windows without flag emoji support.
         $drawing = [System.Windows.Media.DrawingGroup]::new()
         foreach ($stripe in @(

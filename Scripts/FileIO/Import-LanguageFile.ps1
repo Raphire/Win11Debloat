@@ -170,9 +170,9 @@ function Get-PluralCategory {
         'ja' {
             return 'other'
         }
-        # Russian CLDR rule for whole numbers: 'one' for 1, 21, 31... (not 11), 'few' for 2-4, 22-24...
+        # Russian and Ukrainian: 'one' for 1, 21, 31... (not 11), 'few' for 2-4, 22-24...
         # (not 12-14), 'many' for every other count (0, 5-20, 25-30...).
-        'ru' {
+        { $_ -in 'ru', 'uk' } {
             $absoluteCount = [Math]::Abs($Count)
             $lastDigit = $absoluteCount % 10
             $lastTwoDigits = $absoluteCount % 100

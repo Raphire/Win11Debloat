@@ -200,7 +200,7 @@ Describe 'Get-PluralCategory' {
         Get-PluralCategory -LanguageCode 'fr-FR' -Count $Count | Should -Be $Expected
     }
 
-    It 'returns <Expected> for a Russian count of <Count>' -ForEach @(
+    It 'returns <Expected> for a Russian or Ukrainian count of <Count>' -ForEach @(
         @{ Count = 0; Expected = 'many' }
         @{ Count = 1; Expected = 'one' }
         @{ Count = 2; Expected = 'few' }
@@ -211,12 +211,16 @@ Describe 'Get-PluralCategory' {
         @{ Count = 14; Expected = 'many' }
         @{ Count = 21; Expected = 'one' }
         @{ Count = 22; Expected = 'few' }
+        @{ Count = 23; Expected = 'few' }
+        @{ Count = 24; Expected = 'few' }
         @{ Count = 25; Expected = 'many' }
+        @{ Count = 31; Expected = 'one' }
         @{ Count = 101; Expected = 'one' }
         @{ Count = 111; Expected = 'many' }
         @{ Count = 122; Expected = 'few' }
     ) {
         Get-PluralCategory -LanguageCode 'ru-RU' -Count $Count | Should -Be $Expected
+        Get-PluralCategory -LanguageCode 'uk-UA' -Count $Count | Should -Be $Expected
     }
 
     It 'returns <Expected> for a Hungarian count of <Count>' -ForEach @(

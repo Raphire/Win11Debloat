@@ -51,12 +51,14 @@ function Show-SettingsDialog {
         $language = [string]$languageCombo.SelectedItem.Tag
         if ($theme -eq $script:UiPreferences.Theme -and $language -eq $script:UiPreferences.Language) { $dialog.Close(); return }
         try {
-            $lang = if ($language -eq $script:UiPreferences.Language) { $script:Lang } else { Get-UiLanguage -Language $language }
+            $languageChanged = $language -ne $script:UiPreferences.Language
+            $lang = if ($languageChanged) { Get-UiLanguage -Language $language } else { $script:Lang }
             if (-not $lang) { throw 'Unable to load language.' }
             if ($language -ne 'Auto' -and $lang.LanguageCode -ne $language) { throw 'The selected language could not be loaded.' }
-            $preferences = @{ Theme = $theme; Language = $language }
-            Save-UiPreferences -Preferences $preferences
-            $script:UiPreferences = $preferences
+            # An unchanged language can come from -Language, which only applies to this session
+            $savedLanguage = if ($languageChanged) { $language } else { (Get-UiPreferences).Language }
+            Save-UiPreferences -Preferences @{ Theme = $theme; Language = $savedLanguage }
+            $script:UiPreferences = @{ Theme = $theme; Language = $language }
             $script:Lang = $lang
             $dialog.Tag = $true
             $dialog.Close()

@@ -42,13 +42,12 @@ function Show-CliDefaultModeOptions {
         Wait-ForKeyPress -ExitCode 1
     }
 
-    Save-Settings
-
-    if ($Silent) {
-        # Skip change summary and confirmation prompt
-        return
+    # Skip change summary and confirmation prompt if Silent parameter was passed
+    if (-not $Silent) {
+        Write-PendingChanges
+        Write-CliHeader 'Default Mode'
     }
 
-    Write-PendingChanges
-    Write-CliHeader 'Default Mode'
+    # Save after the confirmation, so that cancelling keeps the previous settings
+    Save-Settings
 }

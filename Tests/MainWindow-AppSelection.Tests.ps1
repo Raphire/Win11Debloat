@@ -268,6 +268,30 @@ Describe 'Update-MainWindowAppSelectionStatus' {
     }
 }
 
+Describe 'Initialize-MainWindowApps' {
+    It 'forgets a Default Mode click when the app list fails to load' {
+        Mock Update-MainWindowAppSelectionStatus {}
+        Mock Update-NavigationButtons {}
+        Mock Write-Warning {}
+        # The click comes in while the list is loading
+        Mock Add-AppsToMainWindow { $script:PendingDefaultMode = $true; throw 'Simulated load failure' }
+        $window = New-TestWindow
+        $window.RegisterName('DeploymentApplyBtn', (New-Object System.Windows.Controls.Button))
+        $appsPanel = New-Object System.Windows.Controls.StackPanel
+        $onlyInstalledAppsBox = New-Object System.Windows.Controls.CheckBox
+        $loadingAppsIndicator = New-Object System.Windows.Controls.Border
+        $script:IsLoadingApps = $false
+
+        Initialize-MainWindowApps -Window $window -AppsPanel $appsPanel -OnlyInstalledAppsBox $onlyInstalledAppsBox -LoadingAppsIndicator $loadingAppsIndicator
+        # Runs the load, which is queued on the dispatcher
+        $window.Dispatcher.Invoke([System.Windows.Threading.DispatcherPriority]::Background, [action] {})
+
+        Should -Invoke Add-AppsToMainWindow -Times 1 -Exactly
+        $script:IsLoadingApps | Should -BeFalse
+        $script:PendingDefaultMode | Should -BeFalse
+    }
+}
+
 Describe 'Get-AppRemovalScopeTarget' {
     It 'matches on the ComboBoxItem Name rather than its (translatable) Content for <Name>' -ForEach @(
         @{ Name = 'AppRemovalScopeAllUsers'; ExpectedTarget = 'AllUsers' }

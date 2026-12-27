@@ -48,7 +48,9 @@ function Resolve-LanguageFolder {
     }
 
     $languagePrefix = ($LanguageCode -split '-')[0]
-    $prefixMatch = Get-ChildItem -Path $LanguagesPath -Directory -Filter "$languagePrefix-*" -ErrorAction SilentlyContinue | Select-Object -First 1
+    # Hong Kong and Macau use Traditional Chinese, but the first zh-* folder is Simplified
+    $folderFilter = if ($LanguageCode -match '^zh-(Hant|HK|MO)\b') { 'zh-TW' } else { "$languagePrefix-*" }
+    $prefixMatch = Get-ChildItem -Path $LanguagesPath -Directory -Filter $folderFilter -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($prefixMatch) {
         return $prefixMatch.Name
     }

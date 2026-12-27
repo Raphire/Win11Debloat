@@ -125,7 +125,6 @@
                             Margin="0,0,0,12"/>
                     
                     <TextBlock x:Name="ApplyCompletionTitle"
-                            Text="%LANG:ApplyCompletionTitleSuccess%"
                             Style="{DynamicResource ModalTitleStyle}"/>
 
                     <TextBlock x:Name="ApplyCompletionMessage"

@@ -11,6 +11,7 @@ Describe 'CLI language routing' {
     BeforeAll {
         function Show-CliMenuOptions { '0' }
         function Show-MainWindow {}
+        function Show-ConsoleWindow {}
         $tokens = $null
         $parseErrors = $null
         $ast = [System.Management.Automation.Language.Parser]::ParseFile(
@@ -116,6 +117,36 @@ Describe 'UI preference initialization' {
         Mock Get-UiLanguage { $null }
         Initialize-UiPreferences
         $script:Lang | Should -BeNullOrEmpty
+    }
+}
+
+Describe 'Saving the settings dialog' {
+    BeforeAll {
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile("$script:RepoRoot/Scripts/GUI/Show-SettingsDialog.ps1", [ref]$null, [ref]$null)
+        $script:SavePreferences = $ast.Find({
+            param($node)
+            $node -is [System.Management.Automation.Language.AssignmentStatementAst] -and $node.Left.Extent.Text -eq '$savePreferences'
+        }, $true).Right.Expression.ScriptBlock.GetScriptBlock()
+    }
+
+    It 'saves <Saved> when the session uses -Language pt-BR and the dialog has <Selected>' -ForEach @(
+        @{ Selected = 'pt-BR'; Saved = 'nl-NL' }
+        @{ Selected = 'fr-FR'; Saved = 'fr-FR' }
+    ) {
+        $script:UiPreferencesFilePath = "$TestDrive/preferences.json"
+        Save-UiPreferences -Preferences @{ Theme = 'Light'; Language = 'nl-NL' }
+        Initialize-UiPreferences -Language 'pt-BR'
+        $dialog = [PSCustomObject]@{ Tag = $false } | Add-Member -MemberType ScriptMethod -Name Close -Value {} -PassThru
+        $languageCombo = [PSCustomObject]@{ SelectedItem = [PSCustomObject]@{ Tag = $Selected } }
+        $pendingTheme = [ref]'Dark'
+
+        & $script:SavePreferences
+
+        $dialog.Tag | Should -BeTrue
+        (Get-UiPreferences).Theme | Should -Be 'Dark'
+        (Get-UiPreferences).Language | Should -Be $Saved
+        $script:UiPreferences.Language | Should -Be $Selected
+        $script:Lang.LanguageCode | Should -Be $Selected
     }
 }
 

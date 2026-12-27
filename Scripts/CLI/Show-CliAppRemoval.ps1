@@ -11,8 +11,6 @@ function Show-CliAppRemoval {
         Add-Parameter 'RemoveApps'
         Add-Parameter 'Apps' ($script:SelectedApps -join ',')
 
-        Save-Settings
-
         # Suppress prompt if Silent parameter was passed
         if (-not $Silent) {
             Write-Output ""
@@ -21,6 +19,9 @@ function Show-CliAppRemoval {
             Read-Host | Out-Null
             Write-CliHeader "App Removal"
         }
+
+        # Save after the confirmation, so that cancelling keeps the previous settings
+        Save-Settings
     }
     else {
         Write-Host "Selection was cancelled, no apps have been removed" -ForegroundColor Red

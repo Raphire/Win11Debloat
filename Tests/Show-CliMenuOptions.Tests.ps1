@@ -155,6 +155,19 @@ Describe 'Show-CliMenuOptions' {
         Should -Invoke Write-Output -Times 1 -Exactly -ParameterFilter { $InputObject -eq "You have selected 2 apps for removal for $Expected" }
     }
 
+    It 'saves the settings of <Command> only after the confirmation' -ForEach @(
+        @{ Command = 'Show-CliDefaultModeOptions' }
+        @{ Command = 'Show-CliAppRemoval' }
+    ) {
+        $script:RunDefaults = $true
+        Mock Read-Host { Should -Invoke Save-Settings -Times 0 -Exactly -Scope It }
+
+        & $Command
+
+        Should -Invoke Read-Host -Times 1 -Exactly
+        Should -Invoke Save-Settings -Times 1 -Exactly
+    }
+
     It 'loads saved settings without prompting in silent mode' {
         $script:Silent = $true
 
@@ -173,5 +186,7 @@ Describe 'Show-CliMenuOptions' {
         Should -Invoke Add-Parameter -Times 1 -Exactly -ParameterFilter { $Name -eq 'RemoveApps' }
         Should -Invoke Add-Parameter -Times 1 -Exactly -ParameterFilter { $Name -eq 'Apps' -and $Value -eq 'Default' }
         Should -Invoke Import-Settings -Times 1 -Exactly
+        Should -Invoke Save-Settings -Times 1 -Exactly
+        Should -Invoke Read-Host -Times 0 -Exactly
     }
 }

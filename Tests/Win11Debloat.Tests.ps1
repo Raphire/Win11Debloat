@@ -263,6 +263,7 @@ function Save-Settings {}
 function Show-AppSelectionWindow { $false }
 function Initialize-UiPreferences { param($Language) }
 function Import-LanguageFile { param($LanguageCode) }
+function Show-ConsoleWindow { $calls.Add('console') }
 function Show-MainWindow { $calls.Add('gui'); if ($behavior.GuiFails) { throw 'No GUI' } }
 function Invoke-RestartExplorer { $calls.Add('explorer') }
 function Invoke-AllChanges {
@@ -346,6 +347,24 @@ $script:Features.NewerTweak.MinVersion = 26200
 
             $run.ExitCode | Should -Be 1
             $run.Calls | Should -Be 'gui'
+        }
+    }
+
+    Context 'Failing GUI' {
+        It 'shows the console before it waits for a key' {
+            $run = Invoke-Main @{} @{ GuiFails = $true } '2'
+
+            $run.Calls | Should -Be 'gui', 'console', 'key', 'read', 'key'
+            $run.Text | Should -BeLike '*No GUI*continue in CLI mode*'
+        }
+
+        It 'still continues in CLI mode when the console can not be restored' {
+            . (Join-Path $repoRoot 'Scripts\CLI\Show-ConsoleWindow.ps1')
+            Mock Add-Type { throw 'Compiler blocked' }
+
+            { Show-ConsoleWindow } | Should -Not -Throw
+
+            Should -Invoke Add-Type -Times 1 -Exactly
         }
     }
 

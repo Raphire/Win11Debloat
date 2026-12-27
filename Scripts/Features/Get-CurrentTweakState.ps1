@@ -243,8 +243,9 @@ function Test-TweakOptionalFeatureEnabled {
 
     .DESCRIPTION
         EnableNumLock and DisableNumLock use Test-NumLockAtStartup to check the
-        live keyboard indicators. Widgets, Store suggestions, Windows Sandbox
-        and WSL also use feature-specific checks.
+        live keyboard indicators. Widgets, Windows Sandbox and WSL also use
+        feature-specific checks. Store suggestions count as disabled when
+        store.db is blocked or when the registry setting matches.
 
         Other features return $true only when RegistryKey points to a readable
         apply .reg file with at least one operation and all operations match.
@@ -279,13 +280,16 @@ function Test-FeatureApplied {
             return (Test-AppxPackagesAbsentForAllUsers -AppIds (Get-WidgetsAppIds))
         }
         'DisableStoreSearchSuggestions' {
-            if ($script:Params.ContainsKey('Sysprep')) {
-                return (Test-StoreSearchSuggestionsDisabledForAllUsers)
+            # The store.db block alone still works with older Store versions. Newer ones remove that file,
+            # so without a block the registry comparison below decides.
+            $isBlocked = if ($script:Params.ContainsKey('Sysprep')) {
+                Test-StoreSearchSuggestionsDisabledForAllUsers
+            }
+            else {
+                Test-StoreSearchSuggestionsDisabled -StoreAppsDatabase (Get-StoreAppsDatabasePathForUser -UserName (Get-TargetProfileName))
             }
 
-            $storeDbPath = Get-StoreAppsDatabasePathForUser -UserName (Get-TargetProfileName)
-
-            return (Test-StoreSearchSuggestionsDisabled -StoreAppsDatabase $storeDbPath)
+            if ($isBlocked) { return $true }
         }
         'EnableWindowsSandbox' {
             return (Test-TweakOptionalFeatureEnabled -FeatureName 'Containers-DisposableClientVM' -ProbeResults $ProbeResults)

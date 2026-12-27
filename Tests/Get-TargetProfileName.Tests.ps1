@@ -8,6 +8,7 @@ BeforeAll {
         . (Join-Path $repoRoot "Scripts\$file.ps1")
     }
     function Wait-ForKeyPress { param([int]$ExitCode) }
+    function Import-RegistryFile { param($message, $path) $true }
 
     $script:LanguagesPath = Join-Path $repoRoot 'Config\Languages'
     $script:Lang = Import-LanguageFile -LanguageCode 'en-US'
@@ -64,6 +65,7 @@ Describe 'Target profile of feature actions' {
         }
         Mock Set-StoreSearchSuggestionsDisabled { $true }
         Mock Set-StoreSearchSuggestionsEnabled { $true }
+        Mock Import-RegistryFile { $true }
         Mock Wait-ForKeyPress {}
         Mock Write-Host {}
         Mock Write-Warning {}
@@ -128,6 +130,18 @@ Describe 'Target profile of feature actions' {
         Get-Content -LiteralPath $script:currentStartMenu | Should -Be $Expected
         Should -Invoke Resolve-UserProfileContext -Times 0 -Exactly
         Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -like '> * for user PC$...' }
+    }
+
+    It 'changes both the registry setting and the database block for Store search suggestions' {
+        $script:RegfilesPath = Join-Path $PSScriptRoot '..\Regfiles'
+
+        Invoke-FeatureApply -FeatureId 'DisableStoreSearchSuggestions' | Should -BeTrue
+        Should -Invoke Import-RegistryFile -Times 1 -Exactly -ParameterFilter { $path -eq 'Disable_Store_Search_Suggestions.reg' }
+        Should -Invoke Set-StoreSearchSuggestionsDisabled -Times 1 -Exactly
+
+        Invoke-FeatureUndo -FeatureId 'DisableStoreSearchSuggestions' | Should -BeTrue
+        Should -Invoke Import-RegistryFile -Times 1 -Exactly -ParameterFilter { $path -eq 'Undo\Enable_Store_Search_Suggestions.reg' }
+        Should -Invoke Set-StoreSearchSuggestionsEnabled -Times 1 -Exactly
     }
 
     It 'changes Store search suggestions for a running user whose name cannot be resolved' {

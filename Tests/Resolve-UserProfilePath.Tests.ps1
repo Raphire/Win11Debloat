@@ -216,7 +216,7 @@ Describe 'Users with the same name on a domain-joined PC' {
         $languages = @{}
         foreach ($language in (Get-ChildItem -LiteralPath $script:LanguagesPath -Directory).Name) { $languages[$language] = Import-LanguageFile -LanguageCode $language }
 
-        $environment = @{ COMPUTERNAME = $env:COMPUTERNAME; USERDOMAIN = $env:USERDOMAIN }
+        $environment = @{ COMPUTERNAME = $env:COMPUTERNAME; USERDOMAIN = $env:USERDOMAIN; USERNAME = $env:USERNAME }
         $accounts = @{ 'PC\bob' = 'S-local'; 'CONTOSO\bob' = 'S-contoso'; 'FABRIKAM\bob' = 'S-fabrikam'; 'CONTOSO\bob.smith' = 'S-smith'; 'CONTOSO\robert' = 'S-renamed' }
         $folders = @{ 'S-local' = 'C:\Users\bob'; 'S-contoso' = 'C:\Users\bob.CONTOSO'; 'S-fabrikam' = 'C:\Users\bob.FABRIKAM'; 'S-smith' = 'C:\Users\bob.smith'; 'S-renamed' = 'C:\Users\bob' }
     }
@@ -226,6 +226,7 @@ Describe 'Users with the same name on a domain-joined PC' {
         $script:MachineNetBiosDomain = 'CONTOSO'
         $env:COMPUTERNAME = 'PC'
         $env:USERDOMAIN = 'CONTOSO'
+        $env:USERNAME = 'admin'
         $runBy = 'CONTOSO\admin'
         $profiles = @('S-local', 'S-contoso')
 

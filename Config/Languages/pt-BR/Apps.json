@@ -209,7 +209,7 @@
   },
   "CyberLinkMediaSuiteEssentials": {
     "FriendlyName": "CyberLink Media Suite",
-    "Description": "Pacote de software multimídia (frequentemente pré-instalado por fabricantes de OEM)"
+    "Description": "Pacote de software multimídia (frequentemente pré-instalado por fabricantes OEM)"
   },
   "DisneyMagicKingdoms": {
     "FriendlyName": "O Reino Mágico da Disney",
@@ -601,7 +601,7 @@
   },
   "AD2F1837.HPQuickDrop": {
     "FriendlyName": "HP QuickDrop",
-    "Description": "App de transferência de arquivos (descontinuado)"
+    "Description": "Software OEM da HP para transferência rápida de arquivos entre dispositivos (descontinuado)"
   },
   "AD2F1837.HPQuickTouch": {
     "FriendlyName": "HP QuickTouch",
@@ -645,7 +645,7 @@
   },
   "DellInc.DellSupportAssistforPCs": {
     "FriendlyName": "Dell SupportAssist",
-    "Description": "Ferramenta de suporte, diagnóstico e atualizações da OEM Dell"
+    "Description": "Ferramenta OEM da Dell para suporte, diagnóstico e atualizações"
   },
   "DellInc.DellDigitalDelivery": {
     "FriendlyName": "Dell Digital Delivery",

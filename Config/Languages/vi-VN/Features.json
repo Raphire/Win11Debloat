@@ -22,7 +22,7 @@
     },
     "DisableTelemetry": {
       "Label": "Tắt dữ liệu chẩn đoán, theo dõi & quảng cáo mục tiêu",
-      "ToolTip": "Thiết lập này tắt việc thu thập dữ liệu chẩn đoán, lịch sử hoạt động, theo dõi mở ứng dụng, quảng cáo mục tiêu và nhiều thành phần khác, giúp hạn chế dữ liệu gửi về Microsoft về thiết bị và mức sử dụng của bạn. Nếu bạn đang dùng Windows Insider, các bản cập nhật có thể bị chặn cho đến khi bật lại thu thập dữ liệu chẩn đoán tùy chọn.",
+      "ToolTip": "Thiết lập này tắt việc thu thập dữ liệu chẩn đoán, Báo cáo Lỗi Windows, lịch sử hoạt động, theo dõi mở ứng dụng, quảng cáo mục tiêu và nhiều thành phần khác, giúp hạn chế dữ liệu gửi về Microsoft về thiết bị và mức sử dụng của bạn. Nếu bạn đang dùng Windows Insider, các bản cập nhật có thể bị chặn cho đến khi bật lại thu thập dữ liệu chẩn đoán tùy chọn. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt thu thập dữ liệu chẩn đoán",
       "UndoLabel": "Bật dữ liệu chẩn đoán, theo dõi & quảng cáo mục tiêu",
       "ApplyUndoText": "Đang bật thu thập dữ liệu chẩn đoán"
@@ -36,7 +36,7 @@
     },
     "DisableSuggestions": {
       "Label": "Tắt mẹo, thủ thuật & nội dung đề xuất trên toàn Windows",
-      "ToolTip": "Thiết lập này loại bỏ nhiều nội dung gây phiền nhiễu trên Windows như thông báo, lời nhắc, quảng cáo và các gián đoạn khác, đồng thời ngăn tự động cài đặt các ứng dụng được đề xuất.",
+      "ToolTip": "Thiết lập này loại bỏ nhiều nội dung gây phiền nhiễu trên Windows như thông báo, lời nhắc, quảng cáo và các gián đoạn khác, đồng thời ngăn tự động cài đặt các ứng dụng được đề xuất. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt mẹo, thủ thuật, đề xuất và quảng cáo trên toàn Windows",
       "UndoLabel": "Bật mẹo, thủ thuật & nội dung đề xuất trên toàn Windows",
       "ApplyUndoText": "Đang bật mẹo, thủ thuật, đề xuất và quảng cáo trên toàn Windows"
@@ -104,14 +104,14 @@
     },
     "DisableCopilot": {
       "Label": "Tắt Microsoft Copilot",
-      "ToolTip": "Tắt Microsoft Copilot, trợ lý AI tích hợp sẵn của Windows, và gỡ cài đặt ứng dụng này cho tất cả người dùng.",
+      "ToolTip": "Tắt Microsoft Copilot, trợ lý AI tích hợp sẵn của Windows, và gỡ cài đặt ứng dụng này cho tất cả người dùng. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt Microsoft Copilot",
       "UndoLabel": "Bật Microsoft Copilot",
       "ApplyUndoText": "Đang bật Microsoft Copilot"
     },
     "DisableRecall": {
       "Label": "Tắt Windows Recall",
-      "ToolTip": "Tắt Windows Recall, tính năng AI giúp truy cập nhanh các tệp, ứng dụng và hoạt động gần đây. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
+      "ToolTip": "Tắt Windows Recall, tính năng AI lưu ảnh chụp nhanh màn hình để bạn có thể tìm kiếm hoạt động trước đây. Mọi ảnh chụp nhanh đã lưu sẽ bị xóa. Thiết lập này cũng tắt Click to Do, tính năng gợi ý thao tác cho văn bản và hình ảnh trên màn hình. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt Windows Recall",
       "UndoLabel": "Bật Windows Recall",
       "ApplyUndoText": "Đang bật Windows Recall"
@@ -138,12 +138,12 @@
       "ApplyUndoText": "Đang bật tích hợp Game Bar"
     },
     "ClearStart": {
-      "Label": "Gỡ toàn bộ ứng dụng đã ghim trên menu Bắt đầu chỉ cho người dùng này",
-      "ApplyText": "Đang gỡ toàn bộ ứng dụng đã ghim trên menu Bắt đầu"
+      "Label": "Bỏ ghim toàn bộ ứng dụng khỏi menu Bắt đầu chỉ cho người dùng này",
+      "ApplyText": "Đang bỏ ghim toàn bộ ứng dụng khỏi menu Bắt đầu"
     },
     "ClearStartAllUsers": {
-      "Label": "Gỡ toàn bộ ứng dụng đã ghim trên menu Bắt đầu cho tất cả người dùng hiện có và mới",
-      "ApplyText": "Đang gỡ toàn bộ ứng dụng đã ghim trên menu Bắt đầu cho tất cả người dùng"
+      "Label": "Bỏ ghim toàn bộ ứng dụng khỏi menu Bắt đầu cho tất cả người dùng hiện có và mới",
+      "ApplyText": "Đang bỏ ghim toàn bộ ứng dụng khỏi menu Bắt đầu cho tất cả người dùng"
     },
     "ReplaceStart": {
       "Label": "Thay thế bố cục menu Bắt đầu chỉ cho người dùng này bằng tệp mẫu được cung cấp",
@@ -204,14 +204,14 @@
     },
     "DisableSettings365Ads": {
       "Label": "Ẩn quảng cáo Microsoft 365 Copilot trong Trang chủ Cài đặt",
-      "ToolTip": "Tắt quảng cáo Microsoft 365 Copilot hiển thị trên trang chủ của ứng dụng Cài đặt.",
+      "ToolTip": "Tắt quảng cáo Microsoft 365 Copilot hiển thị trên trang chủ của ứng dụng Cài đặt. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt quảng cáo Microsoft 365 Copilot trong Trang chủ Cài đặt",
       "UndoLabel": "Hiện quảng cáo Microsoft 365 Copilot trong Trang chủ Cài đặt",
       "ApplyUndoText": "Đang bật quảng cáo Microsoft 365 Copilot trong Trang chủ Cài đặt"
     },
     "DisableSettingsHome": {
       "Label": "Ẩn trang 'Trang chủ' trong Cài đặt",
-      "ToolTip": "Loại bỏ trang 'Trang chủ' khỏi ứng dụng Cài đặt.",
+      "ToolTip": "Loại bỏ trang 'Trang chủ' khỏi ứng dụng Cài đặt. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt trang Trang chủ trong Cài đặt",
       "UndoLabel": "Hiện trang 'Trang chủ' trong Cài đặt",
       "ApplyUndoText": "Đang bật trang Trang chủ trong Cài đặt"
@@ -360,14 +360,14 @@
     },
     "HideChat": {
       "Label": "Ẩn biểu tượng Trò chuyện (Họp ngay) trên thanh tác vụ",
-      "ToolTip": "Tắt biểu tượng Trò chuyện (Họp ngay) trên thanh tác vụ.",
+      "ToolTip": "Tắt biểu tượng Trò chuyện (Họp ngay) trên thanh tác vụ. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang ẩn biểu tượng Trò chuyện khỏi thanh tác vụ",
       "UndoLabel": "Hiện biểu tượng Trò chuyện (Họp ngay) trên thanh tác vụ",
       "ApplyUndoText": "Đang hiện biểu tượng Trò chuyện trên thanh tác vụ"
     },
     "DisableStorageSense": {
       "Label": "Tắt tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ",
-      "ToolTip": "Tắt Nhận biết Lưu trữ, tính năng tự động giải phóng dung lượng đĩa bằng cách xóa tệp tạm, dọn Thùng rác và dọn tệp trong thư mục Tải xuống.",
+      "ToolTip": "Tắt Nhận biết Lưu trữ, tính năng tự động giải phóng dung lượng đĩa bằng cách xóa tệp tạm, dọn Thùng rác và dọn thư mục Tải xuống nếu bạn đã bật tùy chọn đó.",
       "ApplyText": "Đang tắt tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ",
       "UndoLabel": "Bật tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ",
       "ApplyUndoText": "Đang bật tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ"
@@ -395,14 +395,14 @@
     },
     "DisableBitlockerAutoEncryption": {
       "Label": "Tắt tự động mã hóa thiết bị BitLocker",
-      "ToolTip": "Trên các thiết bị hỗ trợ, Windows 11 tự động bật mã hóa thiết bị BitLocker. Tắt tùy chọn này sẽ ngừng tự động mã hóa thiết bị, nhưng bạn vẫn có thể tự bật BitLocker thủ công nếu muốn. Các ổ đĩa đã được mã hóa bằng BitLocker trước đó sẽ vẫn giữ nguyên trạng thái mã hóa.",
+      "ToolTip": "Trên các thiết bị hỗ trợ, Windows 11 tự động bật mã hóa thiết bị BitLocker. Thiết lập này tắt tính năng tự động mã hóa thiết bị, nhưng bạn vẫn có thể tự bật BitLocker thủ công nếu muốn. Các ổ đĩa đã được mã hóa bằng BitLocker trước đó sẽ vẫn giữ nguyên trạng thái mã hóa.",
       "ApplyText": "Đang tắt tự động mã hóa thiết bị BitLocker",
       "UndoLabel": "Bật tự động mã hóa thiết bị BitLocker",
       "ApplyUndoText": "Đang bật tự động mã hóa thiết bị BitLocker"
     },
     "DisableModernStandbyNetworking": {
       "Label": "Tắt kết nối mạng trong chế độ Modern Standby",
-      "ToolTip": "Mặc định, các thiết bị hỗ trợ Modern Standby vẫn duy trì kết nối mạng khi ở chế độ ngủ. Tắt kết nối mạng trong Modern Standby có thể giúp tiết kiệm pin.",
+      "ToolTip": "Mặc định, các thiết bị hỗ trợ Modern Standby vẫn duy trì kết nối mạng khi ở chế độ ngủ. Tắt kết nối mạng trong Modern Standby có thể giúp tiết kiệm pin. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt kết nối mạng trong chế độ Modern Standby",
       "UndoLabel": "Bật kết nối mạng trong chế độ Modern Standby",
       "ApplyUndoText": "Đang bật kết nối mạng trong chế độ Modern Standby"
@@ -528,7 +528,7 @@
     },
     "DisableTransparency": {
       "Label": "Tắt hiệu ứng trong suốt",
-      "ToolTip": "Tắt hiệu ứng trong suốt trên Windows và giao diện, có thể giúp cải thiện hiệu năng trên phần cứng cũ.",
+      "ToolTip": "Tắt hiệu ứng trong suốt trên Windows, có thể giúp cải thiện hiệu năng trên phần cứng cũ.",
       "ApplyText": "Đang tắt hiệu ứng trong suốt",
       "UndoLabel": "Bật hiệu ứng trong suốt",
       "ApplyUndoText": "Đang bật hiệu ứng trong suốt"
@@ -549,14 +549,14 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Ngăn tự động khởi động lại sau khi cập nhật khi đang đăng nhập",
-      "ToolTip": "Ngăn Windows tự động khởi động lại sau khi cập nhật nếu có người dùng đang đăng nhập. Windows vẫn có thể tự động khởi động lại khi đến hạn cập nhật.",
+      "ToolTip": "Ngăn Windows tự động khởi động lại sau khi cập nhật nếu có người dùng đang đăng nhập. Thiết lập này cũng cấu hình Windows để tự động tải xuống các bản cập nhật và cài đặt theo lịch. Windows vẫn có thể tự động khởi động lại khi đến hạn cập nhật. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang ngăn tự động khởi động lại sau khi cập nhật khi đang đăng nhập",
       "UndoLabel": "Cho phép tự động khởi động lại sau khi cập nhật khi đang đăng nhập",
       "ApplyUndoText": "Đang cho phép tự động khởi động lại sau khi cập nhật khi đang đăng nhập"
     },
     "DisableDriverUpdates": {
       "Label": "Tắt cập nhật trình điều khiển qua Windows Update",
-      "ToolTip": "Ngăn Windows tự động tải và cài đặt bản cập nhật trình điều khiển thông qua các bản cập nhật chất lượng thông thường. Windows vẫn có thể tự động cài trình điều khiển cho thiết bị mới. Các trình điều khiển đi kèm bản cập nhật bảo mật, quan trọng hoặc tính năng vẫn có thể được cài đặt.",
+      "ToolTip": "Ngăn Windows tự động tải và cài đặt bản cập nhật trình điều khiển thông qua các bản cập nhật chất lượng thông thường. Windows vẫn có thể tự động cài trình điều khiển cho thiết bị mới. Các trình điều khiển đi kèm bản cập nhật bảo mật, quan trọng hoặc tính năng vẫn có thể được cài đặt. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "ApplyText": "Đang tắt cập nhật trình điều khiển qua Windows Update",
       "UndoLabel": "Bật cập nhật trình điều khiển qua Windows Update",
       "ApplyUndoText": "Đang bật cập nhật trình điều khiển qua Windows Update"
@@ -569,11 +569,11 @@
       "ApplyUndoText": "Đang bật chia sẻ bản cập nhật đã tải với các máy tính khác"
     },
     "DisableDeviceAutoAppDownload": {
-      "Label": "Ngăn Windows tự động cài ứng dụng đi kèm thiết bị",
-      "ToolTip": "Ngăn Windows âm thầm cài đặt ứng dụng đi kèm thiết bị qua Windows Update khi bạn kết nối một số thiết bị như màn hình LG và Alienware. Các thiết bị này vẫn hoạt động bình thường; thiết lập chỉ chặn Windows Update tự động cài thêm ứng dụng khi chưa được đồng ý.",
-      "ApplyText": "Đang ngăn tự động cài đặt ứng dụng đi kèm thiết bị",
-      "UndoLabel": "Cho phép tự động cài đặt ứng dụng đi kèm thiết bị",
-      "ApplyUndoText": "Đang cho phép tự động cài đặt ứng dụng đi kèm thiết bị"
+      "Label": "Ngăn tự động cài đặt ứng dụng của thiết bị và nhà sản xuất",
+      "ToolTip": "Ngăn Windows âm thầm cài đặt ứng dụng đi kèm khi bạn kết nối một số thiết bị như màn hình hoặc chuột, đồng thời ngăn nhà sản xuất máy tính tự động cài đặt phần mềm riêng của họ như Armoury Crate hoặc Lenovo Vantage. Các thiết bị vẫn hoạt động bình thường và những ứng dụng đã cài đặt sẽ không bị gỡ. Một số thiết bị cũ có thể cần cài đặt phần mềm thủ công, và phần mềm chống trộm tích hợp trong một số máy tính xách tay sẽ không còn hoạt động. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
+      "ApplyText": "Đang ngăn tự động cài đặt ứng dụng của thiết bị và nhà sản xuất",
+      "UndoLabel": "Cho phép tự động cài đặt ứng dụng của thiết bị và nhà sản xuất",
+      "ApplyUndoText": "Đang cho phép tự động cài đặt ứng dụng của thiết bị và nhà sản xuất"
     },
     "ForceRemoveEdge": {
       "Label": "Buộc gỡ cài đặt Microsoft Edge. KHÔNG KHUYẾN NGHỊ!",
@@ -629,11 +629,11 @@
       "ApplyUndoText": "Đang hiện 'Chia sẻ' trong menu ngữ cảnh"
     },
     "DisableExplorerPreloading": {
-      "Label": "Tắt tính năng tải trước File Explorer",
-      "ToolTip": "Windows tải trước File Explorer để mở nhanh hơn. Việc này vẫn chiếm bộ nhớ ngay cả khi đã đóng tất cả cửa sổ File Explorer. Tắt tính năng tải trước có thể giảm mức sử dụng bộ nhớ nhưng cũng có thể khiến File Explorer mở chậm hơn.",
-      "ApplyText": "Đang tắt tính năng tải trước File Explorer",
-      "UndoLabel": "Bật tính năng tải trước File Explorer",
-      "ApplyUndoText": "Đang bật tính năng tải trước File Explorer"
+      "Label": "Tắt tính năng tải trước Trình khám phá Tệp",
+      "ToolTip": "Windows tải trước Trình khám phá Tệp để mở nhanh hơn. Việc này vẫn chiếm bộ nhớ ngay cả khi đã đóng tất cả cửa sổ Trình khám phá Tệp. Tắt tính năng tải trước có thể giảm mức sử dụng bộ nhớ nhưng cũng có thể khiến Trình khám phá Tệp mở chậm hơn.",
+      "ApplyText": "Đang tắt tính năng tải trước Trình khám phá Tệp",
+      "UndoLabel": "Bật tính năng tải trước Trình khám phá Tệp",
+      "ApplyUndoText": "Đang bật tính năng tải trước Trình khám phá Tệp"
     },
     "DisableBraveBloat": {
       "Label": "Tắt các thành phần dư thừa trong trình duyệt Brave (AI, Crypto, v.v.)",
@@ -651,17 +651,17 @@
     },
     "EnableWindowsSandbox": {
       "Label": "Bật Windows Sandbox",
-      "ToolTip": "Windows Sandbox là môi trường desktop gọn nhẹ để chạy ứng dụng an toàn trong không gian tách biệt. Phần mềm cài trong Windows Sandbox luôn được cô lập và chạy tách rời khỏi máy chủ. Chỉ hỗ trợ trên các phiên bản Windows 11 Pro, Workstation, Enterprise và Education.",
+      "ToolTip": "Windows Sandbox là môi trường desktop gọn nhẹ để chạy ứng dụng an toàn trong không gian tách biệt. Phần mềm cài trong Windows Sandbox luôn được cô lập và chạy tách biệt với máy tính chính của bạn. Chỉ hỗ trợ trên các phiên bản Windows 11 Pro, Workstation, Enterprise và Education.",
       "ApplyText": "Đang bật Windows Sandbox",
       "UndoLabel": "Tắt Windows Sandbox",
       "ApplyUndoText": "Đang tắt Windows Sandbox"
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Bật Hệ thống con của Windows cho Linux",
-      "ToolTip": "Hệ thống con của Windows cho Linux cho phép bạn chạy trực tiếp môi trường Linux trên Windows mà không cần máy ảo.",
+      "ToolTip": "Hệ thống con của Windows cho Linux cho phép bạn chạy trực tiếp môi trường Linux trên Windows mà không cần máy ảo riêng.",
       "ApplyText": "Đang bật Hệ thống con của Windows cho Linux",
-      "UndoLabel": "Tắt Hệ thống con của Windows cho Linux",
-      "ApplyUndoText": "Đang tắt Hệ thống con của Windows cho Linux"
+      "UndoLabel": "Tắt Hệ thống con của Windows cho Linux và Virtual Machine Platform",
+      "ApplyUndoText": "Đang tắt Hệ thống con của Windows cho Linux và Virtual Machine Platform"
     },
     "ShowDriveLettersFirst": {
       "Label": "Hiện ký tự ổ đĩa trước tên ổ đĩa",
@@ -720,7 +720,7 @@
     },
     "DesktopSpotlight": {
       "Label": "Windows Spotlight trên màn hình nền",
-      "ToolTip": "Thiết lập này điều khiển tùy chọn hình nền Windows Spotlight. Bạn có thể giữ hình nền xoay vòng kèm hoặc không kèm lối tắt 'Tìm hiểu về ảnh này', hoặc tắt hoàn toàn Windows Spotlight.",
+      "ToolTip": "Thiết lập này điều khiển tùy chọn hình nền Windows Spotlight. Bạn có thể giữ hình nền xoay vòng kèm hoặc không kèm lối tắt 'Tìm hiểu về ảnh này', hoặc tắt hoàn toàn Windows Spotlight. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
       "Values": {
         "EnableDesktopSpotlight": "Hiện lối tắt 'Tìm hiểu về ảnh này' (Mặc định)",
         "HideDesktopSpotlightIcon": "Ẩn lối tắt 'Tìm hiểu về ảnh này'",
@@ -765,11 +765,11 @@
       }
     },
     "ClearStart": {
-      "Label": "Gỡ ứng dụng đã ghim trên menu Bắt đầu",
-      "ToolTip": "Thiết lập này giúp bạn nhanh chóng gỡ bỏ toàn bộ ứng dụng đã ghim khỏi menu Bắt đầu.",
+      "Label": "Bỏ ghim ứng dụng khỏi menu Bắt đầu",
+      "ToolTip": "Thiết lập này giúp bạn nhanh chóng bỏ ghim toàn bộ ứng dụng khỏi menu Bắt đầu.",
       "Values": {
-        "ClearStart": "Gỡ cho người dùng đã chọn",
-        "ClearStartAllUsers": "Gỡ cho tất cả người dùng"
+        "ClearStart": "Bỏ ghim cho người dùng đã chọn",
+        "ClearStartAllUsers": "Bỏ ghim cho tất cả người dùng"
       }
     },
     "ExplorerLocation": {

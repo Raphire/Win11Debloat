@@ -22,7 +22,7 @@
     },
     "DisableTelemetry": {
       "Label": "Telemetri, izleme ve hedefli reklamları kapat",
-      "ToolTip": "Telemetriyi, tanılama verisi toplamayı, etkinlik geçmişini, uygulama başlatma izlemesini, hedefli reklamları ve benzerlerini kapatır. Cihazınız ve kullanımınız hakkında Microsoft'a giden veriyi sınırlar. Windows Insider kullanıyorsanız isteğe bağlı tanılama verisi yeniden açılana kadar güncelleştirmeler engellenebilir.",
+      "ToolTip": "Telemetriyi, tanılama verisi toplamayı, Windows Hata Bildirimi'ni, etkinlik geçmişini, uygulama başlatma izlemesini, hedefli reklamları ve benzerlerini kapatır. Cihazınız ve kullanımınız hakkında Microsoft'a giden veriyi sınırlar. Windows Insider kullanıyorsanız isteğe bağlı tanılama verisi yeniden açılana kadar güncelleştirmeler engellenebilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Telemetri ve tanılama verisi toplama kapatılıyor",
       "UndoLabel": "Telemetri, izleme ve hedefli reklamları aç",
       "ApplyUndoText": "Telemetri ve tanılama verisi toplama açılıyor"
@@ -36,7 +36,7 @@
     },
     "DisableSuggestions": {
       "Label": "Windows genelindeki ipuçlarını, püf noktalarını ve önerilen içeriği kapat",
-      "ToolTip": "Windows'taki birçok dikkat dağıtıcı öğeyi kaldırır. Bildirimler, anımsatıcılar, reklamlar ve diğer kesintiler buna dahildir. Önerilen uygulamaların kendiliğinden yüklenmesini de engeller.",
+      "ToolTip": "Windows'taki birçok dikkat dağıtıcı öğeyi kaldırır. Bildirimler, anımsatıcılar, reklamlar ve diğer kesintiler buna dahildir. Önerilen uygulamaların kendiliğinden yüklenmesini de engeller. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Windows genelindeki ipuçları, öneriler ve reklamlar kapatılıyor",
       "UndoLabel": "Windows genelindeki ipuçlarını, püf noktalarını ve önerilen içeriği aç",
       "ApplyUndoText": "Windows genelindeki ipuçları, öneriler ve reklamlar açılıyor"
@@ -83,7 +83,7 @@
     },
     "HideDesktopSpotlightIcon": {
       "Label": "'Bu resim hakkında bilgi edinin' masaüstü kısayolunu gizle",
-      "ToolTip": "Windows spot ışığının arka planını değiştirmeden yalnızca 'Bu resim hakkında bilgi edinin' masaüstü kısayolunu gizler.",
+      "ToolTip": "Yalnızca 'Bu resim hakkında bilgi edinin' masaüstü kısayolunu gizler. Windows spot ışığı kapatılmaz ve duvar kağıdı değişmeye devam eder.",
       "ApplyText": "Windows spot ışığının 'Bu resim hakkında bilgi edinin' masaüstü kısayolu gizleniyor",
       "UndoLabel": "'Bu resim hakkında bilgi edinin' masaüstü kısayolunu göster",
       "ApplyUndoText": "Windows spot ışığının 'Bu resim hakkında bilgi edinin' masaüstü kısayolu gösteriliyor"
@@ -104,14 +104,14 @@
     },
     "DisableCopilot": {
       "Label": "Microsoft Copilot'u kapat",
-      "ToolTip": "Windows'un yerleşik yapay zeka asistanı Microsoft Copilot'u kapatır ve tüm kullanıcılardan kaldırır.",
+      "ToolTip": "Windows'un yerleşik yapay zeka asistanı Microsoft Copilot'u kapatır ve tüm kullanıcılardan kaldırır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Microsoft Copilot kapatılıyor",
       "UndoLabel": "Microsoft Copilot'u aç",
       "ApplyUndoText": "Microsoft Copilot açılıyor"
     },
     "DisableRecall": {
       "Label": "Hatırlama (Recall) özelliğini kapat",
-      "ToolTip": "Yakın zamanda kullanılan dosyalara, uygulamalara ve etkinliklere hızlı erişim veren yapay zeka özelliği Hatırlama'yı (Recall) kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Geçmiş etkinliklerinizde arama yapabilmeniz için ekranınızın anlık görüntülerini kaydeden yapay zeka özelliği Hatırlama'yı (Recall) kapatır. Kaydedilmiş anlık görüntüler silinir. Ekranınızdaki metin ve görüntüler için eylemler öneren Click to Do özelliğini de kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Hatırlama (Recall) kapatılıyor",
       "UndoLabel": "Hatırlama (Recall) özelliğini aç",
       "ApplyUndoText": "Hatırlama (Recall) açılıyor"
@@ -168,7 +168,7 @@
       "ApplyUndoText": "Başlat menüsündeki 'Tüm uygulamalar' bölümü gösteriliyor"
     },
     "DisableStartWebView2": {
-      "Label": "WebView2’yi devre dışı bırakarak Windows aramasının bellek kullanımını optimize et",
+      "Label": "WebView2'yi devre dışı bırakarak Windows aramasının bellek kullanımını optimize et",
       "ToolTip": "Windows aramasının WebView2 kullanmasını engelleyerek bellek kullanımını azaltır. Bu ayar tüm kullanıcılar için geçerlidir.",
       "ApplyText": "Windows aramasında WebView2 devre dışı bırakılıyor",
       "UndoLabel": "Windows aramasının varsayılan davranışını geri yükle",
@@ -204,14 +204,14 @@
     },
     "DisableSettings365Ads": {
       "Label": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamlarını gizle",
-      "ToolTip": "Ayarlar uygulamasının giriş sayfasında görünen Microsoft 365 Copilot reklamlarını kapatır.",
+      "ToolTip": "Ayarlar uygulamasının giriş sayfasında görünen Microsoft 365 Copilot reklamlarını kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamları gizleniyor",
       "UndoLabel": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamlarını göster",
       "ApplyUndoText": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamları gösteriliyor"
     },
     "DisableSettingsHome": {
       "Label": "Ayarlar uygulamasının 'Giriş' sayfasını gizle",
-      "ToolTip": "Ayarlar uygulamasındaki 'Giriş' sayfasını kaldırır.",
+      "ToolTip": "Ayarlar uygulamasındaki 'Giriş' sayfasını kaldırır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Ayarlar uygulamasının 'Giriş' sayfası gizleniyor",
       "UndoLabel": "Ayarlar uygulamasının 'Giriş' sayfasını göster",
       "ApplyUndoText": "Ayarlar uygulamasının 'Giriş' sayfası gösteriliyor"
@@ -273,11 +273,11 @@
       "ApplyUndoText": "Yapışkan Tuşlar kısayolu açılıyor"
     },
     "EnableNumLock": {
-      "Label": "Başlangıçta Num Lock’u aç",
+      "Label": "Başlangıçta Num Lock'u aç",
       "ApplyText": "Başlangıçta Num Lock etkinleştiriliyor"
     },
     "DisableNumLock": {
-      "Label": "Başlangıçta Num Lock’u kapat",
+      "Label": "Başlangıçta Num Lock'u kapat",
       "ApplyText": "Başlangıçta Num Lock devre dışı bırakılıyor"
     },
     "DisableWindowSnapping": {
@@ -360,23 +360,23 @@
     },
     "HideChat": {
       "Label": "Görev çubuğundaki Sohbet (Meet Now) simgesini gizle",
-      "ToolTip": "Görev çubuğundaki Sohbet (Meet Now) simgesini kapatır.",
+      "ToolTip": "Görev çubuğundaki Sohbet (Meet Now) simgesini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Görev çubuğundaki sohbet simgesi gizleniyor",
       "UndoLabel": "Görev çubuğundaki Sohbet (Meet Now) simgesini göster",
       "ApplyUndoText": "Görev çubuğundaki sohbet simgesi gösteriliyor"
     },
     "DisableStorageSense": {
       "Label": "Akıllı Depolama özelliğini kapat",
-      "ToolTip": "Geçici dosyaları silerek, Geri Dönüşüm Kutusu'nu boşaltarak ve İndirilenler klasöründeki dosyaları temizleyerek otomatik olarak disk alanı açan Akıllı Depolama özelliğini kapatır.",
+      "ToolTip": "Geçici dosyaları silerek, Geri Dönüşüm Kutusu'nu boşaltarak ve bu seçeneği açtıysanız İndirilenler klasörünü temizleyerek otomatik olarak disk alanı açan Akıllı Depolama özelliğini kapatır.",
       "ApplyText": "Akıllı Depolama kapatılıyor",
       "UndoLabel": "Akıllı Depolama özelliğini aç",
       "ApplyUndoText": "Akıllı Depolama açılıyor"
     },
     "DisableEdgeStartup": {
-      "Label": "Microsoft Edge’in Windows ile birlikte arka planda başlamasını engelle",
+      "Label": "Microsoft Edge'in Windows ile birlikte arka planda başlamasını engelle",
       "ToolTip": "Tüm kullanıcılar için başlangıç hızlandırmayı ve arka plan modunu kapatır. Edge oturum açıldığında önceden yüklenmez ve tarayıcı kapatıldığında uygulamalar ve uzantılar çalışmayı bırakır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Microsoft Edge başlangıç hızlandırma ve arka plan modu devre dışı bırakılıyor",
-      "UndoLabel": "Microsoft Edge’in Windows ile birlikte arka planda başlamasına izin ver",
+      "UndoLabel": "Microsoft Edge'in Windows ile birlikte arka planda başlamasına izin ver",
       "ApplyUndoText": "Microsoft Edge başlangıç hızlandırma ve arka plan modu ilkeleri kaldırılıyor"
     },
     "DisableStartupDelay": {
@@ -402,7 +402,7 @@
     },
     "DisableModernStandbyNetworking": {
       "Label": "Modern Bekleme ağ bağlantısını kapat",
-      "ToolTip": "Modern Bekleme'yi destekleyen cihazlar, uyku modundayken varsayılan olarak ağa bağlı kalır. Bu bağlantıyı kapatmak pil ömrünü uzatabilir.",
+      "ToolTip": "Modern Bekleme'yi destekleyen cihazlar, uyku modundayken varsayılan olarak ağa bağlı kalır. Bu bağlantıyı kapatmak pil ömrünü uzatabilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Modern Bekleme sırasındaki ağ bağlantısı kapatılıyor",
       "UndoLabel": "Modern Bekleme ağ bağlantısını aç",
       "ApplyUndoText": "Modern Bekleme sırasındaki ağ bağlantısı açılıyor"
@@ -528,7 +528,7 @@
     },
     "DisableTransparency": {
       "Label": "Saydamlık efektlerini kapat",
-      "ToolTip": "Windows ve arabirimlerdeki saydamlık efektlerini kapatır. Eski donanımda performansı artırabilir.",
+      "ToolTip": "Windows'taki saydamlık efektlerini kapatır. Eski donanımda performansı artırabilir.",
       "ApplyText": "Saydamlık efektleri kapatılıyor",
       "UndoLabel": "Saydamlık efektlerini aç",
       "ApplyUndoText": "Saydamlık efektleri açılıyor"
@@ -549,14 +549,14 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmayı engelle",
-      "ToolTip": "Bir kullanıcı oturum açmışken Windows’un güncelleştirmelerden sonra otomatik olarak yeniden başlatılmasını engeller. Bir güncelleştirme için belirlenen süre dolduğunda Windows yine de otomatik olarak yeniden başlatılabilir.",
+      "ToolTip": "Bir kullanıcı oturum açmışken Windows'un güncelleştirmelerden sonra otomatik olarak yeniden başlatılmasını engeller. Ayrıca Windows'u güncelleştirmeleri otomatik olarak indirip zamanlanmış şekilde yükleyecek biçimde yapılandırır. Bir güncelleştirme için belirlenen süre dolduğunda Windows yine de otomatik olarak yeniden başlatılabilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatma engelleniyor",
       "UndoLabel": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmaya izin ver",
       "ApplyUndoText": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmaya izin veriliyor"
     },
     "DisableDriverUpdates": {
       "Label": "Windows Update üzerinden sürücü güncelleştirmelerini devre dışı bırak",
-      "ToolTip": "Windows'un normal Windows kalite güncelleştirmeleri aracılığıyla sürücü güncelleştirmelerini otomatik olarak indirip yüklemesini engeller. Windows, yeni cihazlar için sürücüleri otomatik olarak yüklemeye devam edebilir. Güvenlik güncelleştirmeleri, kritik güncelleştirmeler veya özellik güncelleştirmeleriyle birlikte sunulan sürücüler yine de yüklenebilir.",
+      "ToolTip": "Windows'un normal Windows kalite güncelleştirmeleri aracılığıyla sürücü güncelleştirmelerini otomatik olarak indirip yüklemesini engeller. Windows, yeni cihazlar için sürücüleri otomatik olarak yüklemeye devam edebilir. Güvenlik güncelleştirmeleri, kritik güncelleştirmeler veya özellik güncelleştirmeleriyle birlikte sunulan sürücüler yine de yüklenebilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Windows Update üzerinden sürücü güncelleştirmeleri devre dışı bırakılıyor",
       "UndoLabel": "Windows Update üzerinden sürücü güncelleştirmelerini etkinleştir",
       "ApplyUndoText": "Windows Update üzerinden sürücü güncelleştirmeleri etkinleştiriliyor"
@@ -570,7 +570,7 @@
     },
     "DisableDeviceAutoAppDownload": {
       "Label": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesini engelle",
-      "ToolTip": "Monitör veya fare gibi bazı cihazları bağladığınızda Windows'un yardımcı uygulamaları sessizce yüklemesini durdurur ve bilgisayar üreticilerinin Armoury Crate veya Lenovo Vantage gibi kendi yazılımlarını otomatik olarak yüklemesini engeller. Cihazlarınız çalışmaya devam eder ve zaten yüklü olan uygulamalar kaldırılmaz. Bazı eski cihazların yazılımını elle yüklemeniz gerekebilir ve bazı dizüstü bilgisayarlara yerleşik hırsızlık önleme yazılımları artık çalışmaz.",
+      "ToolTip": "Monitör veya fare gibi bazı cihazları bağladığınızda Windows'un yardımcı uygulamaları sessizce yüklemesini durdurur ve bilgisayar üreticilerinin Armoury Crate veya Lenovo Vantage gibi kendi yazılımlarını otomatik olarak yüklemesini engeller. Cihazlarınız çalışmaya devam eder ve zaten yüklü olan uygulamalar kaldırılmaz. Bazı eski cihazların yazılımını elle yüklemeniz gerekebilir ve bazı dizüstü bilgisayarlara yerleşik hırsızlık önleme yazılımları artık çalışmaz. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesi engelleniyor",
       "UndoLabel": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesine izin ver",
       "ApplyUndoText": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesine izin veriliyor"
@@ -629,11 +629,11 @@
       "ApplyUndoText": "Sağ tık menüsündeki 'Paylaş' gösteriliyor"
     },
     "DisableExplorerPreloading": {
-      "Label": "Dosya Gezgini’nin önceden yüklenmesini devre dışı bırak",
-      "ToolTip": "Windows, daha hızlı açılması için Dosya Gezgini’ni önceden yükler. Bu işlem tüm pencereler kapalıyken bile bellek kullanır. Önceden yüklemeyi devre dışı bırakmak bellek kullanımını azaltabilir, ancak Dosya Gezgini daha yavaş açılabilir.",
-      "ApplyText": "Dosya Gezgini’nin önceden yüklenmesi devre dışı bırakılıyor",
-      "UndoLabel": "Dosya Gezgini’nin önceden yüklenmesini etkinleştir",
-      "ApplyUndoText": "Dosya Gezgini’nin önceden yüklenmesi etkinleştiriliyor"
+      "Label": "Dosya Gezgini'nin önceden yüklenmesini devre dışı bırak",
+      "ToolTip": "Windows, daha hızlı açılması için Dosya Gezgini'ni önceden yükler. Bu işlem tüm pencereler kapalıyken bile bellek kullanır. Önceden yüklemeyi devre dışı bırakmak bellek kullanımını azaltabilir, ancak Dosya Gezgini daha yavaş açılabilir.",
+      "ApplyText": "Dosya Gezgini'nin önceden yüklenmesi devre dışı bırakılıyor",
+      "UndoLabel": "Dosya Gezgini'nin önceden yüklenmesini etkinleştir",
+      "ApplyUndoText": "Dosya Gezgini'nin önceden yüklenmesi etkinleştiriliyor"
     },
     "DisableBraveBloat": {
       "Label": "Brave tarayıcısındaki gereksiz özellikleri kapat (yapay zeka, kripto vb.)",
@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Linux için Windows Alt Sistemi'ni etkinleştir",
-      "ToolTip": "Windows üzerinde Linux ortamlarını ve komut satırı araçlarını çalıştırmayı sağlayan Linux için Windows Alt Sistemi (WSL) özelliğini etkinleştirir.",
+      "ToolTip": "Linux için Windows Alt Sistemi (WSL), ayrı bir sanal makineye gerek kalmadan doğrudan Windows üzerinde bir Linux ortamı çalıştırmanızı sağlar.",
       "ApplyText": "Linux için Windows Alt Sistemi etkinleştiriliyor",
-      "UndoLabel": "Linux için Windows Alt Sistemi'ni devre dışı bırak",
-      "ApplyUndoText": "Linux için Windows Alt Sistemi devre dışı bırakılıyor"
+      "UndoLabel": "Linux için Windows Alt Sistemi'ni ve Sanal Makine Platformu'nu devre dışı bırak",
+      "ApplyUndoText": "Linux için Windows Alt Sistemi ve Sanal Makine Platformu devre dışı bırakılıyor"
     },
     "ShowDriveLettersFirst": {
       "Label": "Sürücü harflerini sürücü etiketinden önce göster",
@@ -720,7 +720,7 @@
     },
     "DesktopSpotlight": {
       "Label": "Masaüstünde Windows spot ışığı (Spotlight)",
-      "ToolTip": "Windows spot ışığının masaüstü arka planını yönetir. 'Bu resim hakkında bilgi edinin' kısayolunu gösterebilir veya gizleyebilir, Windows spot ışığını kapatabilirsiniz.",
+      "ToolTip": "Windows spot ışığının masaüstü arka planını yönetir. 'Bu resim hakkında bilgi edinin' kısayolunu gösterebilir veya gizleyebilir, Windows spot ışığını kapatabilirsiniz. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "Values": {
         "EnableDesktopSpotlight": "'Bu resim hakkında bilgi edinin' kısayolunu göster (Varsayılan)",
         "HideDesktopSpotlightIcon": "'Bu resim hakkında bilgi edinin' kısayolunu gizle",

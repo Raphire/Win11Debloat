@@ -97,7 +97,7 @@
   },
   "Microsoft.Office.OneNote": {
     "FriendlyName": "OneNote for Windows 10",
-    "Description": "Digitale Notiz-App (Version für die Universelle Windows-Plattform)"
+    "Description": "Digitale Notiz-App (Version für die Universelle Windows-Plattform; eingestellt)"
   },
   "Microsoft.Office.Sway": {
     "FriendlyName": "Sway",
@@ -168,7 +168,7 @@
     "Description": "Chats, Anrufe und Besprechungen für Geschäfts-, Schul- und Privatkonten"
   },
   "ACGMediaPlayer": {
-    "FriendlyName": "ACG Media Player",
+    "FriendlyName": "ACG Player",
     "Description": "Lokale Audio- und Videodateien mit Untertiteln und DLNA-Streaming wiedergeben"
   },
   "ActiproSoftwareLLC": {
@@ -425,7 +425,7 @@
   },
   "Microsoft.WindowsTerminal": {
     "FriendlyName": "Terminal",
-    "Description": "Standard-Terminal-App in Windows 11 (Eingabeaufforderung, PowerShell, WSL). WARNUNG: Nicht entfernen, wenn du Win11Debloat über Windows Terminal gestartet hast, da das Skript dadurch fehlschlägt."
+    "Description": "Standard-Terminal-App in Windows 11 (Eingabeaufforderung, PowerShell, WSL). WARNUNG: Nicht entfernen, wenn Sie Win11Debloat über Windows Terminal gestartet haben, da das Skript dadurch fehlschlägt."
   },
   "Microsoft.Xbox.TCUI": {
     "FriendlyName": "Xbox Live (TCUI)",

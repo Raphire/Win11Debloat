@@ -461,7 +461,7 @@
   },
   "MicrosoftWindows.Client.WebExperience": {
     "FriendlyName": "Windows pencere öğeleri (Web Deneyimi Paketi)",
-    "Description": "Pencere öğeleri gibi Windows özelliklerinin Microsoft Store üzerinden sunulmasını ve güncelleştirilmesini sağlayan bileşen"
+    "Description": "Pencere öğeleri (widget'lar) gibi Windows özelliklerinin Microsoft Store üzerinden sunulmasını ve güncelleştirilmesini sağlayan bileşen"
   },
   "Microsoft.WidgetsPlatformRuntime": {
     "FriendlyName": "Widgets Platform Runtime",

@@ -367,7 +367,7 @@
     },
     "DisableStorageSense": {
       "Label": "Akıllı Depolama özelliğini kapat",
-      "ToolTip": "Geçici dosyaları silerek, Geri Dönüşüm Kutusu'nu boşaltarak ve bu seçeneği açtıysanız İndirilenler klasörünü temizleyerek otomatik olarak disk alanı açan Akıllı Depolama özelliğini kapatır.",
+      "ToolTip": "Geçici dosyaları silerek, Geri Dönüşüm Kutusu'nu boşaltarak ve İndirilenler klasöründeki dosyaları temizleyerek otomatik olarak disk alanı açan Akıllı Depolama özelliğini kapatır.",
       "ApplyText": "Akıllı Depolama kapatılıyor",
       "UndoLabel": "Akıllı Depolama özelliğini aç",
       "ApplyUndoText": "Akıllı Depolama açılıyor"

@@ -367,7 +367,7 @@
     },
     "DisableStorageSense": {
       "Label": "Disable Storage Sense automatic disk cleanup",
-      "ToolTip": "This will disable Storage Sense, which automatically frees up disk space by deleting temporary files, emptying the recycle bin and, if you turned that on, cleaning up the Downloads folder.",
+      "ToolTip": "This will disable Storage Sense, which automatically frees up disk space by deleting temporary files, emptying the recycle bin and cleaning up files in the Downloads folder.",
       "ApplyText": "Disabling Storage Sense automatic disk cleanup",
       "UndoLabel": "Enable Storage Sense automatic disk cleanup",
       "ApplyUndoText": "Enabling Storage Sense automatic disk cleanup"

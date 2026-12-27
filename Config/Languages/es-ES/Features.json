@@ -367,7 +367,7 @@
     },
     "DisableStorageSense": {
       "Label": "Deshabilitar la limpieza automática de disco de Sensor de almacenamiento",
-      "ToolTip": "Deshabilitará Sensor de almacenamiento, que libera espacio en disco automáticamente al eliminar archivos temporales, vaciar la Papelera de reciclaje y, si ha activado esa opción, limpiar la carpeta Descargas.",
+      "ToolTip": "Deshabilitará Sensor de almacenamiento, que libera espacio en disco automáticamente al eliminar archivos temporales, vaciar la Papelera de reciclaje y limpiar los archivos de la carpeta Descargas.",
       "ApplyText": "Deshabilitando la limpieza automática de disco de Sensor de almacenamiento",
       "UndoLabel": "Habilitar la limpieza automática de disco de Sensor de almacenamiento",
       "ApplyUndoText": "Habilitando la limpieza automática de disco de Sensor de almacenamiento"

@@ -367,7 +367,7 @@
     },
     "DisableStorageSense": {
       "Label": "Tárterületsegéd automatikus lemeztisztításának letiltása",
-      "ToolTip": "Letiltja a Tárterületsegédet, amely automatikusan szabadít fel lemezterületet az ideiglenes fájlok törlésével, a Lomtár ürítésével és – ha ezt bekapcsolta – a Letöltések mappa tisztításával.",
+      "ToolTip": "Letiltja a Tárterületsegédet, amely automatikusan szabadít fel lemezterületet az ideiglenes fájlok törlésével, a Lomtár ürítésével és a Letöltések mappa fájljainak tisztításával.",
       "ApplyText": "Tárterületsegéd automatikus lemeztisztításának letiltása",
       "UndoLabel": "Tárterületsegéd automatikus lemeztisztításának engedélyezése",
       "ApplyUndoText": "Tárterületsegéd automatikus lemeztisztításának engedélyezése"

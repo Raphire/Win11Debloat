@@ -367,7 +367,7 @@
     },
     "DisableStorageSense": {
       "Label": "Automatische schijfopruiming (Opslaginzicht) uitschakelen",
-      "ToolTip": "Schakelt Opslaginzicht uit. Deze functie maakt automatisch schijfruimte vrij door tijdelijke bestanden te verwijderen, de prullenbak te legen en, als je dat hebt ingeschakeld, de map Downloads op te ruimen.",
+      "ToolTip": "Schakelt Opslaginzicht uit. Deze functie maakt automatisch schijfruimte vrij door tijdelijke bestanden te verwijderen, de prullenbak te legen en de map Downloads op te ruimen.",
       "ApplyText": "Automatische schijfopruiming uitschakelen",
       "UndoLabel": "Automatische schijfopruiming inschakelen",
       "ApplyUndoText": "Automatische schijfopruiming inschakelen"

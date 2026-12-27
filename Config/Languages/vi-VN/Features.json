@@ -367,7 +367,7 @@
     },
     "DisableStorageSense": {
       "Label": "Tắt tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ",
-      "ToolTip": "Tắt Nhận biết Lưu trữ, tính năng tự động giải phóng dung lượng đĩa bằng cách xóa tệp tạm, dọn Thùng rác và dọn thư mục Tải xuống nếu bạn đã bật tùy chọn đó.",
+      "ToolTip": "Tắt Nhận biết Lưu trữ, tính năng tự động giải phóng dung lượng đĩa bằng cách xóa tệp tạm, dọn Thùng rác và dọn tệp trong thư mục Tải xuống.",
       "ApplyText": "Đang tắt tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ",
       "UndoLabel": "Bật tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ",
       "ApplyUndoText": "Đang bật tự động dọn dẹp ổ đĩa của Nhận biết Lưu trữ"

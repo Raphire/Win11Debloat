@@ -367,7 +367,7 @@
     },
     "DisableStorageSense": {
       "Label": "Désactiver le nettoyage automatique du disque (Assistant Stockage)",
-      "ToolTip": "Cela désactive l'Assistant Stockage, qui libère automatiquement de l'espace disque en supprimant les fichiers temporaires, en vidant la corbeille et, si vous avez activé cette option, en nettoyant le dossier Téléchargements.",
+      "ToolTip": "Cela désactive l'Assistant Stockage, qui libère automatiquement de l'espace disque en supprimant les fichiers temporaires, en vidant la corbeille et en nettoyant les fichiers du dossier Téléchargements.",
       "ApplyText": "Désactivation du nettoyage automatique du disque (Assistant Stockage)",
       "UndoLabel": "Activer le nettoyage automatique du disque (Assistant Stockage)",
       "ApplyUndoText": "Activation du nettoyage automatique du disque (Assistant Stockage)"

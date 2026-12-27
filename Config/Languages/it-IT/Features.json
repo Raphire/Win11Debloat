@@ -367,7 +367,7 @@
     },
     "DisableStorageSense": {
       "Label": "Disabilita la pulizia automatica del disco di Sensore memoria",
-      "ToolTip": "Disabilita Sensore memoria, che libera automaticamente spazio su disco eliminando file temporanei, svuotando il Cestino e, se hai attivato questa opzione, pulendo la cartella Download.",
+      "ToolTip": "Disabilita Sensore memoria, che libera automaticamente spazio su disco eliminando file temporanei, svuotando il Cestino e pulendo i file nella cartella Download.",
       "ApplyText": "Disabilitazione della pulizia automatica del disco di Sensore memoria",
       "UndoLabel": "Abilita la pulizia automatica del disco di Sensore memoria",
       "ApplyUndoText": "Abilitazione della pulizia automatica del disco di Sensore memoria"

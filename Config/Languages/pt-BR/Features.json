@@ -367,7 +367,7 @@
     },
     "DisableStorageSense": {
       "Label": "Desabilitar limpeza automática de disco do Sensor de Armazenamento",
-      "ToolTip": "Isto desabilitará o Sensor de Armazenamento, que automaticamente libera espaço em disco deletando arquivos temporários, esvaziando a lixeira e, se você ativou essa opção, limpando a pasta de Downloads.",
+      "ToolTip": "Isto desabilitará o Sensor de Armazenamento, que automaticamente libera espaço em disco deletando arquivos temporários, esvaziando a lixeira e limpando arquivos na pasta de Downloads.",
       "ApplyText": "Desabilitando limpeza automática de disco do Sensor de Armazenamento",
       "UndoLabel": "Habilitar limpeza automática de disco do Sensor de Armazenamento",
       "ApplyUndoText": "Habilitando limpeza automática de disco do Sensor de Armazenamento"

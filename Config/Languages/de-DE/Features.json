@@ -367,7 +367,7 @@
     },
     "DisableStorageSense": {
       "Label": "Automatische Speicheroptimierung deaktivieren",
-      "ToolTip": "Hiermit wird die Speicheroptimierung deaktiviert, die automatisch Speicherplatz freigibt, indem temporäre Dateien gelöscht, der Papierkorb geleert und, falls Sie dies aktiviert haben, der Ordner „Downloads“ bereinigt wird.",
+      "ToolTip": "Hiermit wird die Speicheroptimierung deaktiviert, die automatisch Speicherplatz freigibt, indem temporäre Dateien gelöscht, der Papierkorb geleert und Dateien im Ordner „Downloads“ bereinigt werden.",
       "ApplyText": "Automatische Speicheroptimierung wird deaktiviert",
       "UndoLabel": "Automatische Speicheroptimierung aktivieren",
       "ApplyUndoText": "Automatische Speicheroptimierung wird aktiviert"

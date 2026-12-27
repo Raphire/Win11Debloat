@@ -121,6 +121,15 @@ Describe 'Registry file contents' {
         }
     }
 
+    It 'only changes the Windows setting for Store suggestions in search' {
+        # IsWebSuggestionsEnabled in the same key controls web results, which this feature must leave alone.
+        $feature = $script:UndoableFeatures | Where-Object { $_.FeatureId -eq 'DisableStoreSearchSuggestions' }
+        $value = "SetValue [HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\SearchSettings] 'IsStoreSuggestionsEnabled' DWord"
+
+        @($feature.Apply | ForEach-Object { Format-Operation $_ }) | Should -Be "${value}:0"
+        @($feature.Undo | ForEach-Object { Format-Operation $_ }) | Should -Be "${value}:1"
+    }
+
     It 'only deletes the values that apply sets in undo: <FeatureId>' -ForEach @(
         @{ FeatureId = 'DisableBraveBloat' }
         @{ FeatureId = 'DisableModernStandbyNetworking' }

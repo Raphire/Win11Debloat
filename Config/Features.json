@@ -632,8 +632,8 @@
     {
       "FeatureId": "DisableStoreSearchSuggestions",
       "Category": "Start Menu & Search",
-      "RegistryKey": null,
-      "RegistryUndoKey": null,
+      "RegistryKey": "Disable_Store_Search_Suggestions.reg",
+      "RegistryUndoKey": "Enable_Store_Search_Suggestions.reg",
       "ApplyFunction": "Disable-StoreSearchSuggestions",
       "UndoFunction": "Enable-StoreSearchSuggestions",
       "MinVersion": 22621,

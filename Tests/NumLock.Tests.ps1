@@ -152,8 +152,6 @@ Describe 'Num Lock at startup' {
         $screenKey = $script:root.Keys['.DEFAULT\Control Panel\Keyboard']
         $profile = if ($Target -eq 'CurrentUser:Alice') { 'HKEY_CURRENT_USER' } else { 'HKEY_USERS\Default' }
         foreach ($feature in $script:Features.Values) {
-            $dialogBackup = [PSCustomObject]@{ SelectedFeatures = @($feature.FeatureId); SelectedUndoFeatures = @() }
-            (Get-RestoreBackupFeatureLists -SelectedBackup $dialogBackup -Features $script:Features).Reverted | Should -HaveCount 1
             $payload = Get-RegistryBackupPayload -SelectedFeatures @($feature) -CreatedAt (Get-Date)
             $backup = $payload | ConvertTo-Json -Depth 8 | ConvertFrom-Json
             $backup.Target | Should -Be $Target
@@ -164,6 +162,9 @@ Describe 'Num Lock at startup' {
             # Restore uses the saved target, without the original deployment parameters.
             $originalParams = $script:Params
             $script:Params = @{}
+            # Importing a backup always adds this list.
+            $dialogBackup = $backup | Select-Object *, @{ Name = 'SelectedUndoFeatures'; Expression = { @() } }
+            (Get-RestoreBackupFeatureLists -SelectedBackup $dialogBackup -Features $script:Features).Reverted | Should -HaveCount 1
             Test-RegistryBackupMatchesSelectedFeatures -SelectedFeatureIds $backup.SelectedFeatures -SelectedUndoFeatureIds @() -Target $backup.Target -RegistryKeys $backup.RegistryKeys | Should -BeNullOrEmpty
             $script:Params = $originalParams
         }

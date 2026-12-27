@@ -211,11 +211,9 @@ function Set-StartMenuTemplateForAllUsers {
 #>
 function Disable-StoreSearchSuggestions {
     if ($script:Params.ContainsKey("Sysprep")) {
-        Write-Host "> Disabling Microsoft Store search suggestions in the start menu for all users..."
         return (Set-StoreSearchSuggestionsDisabledForAllUsers)
     }
 
-    Write-Host "> Disabling Microsoft Store search suggestions for user $(Get-UserName)..."
     return (Set-StoreSearchSuggestionsDisabled -StoreAppsDatabase (Get-StoreAppsDatabasePathForUser -UserName (Get-TargetProfileName)))
 }
 
@@ -225,10 +223,8 @@ function Disable-StoreSearchSuggestions {
 #>
 function Enable-StoreSearchSuggestions {
     if ($script:Params.ContainsKey('Sysprep')) {
-        Write-Host "> Re-enabling Microsoft Store search suggestions in the start menu for all users..."
         return (Set-StoreSearchSuggestionsEnabledForAllUsers)
     }
 
-    Write-Host "> Re-enabling Microsoft Store search suggestions for user $(Get-UserName)..."
     return (Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase (Get-StoreAppsDatabasePathForUser -UserName (Get-TargetProfileName)))
 }

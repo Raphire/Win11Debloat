@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Включить подсистему Windows для Linux",
-      "ToolTip": "Подсистема Windows для Linux позволяет запускать среду Linux непосредственно в Windows без отдельной виртуальной машины.",
+      "ToolTip": "Подсистема Windows для Linux позволяет запускать среду Linux непосредственно в Windows без отдельной виртуальной машины. При этом также включается платформа виртуальных машин, а при отмене этой настройки она снова отключается.",
       "ApplyText": "Включение подсистемы Windows для Linux",
-      "UndoLabel": "Отключить подсистему Windows для Linux и платформу виртуальных машин",
-      "ApplyUndoText": "Отключение подсистемы Windows для Linux и платформы виртуальных машин"
+      "UndoLabel": "Отключить подсистему Windows для Linux",
+      "ApplyUndoText": "Отключение подсистемы Windows для Linux"
     },
     "ShowDriveLettersFirst": {
       "Label": "Показывать буквы дисков перед меткой диска",

@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "啟用適用於 Linux 的 Windows 子系統",
-      "ToolTip": "適用於 Linux 的 Windows 子系統可讓您直接在 Windows 上執行 Linux 環境，而不需要另外的虛擬機器。",
+      "ToolTip": "適用於 Linux 的 Windows 子系統可讓您直接在 Windows 上執行 Linux 環境，而不需要另外的虛擬機器。這也會啟用虛擬機器平台，復原此設定時會再次將其停用。",
       "ApplyText": "正在啟用適用於 Linux 的 Windows 子系統",
-      "UndoLabel": "停用適用於 Linux 的 Windows 子系統和虛擬機器平台",
-      "ApplyUndoText": "正在停用適用於 Linux 的 Windows 子系統和虛擬機器平台"
+      "UndoLabel": "停用適用於 Linux 的 Windows 子系統",
+      "ApplyUndoText": "正在停用適用於 Linux 的 Windows 子系統"
     },
     "ShowDriveLettersFirst": {
       "Label": "在磁碟機標籤前顯示磁碟機代號",

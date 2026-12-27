@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Windows-subsysteem voor Linux inschakelen",
-      "ToolTip": "Met het Windows-subsysteem voor Linux kun je een Linux-omgeving rechtstreeks in Windows gebruiken, zonder een aparte virtuele machine.",
+      "ToolTip": "Met het Windows-subsysteem voor Linux kun je een Linux-omgeving rechtstreeks in Windows gebruiken, zonder een aparte virtuele machine. Dit schakelt ook Virtual Machine Platform in. Als je dit ongedaan maakt, wordt dat weer uitgeschakeld.",
       "ApplyText": "Windows-subsysteem voor Linux inschakelen",
-      "UndoLabel": "Windows-subsysteem voor Linux en Virtual Machine Platform uitschakelen",
-      "ApplyUndoText": "Windows-subsysteem voor Linux en Virtual Machine Platform uitschakelen"
+      "UndoLabel": "Windows-subsysteem voor Linux uitschakelen",
+      "ApplyUndoText": "Windows-subsysteem voor Linux uitschakelen"
     },
     "ShowDriveLettersFirst": {
       "Label": "Stationsletters vóór de stationsnaam tonen",

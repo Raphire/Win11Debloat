@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Habilitar Subsistema do Windows para Linux",
-      "ToolTip": "O Subsistema do Windows para Linux permite que você execute um ambiente Linux diretamente no Windows sem a necessidade de uma máquina virtual separada.",
+      "ToolTip": "O Subsistema do Windows para Linux permite que você execute um ambiente Linux diretamente no Windows sem a necessidade de uma máquina virtual separada. Isto também ativa a Plataforma de Máquina Virtual, que é desativada novamente ao desfazer esta configuração.",
       "ApplyText": "Habilitando Subsistema do Windows para Linux",
-      "UndoLabel": "Desabilitar Subsistema do Windows para Linux e Plataforma de Máquina Virtual",
-      "ApplyUndoText": "Desabilitando Subsistema do Windows para Linux e Plataforma de Máquina Virtual"
+      "UndoLabel": "Desabilitar Subsistema do Windows para Linux",
+      "ApplyUndoText": "Desabilitando Subsistema do Windows para Linux"
     },
     "ShowDriveLettersFirst": {
       "Label": "Mostrar letras de unidade antes da etiqueta da unidade",

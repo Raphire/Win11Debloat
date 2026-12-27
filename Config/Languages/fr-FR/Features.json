@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Activer le sous-système Windows pour Linux",
-      "ToolTip": "Le sous-système Windows pour Linux vous permet d'exécuter un environnement Linux directement sur Windows, sans machine virtuelle distincte.",
+      "ToolTip": "Le sous-système Windows pour Linux vous permet d'exécuter un environnement Linux directement sur Windows, sans machine virtuelle distincte. Cela active également la Plateforme de machine virtuelle, qui est de nouveau désactivée en cas d'annulation.",
       "ApplyText": "Activation du sous-système Windows pour Linux",
-      "UndoLabel": "Désactiver le sous-système Windows pour Linux et la Plateforme de machine virtuelle",
-      "ApplyUndoText": "Désactivation du sous-système Windows pour Linux et de la Plateforme de machine virtuelle"
+      "UndoLabel": "Désactiver le sous-système Windows pour Linux",
+      "ApplyUndoText": "Désactivation du sous-système Windows pour Linux"
     },
     "ShowDriveLettersFirst": {
       "Label": "Afficher les lettres de lecteur avant le nom du lecteur",

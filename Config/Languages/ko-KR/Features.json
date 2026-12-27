@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Linux용 Windows 하위 시스템 사용",
-      "ToolTip": "Linux용 Windows 하위 시스템을 사용하면 별도의 가상 머신 없이 Windows에서 직접 Linux 환경을 실행할 수 있습니다.",
+      "ToolTip": "Linux용 Windows 하위 시스템을 사용하면 별도의 가상 머신 없이 Windows에서 직접 Linux 환경을 실행할 수 있습니다. 가상 머신 플랫폼도 함께 켜지며, 이 설정을 실행 취소하면 다시 꺼집니다.",
       "ApplyText": "Linux용 Windows 하위 시스템 사용 설정 중",
-      "UndoLabel": "Linux용 Windows 하위 시스템 및 가상 머신 플랫폼 사용 안 함",
-      "ApplyUndoText": "Linux용 Windows 하위 시스템 및 가상 머신 플랫폼 사용 안 함 설정 중"
+      "UndoLabel": "Linux용 Windows 하위 시스템 사용 안 함",
+      "ApplyUndoText": "Linux용 Windows 하위 시스템 사용 안 함 설정 중"
     },
     "ShowDriveLettersFirst": {
       "Label": "드라이브 레이블 앞에 드라이브 문자 표시",

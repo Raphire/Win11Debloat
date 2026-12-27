@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "启用适用于 Linux 的 Windows 子系统",
-      "ToolTip": "适用于 Linux 的 Windows 子系统（WSL）可直接在 Windows 上运行 Linux 环境，无需另建虚拟机。",
+      "ToolTip": "适用于 Linux 的 Windows 子系统（WSL）可直接在 Windows 上运行 Linux 环境，无需另建虚拟机。此设置还会启用虚拟机平台，撤销时会再次将其禁用。",
       "ApplyText": "正在启用适用于 Linux 的 Windows 子系统",
-      "UndoLabel": "禁用适用于 Linux 的 Windows 子系统和虚拟机平台",
-      "ApplyUndoText": "正在禁用适用于 Linux 的 Windows 子系统和虚拟机平台"
+      "UndoLabel": "禁用适用于 Linux 的 Windows 子系统",
+      "ApplyUndoText": "正在禁用适用于 Linux 的 Windows 子系统"
     },
     "ShowDriveLettersFirst": {
       "Label": "在驱动器名称前显示盘符",

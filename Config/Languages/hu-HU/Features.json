@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Linuxos Windows-alrendszer engedélyezése",
-      "ToolTip": "A Linuxos Windows-alrendszer lehetővé teszi Linux környezet közvetlen futtatását Windowson külön virtuális gép nélkül.",
+      "ToolTip": "A Linuxos Windows-alrendszer lehetővé teszi Linux környezet közvetlen futtatását Windowson külön virtuális gép nélkül. Ez a virtuálisgép-platformot is bekapcsolja, a visszavonás pedig újra kikapcsolja.",
       "ApplyText": "Linuxos Windows-alrendszer engedélyezése",
-      "UndoLabel": "Linuxos Windows-alrendszer és virtuálisgép-platform letiltása",
-      "ApplyUndoText": "Linuxos Windows-alrendszer és virtuálisgép-platform letiltása"
+      "UndoLabel": "Linuxos Windows-alrendszer letiltása",
+      "ApplyUndoText": "Linuxos Windows-alrendszer letiltása"
     },
     "ShowDriveLettersFirst": {
       "Label": "Meghajtóbetűjelek megjelenítése a meghajtó neve előtt",

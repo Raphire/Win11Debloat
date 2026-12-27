@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Linux 用 Windows サブシステムを有効にする",
-      "ToolTip": "Linux 用 Windows サブシステムを使用すると、別途仮想マシンを必要とせずに Windows 上で直接 Linux 環境を実行できます。",
+      "ToolTip": "Linux 用 Windows サブシステムを使用すると、別途仮想マシンを必要とせずに Windows 上で直接 Linux 環境を実行できます。仮想マシン プラットフォームも有効になり、この設定を元に戻すと再び無効になります。",
       "ApplyText": "Linux 用 Windows サブシステムを有効にしています",
-      "UndoLabel": "Linux 用 Windows サブシステムと仮想マシン プラットフォームを無効にする",
-      "ApplyUndoText": "Linux 用 Windows サブシステムと仮想マシン プラットフォームを無効にしています"
+      "UndoLabel": "Linux 用 Windows サブシステムを無効にする",
+      "ApplyUndoText": "Linux 用 Windows サブシステムを無効にしています"
     },
     "ShowDriveLettersFirst": {
       "Label": "ドライブ ラベルの前にドライブ文字を表示する",

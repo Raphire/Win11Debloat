@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Windows-Subsystem für Linux aktivieren",
-      "ToolTip": "Das Windows-Subsystem für Linux ermöglicht es Ihnen, eine Linux-Umgebung direkt unter Windows auszuführen, ohne eine separate virtuelle Maschine zu benötigen.",
+      "ToolTip": "Das Windows-Subsystem für Linux ermöglicht es Ihnen, eine Linux-Umgebung direkt unter Windows auszuführen, ohne eine separate virtuelle Maschine zu benötigen. Dabei wird auch die VM-Plattform aktiviert und beim Rückgängigmachen wieder deaktiviert.",
       "ApplyText": "Windows-Subsystem für Linux wird aktiviert",
-      "UndoLabel": "Windows-Subsystem für Linux und VM-Plattform deaktivieren",
-      "ApplyUndoText": "Windows-Subsystem für Linux und VM-Plattform werden deaktiviert"
+      "UndoLabel": "Windows-Subsystem für Linux deaktivieren",
+      "ApplyUndoText": "Windows-Subsystem für Linux wird deaktiviert"
     },
     "ShowDriveLettersFirst": {
       "Label": "Laufwerksbuchstaben vor der Laufwerksbezeichnung anzeigen",

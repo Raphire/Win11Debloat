@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Linux için Windows Alt Sistemi'ni etkinleştir",
-      "ToolTip": "Linux için Windows Alt Sistemi (WSL), ayrı bir sanal makineye gerek kalmadan doğrudan Windows üzerinde bir Linux ortamı çalıştırmanızı sağlar.",
+      "ToolTip": "Linux için Windows Alt Sistemi (WSL), ayrı bir sanal makineye gerek kalmadan doğrudan Windows üzerinde bir Linux ortamı çalıştırmanızı sağlar. Bu ayar Sanal Makine Platformu'nu da açar; ayar geri alındığında yeniden kapatılır.",
       "ApplyText": "Linux için Windows Alt Sistemi etkinleştiriliyor",
-      "UndoLabel": "Linux için Windows Alt Sistemi'ni ve Sanal Makine Platformu'nu devre dışı bırak",
-      "ApplyUndoText": "Linux için Windows Alt Sistemi ve Sanal Makine Platformu devre dışı bırakılıyor"
+      "UndoLabel": "Linux için Windows Alt Sistemi'ni devre dışı bırak",
+      "ApplyUndoText": "Linux için Windows Alt Sistemi devre dışı bırakılıyor"
     },
     "ShowDriveLettersFirst": {
       "Label": "Sürücü harflerini sürücü etiketinden önce göster",

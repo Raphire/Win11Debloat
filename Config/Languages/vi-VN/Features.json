@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Bật Hệ thống con của Windows cho Linux",
-      "ToolTip": "Hệ thống con của Windows cho Linux cho phép bạn chạy trực tiếp môi trường Linux trên Windows mà không cần máy ảo riêng.",
+      "ToolTip": "Hệ thống con của Windows cho Linux cho phép bạn chạy trực tiếp môi trường Linux trên Windows mà không cần máy ảo riêng. Thiết lập này cũng bật Virtual Machine Platform và sẽ tắt lại khi bạn hoàn tác.",
       "ApplyText": "Đang bật Hệ thống con của Windows cho Linux",
-      "UndoLabel": "Tắt Hệ thống con của Windows cho Linux và Virtual Machine Platform",
-      "ApplyUndoText": "Đang tắt Hệ thống con của Windows cho Linux và Virtual Machine Platform"
+      "UndoLabel": "Tắt Hệ thống con của Windows cho Linux",
+      "ApplyUndoText": "Đang tắt Hệ thống con của Windows cho Linux"
     },
     "ShowDriveLettersFirst": {
       "Label": "Hiện ký tự ổ đĩa trước tên ổ đĩa",

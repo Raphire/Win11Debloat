@@ -658,10 +658,10 @@
     },
     "EnableWindowsSubsystemForLinux": {
       "Label": "Enable Windows Subsystem for Linux",
-      "ToolTip": "Windows Subsystem for Linux allows you to run a Linux environment directly on Windows without the need for a separate virtual machine.",
+      "ToolTip": "Windows Subsystem for Linux allows you to run a Linux environment directly on Windows without the need for a separate virtual machine. This also turns Virtual Machine Platform on, and undoing it turns it off again.",
       "ApplyText": "Enabling Windows Subsystem for Linux",
-      "UndoLabel": "Disable Windows Subsystem for Linux and Virtual Machine Platform",
-      "ApplyUndoText": "Disabling Windows Subsystem for Linux and Virtual Machine Platform"
+      "UndoLabel": "Disable Windows Subsystem for Linux",
+      "ApplyUndoText": "Disabling Windows Subsystem for Linux"
     },
     "ShowDriveLettersFirst": {
       "Label": "Show drive letters before drive label",

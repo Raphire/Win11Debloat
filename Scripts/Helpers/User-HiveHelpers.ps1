@@ -141,9 +141,19 @@ function Invoke-WithTargetUserHive {
         $script:RegistryTargetHiveMountName = $previousHiveMountName
 
         if ($hiveContext -and $hiveContext.WasLoadedByScript) {
-            $global:LASTEXITCODE = 0
-            reg unload "HKU\$($hiveContext.MountName)" | Out-Null
-            $unloadExitCode = $LASTEXITCODE
+            # An open registry handle in this process keeps the hive loaded, and collecting garbage closes unused handles.
+            # The short pause does not process window messages, because a backup restore leaves the main window usable.
+            $maxAttempts = 4
+            for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+                $global:LASTEXITCODE = 0
+                reg unload "HKU\$($hiveContext.MountName)" | Out-Null
+                $unloadExitCode = $LASTEXITCODE
+                if ($unloadExitCode -eq 0 -or $attempt -eq $maxAttempts) { break }
+
+                [GC]::Collect()
+                [GC]::WaitForPendingFinalizers()
+                Start-Sleep -Milliseconds 250
+            }
             if ($unloadExitCode -ne 0) {
                 Write-Warning "Failed to unload registry hive 'HKU\$($hiveContext.MountName)' (exit code: $unloadExitCode)"
             }

@@ -790,12 +790,31 @@ function Clear-TweakHighlights {
     }
 }
 
+<#
+    .SYNOPSIS
+        Checks whether a text contains the search text, ignoring case.
+
+    .DESCRIPTION
+        In Turkish, the lower case of 'I' is a dotless i. With Turkish regional settings, ToLower
+        therefore does not find 'Instagram' with 'instagram', and an ordinal comparison does not
+        find Turkish words with that letter. Finding the text in either way is enough.
+
+    .OUTPUTS
+        System.Boolean. Whether the text contains the search text.
+#>
+function Test-SearchMatch {
+    param([string]$Text, [string]$SearchText)
+
+    return $Text.ToLower().Contains($SearchText.ToLower()) -or
+        $Text.IndexOf($SearchText, [System.StringComparison]::OrdinalIgnoreCase) -ge 0
+}
+
 function Test-ComboBoxContainsMatch {
     param ([System.Windows.Controls.ComboBox]$ComboBox, [string]$SearchText)
 
     foreach ($item in $ComboBox.Items) {
-        $itemText = if ($item -is [System.Windows.Controls.ComboBoxItem]) { $item.Content.ToString().ToLower() } else { $item.ToString().ToLower() }
-        if ($itemText.Contains($SearchText)) { return $true }
+        $itemText = if ($item -is [System.Windows.Controls.ComboBoxItem]) { $item.Content.ToString() } else { $item.ToString() }
+        if (Test-SearchMatch $itemText $SearchText) { return $true }
     }
     return $false
 }

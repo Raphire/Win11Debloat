@@ -385,7 +385,7 @@ function Invoke-MainWindowSession {
     $appSearchPlaceholder = $window.FindName('AppSearchPlaceholder')
 
     $appSearchBox.Add_TextChanged({
-        $searchText = $appSearchBox.Text.ToLower().Trim()
+        $searchText = $appSearchBox.Text.Trim()
         $appSearchPlaceholder.Visibility = if ([string]::IsNullOrWhiteSpace($appSearchBox.Text)) { 'Visible' } else { 'Collapsed' }
 
         foreach ($child in $appsPanel.Children) {
@@ -405,7 +405,7 @@ function Invoke-MainWindowSession {
                 $appName = if ($child.AppName) { $child.AppName } else { '' }
                 $appId = if ($child.Tag) { $child.Tag.ToString() } else { '' }
                 $appDesc = if ($child.AppDescription) { $child.AppDescription } else { '' }
-                if ($appName.ToLower().Contains($searchText) -or $appId.ToLower().Contains($searchText) -or $appDesc.ToLower().Contains($searchText)) {
+                if ((Test-SearchMatch $appName $searchText) -or (Test-SearchMatch $appId $searchText) -or (Test-SearchMatch $appDesc $searchText)) {
                     $child.SetResourceReference([System.Windows.Controls.Control]::BackgroundProperty, 'SearchHighlightColor')
                     $script:AppSearchMatches += $child
                 }
@@ -447,7 +447,7 @@ function Invoke-MainWindowSession {
     })
 
     $tweakSearchBox.Add_TextChanged({
-        $searchText = $tweakSearchBox.Text.ToLower().Trim()
+        $searchText = $tweakSearchBox.Text.Trim()
         $tweakSearchPlaceholder.Visibility = if ([string]::IsNullOrWhiteSpace($tweakSearchBox.Text)) { 'Visible' } else { 'Collapsed' }
 
         Clear-TweakHighlights -Window $window
@@ -470,16 +470,16 @@ function Invoke-MainWindowSession {
                         $controlToHighlight = $null
 
                         if ($control -is [System.Windows.Controls.CheckBox]) {
-                            if ($control.Content.ToString().ToLower().Contains($searchText)) {
+                            if (Test-SearchMatch $control.Content.ToString() $searchText) {
                                 $matchFound = $true
                                 $controlToHighlight = $control
                             }
                         }
                         elseif ($control -is [System.Windows.Controls.Border] -and $control.Name -like '*_LabelBorder') {
-                            $labelText = if ($control.Child) { $control.Child.Text.ToLower() } else { "" }
+                            $labelText = if ($control.Child) { $control.Child.Text } else { "" }
                             $comboBox = if ($i + 1 -lt $controlsList.Count -and $controlsList[$i + 1] -is [System.Windows.Controls.ComboBox]) { $controlsList[$i + 1] } else { $null }
 
-                            if ($labelText.Contains($searchText) -or ($comboBox -and (Test-ComboBoxContainsMatch -ComboBox $comboBox -SearchText $searchText))) {
+                            if ((Test-SearchMatch $labelText $searchText) -or ($comboBox -and (Test-ComboBoxContainsMatch -ComboBox $comboBox -SearchText $searchText))) {
                                 $matchFound = $true
                                 $controlToHighlight = $control
                             }

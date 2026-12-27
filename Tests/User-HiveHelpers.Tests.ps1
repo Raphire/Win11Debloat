@@ -90,6 +90,7 @@ Describe 'Invoke-WithTargetUserHive' {
         Mock Resolve-TargetUserHiveContext { $script:context }
         Mock Resolve-LoadedTargetUserHiveContext { $null }
         Mock reg { $global:LASTEXITCODE = 0 }
+        Mock Start-Sleep {}
         Mock Write-Warning {}
     }
 
@@ -102,6 +103,7 @@ Describe 'Invoke-WithTargetUserHive' {
         $result | Should -Be 'payload|Temporary|Temporary'
         Should -Invoke reg -Times 1 -Exactly -ParameterFilter { $Action -eq 'load' }
         Should -Invoke reg -Times 1 -Exactly -ParameterFilter { $Action -eq 'unload' }
+        Should -Invoke Start-Sleep -Times 0 -Exactly
         $script:RegistryTargetHiveMountName | Should -Be 'Previous'
     }
 
@@ -145,5 +147,29 @@ Describe 'Invoke-WithTargetUserHive' {
 
         Invoke-WithTargetUserHive -TargetUserName 'Alice' -ScriptBlock { 'result' } | Should -Be 'result'
         Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like "Failed to unload registry hive*" }
+        Should -Invoke reg -Times 4 -Exactly -ParameterFilter { $Action -eq 'unload' }
+    }
+
+    It 'tries again without a warning when an unload fails at first' {
+        $script:unloadAttempts = 0
+        Mock reg {
+            $global:LASTEXITCODE = 0
+            if ($Action -eq 'unload' -and ++$script:unloadAttempts -lt 3) { $global:LASTEXITCODE = 5 }
+        }
+
+        Invoke-WithTargetUserHive -TargetUserName 'Alice' -ScriptBlock { 'result' } | Should -Be 'result'
+
+        Should -Invoke reg -Times 3 -Exactly -ParameterFilter { $Action -eq 'unload' }
+        Should -Invoke Start-Sleep -Times 2 -Exactly
+        Should -Invoke Write-Warning -Times 0 -Exactly
+    }
+
+    It 'keeps the error of the scriptblock when every unload fails' {
+        Mock reg { $global:LASTEXITCODE = if ($Action -eq 'unload') { 5 } else { 0 } }
+
+        { Invoke-WithTargetUserHive -TargetUserName 'Alice' -ScriptBlock { throw 'script failed' } } | Should -Throw 'script failed'
+
+        Should -Invoke Write-Warning -Times 1 -Exactly
+        $script:RegistryTargetHiveMountName | Should -Be 'Previous'
     }
 }

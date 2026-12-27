@@ -65,6 +65,19 @@ Describe 'Get-LanguageKeyReport' {
         $report.ExtraKeys | Should -Be @('Features.TweakB.Label', 'Old')
     }
 
+    It 'compares UI groups, categories and apps' {
+        New-LanguageFolder -Root $root -Code 'de-DE' -Chrome $script:EnglishChrome
+        $folder = Join-Path $root 'de-DE'
+        '{"Features":{"TweakA":{"Label":"A"}},"UiGroups":{"GroupA":{"Label":"G","Values":{"ValueB":"V"}}}}' | Set-Content -LiteralPath (Join-Path $folder 'Features.json')
+        '{"CategoryB":{"Label":"C"}}' | Set-Content -LiteralPath (Join-Path $folder 'Categories.json')
+        '{"App.B":{"FriendlyName":"App"}}' | Set-Content -LiteralPath (Join-Path $folder 'Apps.json')
+
+        $report = Get-LanguageKeyReport -LanguagesPath $root
+
+        $report.MissingKeys | Should -Be @('Apps.App.A.FriendlyName', 'Categories.CategoryA.Label', 'UiGroups.GroupA.Values.ValueA')
+        $report.ExtraKeys | Should -Be @('Apps.App.B.FriendlyName', 'Categories.CategoryB.Label', 'UiGroups.GroupA.Values.ValueB')
+    }
+
     It 'expects no _one keys for a language whose rule only returns other' {
         New-LanguageFolder -Root $root -Code 'ja-JP' -Chrome @{ Title = 'x'; Selected_other = 'x' }
 

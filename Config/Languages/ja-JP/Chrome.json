@@ -318,6 +318,7 @@
   "UsernameValidationEmpty": "ユーザー名を入力してください",
   "UsernameValidationOwnUsername": "ご自身のユーザー名は入力できません。代わりに「現在のユーザー」オプションを使用してください",
   "UsernameValidationNotFound": "ユーザーが見つかりません。有効なユーザー名を入力してください",
+  "UsernameValidationAmbiguous": "同じ名前のアカウントが複数あります。完全な名前 ({0}\\{1} または ドメイン\\{1}) を入力してください",
   "UsernameValidationFound": "ユーザーが見つかりました: {0}",
 
   "RestorePointFailedTitle": "復元ポイントの作成に失敗しました",

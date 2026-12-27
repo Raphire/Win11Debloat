@@ -594,7 +594,9 @@ function Resolve-SidOnDomainPc {
     })
 
     if ($userProfiles.Count -gt 1) {
-        throw "More than one user named '$UserName' has a profile on this PC: $($userProfiles.Label -join ', '). Use the full name instead, such as $env:COMPUTERNAME\$UserName for a local user."
+        $message = "More than one user named '$UserName' has a profile on this PC: $($userProfiles.Label -join ', '). Use the full name instead, such as $env:COMPUTERNAME\$UserName for a local user."
+        # The error ID lets callers recognize this case
+        throw [System.Management.Automation.ErrorRecord]::new([System.InvalidOperationException]::new($message), 'AmbiguousUserName', 'InvalidArgument', $UserName)
     }
     if ($userProfiles.Count -eq 1) {
         return $userProfiles[0].Sid

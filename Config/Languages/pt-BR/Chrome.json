@@ -332,6 +332,7 @@
   "UsernameValidationEmpty": "Por favor, insira um nome de usuário",
   "UsernameValidationOwnUsername": "Não é possível inserir seu próprio nome de usuário, use a opção 'Usuário atual'",
   "UsernameValidationNotFound": "Usuário não encontrado, por favor insira um nome de usuário válido",
+  "UsernameValidationAmbiguous": "Várias contas têm este nome, por favor insira o nome completo ({0}\\{1} ou DOMÍNIO\\{1})",
   "UsernameValidationFound": "Usuário encontrado: {0}",
 
   "RestorePointFailedTitle": "Falha na criação do ponto de restauração",

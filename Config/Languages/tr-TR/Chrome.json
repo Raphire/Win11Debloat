@@ -325,6 +325,7 @@
   "UsernameValidationEmpty": "Bir kullanıcı adı girin",
   "UsernameValidationOwnUsername": "Kendi kullanıcı hesabınız için 'Geçerli kullanıcı' seçeneğini kullanın",
   "UsernameValidationNotFound": "Kullanıcı bulunamadı, geçerli bir kullanıcı adı girin",
+  "UsernameValidationAmbiguous": "Bu ada sahip birden fazla hesap var, tam adı girin ({0}\\{1} veya ETKİALANI\\{1})",
   "UsernameValidationFound": "Kullanıcı bulundu: {0}",
 
   "RestorePointFailedTitle": "Geri yükleme noktası oluşturulamadı",

@@ -303,6 +303,7 @@
   "UsernameValidationEmpty": "Bitte geben Sie einen Benutzernamen ein",
   "UsernameValidationOwnUsername": "Sie können Ihren eigenen Benutzernamen nicht eingeben. Verwenden Sie stattdessen die Option „Aktueller Benutzer“.",
   "UsernameValidationNotFound": "Benutzer nicht gefunden, bitte geben Sie einen gültigen Benutzernamen ein",
+  "UsernameValidationAmbiguous": "Mehrere Konten haben diesen Namen, bitte geben Sie den vollständigen Namen ein ({0}\\{1} oder DOMÄNE\\{1})",
   "UsernameValidationFound": "Benutzer gefunden: {0}",
   "RestorePointFailedTitle": "Erstellen des Systemwiederherstellungspunkts fehlgeschlagen",
   "RestorePointFailedMessage": "Der Systemwiederherstellungspunkt konnte nicht erstellt werden. Möchten Sie ohne Wiederherstellungspunkt fortfahren?",

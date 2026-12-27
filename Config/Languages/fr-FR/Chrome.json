@@ -303,6 +303,7 @@
   "UsernameValidationEmpty": "Saisissez un nom d'utilisateur",
   "UsernameValidationOwnUsername": "Impossible de saisir votre propre nom d'utilisateur, utilisez plutôt l'option « Utilisateur actuel »",
   "UsernameValidationNotFound": "Utilisateur introuvable, saisissez un nom d'utilisateur valide",
+  "UsernameValidationAmbiguous": "Plusieurs comptes portent ce nom, saisissez le nom complet ({0}\\{1} ou DOMAINE\\{1})",
   "UsernameValidationFound": "Utilisateur trouvé : {0}",
   "RestorePointFailedTitle": "Échec de la création du point de restauration",
   "RestorePointFailedMessage": "Impossible de créer un point de restauration système. Voulez-vous continuer sans point de restauration ?",

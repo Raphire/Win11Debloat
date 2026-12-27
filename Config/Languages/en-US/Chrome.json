@@ -325,6 +325,7 @@
   "UsernameValidationEmpty": "Please enter a username",
   "UsernameValidationOwnUsername": "Cannot enter your own username, use 'Current User' option instead",
   "UsernameValidationNotFound": "User not found, please enter a valid username",
+  "UsernameValidationAmbiguous": "Several accounts have this name, please enter the full name ({0}\\{1} or DOMAIN\\{1})",
   "UsernameValidationFound": "User found: {0}",
 
   "RestorePointFailedTitle": "Restore Point Creation Failed",

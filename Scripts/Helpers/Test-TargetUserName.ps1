@@ -4,7 +4,8 @@
 
     .DESCRIPTION
         Rejects an empty name, the current user's own name (that's the "Current User" option
-        instead), and a name with no matching local profile, in that order.
+        instead), a name that several users share, and a name with no matching local profile,
+        in that order.
 
     .OUTPUTS
         PSCustomObject with IsValid (bool), UserName (the trimmed input), and Message (a
@@ -35,7 +36,20 @@ function Test-TargetUserName {
         }
     }
 
-    if (-not (Test-UserProfileExists -userName $normalizedUserName)) {
+    try {
+        $profileExists = Test-UserProfileExists -userName $normalizedUserName
+    }
+    catch {
+        if ($_.FullyQualifiedErrorId -ne 'AmbiguousUserName') { throw }
+
+        return [PSCustomObject]@{
+            IsValid = $false
+            UserName = $normalizedUserName
+            Message = Get-Translation -Key 'UsernameValidationAmbiguous' -FormatArgs @($env:COMPUTERNAME, $normalizedUserName)
+        }
+    }
+
+    if (-not $profileExists) {
         return [PSCustomObject]@{
             IsValid = $false
             UserName = $normalizedUserName

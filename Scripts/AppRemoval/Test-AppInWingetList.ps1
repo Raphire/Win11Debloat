@@ -98,9 +98,9 @@ function Test-AppInShortenedWingetId {
         if ($id -match '^MSIX\\.*_|\\\{') { continue }
 
         # Like in Test-AppInWingetList, only a local ID can contain the app ID after its start.
-        # A full local ID only matches from the start, and an ID with a publisher does not start after a dot.
+        # A full local ID and a Store ID only match from the start, and an ID with a publisher does not start after a dot.
         $starts = @(0)
-        if ($id.Contains('\') -and -not $appId.Contains('\')) {
+        if ($id.Contains('\') -and $appId -notmatch '\\|^(9[0-9A-Z]{11}|XP[0-9A-Z]{12})$') {
             $wordStart = if ($appId.Contains('.')) { '(?<![a-zA-Z0-9.])' } else { '(?<![a-zA-Z0-9])' }
             $starts = @([regex]::Matches($id, $wordStart) | ForEach-Object { $_.Index })
         }

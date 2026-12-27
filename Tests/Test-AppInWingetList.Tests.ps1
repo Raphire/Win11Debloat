@@ -55,6 +55,7 @@ Describe 'Test-AppInShortenedWingetId' {
         @{ Id = 'MSIX\Contoso.Runtime.~'; AppId = 'Microsoft.Edge'; Expected = $false }
         @{ Id = 'MSIX\Contoso.Runtime.M~'; AppId = 'Microsoft.Edge'; Expected = $false }
         @{ Id = 'ARP\Machine\X64\Steam A~'; AppId = 'ARP\Machine\X86\Microsoft Copilot'; Expected = $false }
+        @{ Id = 'ARP\Machine\X64\Contoso App 1.0 (x~'; AppId = 'XP9CXNGPPJ97XX'; Expected = $false }
         @{ Id = 'ARP\Machine\X86\Micro~'; AppId = 'ARP\Machine\X86\Microsoft Copilot'; Expected = $true }
         @{ Id = 'MSIX\Microsoft.~'; AppId = 'Microsoft.Edge'; Expected = $true }
         @{ Id = 'Microsoft.Ed'; AppId = 'Microsoft.Edge'; Expected = $false }

@@ -13,6 +13,7 @@ BeforeAll {
 
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-AppDetailsFromJson.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Test-AppInWingetList.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Get-PrimaryAppId.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Remove-SelectedApps.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Remove-OneDrive.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Remove-Edge.ps1')
@@ -39,6 +40,13 @@ Describe 'Remove-SelectedApps' {
         Mock Get-WingetInstalledApps { return ,@() }
         Mock Request-EdgeForceRemove {}
         Mock Write-Host {}
+    }
+
+    It 'succeeds without removing anything for an empty list' {
+        Remove-SelectedApps @() | Should -BeTrue
+        Should -Invoke Remove-WinGetApp -Times 0 -Exactly
+        Should -Invoke Remove-AppxApp -Times 0 -Exactly
+        $script:AppRemovalFailures | Should -Be 0
     }
 
     It 'honors WhatIf without invoking either removal backend' {

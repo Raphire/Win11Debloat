@@ -2,6 +2,11 @@ BeforeAll {
     Add-Type -AssemblyName PresentationFramework
     function Invoke-DoEvents {}
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-JsonFile.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-TweakAppRemovalSummary.ps1')
+    $script:Features = @{}
+    foreach ($feature in (Import-JsonFile -filePath (Join-Path $PSScriptRoot '..\Config\Features.json')).Features) {
+        $script:Features[$feature.FeatureId] = $feature
+    }
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-LanguageFile.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-AppDetailsFromJson.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Threading\Invoke-NonBlocking.ps1')
@@ -217,11 +222,45 @@ Describe 'Get-PendingTweakActions' {
     }
 }
 
+Describe 'New-Overview' {
+    It 'lists all-user removals once for pending tweaks and excludes undo actions' {
+        Mock Get-PendingTweakActions {
+            [PSCustomObject]@{ Action = 'Apply'; FeatureId = 'DisableWidgets'; Label = 'Disable widgets' }
+            [PSCustomObject]@{ Action = 'Undo'; FeatureId = 'DisableCopilot'; Label = 'Enable Copilot' }
+        }
+        $panel = New-Object System.Windows.Controls.StackPanel
+        $lines = @(New-Overview -Window (New-TestWindow) -AppsPanel $panel)
+        $lines.Count | Should -Be 3
+        $lines[-1] | Should -Match 'for all users: .*Windows Widgets'
+        $lines[-1] | Should -Not -Match 'Copilot'
+    }
+
+    It 'counts each selected app once, without apps that a tweak removes for all users' {
+        Mock Get-PendingTweakActions { [PSCustomObject]@{ Action = $Action; FeatureId = 'DisableCopilot'; Label = 'Copilot tweak' } }
+        $panel = New-Object System.Windows.Controls.StackPanel
+        foreach ($ids in @('XP9CXNGPPJ97XX', 'Microsoft.Copilot'), @('Microsoft.Edge', 'XPFFTQ037JWMHS')) {
+            $checkbox = New-Object System.Windows.Controls.CheckBox
+            $checkbox.IsChecked = $true
+            Add-Member -InputObject $checkbox -MemberType NoteProperty -Name AppIds -Value $ids
+            [void]$panel.Children.Add($checkbox)
+        }
+
+        $Action = 'Apply'
+        @(New-Overview -Window (New-TestWindow) -AppsPanel $panel)[0] | Should -Be 'Remove 1 application'
+        $Action = 'Undo'
+        @(New-Overview -Window (New-TestWindow) -AppsPanel $panel)[0] | Should -Be 'Remove 2 applications'
+
+        $panel.Children.RemoveAt(1)
+        $Action = 'Apply'
+        @(New-Overview -Window (New-TestWindow) -AppsPanel $panel)[0] | Should -Be 'Copilot tweak'
+    }
+}
+
 Describe 'Update-AppRemovalScopeDescription' {
     It 'matches on the ComboBoxItem Name rather than its (translatable) Content for <Name>' -ForEach @(
         @{ Name = 'AppRemovalScopeAllUsers'; ExpectedText = 'Apps will be removed for all users and from the Windows image to prevent reinstallation for new users.' }
-        @{ Name = 'AppRemovalScopeCurrentUser'; ExpectedText = 'Apps will only be removed for the current user.' }
-        @{ Name = 'AppRemovalScopeTargetUser'; ExpectedText = 'Apps will only be removed for the specified target user.' }
+        @{ Name = 'AppRemovalScopeCurrentUser'; ExpectedText = 'Apps selected on this tab will be removed only for the current user.' }
+        @{ Name = 'AppRemovalScopeTargetUser'; ExpectedText = 'Apps selected on this tab will be removed only for the specified user.' }
     ) {
         $combo = New-Object System.Windows.Controls.ComboBox
         $item = New-Object System.Windows.Controls.ComboBoxItem

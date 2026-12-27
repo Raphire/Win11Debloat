@@ -515,6 +515,7 @@ if (-not $script:WingetInstalled) {
 . "$PSScriptRoot/Scripts/Helpers/Generate-AppsList.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Get-FriendlyRegistryBackupTarget.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Get-FriendlyTargetUserName.ps1"
+. "$PSScriptRoot/Scripts/Helpers/Get-TweakAppRemovalSummary.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Get-RebootFeatureLabels.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Windows-BuildHelpers.ps1"
 . "$PSScriptRoot/Scripts/Helpers/Import-ConfigToParams.ps1"

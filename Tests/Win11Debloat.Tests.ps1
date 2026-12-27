@@ -240,7 +240,7 @@ Describe 'Parameter handling and exit codes' {
     BeforeAll {
         $realFunctions = foreach ($file in @(
             'CLI\Wait-ForKeyPress', 'CLI\Show-CliMenuOptions', 'CLI\Show-CliLastUsedSettings', 'CLI\Show-CliDefaultModeAppRemovalOptions'
-            'CLI\Show-CliDefaultModeOptions', 'CLI\Show-CliAppRemoval', 'CLI\Write-PendingChanges', 'CLI\Write-CliHeader', 'FileIO\Import-JsonFile'
+            'CLI\Show-CliDefaultModeOptions', 'CLI\Show-CliAppRemoval', 'CLI\Write-PendingChanges', 'Helpers\Get-TweakAppRemovalSummary', 'AppRemoval\Get-PrimaryAppId', 'CLI\Write-CliHeader', 'FileIO\Import-JsonFile'
             'Helpers\Add-Parameter', 'Helpers\Remove-FalseSwitchParameters', 'Helpers\Windows-BuildHelpers', 'Helpers\Get-UserName'
             'Helpers\Test-ConfigConsistency', 'Helpers\Import-ConfigToParams'
         )) {
@@ -255,6 +255,7 @@ Describe 'Parameter handling and exit codes' {
             @'
 function Get-UserDirectory { param($userName) if ($userName -eq 'Missing') { throw 'Unable to find user directory path for user Missing' } }
 function Get-Translation { param($Key, $Field, $Section, $FormatArgs) $Key }
+function Get-AppRemovalFunction { param($appId) 'Remove-AppxApp' }
 function Get-FriendlyTargetUserName { 'all users' }
 function Get-TargetUserForAppRemoval { if ($behavior.UnknownAccount) { throw 'Unable to look up the account' } }
 function Generate-AppsList { @('One.App') }
@@ -572,6 +573,16 @@ $script:Features.NewerTweak.MinVersion = 26200
 
             $run.Calls | Should -Be 'read', 'apply DisableTelemetry', 'explorer', 'key'
             $run.Text | Should -BeLike '*Custom Mode*NewerTweak*will make the following changes*'
+        }
+
+        It 'exits before the confirmation when only deployment settings are left' {
+            $run = Invoke-Main @{ Config = (New-Config $newer '{ "Name": "RestartExplorer", "Value": false }') }
+
+            $run.ExitCode | Should -Be 1
+            $run.Calls | Should -Be 'key'
+            $run.Text | Should -BeLike '*NewerTweak*There are no changes to apply*'
+            # Only the import warns about its own tweaks
+            $run.Text | Should -Not -BeLike '*Skipping changes*'
         }
 
         It 'does not apply anything when only deployment settings are left' {

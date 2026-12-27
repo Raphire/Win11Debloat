@@ -1,7 +1,7 @@
 BeforeAll {
     $repoRoot = Join-Path $PSScriptRoot '..'
     foreach ($file in @(
-        'AppRemoval\Get-PrimaryAppId', 'AppRemoval\Remove-SelectedApps', 'AppRemoval\Remove-Edge', 'Helpers\Windows-BuildHelpers',
+        'AppRemoval\Get-PrimaryAppId', 'AppRemoval\Remove-SelectedApps', 'AppRemoval\Remove-Edge', 'Helpers\Windows-BuildHelpers', 'Helpers\Get-TweakAppRemovalSummary',
         'Helpers\Get-RebootFeatureLabels', 'Features\Backup-RegistryFeatureSelection', 'Features\Feature-Actions', 'Features\Invoke-Changes'
     )) {
         . (Join-Path $repoRoot "Scripts\$file.ps1")

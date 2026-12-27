@@ -77,11 +77,16 @@ function Remove-UserSelectedApps {
         return $true
     }
 
-    Write-Host "$($appsList.Count) apps selected for removal"
+    $appsList = @(Get-UserScopedAppIds -AppIds $appsList -FeatureIds $script:Params.Keys)
+    $appCount = @(Get-UniqueAppIds $appsList).Count
+    if ($appCount -eq 0) {
+        Write-Host "The other selected changes already remove these apps for all users"
+    }
+    else {
+        Write-Host "$appCount $(if ($appCount -eq 1) { 'app' } else { 'apps' }) selected for removal"
+    }
 
-    # Another selected feature already removes these for all users
-    $handledIds = @($script:Params.Keys | ForEach-Object { $script:Features[$_] } | Where-Object RemoveAppsForAllUsers | ForEach-Object RemoveApps)
-    return (Remove-SelectedApps @($appsList | Where-Object { $handledIds -notcontains $_ }))
+    return (Remove-SelectedApps $appsList)
 }
 
 <#

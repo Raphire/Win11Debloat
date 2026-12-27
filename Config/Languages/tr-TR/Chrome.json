@@ -265,8 +265,9 @@
   "AppSelectionStatusSelected_one": "Kaldırılmak üzere {0} uygulama seçildi",
   "AppSelectionStatusSelected_other": "Kaldırılmak üzere {0} uygulama seçildi",
   "AppRemovalScopeDescriptionAllUsers": "Uygulamalar tüm kullanıcılardan ve Windows görüntüsünden kaldırılır; yeni kullanıcılara yeniden yüklenmeleri engellenir.",
-  "AppRemovalScopeDescriptionCurrentUser": "Uygulamalar yalnızca geçerli kullanıcıdan kaldırılır.",
-  "AppRemovalScopeDescriptionTargetUser": "Uygulamalar yalnızca belirtilen hedef kullanıcıdan kaldırılır.",
+  "AppRemovalScopeDescriptionCurrentUser": "Bu sekmede seçilen uygulamalar yalnızca geçerli kullanıcı için kaldırılır.",
+  "AppRemovalScopeDescriptionTargetUser": "Bu sekmede seçilen uygulamalar yalnızca belirtilen kullanıcı için kaldırılır.",
+  "DeployTweakAppsAllUsers": "Seçilen ayarlar uygulandığında şu uygulamalar tüm kullanıcılar için kaldırılır: {0}",
 
   "TweaksCategoryHelpTooltip": "'{0}' ayarları hakkında bilgi için belgeleri aç",
   "TweaksOptionNoChange": "Değişiklik yok",

@@ -12,6 +12,7 @@ BeforeAll {
     function Set-StoreSearchSuggestionsEnabled { param($StoreAppsDatabase) $true }
     function Get-StoreAppsDatabasePathForUser { param($UserName) 'store.db' }
     function Get-UserName { 'Alice' }
+    function Get-AppRemovalFunction { param($appId) 'Remove-AppxApp' }
     function Disable-WindowsFeature { param($FeatureName) $true }
     function New-RegistrySettingsBackup { param($ActionableKeys, $ExtraFeatures) }
     function Invoke-SystemRestorePoint {}
@@ -26,6 +27,7 @@ BeforeAll {
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Windows-BuildHelpers.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-TargetProfileName.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Get-PrimaryAppId.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-TweakAppRemovalSummary.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-RebootFeatureLabels.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Feature-Actions.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Invoke-Changes.ps1')
@@ -192,6 +194,18 @@ Describe 'Invoke-FeatureApply' {
         Invoke-FeatureApply -FeatureId 'RemoveApps' | Should -BeTrue
 
         Should -Invoke Remove-SelectedApps -Times 1 -Exactly -ParameterFilter { (@($Apps) -join ',') -eq $Expected }
+    }
+
+    It 'reports when another feature already removes every selected app for all users' {
+        $script:Params = @{ RemoveApps = $true; DisableCopilot = $true }
+        Mock Generate-AppsList { @('XP9CXNGPPJ97XX', 'Microsoft.Copilot') }
+        Mock Write-Host {}
+
+        Invoke-FeatureApply -FeatureId 'RemoveApps' | Should -BeTrue
+
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -like '*already remove these apps for all users' }
+        Should -Invoke Write-Host -Times 0 -Exactly -ParameterFilter { $Object -like '*selected for removal' }
+        Should -Invoke Remove-SelectedApps -Times 1 -Exactly -ParameterFilter { @($Apps).Count -eq 0 }
     }
 
     It 'runs registry-backed companion app removal for <FeatureId>' -ForEach @(

@@ -260,8 +260,9 @@
 
   "AppSelectionStatusSelected_other": "{0} 個のアプリが削除対象として選択されています",
   "AppRemovalScopeDescriptionAllUsers": "すべてのユーザーおよび Windows イメージからアプリが削除され、新規ユーザーへの再インストールが防止されます。",
-  "AppRemovalScopeDescriptionCurrentUser": "アプリは現在のユーザーからのみ削除されます。",
-  "AppRemovalScopeDescriptionTargetUser": "アプリは指定された対象ユーザーからのみ削除されます。",
+  "AppRemovalScopeDescriptionCurrentUser": "このタブで選択したアプリは、現在のユーザーに対してのみ削除されます。",
+  "AppRemovalScopeDescriptionTargetUser": "このタブで選択したアプリは、指定したユーザーに対してのみ削除されます。",
+  "DeployTweakAppsAllUsers": "選択した調整を適用すると、すべてのユーザーから次のアプリが削除されます: {0}",
 
   "TweaksCategoryHelpTooltip": "Wiki を開いて「{0}」の調整の詳細を表示します",
   "TweaksOptionNoChange": "変更なし",

@@ -78,11 +78,14 @@ function New-Overview {
     )
 
     $changesList = @()
+    $actions = @(Get-PendingTweakActions -Window $Window)
+    $applyIds = @($actions | Where-Object Action -eq 'Apply' | ForEach-Object FeatureId)
 
-    # Collect selected apps
+    # Count selected apps, except those that the selected tweaks remove for all users
     $selectedAppsCount = 0
     foreach ($child in $AppsPanel.Children) {
-        if ($child -is [System.Windows.Controls.CheckBox] -and $child.IsChecked) {
+        if ($child -is [System.Windows.Controls.CheckBox] -and $child.IsChecked -and
+            @(Get-UserScopedAppIds -AppIds $child.AppIds -FeatureIds $applyIds).Count -gt 0) {
             $selectedAppsCount++
         }
     }
@@ -90,9 +93,12 @@ function New-Overview {
         $changesList += Get-Translation -Key 'DeployChangeRemoveApps' -Count $selectedAppsCount -FormatArgs @($selectedAppsCount)
     }
 
-    foreach ($tweakAction in @(Get-PendingTweakActions -Window $Window)) {
+    foreach ($tweakAction in $actions) {
         $changesList += $tweakAction.Label
     }
+
+    $summary = Get-TweakAppRemovalSummary -FeatureIds $applyIds
+    if ($summary) { $changesList += $summary }
 
     return $changesList
 }

@@ -454,8 +454,7 @@ Describe 'Remove-SelectedApps package lookup' {
         Mock Get-TargetUserForAppRemoval { 'AllUsers' }
         Mock Get-AppRemovalFunction { 'Remove-AppxApp' }
         Mock Invoke-NonBlocking { param($ScriptBlock, [object[]]$ArgumentList) & $ScriptBlock @ArgumentList }
-        Mock Get-AppxPackage { [PSCustomObject]@{ Name = 'Vendor.Installed.App'; PackageFullName = 'Vendor.Installed.App_1.0' } } -ParameterFilter { -not $Name -or 'Vendor.Installed.App' -like $Name }
-        Mock Get-AppxPackage {} -ParameterFilter { $Name -and 'Vendor.Installed.App' -notlike $Name }
+        Mock Get-AppxPackage { [PSCustomObject]@{ Name = 'Vendor.Installed.App'; PackageFullName = 'Vendor.Installed.App_1.0' } }
         Mock Get-AppxProvisionedPackage { [PSCustomObject]@{ PackageName = 'Vendor.Provisioned.App_1.0' } }
         Mock Remove-AppxPackage {}
         Mock Remove-ProvisionedAppxPackage {}
@@ -469,6 +468,42 @@ Describe 'Remove-SelectedApps package lookup' {
         Should -Invoke Get-AppxProvisionedPackage -Times 1 -Exactly
         $script:AppRemovalFailures | Should -Be 0
         $script:AppxRemovalPackageNames | Should -BeNullOrEmpty
+    }
+
+    It 'matches app IDs under Turkish regional settings in the CLI and GUI worker' {
+        # Windows PowerShell caches patterns, so set the culture in a fresh process.
+        $result = & powershell.exe -NoProfile -ExecutionPolicy Bypass -Command {
+            param($root)
+            $ErrorActionPreference = 'Stop'
+            [Threading.Thread]::CurrentThread.CurrentCulture = 'tr-TR'
+            . "$root\Scripts\AppRemoval\Test-AppInWingetList.ps1"
+            . "$root\Scripts\AppRemoval\Remove-SelectedApps.ps1"
+            . "$root\Scripts\Threading\Invoke-NonBlocking.ps1"
+            function Invoke-DoEvents {}
+            function Get-AppxPackage {
+                [CmdletBinding()] param()
+                [pscustomobject]@{ Name = 'Nordcurrent.CookingFever'; PackageFullName = 'Nordcurrent.CookingFever_1.0' }
+            }
+            function Remove-AppxPackage {
+                [CmdletBinding()] param($Package)
+                $script:removed = $Package
+            }
+
+            $script:AppxRemovalPackageNames = @('Other.App', 'Nordcurrent.CookingFever')
+            $null = Remove-AppxApp -app 'COOKINGFEVER' -targetUser 'CurrentUser'
+            $script:removed
+
+            $script:GuiWindow = $true
+            Invoke-NonBlocking -ScriptBlock {
+                param($idPattern)
+                [Threading.Thread]::CurrentThread.CurrentCulture = 'tr-TR'
+                'Nordcurrent.CookingFever_1.0' -match $idPattern
+            } -ArgumentList @(Get-AppIdPattern 'COOKINGFEVER')
+            Test-AppInWingetList 'Microsoft.Edge' @([pscustomobject]@{ Id = 'MSIX\MICROSOFT.Edge_1.0' })
+        } -Args (Join-Path $PSScriptRoot '..')
+
+        $LASTEXITCODE | Should -Be 0
+        $result | Should -Be @('Nordcurrent.CookingFever_1.0', $true, $true)
     }
 
     It 'still removes installed apps, matching part of the name and ignoring case' {
@@ -519,17 +554,17 @@ Describe 'Remove-SelectedApps package lookup' {
         @{ Lookup = 'installed' }
         @{ Lookup = 'provisioned' }
     ) {
-        if ($Lookup -eq 'installed') { Mock Get-AppxPackage { Write-Error 'lookup failed' } -ParameterFilter { -not $Name } }
+        if ($Lookup -eq 'installed') { Mock Get-AppxPackage { Write-Error 'lookup failed' } -ParameterFilter { $ErrorAction -eq 'Stop' } }
         else { Mock Get-AppxProvisionedPackage { if ($ErrorActionPreference -eq 'Stop') { throw 'lookup failed' } } }
 
         Remove-SelectedApps -appsList ($script:appIds + 'Installed.App') | Should -BeTrue
 
-        Should -Invoke Get-AppxPackage -Times 7 -Exactly -ParameterFilter { $Name }
+        Should -Invoke Get-AppxPackage -Times 7 -Exactly -ParameterFilter { $ErrorAction -eq 'Continue' }
         Should -Invoke Remove-AppxPackage -Times 1 -Exactly
     }
 
     It 'removes nothing when the run is cancelled during the lookup' {
-        Mock Get-AppxPackage { $script:CancelRequested = $true; [PSCustomObject]@{ Name = 'Vendor.Installed.App' } } -ParameterFilter { -not $Name }
+        Mock Get-AppxPackage { $script:CancelRequested = $true; [PSCustomObject]@{ Name = 'Vendor.Installed.App' } }
 
         Remove-SelectedApps -appsList ($script:appIds + 'Installed.App') | Should -BeFalse
 
@@ -549,13 +584,13 @@ Describe 'Remove-SelectedApps package lookup' {
         Should -Invoke Remove-AppxPackage -Times 1 -Exactly
     }
 
-    It 'looks up all packages at once <Lookups> time(s) for <Count> apps' -ForEach @(
-        @{ Count = 5; Lookups = 0 }
+    It 'makes <Lookups> package queries for <Count> absent apps' -ForEach @(
+        @{ Count = 5; Lookups = 5 }
         @{ Count = 6; Lookups = 1 }
     ) {
         Remove-SelectedApps -appsList ($script:appIds | Select-Object -First $Count) | Should -BeTrue
 
-        Should -Invoke Get-AppxPackage -Times $Lookups -Exactly -ParameterFilter { -not $Name }
+        Should -Invoke Get-AppxPackage -Times $Lookups -Exactly
     }
 
     It 'returns the names from a background runspace: the lookup <Case>' -ForEach @(
@@ -857,14 +892,16 @@ Describe 'Remove-AppxApp' {
         Mock Write-Warning {}
     }
 
-    It 'passes the wildcard and target user data for <Target>' -ForEach @(
+    It 'passes the app ID pattern and target user data for <Target>' -ForEach @(
         @{ Target = 'AllUsers' }
         @{ Target = 'CurrentUser' }
         @{ Target = 'Alice' }
     ) {
         Remove-AppxApp -app 'One.App' -targetUser $Target
         Should -Invoke Invoke-NonBlocking -Times 1 -Exactly -ParameterFilter {
-            @($ArgumentList).Count -eq 4 -and @($ArgumentList)[0] -eq 'One.App' -and @($ArgumentList)[1] -eq (Get-AppIdPattern 'One.App') -and @($ArgumentList)[2] -eq $Target -and @($ArgumentList)[3] -eq $false
+            $ArgumentList.Count -eq 3 -and $ArgumentList[0] -is [regex] -and
+                $ArgumentList[0].ToString() -eq (Get-AppIdPattern 'One.App').ToString() -and
+                $ArgumentList[1] -eq $Target -and $ArgumentList[2] -eq $false
         }
     }
 
@@ -875,6 +912,7 @@ Describe 'Remove-AppxApp' {
         Mock Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) & $ScriptBlock @ArgumentList }
         Mock Get-AppxPackage {
             foreach ($name in 'Vendor.Terminal', 'Vendor.TerminalPreview') { [PSCustomObject]@{ Name = $name; PackageFullName = "$($name)_1.0" } }
+            [PSCustomObject]@{ Name = 'Vendor.Other'; PackageFullName = 'Vendor.Other_1.0_x64_terminal_publisher' }
         }
         Mock Get-AppxProvisionedPackage {
             foreach ($name in 'Vendor.Terminal_1.0', 'Vendor.TerminalPreview_1.0') { [PSCustomObject]@{ PackageName = $name } }
@@ -884,7 +922,7 @@ Describe 'Remove-AppxApp' {
 
         (Remove-AppxApp -app 'terminal' -targetUser $Target).Failed | Should -BeFalse
 
-        Should -Invoke Get-AppxPackage -Times 1 -Exactly -ParameterFilter { $Name -eq '*terminal*' }
+        Should -Invoke Get-AppxPackage -Times 1 -Exactly -ParameterFilter { -not $Name }
         Should -Invoke Remove-AppxPackage -Times 1 -Exactly
         Should -Invoke Remove-AppxPackage -Times 1 -Exactly -ParameterFilter { $Package -eq 'Vendor.Terminal_1.0' }
         Should -Invoke Remove-ProvisionedAppxPackage -Times $Provisioned -Exactly
@@ -912,7 +950,7 @@ Describe 'Remove-AppxApp' {
         $outcome = Remove-AppxApp -app 'One.App'
         $outcome.Failed | Should -BeFalse
         $outcome.NeedsWinGetVerification | Should -BeFalse
-        Should -Invoke Invoke-NonBlocking -Times 1 -Exactly -ParameterFilter { @($ArgumentList)[2] -eq 'CurrentUser' }
+        Should -Invoke Invoke-NonBlocking -Times 1 -Exactly -ParameterFilter { @($ArgumentList)[1] -eq 'CurrentUser' }
     }
 
     It 'reports failure when package discovery reports a non-terminating error' {
@@ -924,7 +962,7 @@ Describe 'Remove-AppxApp' {
 
     It 'reports failure when package removal reports a non-terminating error' {
         Mock Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) & $ScriptBlock @ArgumentList }
-        Mock Get-AppxPackage { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
+        Mock Get-AppxPackage { [PSCustomObject]@{ Name = 'One.App'; PackageFullName = 'One.App_1.0' } }
         Mock Remove-AppxPackage { Write-Error 'access denied' }
 
         (Remove-AppxApp -app 'One.App' -targetUser 'CurrentUser' 2>$null).Failed | Should -BeTrue
@@ -951,7 +989,7 @@ Describe 'Remove-AppxApp' {
     ) {
         $script:WinVersion = $Build
         Mock Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) & $ScriptBlock @ArgumentList }
-        Mock Get-AppxPackage { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
+        Mock Get-AppxPackage { [PSCustomObject]@{ Name = 'One.App'; PackageFullName = 'One.App_1.0' } }
         Mock Get-AppxProvisionedPackage { [PSCustomObject]@{ PackageName = 'One.App_1.0' } }
         Mock Get-AppxPackage {} -ParameterFilter { $ErrorAction -eq 'Stop' }
         Mock Get-AppxProvisionedPackage {} -ParameterFilter { $ErrorAction -eq 'Stop' }
@@ -976,7 +1014,7 @@ Describe 'Remove-AppxApp' {
     It 'recognizes a Windows 10 removal HRESULT without relying on English error text' {
         $script:WinVersion = 19045
         Mock Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) & $ScriptBlock @ArgumentList }
-        Mock Get-AppxPackage { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
+        Mock Get-AppxPackage { [PSCustomObject]@{ Name = 'One.App'; PackageFullName = 'One.App_1.0' } }
         Mock Get-AppxPackage {} -ParameterFilter { $ErrorAction -eq 'Stop' }
         Mock Remove-AppxPackage { throw [System.Runtime.InteropServices.COMException]::new('Localized message', -2147024894) }
 
@@ -1003,15 +1041,15 @@ Describe 'Remove-AppxApp' {
         $script:WinVersion = 19045
         Mock Invoke-NonBlocking { param($ScriptBlock, $ArgumentList) & $ScriptBlock @ArgumentList }
         Mock Get-AppxPackage {
-            if ($Operation -eq 'Appx') { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
+            if ($Operation -eq 'Appx') { [PSCustomObject]@{ Name = 'One.App'; PackageFullName = 'One.App_1.0' } }
         }
         Mock Get-AppxProvisionedPackage {
             if ($Operation -eq 'Provisioned') { [PSCustomObject]@{ PackageName = 'One.App_1.0' } }
         }
         Mock Get-AppxPackage {
             if ($State -eq 'QueryError') { Write-Error 'Verification failed' }
-            if ($State -eq 'Present') { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
-            [PSCustomObject]@{ PackageFullName = 'One.App_2.0' }
+            if ($State -eq 'Present') { [PSCustomObject]@{ Name = 'One.App'; PackageFullName = 'One.App_1.0' } }
+            [PSCustomObject]@{ Name = 'One.App'; PackageFullName = 'One.App_2.0' }
         } -ParameterFilter { $ErrorAction -eq 'Stop' }
         Mock Get-AppxProvisionedPackage {
             if ($State -eq 'QueryError') { Write-Error 'Verification failed' }
@@ -1047,7 +1085,7 @@ Describe 'Remove-AppxApp' {
         }
         else {
             Should -Invoke Get-AppxPackage -Times 1 -Exactly -ParameterFilter {
-                $Name -eq '*One.App*' -and $ErrorAction -eq 'Stop' -and -not $ErrorVariable -and
+                -not $Name -and $ErrorAction -eq 'Stop' -and -not $ErrorVariable -and
                 (($Target -eq 'AllUsers' -and $AllUsers -and -not $User) -or
                  ($Target -eq 'CurrentUser' -and -not $AllUsers -and -not $User) -or
                  ($Target -eq 'NamedUser' -and -not $AllUsers -and $User -eq $expectedSid))
@@ -1084,9 +1122,9 @@ Describe 'Remove-AppxApp' {
             $workerSetup = {
                 param($worker, $workerArguments, $verificationFails)
                 function Get-AppxPackage {
-                    [CmdletBinding()] param($Name)
+                    [CmdletBinding()] param()
                     if ($script:packageRemoved -and $verificationFails) { throw 'Verification failed' }
-                    if (-not $script:packageRemoved) { [PSCustomObject]@{ PackageFullName = 'One.App_1.0' } }
+                    if (-not $script:packageRemoved) { [PSCustomObject]@{ Name = 'One.App'; PackageFullName = 'One.App_1.0' } }
                 }
                 function Remove-AppxPackage {
                     [CmdletBinding()] param($Package)

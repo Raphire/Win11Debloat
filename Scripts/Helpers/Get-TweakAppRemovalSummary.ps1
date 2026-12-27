@@ -1,15 +1,40 @@
-# Leaves out the app IDs that a selected feature already removes for all users.
+<#
+    .SYNOPSIS
+        Leaves out the app IDs that a selected feature already removes for all users.
+
+    .PARAMETER AppIds
+        The app IDs that are selected for removal.
+
+    .PARAMETER FeatureIds
+        The features that will be applied. Other parameter names are ignored.
+
+    .OUTPUTS
+        System.String[]. The app IDs that are left, or an empty array.
+#>
 function Get-UserScopedAppIds {
     param(
         [string[]]$AppIds,
         [string[]]$FeatureIds
     )
 
-    $handledIds = @($FeatureIds | ForEach-Object { $script:Features[$_] } | Where-Object RemoveAppsForAllUsers | ForEach-Object RemoveApps)
+    # With -WhatIf, ForEach-Object returns nothing for a property name, so use a script block
+    $handledIds = @($FeatureIds | ForEach-Object { $script:Features[$_] } | Where-Object RemoveAppsForAllUsers | ForEach-Object { $_.RemoveApps })
     return @($AppIds | Where-Object { $_ -and $handledIds -notcontains $_ })
 }
 
-# Summarize app removals triggered by tweaks separately from the user's app selection.
+<#
+    .SYNOPSIS
+        Returns one translated line that lists the apps that the selected features remove for all users.
+
+    .DESCRIPTION
+        Names each app once, separated as usual for the language.
+
+    .PARAMETER FeatureIds
+        The features that will be applied. Other parameter names are ignored.
+
+    .OUTPUTS
+        System.String. Nothing when none of the features remove apps for all users.
+#>
 function Get-TweakAppRemovalSummary {
     param([string[]]$FeatureIds)
 

@@ -184,12 +184,15 @@ Describe 'Invoke-FeatureApply' {
 
     It 'passes <Expected> to app removal when <FeatureId> is selected too' -ForEach @(
         @{ FeatureId = 'DisableCopilot'; Expected = 'One.App,Microsoft.BingSearch,Microsoft.GamingApp' }
+        @{ FeatureId = 'DisableCopilot'; Expected = 'One.App,Microsoft.BingSearch,Microsoft.GamingApp'; WhatIf = $true }
         @{ FeatureId = 'DisableBing'; Expected = 'One.App,XP9CXNGPPJ97XX,Microsoft.GamingApp' }
         # Removes its apps for the same target as the list, so these stay in the list
         @{ FeatureId = 'RemoveGamingApps'; Expected = 'One.App,XP9CXNGPPJ97XX,Microsoft.BingSearch,Microsoft.GamingApp' }
     ) {
         $script:Params = @{ RemoveApps = $true; $FeatureId = $true }
         Mock Generate-AppsList { @('One.App', 'XP9CXNGPPJ97XX', 'Microsoft.BingSearch', 'Microsoft.GamingApp') }
+        # Set after the mocks, because Mock does nothing with -WhatIf
+        $WhatIfPreference = [bool]$WhatIf
 
         Invoke-FeatureApply -FeatureId 'RemoveApps' | Should -BeTrue
 

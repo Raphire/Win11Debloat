@@ -9,6 +9,9 @@
         are displayed inline. Feature labels are resolved from the language catalogs when available;
         otherwise the raw parameter name is used as a fallback.
 
+        Tweaks that this Windows build does not support are left out. Apps that the selected
+        tweaks remove for all users are listed on their own line instead of with 'RemoveApps'.
+
         After printing the summary the function pauses until the user presses
         Enter, giving them an opportunity to review and cancel via Ctrl+C.
         When there is nothing to apply, the script exits instead.

@@ -24,6 +24,12 @@ function Get-PrimaryAppId {
 <#
     .SYNOPSIS
     Returns one ID per app, for counting and listing apps that have several package IDs.
+
+    .PARAMETER AppIds
+    The package identifiers, which can include several for the same app.
+
+    .OUTPUTS
+    System.String[]. The first package ID of each app, or an empty array.
 #>
 function Get-UniqueAppIds {
     param([string[]]$AppIds)

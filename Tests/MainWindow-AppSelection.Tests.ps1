@@ -235,7 +235,7 @@ Describe 'New-Overview' {
         $lines[-1] | Should -Not -Match 'Copilot'
     }
 
-    It 'counts each selected app once, without apps that a tweak removes for all users' {
+    It 'counts each selected app once, without apps that a tweak removes for all users (WhatIf: <WhatIf>)' -ForEach @(@{ WhatIf = $false }, @{ WhatIf = $true }) {
         Mock Get-PendingTweakActions { [PSCustomObject]@{ Action = $Action; FeatureId = 'DisableCopilot'; Label = 'Copilot tweak' } }
         $panel = New-Object System.Windows.Controls.StackPanel
         foreach ($ids in @('XP9CXNGPPJ97XX', 'Microsoft.Copilot'), @('Microsoft.Edge', 'XPFFTQ037JWMHS')) {
@@ -245,6 +245,8 @@ Describe 'New-Overview' {
             [void]$panel.Children.Add($checkbox)
         }
 
+        # Set after the mocks, because Mock does nothing with -WhatIf
+        $WhatIfPreference = $WhatIf
         $Action = 'Apply'
         @(New-Overview -Window (New-TestWindow) -AppsPanel $panel)[0] | Should -Be 'Remove 1 application'
         $Action = 'Undo'
@@ -252,15 +254,17 @@ Describe 'New-Overview' {
 
         $panel.Children.RemoveAt(1)
         $Action = 'Apply'
-        @(New-Overview -Window (New-TestWindow) -AppsPanel $panel)[0] | Should -Be 'Copilot tweak'
+        $lines = @(New-Overview -Window (New-TestWindow) -AppsPanel $panel)
+        $lines[0] | Should -Be 'Copilot tweak'
+        $lines[-1] | Should -BeLike '*for all users: Microsoft Copilot'
     }
 }
 
 Describe 'Update-AppRemovalScopeDescription' {
     It 'matches on the ComboBoxItem Name rather than its (translatable) Content for <Name>' -ForEach @(
         @{ Name = 'AppRemovalScopeAllUsers'; ExpectedText = 'Apps will be removed for all users and from the Windows image to prevent reinstallation for new users.' }
-        @{ Name = 'AppRemovalScopeCurrentUser'; ExpectedText = 'Apps selected on this tab will be removed only for the current user.' }
-        @{ Name = 'AppRemovalScopeTargetUser'; ExpectedText = 'Apps selected on this tab will be removed only for the specified user.' }
+        @{ Name = 'AppRemovalScopeCurrentUser'; ExpectedText = 'Apps selected on the App Removal tab will be removed only for the current user.' }
+        @{ Name = 'AppRemovalScopeTargetUser'; ExpectedText = 'Apps selected on the App Removal tab will be removed only for the specified user.' }
     ) {
         $combo = New-Object System.Windows.Controls.ComboBox
         $item = New-Object System.Windows.Controls.ComboBoxItem

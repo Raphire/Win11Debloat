@@ -270,8 +270,8 @@
   "AppSelectionStatusSelected_other": "{0} apps selecionados para remoção",
   "AppSelectionStatusSelected_many": "{0} de apps selecionados para remoção",
   "AppRemovalScopeDescriptionAllUsers": "Os apps serão removidos para todos os usuários e da imagem do Windows para evitar a reinstalação para novos usuários.",
-  "AppRemovalScopeDescriptionCurrentUser": "Os apps selecionados nesta guia serão removidos apenas para o usuário atual.",
-  "AppRemovalScopeDescriptionTargetUser": "Os apps selecionados nesta guia serão removidos apenas para o usuário especificado.",
+  "AppRemovalScopeDescriptionCurrentUser": "Os apps selecionados na guia \"Remoção de apps\" serão removidos apenas para o usuário atual.",
+  "AppRemovalScopeDescriptionTargetUser": "Os apps selecionados na guia \"Remoção de apps\" serão removidos apenas para o usuário especificado.",
   "DeployTweakAppsAllUsers": "Os ajustes selecionados removem estes apps para todos os usuários: {0}",
 
   "TweaksCategoryHelpTooltip": "Abra o wiki para mais informações sobre ajustes de '{0}'",

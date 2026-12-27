@@ -2,9 +2,43 @@ BeforeAll {
     $repositoryRoot = Split-Path -Parent $PSScriptRoot
     $gitExecutable = (Get-Command git -CommandType Application | Select-Object -First 1).Source
     $workflow = Get-Content -LiteralPath (Join-Path $repositoryRoot '.github/workflows/release.yml') -Raw
-    $workflowBlocks = @([regex]::Matches($workflow, '(?m)^        run: \|\r?\n(?<body>(?:          [^\r\n]*(?:\r?\n|$))+)') | ForEach-Object {
-        [scriptblock]::Create(($_.Groups['body'].Value -replace '(?m)^          ', ''))
-    })
+    # Both jobs share the version step through a YAML anchor. Put its text back where the alias is.
+    $versionStep = [regex]::Match($workflow, '(?ms)^      - &update-version\r?\n(?<step>.*?)(?=^      - )').Groups['step'].Value
+    $workflow = $workflow.Replace('      - *update-version', $versionStep)
+    $testJob, $packageJob = $workflow -split '(?m)^  package:\r?$'
+    function Get-RunBlocks([string]$Job) {
+        [regex]::Matches($Job, '(?m)^        run: \|\r?\n(?<body>(?:          [^\r\n]*(?:\r?\n|$))+)') | ForEach-Object {
+            [scriptblock]::Create(($_.Groups['body'].Value -replace '(?m)^          ', ''))
+        }
+    }
+    $testBlocks = @(Get-RunBlocks $testJob)
+    $packageBlocks = @(Get-RunBlocks $packageJob)
+}
+
+Describe 'Release workflow permissions' {
+    It 'gives the test job read access only and no token' {
+        $testJob | Should -Match '(?m)^      contents: read\r?$'
+        $testJob | Should -Not -Match 'contents: write|github\.token|secrets\.'
+        $packageJob | Should -Match '(?m)^      contents: write\r?$'
+    }
+
+    It 'runs both jobs only on master, and the package job only after passing tests' {
+        foreach ($job in $testJob, $packageJob) {
+            # The exact condition: always() or !cancelled() would also run the package job after failed tests.
+            $job | Should -Match "(?m)^    if: github\.ref == 'refs/heads/master'\r?$"
+            $job | Should -Match '(?m)^          persist-credentials: false\r?$'
+            $job | Should -Not -Match 'continue-on-error'
+        }
+    }
+
+    It 'passes only the commit SHA to the package job and runs no tests there' {
+        $packageJob | Should -Match '(?m)^    needs: test\r?$'
+        $testJob | Should -Match '(?m)^      - id: checkout\r?$'
+        $testJob | Should -Match '(?m)^      commit: \$\{\{ steps\.checkout\.outputs\.commit \}\}\r?$'
+        $packageJob | Should -Match '(?m)^      TESTED_COMMIT: \$\{\{ needs\.test\.outputs\.commit \}\}\r?$'
+        $packageJob | Should -Match '(?m)^          ref: \$\{\{ needs\.test\.outputs\.commit \}\}\r?$'
+        $packageJob | Should -Not -Match 'Run-Tests|download-artifact|actions/cache'
+    }
 }
 
 Describe 'Release workflow version validation' {
@@ -37,7 +71,7 @@ Describe 'Release workflow version validation' {
         @{ InvalidVersion = '2026.10.23-r2-extra' }
     ) {
         $env:RELEASE_TAG = $InvalidVersion
-        { & $workflowBlocks[0] } | Should -Throw
+        { & $testBlocks[0] } | Should -Throw
         [IO.File]::ReadAllText($scriptPath) | Should -BeExactly $originalSource
         Should -Invoke git -Times 0 -Exactly
         Should -Invoke gh -Times 0 -Exactly
@@ -45,7 +79,7 @@ Describe 'Release workflow version validation' {
 
     It 'accepts a single-digit revision and updates the source version' {
         $env:RELEASE_TAG = '2026.10.23-r2'
-        & $workflowBlocks[0]
+        & $testBlocks[0]
         [IO.File]::ReadAllText($scriptPath) | Should -BeExactly '$script:Version = "2026.10.23-r2"'
     }
 }
@@ -86,13 +120,15 @@ if ($text -notmatch [regex]::Escape($env:RELEASE_TAG)) { throw 'Tests did not se
         $initialCommit = git -C $checkoutPath rev-parse HEAD
         $env:RELEASE_TAG = '2026.10.23'
         $env:GITHUB_STEP_SUMMARY = Join-Path $testRoot 'summary.txt'
-        $env:GH_TOKEN = 'release-workflow-test-token'
+        $originalTestedCommit = $env:TESTED_COMMIT
+        $env:GH_TOKEN = $null
+        $env:TESTED_COMMIT = $initialCommit
         $script:uploadedFiles = @()
         $script:gitAuthenticationConfigured = $false
 
         function git {
-            if ($args[0] -eq 'ls-remote' -and -not $script:gitAuthenticationConfigured) {
-                throw 'Git authentication must be configured before querying remote tags.'
+            if ($env:GH_TOKEN -and $args[0] -in 'ls-remote', 'push' -and -not $script:gitAuthenticationConfigured) {
+                throw 'The package job must configure Git authentication before contacting the remote.'
             }
             & $gitExecutable @args
             $global:LASTEXITCODE = $LASTEXITCODE
@@ -100,6 +136,7 @@ if ($text -notmatch [regex]::Escape($env:RELEASE_TAG)) { throw 'Tests did not se
 
         # Real local Git commits/pushes; all GitHub operations stay inside this fixture.
         function gh {
+            if (-not $env:GH_TOKEN) { throw 'The test job has no GH_TOKEN.' }
             $global:LASTEXITCODE = 0
             if ($args[0] -eq 'auth' -and $args[1] -eq 'setup-git') {
                 $script:gitAuthenticationConfigured = $true
@@ -126,6 +163,23 @@ if ($text -notmatch [regex]::Escape($env:RELEASE_TAG)) { throw 'Tests did not se
             git archive --format=zip --prefix=tagged-source/ -o $args[$outputIndex] $commit
             if ($LASTEXITCODE -ne 0) { throw 'Unable to prepare mock source download.' }
         }
+        # Like the package job: a new detached checkout of the tested commit, with GH_TOKEN.
+        function Enter-PackageJob {
+            $packagePath = Join-Path $testRoot 'package'
+            git clone --quiet --config core.autocrlf=false $remotePath $packagePath
+            git -C $packagePath config commit.gpgsign false
+            git -C $packagePath config tag.gpgsign false
+            git -C $packagePath checkout --quiet --detach $env:TESTED_COMMIT
+            if ($LASTEXITCODE -ne 0) { throw 'Unable to prepare the package checkout.' }
+            Set-Location $packagePath
+            $env:GH_TOKEN = 'release-workflow-test-token'
+        }
+        function Push-OtherCommit {
+            git -C $checkoutPath commit --quiet --allow-empty -m 'Other change'
+            git -C $checkoutPath push --quiet origin HEAD:refs/heads/master
+            if ($LASTEXITCODE -ne 0) { throw 'Unable to move master.' }
+            git -C $checkoutPath rev-parse HEAD
+        }
         Push-Location $checkoutPath
         $locationPushed = $true
     }
@@ -133,6 +187,7 @@ if ($text -notmatch [regex]::Escape($env:RELEASE_TAG)) { throw 'Tests did not se
     AfterEach {
         if ($locationPushed) { Pop-Location }
         $env:RELEASE_TAG = $originalTag
+        $env:TESTED_COMMIT = $originalTestedCommit
         $env:GITHUB_STEP_SUMMARY = $originalSummary
         $env:GH_TOKEN = $originalToken
     }
@@ -142,7 +197,9 @@ if ($text -notmatch [regex]::Escape($env:RELEASE_TAG)) { throw 'Tests did not se
         @{ ReleaseVersion = '2026.10.23-r10' }
     ) {
         $env:RELEASE_TAG = $ReleaseVersion
-        foreach ($block in $workflowBlocks) { & $block }
+        foreach ($block in $testBlocks) { & $block }
+        Enter-PackageJob
+        foreach ($block in $packageBlocks) { & $block }
         $releaseCommit = git rev-parse HEAD
         $releaseCommit | Should -Not -Be $initialCommit
         (git --git-dir $remotePath rev-parse refs/heads/master) | Should -Be $releaseCommit
@@ -161,22 +218,57 @@ if ($text -notmatch [regex]::Escape($env:RELEASE_TAG)) { throw 'Tests did not se
 
     It 'does not commit or push a release when tests fail' {
         [IO.File]::WriteAllText((Join-Path $checkoutPath 'Tools/Run-Tests.ps1'), 'exit 1')
-        { foreach ($block in $workflowBlocks) { & $block } } | Should -Throw '*Release tests failed*'
+        { foreach ($block in $testBlocks) { & $block } } | Should -Throw '*Release tests failed*'
         (git --git-dir $remotePath rev-parse refs/heads/master) | Should -Be $initialCommit
         (git ls-remote --tags origin "refs/tags/$env:RELEASE_TAG") | Should -BeNullOrEmpty
     }
 
     It 'clears a stale native exit code before running successful tests' {
-        & $workflowBlocks[0]
+        & $testBlocks[0]
         $global:LASTEXITCODE = 7
-        { & $workflowBlocks[1] } | Should -Not -Throw
+        { & $testBlocks[1] } | Should -Not -Throw
         $LASTEXITCODE | Should -Be 0
     }
 
     It 'rejects an existing tag before modifying the source version' {
         git tag $env:RELEASE_TAG
         git push --quiet origin "refs/tags/$env:RELEASE_TAG"
-        { & $workflowBlocks[0] } | Should -Throw '*tag already exists*'
+        { & $testBlocks[0] } | Should -Throw '*tag already exists*'
         [IO.File]::ReadAllText((Join-Path $checkoutPath 'Win11Debloat.ps1')) | Should -Match '2026\.08\.24'
+        Enter-PackageJob
+        { foreach ($block in $packageBlocks) { & $block } } | Should -Throw '*tag already exists*'
+        (git --git-dir $remotePath rev-parse refs/heads/master) | Should -Be $initialCommit
+    }
+
+    It 'rejects <Value> as the tested commit' -ForEach @(
+        @{ Value = '' }
+        @{ Value = 'master' }
+        @{ Value = 'refs/pull/1/head' }
+        @{ Value = '0123456789abcdef' }
+    ) {
+        $env:TESTED_COMMIT = $Value
+        { & $packageBlocks[0] } | Should -Throw '*valid commit SHA*'
+    }
+
+    It 'stops before changing anything when master is not the tested commit' {
+        $otherCommit = Push-OtherCommit
+        Enter-PackageJob
+        { foreach ($block in $packageBlocks) { & $block } } | Should -Throw '*not the tested commit*'
+        (git --git-dir $remotePath rev-parse refs/heads/master) | Should -Be $otherCommit
+        (git ls-remote --tags origin) | Should -BeNullOrEmpty
+    }
+
+    It 'pushes neither commit nor tag when master moves just before the push and the version is <ReleaseVersion>' -ForEach @(
+        @{ ReleaseVersion = '2026.10.23' }
+        # Already in the source, so there is no version commit
+        @{ ReleaseVersion = '2026.08.24' }
+    ) {
+        $env:RELEASE_TAG = $ReleaseVersion
+        Enter-PackageJob
+        foreach ($block in $packageBlocks[0..2]) { & $block }
+        $otherCommit = Push-OtherCommit
+        { & $packageBlocks[3] } | Should -Throw '*Unable to push version commit and tag*'
+        (git --git-dir $remotePath rev-parse refs/heads/master) | Should -Be $otherCommit
+        (git ls-remote --tags origin) | Should -BeNullOrEmpty
     }
 }

@@ -33,6 +33,20 @@ Describe 'Resolve-LanguageFolder' {
     ) {
         Resolve-LanguageFolder -LanguageCode $LanguageCode | Should -Be $Expected
     }
+
+    It 'resolves the Chinese code <LanguageCode> to <Expected>' -ForEach @(
+        @{ LanguageCode = 'zh-HK'; Expected = 'zh-TW' }
+        @{ LanguageCode = 'zh-MO'; Expected = 'zh-TW' }
+        @{ LanguageCode = 'zh-Hant'; Expected = 'zh-TW' }
+        @{ LanguageCode = 'zh-Hant-HK'; Expected = 'zh-TW' }
+        @{ LanguageCode = 'zh-TW'; Expected = 'zh-TW' }
+        @{ LanguageCode = 'zh-SG'; Expected = 'zh-CN' }
+        @{ LanguageCode = 'zh-Hans'; Expected = 'zh-CN' }
+        @{ LanguageCode = 'zh-Hans-HK'; Expected = 'zh-CN' }
+        @{ LanguageCode = 'zh'; Expected = 'zh-CN' }
+    ) {
+        Resolve-LanguageFolder -LanguageCode $LanguageCode -LanguagesPath (Join-Path $PSScriptRoot '..\Config\Languages') | Should -Be $Expected
+    }
 }
 
 Describe 'Import-LanguageFile' {

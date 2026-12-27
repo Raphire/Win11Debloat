@@ -442,6 +442,7 @@ if (-not $script:WingetInstalled) {
 
 # CLI functions
 . "$PSScriptRoot/Scripts/CLI/Wait-ForKeyPress.ps1"
+. "$PSScriptRoot/Scripts/CLI/Show-ConsoleWindow.ps1"
 . "$PSScriptRoot/Scripts/CLI/Show-CliLastUsedSettings.ps1"
 . "$PSScriptRoot/Scripts/CLI/Show-CliDefaultModeAppRemovalOptions.ps1"
 . "$PSScriptRoot/Scripts/CLI/Show-CliDefaultModeOptions.ps1"
@@ -715,6 +716,7 @@ if ($usePreset -or $selectChanges) {
                 Write-Verbose "GUI Failure details: $($_.Exception.ToString())"
                 if ($Silent) { Wait-ForKeyPress -ExitCode 1 }
 
+                Show-ConsoleWindow
                 Write-Host ""
                 Write-Host "Press any key to continue in CLI mode..."
                 $null = [System.Console]::ReadKey()

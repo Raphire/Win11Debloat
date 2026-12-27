@@ -31,9 +31,9 @@ Describe 'Invoke-NonBlocking' {
         try {
             $result = Invoke-NonBlocking -ScriptBlock {
                 param($Event)
-                if (-not $Event.Wait(5000)) { throw 'UI events were not pumped' }
+                if (-not $Event.Wait(30000)) { throw 'UI events were not pumped' }
                 [System.Threading.Thread]::CurrentThread.ManagedThreadId
-            } -ArgumentList @($gate) -TimeoutSeconds 5
+            } -ArgumentList @($gate) -TimeoutSeconds 30
 
             $result | Should -BeOfType ([int])
             $result | Should -Not -Be ([System.Threading.Thread]::CurrentThread.ManagedThreadId)

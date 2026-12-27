@@ -53,6 +53,7 @@ Describe 'Target profile of feature actions' {
         $script:customTemplate = Join-Path $script:testRoot 'custom.bin'
         Set-Content -LiteralPath $script:customTemplate -Value 'custom'
 
+        $script:RegfilesPath = Join-Path $PSScriptRoot '..\Regfiles'
         $script:Params = @{}
         $script:CompletedFeatures = [ordered]@{}
         $script:FeatureFailures = 0
@@ -133,8 +134,6 @@ Describe 'Target profile of feature actions' {
     }
 
     It 'changes both the registry setting and the database block for Store search suggestions' {
-        $script:RegfilesPath = Join-Path $PSScriptRoot '..\Regfiles'
-
         Invoke-FeatureApply -FeatureId 'DisableStoreSearchSuggestions' | Should -BeTrue
         Should -Invoke Import-RegistryFile -Times 1 -Exactly -ParameterFilter { $path -eq 'Disable_Store_Search_Suggestions.reg' }
         Should -Invoke Set-StoreSearchSuggestionsDisabled -Times 1 -Exactly

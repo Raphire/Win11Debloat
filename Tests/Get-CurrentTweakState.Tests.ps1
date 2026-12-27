@@ -118,11 +118,13 @@ Describe 'Test-FeatureApplied - Store search suggestions' {
         @{ Blocked = $false; Setting = 0; Expected = $true }
         @{ Blocked = $false; Setting = 1; Expected = $false }
         @{ Blocked = $false; Setting = $null; Expected = $false }
+        @{ Blocked = $false; Setting = 'missing key'; Expected = $false }
         @{ Blocked = $true; Setting = 0; Expected = $true }
         @{ Blocked = $true; Setting = 1; Expected = $true }
         @{ Blocked = $true; Setting = $null; Expected = $true }
     ) {
-        $key = if ($null -eq $Setting) { New-CurrentStateRegistryKey }
+        $key = if ($Setting -eq 'missing key') { $null }
+        elseif ($null -eq $Setting) { New-CurrentStateRegistryKey }
         else {
             New-CurrentStateRegistryKey -Values @{ IsStoreSuggestionsEnabled = $Setting } -Kinds @{ IsStoreSuggestionsEnabled = [Microsoft.Win32.RegistryValueKind]::DWord }
         }

@@ -34,6 +34,14 @@ Describe 'Resolve-LanguageFolder' {
         Resolve-LanguageFolder -LanguageCode $LanguageCode | Should -Be $Expected
     }
 
+    It 'falls back to en-US for the invalid code <LanguageCode>' -ForEach @(
+        @{ LanguageCode = '*' }
+        @{ LanguageCode = '*-NL' }
+        @{ LanguageCode = 'n?' }
+    ) {
+        Resolve-LanguageFolder -LanguageCode $LanguageCode -LanguagesPath (Join-Path $PSScriptRoot '..\Config\Languages') | Should -Be 'en-US'
+    }
+
     It 'resolves the Chinese code <LanguageCode> to <Expected>' -ForEach @(
         @{ LanguageCode = 'zh-HK'; Expected = 'zh-TW' }
         @{ LanguageCode = 'zh-MO'; Expected = 'zh-TW' }
@@ -71,6 +79,23 @@ Describe 'Import-LanguageFile' {
         $lang = Import-LanguageFile -LanguageCode 'en-US'
 
         $lang.PSObject.Properties['Fallback'] | Should -BeNullOrEmpty
+    }
+
+    Context 'from a folder with brackets in its name' {
+        BeforeAll {
+            $bracketPath = Join-Path $TestDrive 'Win11Debloat [1]'
+            Copy-Item -LiteralPath $script:LanguagesPath -Destination $bracketPath -Recurse
+        }
+
+        It 'loads es-ES for <Case>' -ForEach @(
+            @{ Case = 'an exact match'; LanguageCode = 'es-ES' }
+            @{ Case = 'a language-prefix match'; LanguageCode = 'es-AR' }
+        ) {
+            $lang = Import-LanguageFile -LanguageCode $LanguageCode -LanguagesPath $bracketPath
+
+            $lang.LanguageCode | Should -Be 'es-ES'
+            $lang.Chrome.TitleBarClose | Should -Be 'Cerrar'
+        }
     }
 
     It 'falls back to en-US without warning when the requested language has no folder at all' {

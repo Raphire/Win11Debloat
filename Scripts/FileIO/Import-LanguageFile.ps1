@@ -43,14 +43,17 @@ function Resolve-LanguageFolder {
     )
 
     $exactPath = Join-Path $LanguagesPath $LanguageCode
-    if (Test-Path $exactPath -PathType Container) {
+    if (Test-Path -LiteralPath $exactPath -PathType Container) {
         return $LanguageCode
     }
 
     $languagePrefix = ($LanguageCode -split '-')[0]
+    # The filter below would read * and ? as wildcards and match an unrelated language
+    if ($languagePrefix -match '[*?]') { return 'en-US' }
+
     # Hong Kong and Macau use Traditional Chinese, but the first zh-* folder is Simplified
     $folderFilter = if ($LanguageCode -match '^zh-(Hant|HK|MO)\b') { 'zh-TW' } else { "$languagePrefix-*" }
-    $prefixMatch = Get-ChildItem -Path $LanguagesPath -Directory -Filter $folderFilter -ErrorAction SilentlyContinue | Select-Object -First 1
+    $prefixMatch = Get-ChildItem -LiteralPath $LanguagesPath -Directory -Filter $folderFilter -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($prefixMatch) {
         return $prefixMatch.Name
     }

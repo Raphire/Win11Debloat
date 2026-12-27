@@ -16,30 +16,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  package:
+  # Tests and downloaded modules run here, without write access or GH_TOKEN.
+  test:
     if: github.ref == 'refs/heads/master'
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     permissions:
-      contents: write
+      contents: read
     env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
       RELEASE_TAG: ${{ inputs.tag }}
+    outputs:
+      commit: ${{ steps.checkout.outputs.commit }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: master
           persist-credentials: false
 
-      - name: Update source version
+      - &update-version
+        name: Update source version
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           if ($env:RELEASE_TAG -notmatch '^\d{4}\.\d{2}\.\d{2}(?:-r[1-9]\d*)?$') { throw 'Expected a YYYY.MM.DD tag with an optional -rN revision suffix (positive integer).' }
           $null = [datetime]::ParseExact($env:RELEASE_TAG.Substring(0, 10), 'yyyy.MM.dd', [cultureinfo]::InvariantCulture)
-          gh auth setup-git
-          if ($LASTEXITCODE -ne 0) { throw 'Unable to configure Git authentication.' }
           $existingTag = git ls-remote --tags origin "refs/tags/$env:RELEASE_TAG"
           if ($LASTEXITCODE -ne 0) { throw 'Unable to check release tags.' }
           if ($existingTag) { throw 'This tag already exists. Use a new release version.' }
@@ -56,6 +57,43 @@ jobs:
           $global:LASTEXITCODE = 0
           ./Tools/Run-Tests.ps1 -Bootstrap
           if ($LASTEXITCODE -ne 0) { throw 'Release tests failed.' }
+
+  # Takes only the commit SHA from the test job, never its files, caches or artifacts.
+  package:
+    needs: test
+    if: github.ref == 'refs/heads/master'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      TESTED_COMMIT: ${{ needs.test.outputs.commit }}
+    steps:
+      - name: Check tested commit format
+        shell: powershell
+        run: |
+          if ($env:TESTED_COMMIT -cnotmatch '^[0-9a-f]{40}$') { throw 'The test job did not return a valid commit SHA.' }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.test.outputs.commit }}
+          persist-credentials: false
+
+      # The SHA comes from the less trusted job, so it must still be the current master.
+      - name: Check that master is still the tested commit
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh auth setup-git
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to configure Git authentication.' }
+          $masterRef = git ls-remote origin refs/heads/master
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to check the master branch.' }
+          if ("$masterRef" -cne "$env:TESTED_COMMIT`trefs/heads/master") { throw 'master is not the tested commit. Start the workflow again to test the current master.' }
+
+      - *update-version
 
       - name: Commit version and create release tag
         shell: powershell
@@ -107,5 +145,5 @@ jobs:
           $release = $releaseJson | ConvertFrom-Json
           if (-not $release.isDraft) { throw 'Release was published before preparation finished.' }
           gh release upload $env:RELEASE_TAG release-assets/Win11Debloat.zip release-assets/SHA256SUMS release-assets/Get.ps1
-          if ($LASTEXITCODE -ne 0) { throw 'Upload failed. Finish the draft manually, or remove the unpublished draft and its tag before retrying.' }
+          if ($LASTEXITCODE -ne 0) { throw 'Upload failed. Finish the draft manually, or delete the draft and prepare a new version with an -rN suffix.' }
           "Prepared $env:RELEASE_TAG. Review its three assets, then publish the draft release." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding ascii

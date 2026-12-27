@@ -491,7 +491,13 @@ A new language is its own pull request, not something bundled with unrelated cha
 
 3. **Add the language's plural rule**. Strings using the `_one`/`_other` suffix convention (see `AppsSelectedCount_one` in `en-US/Chrome.json`) need a matching `case` in `Get-PluralCategory` (`Scripts/FileIO/Import-LanguageFile.ps1`), keyed by language prefix (`'nl'`). Several languages share English's rule, singular at exactly 1, plural otherwise, and can reuse it as-is. Others need more categories: CLDR defines `zero`/`one`/`two`/`few`/`many`/`other`. Match your key suffixes to whatever categories your language's rule actually uses.
 
-4. **Check your coverage**. Dot-source `Scripts/FileIO/Import-LanguageFile.ps1` and run `Test-LanguageKeyCoverage -LanguageCode '<culture-code>'` to diff your key set against `en-US`. Check `ResolvedLanguageCode` matches the folder you meant to test, `MissingKeys` is the same fallback-eligible gap from step 2, fine to leave for later, and `ExtraKeys` usually means a typo'd key name that nothing will ever look up.
+4. **Check your keys**. Compare your language with `en-US`:
+
+   ```powershell
+   .\Tools\Report-LanguageKeys.ps1 -LanguageCode 'nl-NL'
+   ```
+
+   Missing keys have no translation yet. The GUI shows the English text for them, so you can add them later. Extra keys are never used, usually because of a typo in the key name or a plural suffix that your language's rule doesn't return. If the report says `could not load all catalogs`, check the folder name and the four files.
 
 5. **Test it**. Run `.\Win11Debloat.ps1 -Language '<culture-code>'` to launch the GUI in that language regardless of your Windows display language, and click through every tab, dialog, and tooltip.
 

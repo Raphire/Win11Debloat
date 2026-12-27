@@ -19,7 +19,8 @@ function Get-UiPreferences {
         try {
             $saved = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
             if ($saved.Theme -in @('Auto', 'Light', 'Dark')) { $preferences.Theme = $saved.Theme }
-            if ($saved.Language -eq 'Auto' -or $saved.Language -match '^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})+$') {
+            # With Turkish regional settings, -match does not accept the I in it-IT.
+            if ($saved.Language -eq 'Auto' -or $saved.Language -cmatch '^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})+$') {
                 $preferences.Language = $saved.Language
             }
         }

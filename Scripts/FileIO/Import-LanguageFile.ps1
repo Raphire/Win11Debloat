@@ -323,8 +323,8 @@ function Get-GroupValueTranslation {
         Chrome.json keys are already flat and are used as-is. Features/UiGroups/Categories/Apps
         keys are one level deeper (EntryId -> {Field: value}), so each field becomes its own
         "Section.EntryId.Field" path (e.g. "Features.DisableTelemetry.Label"). UiGroups' nested
-        Values map becomes "UiGroups.GroupId.Values.FeatureId". Used by Test-LanguageKeyCoverage
-        to diff one language's key set against another's.
+        Values map becomes "UiGroups.GroupId.Values.FeatureId". Used by Get-LanguageKeyReport in
+        Tools to diff one language's key set against another's.
 #>
 function Get-LanguageKeyPaths {
     param(
@@ -369,53 +369,6 @@ function Get-LanguageKeyPaths {
     }
 
     return @($paths | Sort-Object -Unique)
-}
-
-<#
-    .SYNOPSIS
-        Diffs a language's key set against a baseline language, reporting missing and extra keys.
-
-    .DESCRIPTION
-        Loads both languages fresh from disk (independent of any already-cached $script:Lang),
-        flattens each with Get-LanguageKeyPaths, and compares the two sets. Intended to run
-        against en-US as the baseline; useful today (catches a key present in one en-US file but
-        not another) and becomes the real translation-completeness check once non-English
-        language folders are contributed.
-
-    .OUTPUTS
-        PSCustomObject with ResolvedLanguageCode (the folder actually compared, after the same
-        exact/prefix/en-US resolution Import-LanguageFile applies), MissingKeys (present in
-        Baseline, absent from LanguageCode), and ExtraKeys (present in LanguageCode, absent from
-        Baseline) properties, the latter two sorted arrays.
-#>
-function Test-LanguageKeyCoverage {
-    param(
-        [Parameter(Mandatory)]
-        [string]$LanguageCode,
-        [string]$BaselineLanguageCode = 'en-US',
-        [string]$LanguagesPath = $script:LanguagesPath
-    )
-
-    $resolvedLanguageCode = Resolve-LanguageFolder -LanguageCode $LanguageCode -LanguagesPath $LanguagesPath
-    $baseline = Import-LanguageContent -LanguageFolder $BaselineLanguageCode -LanguagesPath $LanguagesPath
-    $target = Import-LanguageContent -LanguageFolder $resolvedLanguageCode -LanguagesPath $LanguagesPath
-
-    if (-not $baseline -or -not $target) {
-        Write-Error "Unable to load language content for coverage comparison ('$BaselineLanguageCode' vs '$resolvedLanguageCode')."
-        return $null
-    }
-
-    $baselineKeys = [System.Collections.Generic.HashSet[string]]::new([string[]](Get-LanguageKeyPaths -Lang $baseline))
-    $targetKeys = [System.Collections.Generic.HashSet[string]]::new([string[]](Get-LanguageKeyPaths -Lang $target))
-
-    $missingKeys = @($baselineKeys | Where-Object { -not $targetKeys.Contains($_) } | Sort-Object)
-    $extraKeys = @($targetKeys | Where-Object { -not $baselineKeys.Contains($_) } | Sort-Object)
-
-    return [PSCustomObject]@{
-        ResolvedLanguageCode = $resolvedLanguageCode
-        MissingKeys          = $missingKeys
-        ExtraKeys            = $extraKeys
-    }
 }
 
 <#

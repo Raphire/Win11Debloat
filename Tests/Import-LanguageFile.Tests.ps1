@@ -311,43 +311,6 @@ Describe 'Get-Translation' {
     }
 }
 
-Describe 'Test-LanguageKeyCoverage' {
-    It 'reports no missing or extra keys when a language is compared against itself' {
-        $coverage = Test-LanguageKeyCoverage -LanguageCode 'en-US'
-
-        $coverage.MissingKeys | Should -BeNullOrEmpty
-        $coverage.ExtraKeys | Should -BeNullOrEmpty
-    }
-
-    It 'flags every key missing from a partially translated language' {
-        $coverage = Test-LanguageKeyCoverage -LanguageCode 'es-ES'
-
-        $coverage.MissingKeys | Should -Contain 'TitleBarOptions'
-        $coverage.MissingKeys | Should -Contain 'AppsSelectedCount_one'
-        $coverage.MissingKeys | Should -Contain 'AppsSelectedCount_other'
-        $coverage.MissingKeys | Should -Contain 'Features.DisableTelemetry.Label'
-        $coverage.MissingKeys | Should -Contain 'Features.DisableTelemetry.ToolTip'
-        $coverage.MissingKeys | Should -Contain 'UiGroups.SearchIcon.Label'
-        $coverage.MissingKeys | Should -Contain 'Categories.PrivacySuggestedContent.Label'
-        $coverage.MissingKeys | Should -Contain 'Apps.TestApp.One.FriendlyName'
-        $coverage.MissingKeys | Should -Contain 'Apps.TestApp.One.Description'
-        $coverage.ExtraKeys | Should -BeNullOrEmpty
-    }
-
-    It 'does not flag a key the target language already has' {
-        $coverage = Test-LanguageKeyCoverage -LanguageCode 'es-ES'
-
-        $coverage.MissingKeys | Should -Not -Contain 'TitleBarClose'
-    }
-
-    It 'resolves a regional variant to its language-prefix match instead of erroring' {
-        $coverage = Test-LanguageKeyCoverage -LanguageCode 'es-AR'
-
-        $coverage.ResolvedLanguageCode | Should -Be 'es-ES'
-        $coverage.MissingKeys | Should -Contain 'TitleBarOptions'
-    }
-}
-
 Describe 'ConvertTo-LocalizedXaml' {
     BeforeAll {
         $script:EnLang = Import-LanguageFile -LanguageCode 'en-US'

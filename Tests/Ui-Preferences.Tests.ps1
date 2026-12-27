@@ -162,6 +162,17 @@ Describe 'UI preference persistence and theme resolution' {
         $result.Theme | Should -Be 'Dark'
         $result.Language | Should -Be 'pt-BR'
     }
+    It 'keeps a saved language with an I when Windows uses Turkish regional settings' {
+        Save-UiPreferences -Preferences @{Theme='Dark'; Language='it-IT'} -Path "$TestDrive/turkish.json"
+
+        # PowerShell caches the compiled pattern for the first culture that uses it, so this needs a new process.
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -Command {
+            param($preferencesScript, $preferencesFile)
+            [Threading.Thread]::CurrentThread.CurrentCulture = 'tr-TR'
+            . $preferencesScript
+            (Get-UiPreferences -Path $preferencesFile).Language
+        } -Args "$script:RepoRoot/Scripts/GUI/Ui-Preferences.ps1", "$TestDrive/turkish.json" | Should -Be 'it-IT'
+    }
     It 'ignores unsupported preferences' {
         '{"Theme":"Unknown","Language":"../other"}' | Set-Content "$TestDrive/invalid.json"
         $result = Get-UiPreferences -Path "$TestDrive/invalid.json"

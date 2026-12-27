@@ -196,7 +196,7 @@ Describe 'Remove-SelectedApps' {
         $script:AppRemovalIssues[$App] | Should -Be $Status
     }
 
-    It 'records an app as unverified when WinGet is not installed' {
+    It 'records a failed direct uninstall when WinGet is not installed' {
         $script:WingetInstalled = $false
         Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
         Mock Remove-WinGetApp { & $script:RealRemoveWinGetApp -app $app }
@@ -204,7 +204,7 @@ Describe 'Remove-SelectedApps' {
 
         Remove-SelectedApps -appsList @('XP9CXNGPPJ97XX') | Should -BeFalse
 
-        $script:AppRemovalIssues['XP9CXNGPPJ97XX'] | Should -Be 'Unverified'
+        $script:AppRemovalIssues['XP9CXNGPPJ97XX'] | Should -Be 'Failed'
     }
 
     It 'counts no failure for the Store ID of Edge when <Case>' -ForEach @(
@@ -259,6 +259,24 @@ Describe 'Remove-SelectedApps' {
 
         $script:AppRemovalIssues['One.App'] | Should -Be $Status
         Should -Invoke Test-AppInWingetList -Times 0 -Exactly
+    }
+
+    It 'records <Status> when a shortened ID <Case> and the WinGet command exits with <ExitCode>' -ForEach @(
+        @{ Case = 'could be the app'; Id = 'MSIX\One.A'; ExitCode = -1978335184; Status = 'Failed' }
+        @{ Case = 'could be the app'; Id = 'MSIX\One.A'; ExitCode = 0; Status = 'Unverified' }
+        @{ Case = 'is another app'; Id = 'MSIX\Other.A'; ExitCode = 0; Status = $null }
+        @{ Case = 'of another app ends in punctuation'; Id = 'ARP\Machine\X64\Other - en-'; ExitCode = -1978335184; Status = $null }
+    ) {
+        $script:shortId = $Id + [char]0x2026
+        $script:exitCode = $ExitCode
+        Mock Get-AppRemovalFunction { 'Remove-WinGetApp' }
+        Mock Remove-WinGetApp { & $script:RealRemoveWinGetApp -app $app }
+        Mock Invoke-NonBlocking { [PSCustomObject]@{ ExitCode = $script:exitCode; Output = @() } }
+        Mock Get-WingetInstalledApps { return ,@([PSCustomObject]@{ Id = $script:shortId }) }
+
+        Remove-SelectedApps -appsList @('One.App') | Should -Be ($null -eq $Status)
+
+        $script:AppRemovalIssues['One.App'] | Should -Be $Status
     }
 
     It 'clears successful Appx retries for <Target> without losing failures from other batches' -ForEach @(
@@ -621,7 +639,7 @@ Describe 'Remove-WinGetApp' {
     It 'reports unavailable winget without invoking or scheduling removal' {
         $script:WingetInstalled = $false
         $outcome = Remove-WinGetApp -app 'One.App'
-        $outcome.Failed | Should -BeFalse
+        $outcome.CommandFailed | Should -BeTrue
         $outcome.NeedsWinGetVerification | Should -BeTrue
         Should -Invoke Invoke-NonBlocking -Times 0 -Exactly
         Should -Invoke Set-RunOnceWingetTask -Times 0 -Exactly

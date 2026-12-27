@@ -38,3 +38,29 @@ Describe 'Test-AppInWingetList' {
         Test-AppInWingetList -appId $AppId -InstalledList $list | Should -BeFalse
     }
 }
+
+Describe 'Test-AppInShortenedWingetId' {
+    It 'returns <Expected> for <AppId> when the ID is <Id>' -ForEach @(
+        @{ Id = 'MSIX\Microsoft.Ed~'; AppId = 'Microsoft.Edge'; Expected = $true }
+        @{ Id = 'MSIX\Contoso.Flip~'; AppId = 'Flipboard'; Expected = $true }
+        @{ Id = 'ARP\Machine\X86\~'; AppId = 'Microsoft.Edge'; Expected = $true }
+        @{ Id = 'Microsoft.Ed~'; AppId = 'Microsoft.Edge'; Expected = $true }
+        @{ Id = 'Contoso.Micro~'; AppId = 'Microsoft.Edge'; Expected = $false }
+        @{ Id = 'Microsoft.Edge~'; AppId = 'Microsoft.Edge'; Expected = $false }
+        @{ Id = 'MSIX\Microsoft.MicrosoftSolitaire~'; AppId = 'Microsoft.Edge'; Expected = $false }
+        @{ Id = 'MSIX\Contoso.Notes_1.0.~'; AppId = 'Microsoft.Edge'; Expected = $false }
+        @{ Id = 'ARP\Machine\X64\{1A2B3C4D-~'; AppId = 'Microsoft.Edge'; Expected = $false }
+        @{ Id = 'ARP\Machine\X64\O365BusinessRetail - en-~'; AppId = 'Microsoft.Edge'; Expected = $false }
+        @{ Id = 'ARP\Machine\X64\Notepad++ (~'; AppId = 'Microsoft.Edge'; Expected = $false }
+        @{ Id = 'MSIX\Contoso.Runtime.~'; AppId = 'Microsoft.Edge'; Expected = $false }
+        @{ Id = 'MSIX\Contoso.Runtime.M~'; AppId = 'Microsoft.Edge'; Expected = $false }
+        @{ Id = 'ARP\Machine\X64\Steam A~'; AppId = 'ARP\Machine\X86\Microsoft Copilot'; Expected = $false }
+        @{ Id = 'ARP\Machine\X64\Contoso App 1.0 (x~'; AppId = 'XP9CXNGPPJ97XX'; Expected = $false }
+        @{ Id = 'ARP\Machine\X86\Micro~'; AppId = 'ARP\Machine\X86\Microsoft Copilot'; Expected = $true }
+        @{ Id = 'MSIX\Microsoft.~'; AppId = 'Microsoft.Edge'; Expected = $true }
+        @{ Id = 'Microsoft.Ed'; AppId = 'Microsoft.Edge'; Expected = $false }
+    ) {
+        $list = @([PSCustomObject]@{ Id = $Id.Replace('~', [string][char]0x2026) })
+        Test-AppInShortenedWingetId -appId $AppId -InstalledList $list | Should -Be $Expected
+    }
+}

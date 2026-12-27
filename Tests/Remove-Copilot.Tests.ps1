@@ -133,15 +133,41 @@ Describe 'Copilot removal in a run' {
         $script:AppRemovalFailures | Should -Be 1
     }
 
-    It 'reports one unverified app when WinGet is not installed' {
+    It 'counts <Failures> failures without WinGet when desktop Copilot is <Case>' -ForEach @(
+        @{ Case = 'absent'; Lookup = { throw [System.Management.Automation.ItemNotFoundException]::new() }; Failures = 0 }
+        @{ Case = 'installed'; Lookup = { [PSCustomObject]@{} }; Failures = 1 }
+        @{ Case = 'unknown'; Lookup = { throw 'Access denied' }; Failures = 1 }
+    ) {
         $script:WingetInstalled = $false
+        Mock Get-Item $Lookup
+
+        Invoke-AllChanges
+
+        $script:AppRemovalFailures | Should -Be $Failures
+        $script:FeatureFailures | Should -Be 0
+        $script:AppRemovalVerificationUnavailable | Should -BeFalse
+        Should -Invoke Remove-AppxApp -Times 1 -Exactly
+        Should -Invoke Write-Error -Times $Failures -Exactly
+        Should -Invoke Get-Item -Times 1 -Exactly -ParameterFilter { $LiteralPath -like 'HKLM:\SOFTWARE*\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Copilot' }
+    }
+
+    It 'handles a named <Case> without WinGet when desktop Copilot is absent' -ForEach @(
+        @{ Case = 'current user'; Target = 'EXAMPLE\Alice'; Lookups = 1; Scheduled = 0 }
+        @{ Case = 'other user'; Target = 'EXAMPLE\Bob'; Lookups = 0; Scheduled = 1 }
+    ) {
+        $script:WingetInstalled = $false
+        $script:namedTarget = $Target
+        Mock Get-TargetUserForAppRemoval { $script:namedTarget }
+        Mock Resolve-UserSid { [Security.Principal.WindowsIdentity]::GetCurrent().User.Value } -ParameterFilter { $UserName -eq 'EXAMPLE\Alice' }
+        Mock Get-Item { throw [System.Management.Automation.ItemNotFoundException]::new() }
 
         Invoke-AllChanges
 
         $script:AppRemovalFailures | Should -Be 0
-        $script:AppRemovalVerificationUnavailable | Should -BeTrue
-        Should -Invoke Remove-AppxApp -Times 1 -Exactly
-        Should -Invoke Write-Error -Times 1 -Exactly
+        $script:FeatureFailures | Should -Be 0
+        $script:AppRemovalVerificationUnavailable | Should -BeFalse
+        Should -Invoke Get-Item -Times $Lookups -Exactly
+        Should -Invoke Set-RunOnceWingetTask -Times $Scheduled -Exactly
     }
 
     It 'schedules only the local ID with -<Option> when <Case>' -ForEach @(

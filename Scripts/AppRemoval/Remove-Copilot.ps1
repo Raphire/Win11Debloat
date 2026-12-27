@@ -11,6 +11,9 @@
         that ID is scheduled for a sign-in too: Windows runs all scheduled uninstalls at the same time, so
         a second one would only show a second admin prompt.
 
+        When WinGet is missing, a direct removal of the desktop version only fails if its uninstall
+        entry exists or cannot be checked.
+
     .PARAMETER app
         One of the Copilot package IDs from Apps.json.
 
@@ -34,6 +37,22 @@ function Remove-Copilot {
     if ($app -eq $storeId) {
         if ($script:WingetInstalled) { $null = Remove-WinGetApp -app $app -targetUser $targetUser -SkipScheduling }
         return (New-AppRemovalOutcome -AppId $app)
+    }
+
+    # The default selection includes the desktop ID even on PCs without desktop Copilot.
+    # Its ARP ID names the machine-wide 32-bit uninstall key. Only skip a confirmed absence.
+    if (-not $script:WingetInstalled -and -not $script:Params.ContainsKey('User') -and
+        -not $script:Params.ContainsKey('Sysprep') -and -not (Get-RunOnceWingetTarget -targetUser $targetUser).IsOtherUser) {
+        $software = if ([Environment]::Is64BitProcess) { 'SOFTWARE\WOW6432Node' } else { 'SOFTWARE' }
+        try {
+            $null = Get-Item -LiteralPath "HKLM:\$software\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Copilot" -ErrorAction Stop
+        }
+        catch [System.Management.Automation.ItemNotFoundException] {
+            return (New-AppRemovalOutcome -AppId $app)
+        }
+        catch {
+            Write-Verbose "Could not check the desktop Copilot uninstall entry: $_"
+        }
     }
 
     # The outcome is the last value, so stray output cannot get in the way of changing it.

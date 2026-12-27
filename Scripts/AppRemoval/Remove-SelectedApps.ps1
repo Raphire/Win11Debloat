@@ -109,7 +109,9 @@ function Remove-SelectedApps {
             if ($null -ne $postRemovalList) {
                 foreach ($removal in $unverifiedRemovals) {
                     if (-not ($removal.InstalledIds | Where-Object { Test-AppInWingetList -appId $_ -InstalledList $postRemovalList })) {
-                        if (-not $removal.Failed -and -not $removal.AbsenceInconclusive) { $batchIssues.Remove($removal.AppId) }
+                        # A shortened ID can hide the app, so the command result stands in that case.
+                        $mayBeShortened = $removal.InstalledIds | Where-Object { Test-AppInShortenedWingetId -appId $_ -InstalledList $postRemovalList }
+                        if (-not $removal.Failed -and -not $removal.AbsenceInconclusive -and -not $mayBeShortened) { $batchIssues.Remove($removal.AppId) }
                         continue
                     }
 
@@ -269,7 +271,7 @@ function Remove-WinGetApp {
 
     if (-not $script:WingetInstalled -and -not $targetsOtherProfile) {
         Write-Error "WinGet is either not installed or is outdated; $app could not be removed"
-        return (New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true)
+        return (New-AppRemovalOutcome -AppId $app -NeedsWinGetVerification $true -CommandFailed $true)
     }
 
     $uninstallCommandSucceeded = $true

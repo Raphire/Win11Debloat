@@ -10,13 +10,19 @@
     .PARAMETER AppId
     The app ID to match (e.g. 'Microsoft.WindowsTerminal').
 
+    .PARAMETER WingetLocalId
+    Do not match a dotted ID before another dot, e.g. Microsoft.Edge in Microsoft.Edge.GameAssist.
+
     .OUTPUTS
-    System.String.
+    System.Text.RegularExpressions.Regex.
 #>
 function Get-AppIdPattern {
-    param([string]$AppId)
+    param([string]$AppId, [switch]$WingetLocalId)
 
-    return '(?<![a-zA-Z0-9])' + [regex]::Escape($AppId) + '(?![a-zA-Z0-9])'
+    $pattern = '(?<![a-zA-Z0-9])' + [regex]::Escape($AppId) + '(?![a-zA-Z0-9])'
+    if ($WingetLocalId -and $AppId.Contains('.')) { $pattern += '(?!\.)' }
+
+    return [regex]::new($pattern, 'IgnoreCase, CultureInvariant')
 }
 
 <#
@@ -55,10 +61,7 @@ function Test-AppInWingetList {
     }
 
     # Only local IDs contain a backslash
-    $idPattern = Get-AppIdPattern $appId
-    # An ID with a dot already has the app name after the publisher, so another dot starts the name of
-    # another app: 'Microsoft.Edge' is not 'Microsoft.Edge.GameAssist'.
-    if ($appId.Contains('.')) { $idPattern += '(?!\.)' }
+    $idPattern = Get-AppIdPattern $appId -WingetLocalId
 
     foreach ($entry in $list) {
         if ($entry.Id -like '*\*' -and $entry.Id -match $idPattern) {

@@ -412,7 +412,6 @@ function Remove-AppxApp {
         [string]$targetUser = (Get-TargetUserForAppRemoval)
     )
 
-    # The ID is searched as '*ID*', so a blank or wildcard ID would remove every package.
     if ([string]::IsNullOrWhiteSpace($app) -or [WildcardPattern]::ContainsWildcardCharacters($app)) {
         Write-Error "Unable to remove '$app' via Appx: the app ID is blank or contains wildcard characters."
         return (New-AppRemovalOutcome -AppId $app -Failed $true)
@@ -427,12 +426,12 @@ function Remove-AppxApp {
 
     try {
         $removalResult = Invoke-NonBlocking -ScriptBlock {
-            param($appId, $idPattern, $target, $isWindows10)
+            param($idPattern, $target, $isWindows10)
 
             $removalErrors = @()
             $ignoredRemovalMessages = [System.Collections.Generic.List[string]]::new()
             $verificationWarnings = [System.Collections.Generic.List[string]]::new()
-            $getPackageParams = @{ Name = "*$appId*"; ErrorAction = 'Continue'; ErrorVariable = '+removalErrors' }
+            $getPackageParams = @{ ErrorAction = 'Continue'; ErrorVariable = '+removalErrors' }
             $removePackageParams = @{ ErrorAction = 'Stop' }
 
             # Windows 10 can report file-not-found after successfully removing an Appx package.
@@ -479,8 +478,8 @@ function Remove-AppxApp {
                 }
             }
 
-            # The name search also finds other apps that contain the ID, such as preview versions.
-            foreach ($package in @(Get-AppxPackage @getPackageParams | Where-Object { $_.PackageFullName -match $idPattern })) {
+            # Get-AppxPackage -Name uses regional casing, so match the name with the invariant regex instead.
+            foreach ($package in @(Get-AppxPackage @getPackageParams | Where-Object { $_.Name -match $idPattern })) {
                 $removePackageParams.Package = $package.PackageFullName
                 try {
                     $null = Remove-AppxPackage @removePackageParams
@@ -517,7 +516,7 @@ function Remove-AppxApp {
                 IgnoredRemovalMessages = $ignoredRemovalMessages.ToArray()
                 VerificationWarnings = $verificationWarnings.ToArray()
             }
-        } -ArgumentList @($app, $idPattern, $targetUser, $isWindows10)
+        } -ArgumentList @($idPattern, $targetUser, $isWindows10)
     }
     catch {
         Write-Error "Unable to remove $app via Appx: $_"

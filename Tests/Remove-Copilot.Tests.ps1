@@ -2,7 +2,7 @@ BeforeAll {
     $repoRoot = Join-Path $PSScriptRoot '..'
     foreach ($file in @(
         'AppRemoval\Get-PrimaryAppId', 'AppRemoval\Test-AppInWingetList', 'AppRemoval\Test-ChromiumUninstallSuccess', 'AppRemoval\Remove-SelectedApps',
-        'AppRemoval\Remove-Copilot', 'Helpers\Windows-BuildHelpers', 'Helpers\Get-RebootFeatureLabels', 'Features\Backup-RegistryFeatureSelection',
+        'AppRemoval\Remove-Copilot', 'Helpers\Windows-BuildHelpers', 'Helpers\Get-TweakAppRemovalSummary', 'Helpers\Get-RebootFeatureLabels', 'Features\Backup-RegistryFeatureSelection',
         'Features\Feature-Actions', 'Features\Invoke-Changes'
     )) {
         . (Join-Path $repoRoot "Scripts\$file.ps1")
@@ -63,6 +63,19 @@ Describe 'Copilot removal in a run' {
         Should -Invoke Invoke-NonBlocking -Times 2 -Exactly
         Should -Invoke Invoke-NonBlocking -Times 1 -Exactly -ParameterFilter { $ArgumentList -eq 'XP9CXNGPPJ97XX' }
         Should -Invoke Invoke-NonBlocking -Times 1 -Exactly -ParameterFilter { $ArgumentList -eq 'ARP\Machine\X86\Microsoft Copilot' }
+    }
+
+    It 'reports Copilot as one app in the log and progress' {
+        $progress = [System.Collections.Generic.List[string]]::new()
+        $script:ApplySubStepCallback = { param($Text, $Index, $Count) $progress.Add("$Index/$Count") }
+
+        Invoke-AllChanges
+        $progress.Count | Should -Be 0
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -eq '1 app selected for removal' }
+
+        Mock Generate-AppsList { @('XP9CXNGPPJ97XX', 'Microsoft.Copilot', 'ARP\Machine\X86\Microsoft Copilot', 'One.App') }
+        Invoke-AllChanges
+        $progress | Select-Object -Unique | Should -Be @('1/2', '2/2')
     }
 
     It 'reports success when Copilot is gone and <Case>' -ForEach @(

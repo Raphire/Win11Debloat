@@ -267,8 +267,9 @@
   "AppSelectionStatusSelected_one": "{0} app selected for removal",
   "AppSelectionStatusSelected_other": "{0} apps selected for removal",
   "AppRemovalScopeDescriptionAllUsers": "Apps will be removed for all users and from the Windows image to prevent reinstallation for new users.",
-  "AppRemovalScopeDescriptionCurrentUser": "Apps will only be removed for the current user.",
-  "AppRemovalScopeDescriptionTargetUser": "Apps will only be removed for the specified target user.",
+  "AppRemovalScopeDescriptionCurrentUser": "Apps selected on the App Removal tab will be removed only for the current user.",
+  "AppRemovalScopeDescriptionTargetUser": "Apps selected on the App Removal tab will be removed only for the specified user.",
+  "DeployTweakAppsAllUsers": "The selected tweaks remove these apps for all users: {0}",
 
   "TweaksCategoryHelpTooltip": "Open the wiki for more info on '{0}' tweaks",
   "TweaksOptionNoChange": "No Change",

@@ -20,3 +20,23 @@ function Get-PrimaryAppId {
     }
     return $AppId
 }
+
+<#
+    .SYNOPSIS
+    Returns one ID per app, for counting and listing apps that have several package IDs.
+
+    .PARAMETER AppIds
+    The package identifiers, which can include several for the same app.
+
+    .OUTPUTS
+    System.String[]. The first package ID of each app, or an empty array.
+#>
+function Get-UniqueAppIds {
+    param([string[]]$AppIds)
+
+    if (-not $AppIds) { return @() }
+
+    # Loads the aliases that Get-PrimaryAppId uses
+    $null = Get-AppRemovalFunction $AppIds[0]
+    return @($AppIds | ForEach-Object { Get-PrimaryAppId $_ } | Select-Object -Unique)
+}

@@ -43,7 +43,9 @@ function Remove-SelectedApps {
     }
 
     $appCount = @($appsList).Count
-    $appIndex = 0
+    # Report progress per app, because an app can have several IDs
+    $uniqueAppCount = @(Get-UniqueAppIds $appsList).Count
+    $startedApps = @{}
 
     $unverifiedRemovals = @()
     $batchIssues = @{}
@@ -57,10 +59,10 @@ function Remove-SelectedApps {
         Foreach ($app in $appsList) {
             if ($script:CancelRequested) { return $false }
 
-            $appIndex++
+            $startedApps[(Get-PrimaryAppId $app)] = $true
 
-            if ($script:ApplySubStepCallback -and $appCount -gt 1) {
-                & $script:ApplySubStepCallback (Get-Translation -Key 'RemovingAppsSubStep' -FormatArgs @($appIndex, $appCount)) $appIndex $appCount
+            if ($script:ApplySubStepCallback -and $uniqueAppCount -gt 1) {
+                & $script:ApplySubStepCallback (Get-Translation -Key 'RemovingAppsSubStep' -FormatArgs @($startedApps.Count, $uniqueAppCount)) $startedApps.Count $uniqueAppCount
             }
 
             if ($script:WingetDeferredRemovals.ContainsKey($app)) {

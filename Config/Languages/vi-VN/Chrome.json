@@ -260,8 +260,9 @@
 
   "AppSelectionStatusSelected_other": "Đã chọn gỡ {0} ứng dụng",
   "AppRemovalScopeDescriptionAllUsers": "Ứng dụng sẽ bị gỡ cho tất cả người dùng và khỏi tệp ảnh Windows để ngăn tự cài lại cho người dùng mới.",
-  "AppRemovalScopeDescriptionCurrentUser": "Ứng dụng sẽ chỉ bị gỡ cho người dùng hiện tại.",
-  "AppRemovalScopeDescriptionTargetUser": "Ứng dụng sẽ chỉ bị gỡ cho người dùng mục tiêu đã chỉ định.",
+  "AppRemovalScopeDescriptionCurrentUser": "Các ứng dụng được chọn trên thẻ \"Gỡ ứng dụng\" sẽ chỉ bị gỡ khỏi tài khoản của người dùng hiện tại.",
+  "AppRemovalScopeDescriptionTargetUser": "Các ứng dụng được chọn trên thẻ \"Gỡ ứng dụng\" sẽ chỉ bị gỡ khỏi tài khoản của người dùng được chỉ định.",
+  "DeployTweakAppsAllUsers": "Khi áp dụng các tinh chỉnh đã chọn, các ứng dụng sau sẽ bị gỡ cho tất cả người dùng: {0}",
 
   "TweaksCategoryHelpTooltip": "Mở wiki để xem thêm thông tin về tinh chỉnh '{0}'",
   "TweaksOptionNoChange": "Không thay đổi",

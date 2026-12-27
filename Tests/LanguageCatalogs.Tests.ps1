@@ -46,6 +46,12 @@ Describe 'Shipped language catalogs: <LanguageCode>' -ForEach $languageCases {
         }
     }
 
+    It 'names the App Removal tab in the scope descriptions, which are shown on another tab' {
+        foreach ($key in 'AppRemovalScopeDescriptionCurrentUser', 'AppRemovalScopeDescriptionTargetUser') {
+            $translationValues["Chrome.$key"].Contains($translationValues['Chrome.AppRemovalTabHeader']) | Should -BeTrue -Because $key
+        }
+    }
+
     It 'is discoverable and loads all required catalogs without falling back' {
         @(Get-AvailableLanguageFolders -LanguagesPath $script:LanguagesPath | Select-Object -ExpandProperty Name) |
             Should -Contain $LanguageCode

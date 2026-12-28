@@ -233,9 +233,10 @@ try {
     Write-Output ""
     Write-Output "> Unpacking..."
 
-    # Unzip archive to Win11Debloat folder. Expand-Archive takes about 5 seconds for this many small files.
-    Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction Stop
-    [System.IO.Compression.ZipFile]::ExtractToDirectory($tempArchivePath, $tempWorkPath)
+    # Unzip archive to Win11Debloat folder. Expand-Archive reads the destination as a wildcard pattern, so the folder has
+    # to exist and its path has to be escaped.
+    New-Item -ItemType Directory -Path $tempWorkPath -Force -ErrorAction Stop | Out-Null
+    Expand-Archive -LiteralPath $tempArchivePath -DestinationPath ([WildcardPattern]::Escape($tempWorkPath)) -ErrorAction Stop
 
     # Move files out of the versioned folder in the archive
     Get-ChildItem -LiteralPath $tempWorkPath -Filter 'Win11Debloat-*' -Directory -ErrorAction Stop |

@@ -59,7 +59,7 @@ function Write-FeatureHeader {
 
 <#
     .SYNOPSIS
-        Applies RemoveApps: removes the apps selected through the Apps parameter.
+        Uninstalls the selected applications for the specified users.
 
     .DESCRIPTION
         Leaves out the apps that another selected feature removes for all users, so that no app is
@@ -91,7 +91,7 @@ function Remove-UserSelectedApps {
 
 <#
     .SYNOPSIS
-        Applies ForceRemoveEdge.
+        Forcefully uninstalls Microsoft Edge.
 #>
 function Remove-EdgeForcefully {
     Write-FeatureHeader -FeatureId 'ForceRemoveEdge'
@@ -100,7 +100,7 @@ function Remove-EdgeForcefully {
 
 <#
     .SYNOPSIS
-        Applies DisableWidgets, before the widget packages in its RemoveApps list are removed.
+        Stops running Windows Widgets processes before uninstalling the associated applications.
 
     .DESCRIPTION
         Stops the processes that run from the folder of a widget package.
@@ -119,7 +119,7 @@ function Stop-WidgetProcesses {
 
 <#
     .SYNOPSIS
-        Applies EnableNumLock.
+        Enables Num Lock at startup for the selected user and on the Windows sign-in screen.
 #>
 function Enable-NumLockAtStartup {
     Write-FeatureHeader -FeatureId 'EnableNumLock'
@@ -128,7 +128,7 @@ function Enable-NumLockAtStartup {
 
 <#
     .SYNOPSIS
-        Applies DisableNumLock.
+        Disables Num Lock at startup for the selected user and on the Windows sign-in screen.
 #>
 function Disable-NumLockAtStartup {
     Write-FeatureHeader -FeatureId 'DisableNumLock'
@@ -137,7 +137,7 @@ function Disable-NumLockAtStartup {
 
 <#
     .SYNOPSIS
-        Applies EnableWindowsSandbox.
+        Enables Windows Sandbox.
 #>
 function Enable-WindowsSandbox {
     Write-FeatureHeader -FeatureId 'EnableWindowsSandbox'
@@ -146,7 +146,7 @@ function Enable-WindowsSandbox {
 
 <#
     .SYNOPSIS
-        Undoes EnableWindowsSandbox.
+        Disables Windows Sandbox.
 #>
 function Disable-WindowsSandbox {
     Write-FeatureHeader -FeatureId 'EnableWindowsSandbox' -Field 'ApplyUndoText'
@@ -155,7 +155,7 @@ function Disable-WindowsSandbox {
 
 <#
     .SYNOPSIS
-        Applies EnableWindowsSubsystemForLinux.
+        Enables Windows Subsystem for Linux and Virtual Machine Platform.
 #>
 function Enable-WindowsSubsystemForLinux {
     Write-FeatureHeader -FeatureId 'EnableWindowsSubsystemForLinux'
@@ -165,7 +165,7 @@ function Enable-WindowsSubsystemForLinux {
 
 <#
     .SYNOPSIS
-        Undoes EnableWindowsSubsystemForLinux.
+        Disables Windows Subsystem for Linux and Virtual Machine Platform.
 #>
 function Disable-WindowsSubsystemForLinux {
     Write-FeatureHeader -FeatureId 'EnableWindowsSubsystemForLinux' -Field 'ApplyUndoText'
@@ -175,7 +175,7 @@ function Disable-WindowsSubsystemForLinux {
 
 <#
     .SYNOPSIS
-        Applies ClearStart: replaces the target user's Start menu with the bundled blank template.
+        Removes all pinned apps from the selected user's Start menu.
 #>
 function Clear-StartMenu {
     $applyText = Get-Translation -Key 'ClearStart' -Field 'ApplyText' -Section 'Features'
@@ -187,7 +187,7 @@ function Clear-StartMenu {
 
 <#
     .SYNOPSIS
-        Applies ReplaceStart: replaces the target user's Start menu with the template passed to -ReplaceStart.
+        Replaces the selected user's Start menu layout with the specified template.
 #>
 function Set-StartMenuTemplate {
     $applyText = Get-Translation -Key 'ReplaceStart' -Field 'ApplyText' -Section 'Features'
@@ -199,7 +199,7 @@ function Set-StartMenuTemplate {
 
 <#
     .SYNOPSIS
-        Applies ReplaceStartAllUsers with the template passed to -ReplaceStartAllUsers.
+        Replaces the Start menu layout for all existing and future users with the specified template.
 #>
 function Set-StartMenuTemplateForAllUsers {
     return (Replace-StartMenuForAllUsers -startMenuTemplate $script:Params.Item("ReplaceStartAllUsers"))
@@ -207,7 +207,10 @@ function Set-StartMenuTemplateForAllUsers {
 
 <#
     .SYNOPSIS
-        Applies DisableStoreSearchSuggestions to all users in Sysprep mode, otherwise to the target user.
+        Restricts access to the Microsoft Store database (store.db) to prevent app suggestions in Windows search.
+
+    .DESCRIPTION
+        Applies to all users in Sysprep mode and to the selected user otherwise.
 #>
 function Disable-StoreSearchSuggestions {
     if ($script:Params.ContainsKey("Sysprep")) {
@@ -219,7 +222,10 @@ function Disable-StoreSearchSuggestions {
 
 <#
     .SYNOPSIS
-        Undoes DisableStoreSearchSuggestions for all users in Sysprep mode, otherwise for the target user.
+        Deletes the restricted Microsoft Store database (store.db) to allow app suggestions in Windows search again.
+
+    .DESCRIPTION
+        Applies to all users in Sysprep mode and to the selected user otherwise.
 #>
 function Enable-StoreSearchSuggestions {
     if ($script:Params.ContainsKey('Sysprep')) {

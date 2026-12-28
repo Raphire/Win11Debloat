@@ -28,8 +28,8 @@ Describe 'Release packaging' {
         }
     }
 
-    It 'excludes development files and existing user data' {
-        foreach ($path in 'Tests', 'Tools', '.github', '.git', '.gitattributes', '.gitignore', 'Logs', 'Backups', 'LastUsedSettings.json', 'Config/LastUsedSettings.json') {
+    It 'excludes development files, existing user data and the launcher' {
+        foreach ($path in 'Scripts/Get.ps1', 'Tests', 'Tools', '.github', '.git', '.gitattributes', '.gitignore', 'Logs', 'Backups', 'LastUsedSettings.json', 'Config/LastUsedSettings.json') {
             Test-Path -LiteralPath (Join-Path $packagePath $path) | Should -BeFalse
         }
     }
@@ -38,7 +38,7 @@ Describe 'Release packaging' {
         $hash = (Get-FileHash -LiteralPath (Join-Path $releasePath 'Win11Debloat.zip')).Hash.ToLowerInvariant()
         [IO.File]::ReadAllText((Join-Path $releasePath 'SHA256SUMS')) | Should -BeExactly "$hash  Win11Debloat.zip`n"
         (Get-FileHash -LiteralPath (Join-Path $releasePath 'Get.ps1')).Hash |
-            Should -Be (Get-FileHash -LiteralPath (Join-Path $packagePath 'Scripts/Get.ps1')).Hash
+            Should -Be (Get-FileHash -LiteralPath (Join-Path $repositoryRoot 'Scripts/Get.ps1')).Hash
     }
 
     It 'includes new files automatically and prunes exclusions and nested output' {
@@ -56,10 +56,10 @@ Describe 'Release packaging' {
         $extracted = Join-Path $TestDrive 'fixture-extracted'
         Expand-Archive -LiteralPath (Join-Path $output 'Win11Debloat.zip') -DestinationPath $extracted
         $root = Join-Path $extracted "Win11Debloat-$version"
-        foreach ($path in 'extra.txt', 'NewRuntime/data.txt', 'Scripts/NewHelper.ps1', 'Scripts/Get.ps1') {
+        foreach ($path in 'extra.txt', 'NewRuntime/data.txt', 'Scripts/NewHelper.ps1') {
             Test-Path -LiteralPath (Join-Path $root $path) | Should -BeTrue
         }
-        foreach ($path in 'Tests', 'Tools', '.git', '.github', '.gitignore', 'Logs', 'Backups', 'LastUsedSettings.json', 'Config/LastUsedSettings.json', 'output') {
+        foreach ($path in 'Scripts/Get.ps1', 'Tests', 'Tools', '.git', '.github', '.gitignore', 'Logs', 'Backups', 'LastUsedSettings.json', 'Config/LastUsedSettings.json', 'output') {
             Test-Path -LiteralPath (Join-Path $root $path) | Should -BeFalse
         }
     }

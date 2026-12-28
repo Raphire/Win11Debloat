@@ -130,7 +130,7 @@ function Set-TelemetryScheduledTaskState {
 
 <#
     .SYNOPSIS
-    Disables the known telemetry scheduled tasks. See Set-TelemetryScheduledTaskState.
+    Disables scheduled tasks associated with Windows telemetry.
 #>
 function Disable-TelemetryScheduledTasks {
     return Set-TelemetryScheduledTaskState -Action 'Disable'
@@ -138,7 +138,7 @@ function Disable-TelemetryScheduledTasks {
 
 <#
     .SYNOPSIS
-    Enables the known telemetry scheduled tasks. See Set-TelemetryScheduledTaskState.
+    Re-enables scheduled tasks associated with Windows telemetry.
 #>
 function Enable-TelemetryScheduledTasks {
     return Set-TelemetryScheduledTaskState -Action 'Enable'

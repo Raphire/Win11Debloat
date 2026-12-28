@@ -1,6 +1,6 @@
 <#
     .SYNOPSIS
-    Replaces the start menu layout for all user profiles.
+    Replaces the Start menu layout for all existing and future users.
 
     .DESCRIPTION
     Iterates over every existing user profile and the Default user profile,

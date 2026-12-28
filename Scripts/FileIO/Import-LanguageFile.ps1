@@ -202,6 +202,23 @@ function Get-PluralCategory {
 
             return 'other'
         }
+        # Ukrainian CLDR rule for whole numbers: 'one' for counts ending in 1 (except 11),
+        # 'few' for counts ending in 2-4 (except 12-14), 'many' for every other count.
+        'uk' {
+            $n = [Math]::Abs($Count)
+            $mod10 = $n % 10
+            $mod100 = $n % 100
+
+            if ($mod10 -eq 1 -and $mod100 -ne 11) {
+                return 'one'
+            }
+
+            if ($mod10 -in 2..4 -and $mod100 -notin 12..14) {
+                return 'few'
+            }
+
+            return 'many'
+        }
         # English CLDR rule: singular only for exactly 1, plural otherwise. Also correct for Dutch/German.
         default {
             if ($Count -eq 1) {

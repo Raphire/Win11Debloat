@@ -201,7 +201,7 @@ if (-not $isAdmin) {
 }
 
 # Define script-level variables & paths
-$script:Version = "2026.12.28"
+$script:Version = "2026.12.28-r2"
 $configPath = Join-Path $PSScriptRoot 'Config'
 # Deployment environments such as SCCM task sequences may not define LOCALAPPDATA.
 if ([string]::IsNullOrWhiteSpace($env:LOCALAPPDATA)) {

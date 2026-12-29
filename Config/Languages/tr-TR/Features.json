@@ -195,6 +195,13 @@
       "UndoLabel": "Aramadaki Bing web aramasını ve Copilot tümleştirmesini aç",
       "ApplyUndoText": "Windows aramasındaki Bing web araması ve Copilot tümleştirmesi açılıyor"
     },
+    "DisableCloudSearch": {
+      "Label": "Windows aramasındaki bulut içeriğini kapat",
+      "ToolTip": "Windows aramasının, Microsoft hesabınıza ya da iş veya okul hesabınıza bağlı OneDrive ve SharePoint gibi bulut kaynaklarında arama yapmasını engeller. OneDrive eşitlemesini değiştirmez. Bu ayar tüm kullanıcılar için geçerlidir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ApplyText": "Windows aramasındaki bulut içeriği kapatılıyor",
+      "UndoLabel": "Windows aramasında bulut içeriğine izin ver",
+      "ApplyUndoText": "Windows aramasında bulut içeriğine izin veriliyor"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "Aramadaki Microsoft Store uygulama önerilerini kapat",
       "ToolTip": "Windows aramasında çıkan Microsoft Store uygulama önerilerini kapatır.",

@@ -5,8 +5,11 @@
   "System": {
     "Label": "系統"
   },
-  "StartMenuSearch": {
-    "Label": "開始功能表與搜尋"
+  "StartMenu": {
+    "Label": "開始功能表"
+  },
+  "Search": {
+    "Label": "搜尋"
   },
   "AI": {
     "Label": "AI"

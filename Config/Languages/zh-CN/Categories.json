@@ -5,8 +5,11 @@
   "System": {
     "Label": "系统"
   },
-  "StartMenuSearch": {
-    "Label": "开始菜单与搜索"
+  "StartMenu": {
+    "Label": "开始菜单"
+  },
+  "Search": {
+    "Label": "搜索"
   },
   "AI": {
     "Label": "AI"

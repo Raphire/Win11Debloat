@@ -5,8 +5,11 @@
   "System": {
     "Label": "Hệ thống"
   },
-  "StartMenuSearch": {
-    "Label": "Menu Bắt đầu & Tìm kiếm"
+  "StartMenu": {
+    "Label": "Menu Bắt đầu"
+  },
+  "Search": {
+    "Label": "Tìm kiếm"
   },
   "AI": {
     "Label": "AI"

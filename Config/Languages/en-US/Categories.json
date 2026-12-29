@@ -5,8 +5,11 @@
   "System": {
     "Label": "System"
   },
-  "StartMenuSearch": {
-    "Label": "Start Menu & Search"
+  "StartMenu": {
+    "Label": "Start Menu"
+  },
+  "Search": {
+    "Label": "Search"
   },
   "AI": {
     "Label": "AI"

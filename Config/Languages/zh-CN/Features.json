@@ -195,6 +195,13 @@
       "UndoLabel": "启用搜索中的必应网络搜索和 Copilot 集成",
       "ApplyUndoText": "正在启用 Windows 搜索中的必应网络搜索和 Copilot 集成"
     },
+    "DisableCloudSearch": {
+      "Label": "禁用 Windows 搜索中的云内容",
+      "ToolTip": "阻止 Windows 搜索在与你的 Microsoft 帐户、工作或学校帐户关联的云来源（例如 OneDrive 和 SharePoint）中进行搜索。不会更改 OneDrive 同步。此设置适用于所有用户。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ApplyText": "正在禁用 Windows 搜索中的云内容",
+      "UndoLabel": "允许 Windows 搜索中的云内容",
+      "ApplyUndoText": "正在允许 Windows 搜索中的云内容"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "禁用搜索中的 Microsoft Store 应用推荐",
       "ToolTip": "禁用 Windows 搜索中的 Microsoft Store 应用推荐。",

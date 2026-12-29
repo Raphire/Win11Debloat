@@ -5,8 +5,11 @@
   "System": {
     "Label": "시스템"
   },
-  "StartMenuSearch": {
-    "Label": "시작 메뉴 및 검색"
+  "StartMenu": {
+    "Label": "시작 메뉴"
+  },
+  "Search": {
+    "Label": "검색"
   },
   "AI": {
     "Label": "AI"

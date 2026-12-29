@@ -195,6 +195,13 @@
       "UndoLabel": "啟用搜尋中的 Bing 網頁搜尋與 Copilot 整合",
       "ApplyUndoText": "正在啟用 Windows 搜尋中的 Bing 網頁搜尋與 Copilot 整合"
     },
+    "DisableCloudSearch": {
+      "Label": "停用 Windows 搜尋中的雲端內容",
+      "ToolTip": "這會防止 Windows 搜尋在與您的 Microsoft 帳戶、公司或學校帳戶連結的雲端來源（例如 OneDrive 和 SharePoint）中進行搜尋。不會變更 OneDrive 同步。此設定適用於所有使用者。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ApplyText": "正在停用 Windows 搜尋中的雲端內容",
+      "UndoLabel": "允許 Windows 搜尋中的雲端內容",
+      "ApplyUndoText": "正在允許 Windows 搜尋中的雲端內容"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "停用搜尋中的 Microsoft Store 應用程式建議",
       "ToolTip": "這會停用 Windows 搜尋中的 Microsoft Store 應用程式建議。",

@@ -188,6 +188,13 @@
       "UndoLabel": "Enable Bing web search & Copilot integration in search",
       "ApplyUndoText": "Enabling Bing web search & Copilot integration in Windows search"
     },
+    "DisableCloudSearch": {
+      "Label": "Disable cloud content in Windows Search",
+      "ToolTip": "This will stop Windows search from searching cloud sources linked to your Microsoft account or your work or school account, such as OneDrive and SharePoint. It does not change OneDrive sync. This setting applies to all users. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
+      "ApplyText": "Disabling cloud content in Windows Search",
+      "UndoLabel": "Allow cloud content in Windows Search",
+      "ApplyUndoText": "Allowing cloud content in Windows Search"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "Disable Microsoft Store app suggestions in search",
       "ToolTip": "This will disable the Microsoft Store app suggestions in Windows search.",

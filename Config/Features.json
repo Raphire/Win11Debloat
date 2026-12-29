@@ -12,9 +12,15 @@
       "Icon": "&#xe770;"
     },
     {
-      "CategoryId": "StartMenuSearch",
-      "Name": "Start Menu & Search",
+      "CategoryId": "StartMenu",
+      "Name": "Start Menu",
       "Icon": "&#xe8fc;"
+    },
+    {
+      "CategoryId": "Search",
+      "Name": "Search",
+      "Icon": "&#xe721;",
+      "PlaceBelow": "Start Menu"
     },
     {
       "CategoryId": "AI",
@@ -204,7 +210,7 @@
     },
     {
       "GroupId": "ClearStart",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "Values": [
         {
           "FeatureIds": [
@@ -301,7 +307,7 @@
     },
     {
       "GroupId": "StartAllAppsView",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "Values": [
         {
           "FeatureIds": [
@@ -550,7 +556,7 @@
     },
     {
       "FeatureId": "ClearStart",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "RegistryKey": null,
       "RegistryUndoKey": null,
       "ApplyFunction": "Clear-StartMenu",
@@ -559,7 +565,7 @@
     },
     {
       "FeatureId": "ClearStartAllUsers",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "RegistryKey": null,
       "RegistryUndoKey": null,
       "ApplyFunction": "Replace-StartMenuForAllUsers",
@@ -586,7 +592,7 @@
     },
     {
       "FeatureId": "DisableStartRecommended",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "RegistryKey": "Disable_Start_Recommended.reg",
       "RegistryUndoKey": "Enable_Start_Recommended.reg",
       "MinVersion": 22621,
@@ -594,7 +600,7 @@
     },
     {
       "FeatureId": "DisableStartAllApps",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "RegistryKey": "Disable_Start_All_Apps.reg",
       "RegistryUndoKey": "Enable_Start_All_Apps.reg",
       "MinVersion": 26200,
@@ -602,7 +608,7 @@
     },
     {
       "FeatureId": "DisableStartPhoneLink",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "RegistryKey": "Disable_Phone_Link_In_Start.reg",
       "RegistryUndoKey": "Enable_Phone_Link_In_Start.reg",
       "MinVersion": 22621,
@@ -610,7 +616,7 @@
     },
     {
       "FeatureId": "HideStartUserInformation",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "RegistryKey": "Hide_Start_User_Information.reg",
       "RegistryUndoKey": "Show_Start_User_Information.reg",
       "MinVersion": 26200,
@@ -618,7 +624,7 @@
     },
     {
       "FeatureId": "DisableBing",
-      "Category": "Start Menu & Search",
+      "Category": "Search",
       "PresetCategoryIds": ["AI"],
       "RegistryKey": "Disable_Bing_Cortana_In_Search.reg",
       "RegistryUndoKey": "Enable_Bing_Cortana_In_Search.reg",
@@ -630,8 +636,17 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableCloudSearch",
+      "Category": "Search",
+      "PresetCategoryIds": ["PrivacyAds"],
+      "RegistryKey": "Disable_Cloud_Search.reg",
+      "RegistryUndoKey": "Enable_Cloud_Search.reg",
+      "MinVersion": 16299,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableStoreSearchSuggestions",
-      "Category": "Start Menu & Search",
+      "Category": "Search",
       "RegistryKey": "Disable_Store_Search_Suggestions.reg",
       "RegistryUndoKey": "Enable_Store_Search_Suggestions.reg",
       "ApplyFunction": "Disable-StoreSearchSuggestions",
@@ -641,7 +656,7 @@
     },
     {
       "FeatureId": "DisableStartWebView2",
-      "Category": "Start Menu & Search",
+      "Category": "Search",
       "RegistryKey": "Disable_Start_WebView2.reg",
       "RegistryUndoKey": "Enable_Start_WebView2.reg",
       "RequiresReboot": true,
@@ -1343,7 +1358,7 @@
     },
     {
       "FeatureId": "StartAllAppsCategory",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "RegistryKey": "Start_AllApps_Category.reg",
       "RegistryUndoKey": null,
       "MinVersion": 26200,
@@ -1351,7 +1366,7 @@
     },
     {
       "FeatureId": "StartAllAppsGrid",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "RegistryKey": "Start_AllApps_Grid.reg",
       "RegistryUndoKey": "Start_AllApps_Category.reg",
       "MinVersion": 26200,
@@ -1359,7 +1374,7 @@
     },
     {
       "FeatureId": "StartAllAppsList",
-      "Category": "Start Menu & Search",
+      "Category": "Start Menu",
       "RegistryKey": "Start_AllApps_List.reg",
       "RegistryUndoKey": "Start_AllApps_Category.reg",
       "MinVersion": 26200,

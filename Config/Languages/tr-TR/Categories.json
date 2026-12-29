@@ -5,8 +5,11 @@
   "System": {
     "Label": "Sistem"
   },
-  "StartMenuSearch": {
-    "Label": "Başlat menüsü ve arama"
+  "StartMenu": {
+    "Label": "Başlat menüsü"
+  },
+  "Search": {
+    "Label": "Arama"
   },
   "AI": {
     "Label": "Yapay zeka"

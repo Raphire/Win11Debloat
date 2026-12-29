@@ -41,6 +41,7 @@ param (
     [switch]$DisableDeliveryOptimization,
     [switch]$DisableDeviceAutoAppDownload,
     [switch]$DisableBing,
+    [switch]$DisableCloudSearch,
     [switch]$DisableStoreSearchSuggestions,
     [switch]$DisableDesktopSpotlight,
     [switch]$HideDesktopSpotlightIcon,

@@ -109,6 +109,13 @@
       "UndoLabel": "Microsoft Copilot inschakelen",
       "ApplyUndoText": "Microsoft Copilot inschakelen"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Copilot in Word, Excel, PowerPoint en OneNote uitschakelen",
+      "ToolTip": "Schakelt de ingebouwde AI-assistent Copilot uit in Word, Excel, PowerPoint en OneNote. Je kunt Copilot weer inschakelen via de opties van elke app. Deze instelling heeft geen invloed op Outlook.",
+      "ApplyText": "Copilot in Word, Excel, PowerPoint en OneNote uitschakelen",
+      "UndoLabel": "Copilot in Word, Excel, PowerPoint en OneNote inschakelen",
+      "ApplyUndoText": "Copilot in Word, Excel, PowerPoint en OneNote inschakelen"
+    },
     "DisableRecall": {
       "Label": "Windows Recall uitschakelen",
       "ToolTip": "Schakelt Windows Recall uit, een AI-functie die momentopnamen van je scherm opslaat, zodat je eerdere activiteiten kunt doorzoeken. Opgeslagen momentopnamen worden verwijderd. Ook Click to Do wordt uitgeschakeld. Deze functie stelt acties voor die je kunt uitvoeren op tekst en afbeeldingen op je scherm. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",

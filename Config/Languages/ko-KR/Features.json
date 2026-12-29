@@ -109,6 +109,13 @@
       "UndoLabel": "Microsoft Copilot 사용",
       "ApplyUndoText": "Microsoft Copilot 사용 설정 중"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Word, Excel, PowerPoint 및 OneNote에서 Copilot 사용 안 함",
+      "ToolTip": "Word, Excel, PowerPoint 및 OneNote에 기본 제공되는 AI 도우미인 Copilot을 끕니다. 각 앱의 옵션에서 Copilot을 다시 켤 수 있습니다. 이 설정은 Outlook에 영향을 주지 않습니다.",
+      "ApplyText": "Word, Excel, PowerPoint 및 OneNote에서 Copilot 사용 안 함 설정 중",
+      "UndoLabel": "Word, Excel, PowerPoint 및 OneNote에서 Copilot 사용",
+      "ApplyUndoText": "Word, Excel, PowerPoint 및 OneNote에서 Copilot 사용 설정 중"
+    },
     "DisableRecall": {
       "Label": "Windows Recall 사용 안 함",
       "ToolTip": "이전 활동을 검색할 수 있도록 화면의 스냅샷을 저장하는 AI 기반 기능인 Windows Recall을 사용하지 않도록 설정합니다. 저장된 스냅샷은 삭제됩니다. 화면의 텍스트와 이미지에 대한 작업을 제안하는 Click to Do도 꺼집니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",

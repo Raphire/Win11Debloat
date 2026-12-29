@@ -72,6 +72,7 @@ param (
     [switch]$HideStartUserInformation,
     [switch]$DisableStartWebView2,
     [switch]$DisableCopilot,
+    [switch]$DisableOfficeCopilot,
     [switch]$DisableRecall,
     [switch]$DisableClickToDo, # Deprecated: now part of DisableRecall
     [switch]$DisableAISvcAutoStart,

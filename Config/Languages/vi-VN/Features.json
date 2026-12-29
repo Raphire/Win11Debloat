@@ -109,6 +109,13 @@
       "UndoLabel": "Bật Microsoft Copilot",
       "ApplyUndoText": "Đang bật Microsoft Copilot"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Tắt Copilot trong Word, Excel, PowerPoint và OneNote",
+      "ToolTip": "Tắt Copilot, trợ lý AI được tích hợp sẵn trong Word, Excel, PowerPoint và OneNote. Bạn có thể bật lại Copilot trong phần tùy chọn của từng ứng dụng. Cài đặt này không ảnh hưởng đến Outlook.",
+      "ApplyText": "Đang tắt Copilot trong Word, Excel, PowerPoint và OneNote",
+      "UndoLabel": "Bật Copilot trong Word, Excel, PowerPoint và OneNote",
+      "ApplyUndoText": "Đang bật Copilot trong Word, Excel, PowerPoint và OneNote"
+    },
     "DisableRecall": {
       "Label": "Tắt Windows Recall",
       "ToolTip": "Tắt Windows Recall, tính năng AI lưu ảnh chụp nhanh màn hình để bạn có thể tìm kiếm hoạt động trước đây. Mọi ảnh chụp nhanh đã lưu sẽ bị xóa. Thiết lập này cũng tắt Click to Do, tính năng gợi ý thao tác cho văn bản và hình ảnh trên màn hình. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",

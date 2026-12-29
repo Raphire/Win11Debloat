@@ -109,6 +109,13 @@
       "UndoLabel": "Увімкнути Microsoft Copilot",
       "ApplyUndoText": "Увімкнення Microsoft Copilot"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Вимкнути Copilot у Word, Excel, PowerPoint і OneNote",
+      "ToolTip": "Вимикає вбудованого ШІ-помічника Copilot у Word, Excel, PowerPoint і OneNote. Ви можете знову ввімкнути Copilot у параметрах кожної програми. Цей параметр не впливає на Outlook.",
+      "ApplyText": "Вимкнення Copilot у Word, Excel, PowerPoint і OneNote",
+      "UndoLabel": "Увімкнути Copilot у Word, Excel, PowerPoint і OneNote",
+      "ApplyUndoText": "Увімкнення Copilot у Word, Excel, PowerPoint і OneNote"
+    },
     "DisableRecall": {
       "Label": "Вимкнути Пригадування (Recall)",
       "ToolTip": "Вимикає Пригадування (Recall) — функцію на базі ШІ, яка зберігає знімки вашого екрана для пошуку по минулій активності. Усі збережені знімки видаляються. Також вимикає функцію «Дія клацанням» (Click to Do), яка пропонує дії для тексту та зображень на екрані. Ця функція використовує політики, тому деякі параметри можуть бути неактивними або показувати напис «керується вашою організацією».",

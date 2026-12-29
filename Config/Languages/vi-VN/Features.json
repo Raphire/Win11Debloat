@@ -110,11 +110,11 @@
       "ApplyUndoText": "Đang bật Microsoft Copilot"
     },
     "DisableOfficeCopilot": {
-      "Label": "Tắt Copilot trong Word, Excel và PowerPoint",
-      "ToolTip": "Tắt Copilot, trợ lý AI được tích hợp sẵn trong Word, Excel và PowerPoint. Bạn có thể bật lại Copilot trong phần tùy chọn của từng ứng dụng. Cài đặt này không ảnh hưởng đến Outlook hoặc OneNote.",
-      "ApplyText": "Đang tắt Copilot trong Word, Excel và PowerPoint",
-      "UndoLabel": "Bật Copilot trong Word, Excel và PowerPoint",
-      "ApplyUndoText": "Đang bật Copilot trong Word, Excel và PowerPoint"
+      "Label": "Tắt Copilot trong Word, Excel, PowerPoint và OneNote",
+      "ToolTip": "Tắt Copilot, trợ lý AI được tích hợp sẵn trong Word, Excel, PowerPoint và OneNote. Bạn có thể bật lại Copilot trong phần tùy chọn của từng ứng dụng. Cài đặt này không ảnh hưởng đến Outlook.",
+      "ApplyText": "Đang tắt Copilot trong Word, Excel, PowerPoint và OneNote",
+      "UndoLabel": "Bật Copilot trong Word, Excel, PowerPoint và OneNote",
+      "ApplyUndoText": "Đang bật Copilot trong Word, Excel, PowerPoint và OneNote"
     },
     "DisableRecall": {
       "Label": "Tắt Windows Recall",

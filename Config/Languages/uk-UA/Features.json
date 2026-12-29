@@ -110,11 +110,11 @@
       "ApplyUndoText": "Увімкнення Microsoft Copilot"
     },
     "DisableOfficeCopilot": {
-      "Label": "Вимкнути Copilot у Word, Excel і PowerPoint",
-      "ToolTip": "Вимикає вбудованого ШІ-помічника Copilot у Word, Excel і PowerPoint. Ви можете знову ввімкнути Copilot у параметрах кожної програми. Цей параметр не впливає на Outlook і OneNote.",
-      "ApplyText": "Вимкнення Copilot у Word, Excel і PowerPoint",
-      "UndoLabel": "Увімкнути Copilot у Word, Excel і PowerPoint",
-      "ApplyUndoText": "Увімкнення Copilot у Word, Excel і PowerPoint"
+      "Label": "Вимкнути Copilot у Word, Excel, PowerPoint і OneNote",
+      "ToolTip": "Вимикає вбудованого ШІ-помічника Copilot у Word, Excel, PowerPoint і OneNote. Ви можете знову ввімкнути Copilot у параметрах кожної програми. Цей параметр не впливає на Outlook.",
+      "ApplyText": "Вимкнення Copilot у Word, Excel, PowerPoint і OneNote",
+      "UndoLabel": "Увімкнути Copilot у Word, Excel, PowerPoint і OneNote",
+      "ApplyUndoText": "Увімкнення Copilot у Word, Excel, PowerPoint і OneNote"
     },
     "DisableRecall": {
       "Label": "Вимкнути Пригадування (Recall)",

@@ -110,11 +110,11 @@
       "ApplyUndoText": "Microsoft Copilot inschakelen"
     },
     "DisableOfficeCopilot": {
-      "Label": "Copilot in Word, Excel en PowerPoint uitschakelen",
-      "ToolTip": "Schakelt de ingebouwde AI-assistent Copilot uit in Word, Excel en PowerPoint. Je kunt Copilot weer inschakelen via de opties van elke app. Deze instelling heeft geen invloed op Outlook of OneNote.",
-      "ApplyText": "Copilot in Word, Excel en PowerPoint uitschakelen",
-      "UndoLabel": "Copilot in Word, Excel en PowerPoint inschakelen",
-      "ApplyUndoText": "Copilot in Word, Excel en PowerPoint inschakelen"
+      "Label": "Copilot in Word, Excel, PowerPoint en OneNote uitschakelen",
+      "ToolTip": "Schakelt de ingebouwde AI-assistent Copilot uit in Word, Excel, PowerPoint en OneNote. Je kunt Copilot weer inschakelen via de opties van elke app. Deze instelling heeft geen invloed op Outlook.",
+      "ApplyText": "Copilot in Word, Excel, PowerPoint en OneNote uitschakelen",
+      "UndoLabel": "Copilot in Word, Excel, PowerPoint en OneNote inschakelen",
+      "ApplyUndoText": "Copilot in Word, Excel, PowerPoint en OneNote inschakelen"
     },
     "DisableRecall": {
       "Label": "Windows Recall uitschakelen",

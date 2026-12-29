@@ -110,11 +110,11 @@
       "ApplyUndoText": "Microsoft Copilot açılıyor"
     },
     "DisableOfficeCopilot": {
-      "Label": "Word, Excel ve PowerPoint'te Copilot'u kapat",
-      "ToolTip": "Word, Excel ve PowerPoint'te yerleşik yapay zeka asistanı Copilot'u kapatır. Copilot'u her uygulamanın seçeneklerinden yeniden açabilirsiniz. Bu ayar Outlook ve OneNote'u etkilemez.",
-      "ApplyText": "Word, Excel ve PowerPoint'te Copilot kapatılıyor",
-      "UndoLabel": "Word, Excel ve PowerPoint'te Copilot'u aç",
-      "ApplyUndoText": "Word, Excel ve PowerPoint'te Copilot açılıyor"
+      "Label": "Word, Excel, PowerPoint ve OneNote'ta Copilot'u kapat",
+      "ToolTip": "Word, Excel, PowerPoint ve OneNote'ta yerleşik yapay zeka asistanı Copilot'u kapatır. Copilot'u her uygulamanın seçeneklerinden yeniden açabilirsiniz. Bu ayar Outlook'u etkilemez.",
+      "ApplyText": "Word, Excel, PowerPoint ve OneNote'ta Copilot kapatılıyor",
+      "UndoLabel": "Word, Excel, PowerPoint ve OneNote'ta Copilot'u aç",
+      "ApplyUndoText": "Word, Excel, PowerPoint ve OneNote'ta Copilot açılıyor"
     },
     "DisableRecall": {
       "Label": "Hatırlama (Recall) özelliğini kapat",

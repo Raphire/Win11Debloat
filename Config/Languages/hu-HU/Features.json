@@ -110,11 +110,11 @@
       "ApplyUndoText": "Microsoft Copilot engedélyezése"
     },
     "DisableOfficeCopilot": {
-      "Label": "Copilot letiltása a Wordben, az Excelben és a PowerPointban",
-      "ToolTip": "Letiltja a Wordbe, az Excelbe és a PowerPointba beépített Copilot MI-asszisztenst. A Copilot az egyes alkalmazások beállításaiban újra engedélyezhető. A beállítás nem érinti az Outlookot és a OneNote-ot.",
-      "ApplyText": "Copilot letiltása a Wordben, az Excelben és a PowerPointban",
-      "UndoLabel": "Copilot engedélyezése a Wordben, az Excelben és a PowerPointban",
-      "ApplyUndoText": "Copilot engedélyezése a Wordben, az Excelben és a PowerPointban"
+      "Label": "Copilot letiltása a Wordben, az Excelben, a PowerPointban és a OneNote-ban",
+      "ToolTip": "Letiltja a Wordbe, az Excelbe, a PowerPointba és a OneNote-ba beépített Copilot MI-asszisztenst. A Copilot az egyes alkalmazások beállításaiban újra engedélyezhető. A beállítás nem érinti az Outlookot.",
+      "ApplyText": "Copilot letiltása a Wordben, az Excelben, a PowerPointban és a OneNote-ban",
+      "UndoLabel": "Copilot engedélyezése a Wordben, az Excelben, a PowerPointban és a OneNote-ban",
+      "ApplyUndoText": "Copilot engedélyezése a Wordben, az Excelben, a PowerPointban és a OneNote-ban"
     },
     "DisableRecall": {
       "Label": "Windows Recall letiltása",

@@ -110,11 +110,11 @@
       "ApplyUndoText": "Включение Microsoft Copilot"
     },
     "DisableOfficeCopilot": {
-      "Label": "Отключить Copilot в Word, Excel и PowerPoint",
-      "ToolTip": "Отключает встроенного ИИ-помощника Copilot в Word, Excel и PowerPoint. Вы можете снова включить Copilot в параметрах каждого приложения. Этот параметр не влияет на Outlook и OneNote.",
-      "ApplyText": "Отключение Copilot в Word, Excel и PowerPoint",
-      "UndoLabel": "Включить Copilot в Word, Excel и PowerPoint",
-      "ApplyUndoText": "Включение Copilot в Word, Excel и PowerPoint"
+      "Label": "Отключить Copilot в Word, Excel, PowerPoint и OneNote",
+      "ToolTip": "Отключает встроенного ИИ-помощника Copilot в Word, Excel, PowerPoint и OneNote. Вы можете снова включить Copilot в параметрах каждого приложения. Этот параметр не влияет на Outlook.",
+      "ApplyText": "Отключение Copilot в Word, Excel, PowerPoint и OneNote",
+      "UndoLabel": "Включить Copilot в Word, Excel, PowerPoint и OneNote",
+      "ApplyUndoText": "Включение Copilot в Word, Excel, PowerPoint и OneNote"
     },
     "DisableRecall": {
       "Label": "Отключить Windows Recall",

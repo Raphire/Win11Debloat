@@ -110,11 +110,11 @@
       "ApplyUndoText": "Habilitando Microsoft Copilot"
     },
     "DisableOfficeCopilot": {
-      "Label": "Desabilitar Copilot no Word, Excel e PowerPoint",
-      "ToolTip": "Isto desabilitará o Copilot, o assistente de IA integrado ao Word, ao Excel e ao PowerPoint. Você pode reativar o Copilot nas opções de cada aplicativo. Essa configuração não afeta o Outlook nem o OneNote.",
-      "ApplyText": "Desabilitando Copilot no Word, Excel e PowerPoint",
-      "UndoLabel": "Habilitar Copilot no Word, Excel e PowerPoint",
-      "ApplyUndoText": "Habilitando Copilot no Word, Excel e PowerPoint"
+      "Label": "Desabilitar Copilot no Word, Excel, PowerPoint e OneNote",
+      "ToolTip": "Isto desabilitará o Copilot, o assistente de IA integrado ao Word, ao Excel, ao PowerPoint e ao OneNote. Você pode reativar o Copilot nas opções de cada aplicativo. Essa configuração não afeta o Outlook.",
+      "ApplyText": "Desabilitando Copilot no Word, Excel, PowerPoint e OneNote",
+      "UndoLabel": "Habilitar Copilot no Word, Excel, PowerPoint e OneNote",
+      "ApplyUndoText": "Habilitando Copilot no Word, Excel, PowerPoint e OneNote"
     },
     "DisableRecall": {
       "Label": "Desabilitar Windows Recall",

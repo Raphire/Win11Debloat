@@ -110,11 +110,11 @@
       "ApplyUndoText": "正在啟用 Microsoft Copilot"
     },
     "DisableOfficeCopilot": {
-      "Label": "停用 Word、Excel 和 PowerPoint 中的 Copilot",
-      "ToolTip": "這會停用 Word、Excel 和 PowerPoint 內建的 AI 小幫手 Copilot。您可以在各應用程式的選項中重新啟用 Copilot。此設定不影響 Outlook 和 OneNote。",
-      "ApplyText": "正在停用 Word、Excel 和 PowerPoint 中的 Copilot",
-      "UndoLabel": "啟用 Word、Excel 和 PowerPoint 中的 Copilot",
-      "ApplyUndoText": "正在啟用 Word、Excel 和 PowerPoint 中的 Copilot"
+      "Label": "停用 Word、Excel、PowerPoint 和 OneNote 中的 Copilot",
+      "ToolTip": "這會停用 Word、Excel、PowerPoint 和 OneNote 內建的 AI 小幫手 Copilot。您可以在各應用程式的選項中重新啟用 Copilot。此設定不影響 Outlook。",
+      "ApplyText": "正在停用 Word、Excel、PowerPoint 和 OneNote 中的 Copilot",
+      "UndoLabel": "啟用 Word、Excel、PowerPoint 和 OneNote 中的 Copilot",
+      "ApplyUndoText": "正在啟用 Word、Excel、PowerPoint 和 OneNote 中的 Copilot"
     },
     "DisableRecall": {
       "Label": "停用 Windows 回顧 (Recall)",

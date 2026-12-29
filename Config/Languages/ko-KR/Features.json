@@ -110,11 +110,11 @@
       "ApplyUndoText": "Microsoft Copilot 사용 설정 중"
     },
     "DisableOfficeCopilot": {
-      "Label": "Word, Excel 및 PowerPoint에서 Copilot 사용 안 함",
-      "ToolTip": "Word, Excel 및 PowerPoint에 기본 제공되는 AI 도우미인 Copilot을 끕니다. 각 앱의 옵션에서 Copilot을 다시 켤 수 있습니다. 이 설정은 Outlook과 OneNote에 영향을 주지 않습니다.",
-      "ApplyText": "Word, Excel 및 PowerPoint에서 Copilot 사용 안 함 설정 중",
-      "UndoLabel": "Word, Excel 및 PowerPoint에서 Copilot 사용",
-      "ApplyUndoText": "Word, Excel 및 PowerPoint에서 Copilot 사용 설정 중"
+      "Label": "Word, Excel, PowerPoint 및 OneNote에서 Copilot 사용 안 함",
+      "ToolTip": "Word, Excel, PowerPoint 및 OneNote에 기본 제공되는 AI 도우미인 Copilot을 끕니다. 각 앱의 옵션에서 Copilot을 다시 켤 수 있습니다. 이 설정은 Outlook에 영향을 주지 않습니다.",
+      "ApplyText": "Word, Excel, PowerPoint 및 OneNote에서 Copilot 사용 안 함 설정 중",
+      "UndoLabel": "Word, Excel, PowerPoint 및 OneNote에서 Copilot 사용",
+      "ApplyUndoText": "Word, Excel, PowerPoint 및 OneNote에서 Copilot 사용 설정 중"
     },
     "DisableRecall": {
       "Label": "Windows Recall 사용 안 함",

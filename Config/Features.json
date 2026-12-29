@@ -523,14 +523,6 @@
       "MaxVersion": null
     },
     {
-      "FeatureId": "DisableOfficeCopilot",
-      "Category": "AI",
-      "RegistryKey": "Disable_Office_Copilot.reg",
-      "RegistryUndoKey": "Enable_Office_Copilot.reg",
-      "MinVersion": null,
-      "MaxVersion": null
-    },
-    {
       "FeatureId": "DisableRecall",
       "Category": "AI",
       "RegistryKey": "Disable_AI_Recall.reg",
@@ -544,6 +536,22 @@
       "RegistryKey": "Disable_AI_Service_Auto_Start.reg",
       "RegistryUndoKey": "Enable_AI_Service_Auto_Start.reg",
       "MinVersion": 22621,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableWindowsAI",
+      "Category": "AI",
+      "RegistryKey": "Disable_Windows_AI.reg",
+      "RegistryUndoKey": "Enable_Windows_AI.reg",
+      "MinVersion": 26100,
+      "MaxVersion": null
+    },
+    {
+      "FeatureId": "DisableOfficeCopilot",
+      "Category": "AI",
+      "RegistryKey": "Disable_Office_Copilot.reg",
+      "RegistryUndoKey": "Enable_Office_Copilot.reg",
+      "MinVersion": null,
       "MaxVersion": null
     },
     {

@@ -123,6 +123,13 @@
       "UndoLabel": "Activer Retrouver (Recall)",
       "ApplyUndoText": "Activation de Retrouver (Recall)"
     },
+    "DisableWindowsAI": {
+      "Label": "Désactiver les autres fonctionnalités d'IA de Windows",
+      "ToolTip": "Cela désactive l'agent IA des Paramètres Windows et les connecteurs d'agents, qui permettent aux agents IA d'utiliser vos applications et vos fichiers. Certains de ces paramètres peuvent ne pas fonctionner dans toutes les éditions de Windows. Retrouver (Recall), Copilot et les fonctionnalités d'IA des applications ne sont pas concernés. Cette fonctionnalité utilise des stratégies, certains paramètres peuvent donc apparaître grisés ou afficher « Géré par votre organisation ».",
+      "ApplyText": "Désactivation des autres fonctionnalités d'IA de Windows",
+      "UndoLabel": "Activer les autres fonctionnalités d'IA de Windows",
+      "ApplyUndoText": "Activation des autres fonctionnalités d'IA de Windows"
+    },
     "DisableAISvcAutoStart": {
       "Label": "Empêcher le démarrage automatique du service d'IA",
       "ToolTip": "Cela configure le service WSAIFabricSvc en démarrage manuel, ce qui l'empêche de démarrer automatiquement avec Windows.",

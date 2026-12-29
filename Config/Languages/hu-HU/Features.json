@@ -123,6 +123,13 @@
       "UndoLabel": "Windows Recall engedélyezése",
       "ApplyUndoText": "Windows Recall engedélyezése"
     },
+    "DisableWindowsAI": {
+      "Label": "További Windows MI-funkciók letiltása",
+      "ToolTip": "Kikapcsolja a Windows Gépházban működő MI-ügynököt és az ügynök-összekötőket, amelyekkel az MI-ügynökök az alkalmazásaival és fájljaival dolgozhatnak. Előfordulhat, hogy egyes beállítások nem minden Windows-kiadásban működnek. A Recall, a Copilot és az alkalmazások MI-funkciói nem változnak. Ez a funkció házirendeket használ, ezért előfordulhat, hogy egyes beállítások kézzel nem módosíthatók, vagy „A szervezete kezeli” üzenet jelenik meg mellettük.",
+      "ApplyText": "További Windows MI-funkciók letiltása",
+      "UndoLabel": "További Windows MI-funkciók engedélyezése",
+      "ApplyUndoText": "További Windows MI-funkciók engedélyezése"
+    },
     "DisableAISvcAutoStart": {
       "Label": "MI-szolgáltatás automatikus indításának megakadályozása",
       "ToolTip": "A WSAIFabricSvc szolgáltatást kézi indításra állítja, így megakadályozza, hogy a szolgáltatás automatikusan elinduljon a Windowszal.",

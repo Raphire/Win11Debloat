@@ -123,6 +123,13 @@
       "UndoLabel": "Windows Recall を有効にする",
       "ApplyUndoText": "Windows Recall を有効にしています"
     },
+    "DisableWindowsAI": {
+      "Label": "その他の Windows AI 機能を無効にする",
+      "ToolTip": "Windows の設定にある AI エージェントと、AI エージェントがアプリやファイルを操作できるようにするエージェント コネクタをオフにします。一部の設定は、Windows のエディションによっては機能しない場合があります。Recall、Copilot、アプリ内の AI 機能には影響しません。この機能はポリシーを使用するため、一部の設定を手動で変更できなくなったり、「組織によって管理されています」と表示されたりする場合があります。",
+      "ApplyText": "その他の Windows AI 機能を無効にしています",
+      "UndoLabel": "その他の Windows AI 機能を有効にする",
+      "ApplyUndoText": "その他の Windows AI 機能を有効にしています"
+    },
     "DisableAISvcAutoStart": {
       "Label": "AI サービスの自動起動を停止する",
       "ToolTip": "WSAIFabricSvc サービスを手動スタートアップに設定し、Windows と共にサービスが自動的に起動するのを防ぎます。",

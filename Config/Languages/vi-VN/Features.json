@@ -123,6 +123,13 @@
       "UndoLabel": "Bật Windows Recall",
       "ApplyUndoText": "Đang bật Windows Recall"
     },
+    "DisableWindowsAI": {
+      "Label": "Tắt các tính năng AI khác của Windows",
+      "ToolTip": "Tắt tác nhân AI trong Cài đặt Windows và các trình kết nối tác nhân, vốn cho phép tác nhân AI làm việc với ứng dụng và tệp của bạn. Một số thiết lập có thể không hoạt động trên mọi phiên bản Windows. Recall, Copilot và các tính năng AI trong ứng dụng không bị ảnh hưởng. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
+      "ApplyText": "Đang tắt các tính năng AI khác của Windows",
+      "UndoLabel": "Bật các tính năng AI khác của Windows",
+      "ApplyUndoText": "Đang bật các tính năng AI khác của Windows"
+    },
     "DisableAISvcAutoStart": {
       "Label": "Ngăn dịch vụ AI tự động khởi động",
       "ToolTip": "Chuyển dịch vụ WSAIFabricSvc sang chế độ khởi động thủ công, ngăn dịch vụ này tự động chạy cùng Windows.",

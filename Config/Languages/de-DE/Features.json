@@ -123,6 +123,13 @@
       "UndoLabel": "Windows Recall aktivieren",
       "ApplyUndoText": "Windows Recall wird aktiviert"
     },
+    "DisableWindowsAI": {
+      "Label": "Weitere KI-Funktionen von Windows deaktivieren",
+      "ToolTip": "Hiermit werden der KI-Agent in den Windows-Einstellungen und Agent-Connectors deaktiviert, über die KI-Agenten mit Ihren Apps und Dateien arbeiten können. Einige dieser Einstellungen funktionieren möglicherweise nicht in jeder Windows-Edition. Recall, Copilot und KI-Funktionen in Apps sind nicht betroffen. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
+      "ApplyText": "Weitere KI-Funktionen von Windows werden deaktiviert",
+      "UndoLabel": "Weitere KI-Funktionen von Windows aktivieren",
+      "ApplyUndoText": "Weitere KI-Funktionen von Windows werden aktiviert"
+    },
     "DisableAISvcAutoStart": {
       "Label": "Automatischen Start des KI-Diensts verhindern",
       "ToolTip": "Hiermit wird der Dienst WSAIFabricSvc auf manuellen Start gesetzt, sodass er nicht automatisch mit Windows gestartet wird.",

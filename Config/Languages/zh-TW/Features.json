@@ -123,6 +123,13 @@
       "UndoLabel": "啟用 Windows 回顧",
       "ApplyUndoText": "正在啟用 Windows 回顧"
     },
+    "DisableWindowsAI": {
+      "Label": "停用其他 Windows AI 功能",
+      "ToolTip": "這會關閉 Windows 設定中的 AI 代理程式，以及讓 AI 代理程式使用您的應用程式和檔案的代理程式連接器。部分設定可能無法在所有 Windows 版本中運作。回顧 (Recall)、Copilot 和應用程式中的 AI 功能不受影響。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
+      "ApplyText": "正在停用其他 Windows AI 功能",
+      "UndoLabel": "啟用其他 Windows AI 功能",
+      "ApplyUndoText": "正在啟用其他 Windows AI 功能"
+    },
     "DisableAISvcAutoStart": {
       "Label": "防止 AI 服務自動啟動",
       "ToolTip": "這會將 WSAIFabricSvc 服務設為手動啟動，避免該服務隨 Windows 自動啟動。",

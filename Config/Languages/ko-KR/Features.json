@@ -123,6 +123,13 @@
       "UndoLabel": "Windows Recall 사용",
       "ApplyUndoText": "Windows Recall 사용 설정 중"
     },
+    "DisableWindowsAI": {
+      "Label": "추가 Windows AI 기능 사용 안 함",
+      "ToolTip": "Windows 설정의 AI 에이전트와 AI 에이전트가 앱 및 파일을 사용할 수 있게 하는 에이전트 커넥터를 끕니다. 일부 설정은 Windows 에디션에 따라 작동하지 않을 수 있습니다. Recall, Copilot 및 앱의 AI 기능에는 영향을 주지 않습니다. 이 기능은 정책을 사용하므로 일부 설정을 수동으로 변경할 수 없거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
+      "ApplyText": "추가 Windows AI 기능 사용 안 함 설정 중",
+      "UndoLabel": "추가 Windows AI 기능 사용",
+      "ApplyUndoText": "추가 Windows AI 기능 사용 설정 중"
+    },
     "DisableAISvcAutoStart": {
       "Label": "AI 서비스 자동 시작 방지",
       "ToolTip": "WSAIFabricSvc 서비스를 수동 시작으로 설정하여 Windows와 함께 서비스가 자동으로 시작되지 않도록 합니다.",

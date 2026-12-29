@@ -123,6 +123,13 @@
       "UndoLabel": "Abilita Windows Recall",
       "ApplyUndoText": "Abilitazione di Windows Recall"
     },
+    "DisableWindowsAI": {
+      "Label": "Disabilita altre funzionalità IA di Windows",
+      "ToolTip": "Disattiva l'agente IA nelle Impostazioni di Windows e i connettori per agenti, che consentono agli agenti IA di lavorare con le tue app e i tuoi file. Alcune di queste impostazioni potrebbero non funzionare in tutte le edizioni di Windows. Recall, Copilot e le funzionalità IA nelle app non sono interessati. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero non essere modificabili manualmente o mostrare “Gestito dall'organizzazione”.",
+      "ApplyText": "Disabilitazione di altre funzionalità IA di Windows",
+      "UndoLabel": "Abilita altre funzionalità IA di Windows",
+      "ApplyUndoText": "Abilitazione di altre funzionalità IA di Windows"
+    },
     "DisableAISvcAutoStart": {
       "Label": "Impedisci l'avvio automatico del servizio IA",
       "ToolTip": "Imposta il servizio WSAIFabricSvc sull'avvio manuale, impedendone l'avvio automatico con Windows.",

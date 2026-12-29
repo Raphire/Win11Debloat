@@ -123,6 +123,13 @@
       "UndoLabel": "Hatırlama (Recall) özelliğini aç",
       "ApplyUndoText": "Hatırlama (Recall) açılıyor"
     },
+    "DisableWindowsAI": {
+      "Label": "Diğer Windows yapay zeka özelliklerini kapat",
+      "ToolTip": "Windows Ayarları'ndaki yapay zeka aracısını ve yapay zeka aracılarının uygulamalarınız ve dosyalarınızla çalışmasını sağlayan aracı bağlayıcılarını kapatır. Bu ayarların bazıları her Windows sürümünde çalışmayabilir. Hatırlama (Recall), Copilot ve uygulamalardaki yapay zeka özellikleri etkilenmez. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ApplyText": "Diğer Windows yapay zeka özellikleri kapatılıyor",
+      "UndoLabel": "Diğer Windows yapay zeka özelliklerini aç",
+      "ApplyUndoText": "Diğer Windows yapay zeka özellikleri açılıyor"
+    },
     "DisableAISvcAutoStart": {
       "Label": "Yapay zeka hizmetinin otomatik başlatılmasını engelle",
       "ToolTip": "WSAIFabricSvc hizmetinin başlangıç türünü El ile olarak ayarlar. Hizmet, Windows ile birlikte otomatik olarak başlatılmaz.",

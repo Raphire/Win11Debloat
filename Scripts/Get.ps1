@@ -77,6 +77,7 @@ param (
     [switch]$DisableOfficeCopilot,
     [switch]$DisableRecall,
     [switch]$DisableClickToDo, # Deprecated: now part of DisableRecall
+    [switch]$DisableWindowsAI,
     [switch]$DisableAISvcAutoStart,
     [switch]$DisablePaintAI,
     [switch]$DisableNotepadAI,

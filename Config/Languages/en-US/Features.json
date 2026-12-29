@@ -123,6 +123,13 @@
       "UndoLabel": "Enable Windows Recall",
       "ApplyUndoText": "Enabling Windows Recall"
     },
+    "DisableWindowsAI": {
+      "Label": "Disable additional Windows AI features",
+      "ToolTip": "This will turn off the AI agent in Windows Settings and agent connectors, which let AI agents work with your apps and files. Some of these settings may not work in every edition of Windows. Recall, Copilot and AI features in apps are not affected. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
+      "ApplyText": "Disabling additional Windows AI features",
+      "UndoLabel": "Enable additional Windows AI features",
+      "ApplyUndoText": "Enabling additional Windows AI features"
+    },
     "DisableAISvcAutoStart": {
       "Label": "Prevent AI service from starting automatically",
       "ToolTip": "This will set the WSAIFabricSvc service to manual startup, preventing the service from starting automatically with Windows.",

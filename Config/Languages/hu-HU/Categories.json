@@ -5,8 +5,11 @@
   "System": {
     "Label": "Rendszer"
   },
-  "StartMenuSearch": {
-    "Label": "Start menü és keresés"
+  "StartMenu": {
+    "Label": "Start menü"
+  },
+  "Search": {
+    "Label": "Keresés"
   },
   "AI": {
     "Label": "MI"

@@ -1,7 +1,8 @@
 {
   "PrivacyAds": { "Label": "Privacy en advertenties" },
   "System": { "Label": "Systeem" },
-  "StartMenuSearch": { "Label": "Startmenu en zoeken" },
+  "StartMenu": { "Label": "Startmenu" },
+  "Search": { "Label": "Zoeken" },
   "AI": { "Label": "AI" },
   "WindowsUpdate": { "Label": "Windows Update" },
   "Taskbar": { "Label": "Taakbalk" },

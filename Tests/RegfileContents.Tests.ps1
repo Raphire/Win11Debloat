@@ -130,8 +130,29 @@ Describe 'Registry file contents' {
         @($feature.Undo | ForEach-Object { Format-Operation $_ }) | Should -Be "${value}:1"
     }
 
+    It 'only changes the cloud search policy, which no other feature touches' {
+        # DisableBing uses the same key, so both features must leave each other's values alone.
+        $keyPath = 'HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search'
+        $feature = $script:UndoableFeatures | Where-Object { $_.FeatureId -eq 'DisableCloudSearch' }
+
+        @($feature.Apply | ForEach-Object { Format-Operation $_ }) | Should -Be "SetValue [$keyPath] 'AllowCloudSearch' DWord:0"
+        $ownFiles = 'Disable_Cloud_Search.reg', 'Enable_Cloud_Search.reg'
+        $otherFiles = @(Get-ChildItem -LiteralPath $script:RegfilesPath -Filter '*.reg' -File -Recurse | Where-Object { $ownFiles -notcontains $_.Name })
+        $otherFiles | Should -Not -BeNullOrEmpty
+        $problems = @(
+            foreach ($file in $otherFiles) {
+                Get-RegFileOperations -regFilePath $file.FullName | Where-Object {
+                    $_.ValueName -eq 'AllowCloudSearch' -or
+                    ($_.OperationType -eq 'DeleteKey' -and "$keyPath\".StartsWith("$($_.KeyPath)\", [System.StringComparison]::OrdinalIgnoreCase))
+                } | ForEach-Object { "$($file.FullName): $(Format-Operation $_)" }
+            }
+        )
+        $problems | Should -HaveCount 0 -Because ($problems -join "`n")
+    }
+
     It 'only deletes the values that apply sets in undo: <FeatureId>' -ForEach @(
         @{ FeatureId = 'DisableBraveBloat' }
+        @{ FeatureId = 'DisableCloudSearch' }
         @{ FeatureId = 'DisableModernStandbyNetworking' }
         @{ FeatureId = 'DisableStartWebView2' }
     ) {

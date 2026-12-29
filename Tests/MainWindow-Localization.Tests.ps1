@@ -86,6 +86,80 @@ Describe 'Tweak category identifiers' {
     }
 }
 
+Describe 'Start Menu and Search cards' {
+    BeforeAll {
+        <#
+            .SYNOPSIS
+                Returns the category names per column, from top to bottom and joined with '|'.
+        #>
+        function Get-TweakColumnLayout($window) {
+            foreach ($name in @('Column0Panel', 'Column1Panel', 'Column2Panel')) {
+                $names = foreach ($card in $window.FindName($name).Children) {
+                    ($script:CategoryCardMap.GetEnumerator() | Where-Object { [object]::ReferenceEquals($_.Value, $card.Child) }).Key
+                }
+                @($names) -join '|'
+            }
+        }
+
+        # Returns the layout at three columns, two columns, and back at three columns
+        function Get-TweakLayouts([int]$Build) {
+            $window = New-LanguageTestWindow
+            $grid = [System.Windows.Controls.Grid]::new()
+            1..3 | ForEach-Object { $grid.ColumnDefinitions.Add([System.Windows.Controls.ColumnDefinition]::new()) }
+            $window.RegisterName('TweaksGrid', $grid)
+            New-DynamicTweakControls -Window $window -WinVersion $Build
+            foreach ($width in 1400, 1000, 1400) {
+                # The window is never shown, so give it a width by hiding the real property
+                $window | Add-Member -NotePropertyName ActualWidth -NotePropertyValue $width -Force
+                Update-TweaksResponsiveColumns -Window $window
+                (Get-TweakColumnLayout $window) -join ' / '
+            }
+        }
+    }
+
+    BeforeEach {
+        $script:Lang = Import-LanguageFile -LanguageCode 'en-US'
+        $script:ModernStandbySupported = $true
+    }
+
+    It 'keeps every other category in place on Windows build <Build>' -ForEach @(
+        @{ Build = 19045; HasStartMenu = $false }
+        @{ Build = 22000; HasStartMenu = $false }
+        @{ Build = 22621; HasStartMenu = $true }
+        @{ Build = 26100; HasStartMenu = $true }
+        @{ Build = 26200; HasStartMenu = $true }
+    ) {
+        $layouts = @(Get-TweakLayouts -Build $Build)
+
+        # The same catalog with both cards combined, as before the split
+        $combined = Get-Content -LiteralPath $script:FeaturesFilePath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $combined.Categories = @($combined.Categories | Where-Object { $_.Name -ne 'Search' })
+        foreach ($item in @($combined.Features) + @($combined.UiGroups)) {
+            if ($item.Category -eq 'Search') { $item.Category = 'Start Menu' }
+        }
+        Mock Import-JsonFile { $combined } -ParameterFilter { $filePath -eq $script:FeaturesFilePath }
+        $expected = @(Get-TweakLayouts -Build $Build) -replace 'Start Menu', $(if ($HasStartMenu) { 'Start Menu|Search' } else { 'Search' })
+
+        $layouts | Should -HaveCount 3
+        $layouts | Should -Be $expected
+        $layouts[2] | Should -Be $layouts[0]
+        $layouts[0] | Should -Not -Be $layouts[1]
+    }
+
+    It 'shows the search tweaks on the Search card, and only cloud search in the Privacy & Ads preset' {
+        $window = New-LanguageTestWindow
+        New-DynamicTweakControls -Window $window -WinVersion 26200
+
+        $searchControls = @($script:CategoryCardMap['Search'].Children | Where-Object { $_ -is [System.Windows.Controls.CheckBox] })
+        $searchControls.Name | Should -Be @('Feature_DisableBing_Combo', 'Feature_DisableCloudSearch_Combo', 'Feature_DisableStoreSearchSuggestions_Combo', 'Feature_DisableStartWebView2_Combo')
+        $searchControls[1].Content | Should -Be 'Disable cloud content in Windows Search'
+
+        $privacy = @((Get-CategoryTweakPresetMap -Window $window -CategoryId 'PrivacyAds').Keys)
+        @($searchControls.Name | Where-Object { $privacy -contains $_ }) | Should -Be 'Feature_DisableCloudSearch_Combo'
+        (Get-CategoryTweakPresetMap -Window $window -CategoryId 'AI').Keys | Should -Not -Contain 'Feature_DisableCloudSearch_Combo'
+    }
+}
+
 Describe 'Language changes on existing controls' {
     BeforeEach {
         $script:Lang = Import-LanguageFile -LanguageCode 'en-US'

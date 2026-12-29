@@ -195,6 +195,13 @@
       "UndoLabel": "検索での Bing Web 検索と Copilot 連携を有効にする",
       "ApplyUndoText": "Windows 検索での Bing Web 検索と Copilot 連携を有効にしています"
     },
+    "DisableCloudSearch": {
+      "Label": "Windows 検索でのクラウド コンテンツを無効にする",
+      "ToolTip": "Microsoft アカウントや、職場または学校アカウントに関連付けられた OneDrive や SharePoint などのクラウド ソースを Windows 検索で検索しないようにします。OneDrive の同期は変更されません。この設定はすべてのユーザーに適用されます。この機能はポリシーを使用するため、一部の設定が灰色で表示されたり、「組織によって管理されています」と表示されたりする場合があります。",
+      "ApplyText": "Windows 検索でのクラウド コンテンツを無効にしています",
+      "UndoLabel": "Windows 検索でのクラウド コンテンツを許可する",
+      "ApplyUndoText": "Windows 検索でのクラウド コンテンツを許可しています"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "検索での Microsoft Store アプリのおすすめを無効にする",
       "ToolTip": "Windows 検索での Microsoft Store アプリのおすすめを無効にします。",

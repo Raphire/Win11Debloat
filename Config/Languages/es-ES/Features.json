@@ -195,6 +195,13 @@
       "UndoLabel": "Habilitar la búsqueda web de Bing y la integración de Copilot en la búsqueda",
       "ApplyUndoText": "Habilitando la búsqueda web de Bing y la integración de Copilot en la búsqueda de Windows"
     },
+    "DisableCloudSearch": {
+      "Label": "Deshabilitar el contenido en la nube en la búsqueda de Windows",
+      "ToolTip": "Impedirá que la búsqueda de Windows busque en orígenes en la nube vinculados a su cuenta de Microsoft o a su cuenta profesional o educativa, como OneDrive y SharePoint. No cambia la sincronización de OneDrive. Esta configuración se aplica a todos los usuarios. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
+      "ApplyText": "Deshabilitando el contenido en la nube en la búsqueda de Windows",
+      "UndoLabel": "Permitir el contenido en la nube en la búsqueda de Windows",
+      "ApplyUndoText": "Permitiendo el contenido en la nube en la búsqueda de Windows"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "Deshabilitar las sugerencias de aplicaciones de Microsoft Store en la búsqueda",
       "ToolTip": "Deshabilitará las sugerencias de aplicaciones de Microsoft Store en la búsqueda de Windows.",

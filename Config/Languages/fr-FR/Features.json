@@ -195,6 +195,13 @@
       "UndoLabel": "Activer la recherche web Bing et l'intégration de Copilot dans la recherche",
       "ApplyUndoText": "Activation de la recherche web Bing et de l'intégration de Copilot dans la recherche Windows"
     },
+    "DisableCloudSearch": {
+      "Label": "Désactiver le contenu cloud dans la recherche Windows",
+      "ToolTip": "Cela empêche la recherche Windows d'effectuer des recherches dans les sources cloud liées à votre compte Microsoft ou à votre compte professionnel ou scolaire, comme OneDrive et SharePoint. La synchronisation OneDrive n'est pas modifiée. Ce paramètre s’applique à tous les utilisateurs. Cette fonctionnalité utilise des stratégies, certains paramètres peuvent donc apparaître grisés ou afficher « Géré par votre organisation ».",
+      "ApplyText": "Désactivation du contenu cloud dans la recherche Windows",
+      "UndoLabel": "Autoriser le contenu cloud dans la recherche Windows",
+      "ApplyUndoText": "Autorisation du contenu cloud dans la recherche Windows"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "Désactiver les suggestions d'applications du Microsoft Store dans la recherche",
       "ToolTip": "Cela désactive les suggestions d'applications du Microsoft Store dans la recherche Windows.",

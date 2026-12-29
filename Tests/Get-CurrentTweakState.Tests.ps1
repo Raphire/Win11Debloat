@@ -137,6 +137,36 @@ Describe 'Test-FeatureApplied - Store search suggestions' {
     }
 }
 
+Describe 'Test-FeatureApplied - cloud search policy' {
+    BeforeAll {
+        . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-RegFileOperations.ps1')
+        . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Registry-PathHelpers.ps1')
+        $catalog = Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\Config\Features.json') -Raw | ConvertFrom-Json
+        $script:cloudFeature = $catalog.Features | Where-Object FeatureId -eq 'DisableCloudSearch'
+    }
+
+    It 'returns <Expected> when AllowCloudSearch is: <Setting>' -ForEach @(
+        @{ Setting = 0; Expected = $true }
+        @{ Setting = 1; Expected = $false }
+        @{ Setting = 2; Expected = $false } # The "User Selected" policy option
+        @{ Setting = $null; Expected = $false }
+    ) {
+        $script:Params = @{}
+        $script:RegfilesPath = Join-Path $PSScriptRoot '..\Regfiles'
+        $script:Features = @{ DisableCloudSearch = $script:cloudFeature }
+        # The Bing tweak alone must not count as this tweak
+        $values = @{ AllowCortana = 0; CortanaConsent = 0 }
+        if ($null -ne $Setting) { $values.AllowCloudSearch = $Setting }
+        $kinds = @{}
+        foreach ($name in $values.Keys) { $kinds[$name] = [Microsoft.Win32.RegistryValueKind]::DWord }
+        $root = [PSCustomObject]@{ Key = New-CurrentStateRegistryKey -Values $values -Kinds $kinds }
+        $root | Add-Member ScriptMethod OpenSubKey { param($path, $writable) if ($path -eq 'SOFTWARE\Policies\Microsoft\Windows\Windows Search') { $this.Key } }
+        Mock Get-RegistryRootKey { if ($hiveName -eq 'HKEY_LOCAL_MACHINE') { $root } }
+
+        Test-FeatureApplied -FeatureId 'DisableCloudSearch' | Should -Be $Expected
+    }
+}
+
 Describe 'Test-FeatureApplied - registry preconditions' {
     BeforeEach {
         $script:Params = @{}

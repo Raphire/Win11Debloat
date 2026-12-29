@@ -195,6 +195,13 @@
       "UndoLabel": "검색에서 Bing 웹 검색 및 Copilot 통합 사용",
       "ApplyUndoText": "Windows 검색의 Bing 웹 검색 및 Copilot 통합 사용 설정 중"
     },
+    "DisableCloudSearch": {
+      "Label": "Windows 검색에서 클라우드 콘텐츠 사용 안 함",
+      "ToolTip": "Windows 검색이 Microsoft 계정이나 회사 또는 학교 계정에 연결된 OneDrive, SharePoint 등의 클라우드 원본을 검색하지 않도록 합니다. OneDrive 동기화는 변경되지 않습니다. 이 설정은 모든 사용자에게 적용됩니다. 이 기능은 정책을 사용하므로 일부 설정이 회색으로 표시되거나 \"조직에서 관리합니다\"라고 표시될 수 있습니다.",
+      "ApplyText": "Windows 검색에서 클라우드 콘텐츠 사용 안 함 설정 중",
+      "UndoLabel": "Windows 검색에서 클라우드 콘텐츠 허용",
+      "ApplyUndoText": "Windows 검색에서 클라우드 콘텐츠 허용 중"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "검색에서 Microsoft Store 앱 추천 사용 안 함",
       "ToolTip": "Windows 검색에서 Microsoft Store 앱 추천을 사용하지 않도록 설정합니다.",

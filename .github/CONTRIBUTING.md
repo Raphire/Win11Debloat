@@ -437,7 +437,7 @@ To add a new category for organizing features:
 
   `CategoryId` is required for tweak presets and localization. `Name` must match the `Category` value on features and groups. Add the display label to `Config/Languages/en-US/Categories.json`, keyed by `CategoryId`.
 
-  Put the category in display order. The GUI only considers categories used by at least one feature. It also builds the wiki help link from `Name`, so check that the corresponding Features heading matches.
+  Put the category in display order. To show it directly below another category without moving the other categories to different columns, place it after that category and set the optional `PlaceBelow` to that category's `Name`. The GUI only considers categories used by at least one feature. It also builds the wiki help link from `Name`, so check that the corresponding Features heading matches.
 
 > [!TIP]
 > Use [Segoe Fluent Icon Assets](https://learn.microsoft.com/en-us/windows/apps/design/iconography/segoe-fluent-icons-font) for icon codes.

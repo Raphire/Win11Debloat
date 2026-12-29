@@ -72,6 +72,28 @@ function Update-FeatureLabelLookup {
 
 <#
     .SYNOPSIS
+        Returns the column with the fewest category cards, for the next card.
+
+    .DESCRIPTION
+        Cards placed below another card do not count, so they never move other categories to a
+        different column. The first column wins a tie.
+
+    .PARAMETER Columns
+        The column panels to choose from, from left to right.
+
+    .OUTPUTS
+        System.Windows.Controls.StackPanel. The column for the next card.
+#>
+function Get-ShortestTweakColumn {
+    param([object[]]$Columns)
+
+    return $Columns |
+        Sort-Object @{Expression = { @($_.Children | Where-Object { $_.Tag -ne 'AttachedCategory' }).Count }; Ascending = $true }, @{Expression = { $Columns.IndexOf($_) }; Ascending = $true } |
+        Select-Object -First 1
+}
+
+<#
+    .SYNOPSIS
         Builds the main window's dynamic tweak controls from Features.json.
 
     .PARAMETER Window
@@ -288,12 +310,14 @@ function New-DynamicTweakControls {
 
         if ($script:CategoryCardMap.ContainsKey($categoryName)) { return $script:CategoryCardMap[$categoryName] }
 
-        # Create a new card Border + StackPanel and add to shortest column
-        $target = $columns | Sort-Object @{Expression = { $_.Children.Count }; Ascending = $true }, @{Expression = { $columns.IndexOf($_) }; Ascending = $true } | Select-Object -First 1
+        # A PlaceBelow category goes directly below that card, or takes a normal spot if the card is not shown
+        $cardAbove = if ($categoryObj.PlaceBelow -and $script:CategoryCardMap.ContainsKey($categoryObj.PlaceBelow)) {
+            $script:CategoryCardMap[$categoryObj.PlaceBelow].Parent
+        }
 
         $border = New-Object System.Windows.Controls.Border
         $border.Style = $Window.Resources['CategoryCardBorderStyle']
-        $border.Tag = 'DynamicCategory'
+        $border.Tag = if ($cardAbove) { 'AttachedCategory' } else { 'DynamicCategory' }
 
         $panel = New-Object System.Windows.Controls.StackPanel
         $safe = ($categoryName -replace '[^a-zA-Z0-9_]', '_')
@@ -339,7 +363,13 @@ function New-DynamicTweakControls {
         $panel.Children.Add($headerRow) | Out-Null
 
         $border.Child = $panel
-        $target.Children.Add($border) | Out-Null
+        if ($cardAbove) {
+            $target = $cardAbove.Parent
+            $target.Children.Insert($target.Children.IndexOf($cardAbove) + 1, $border)
+        }
+        else {
+            (Get-ShortestTweakColumn -Columns $columns).Children.Add($border) | Out-Null
+        }
 
         $script:CategoryCardMap[$categoryName] = $panel
         return $panel
@@ -725,11 +755,9 @@ function Update-TweaksResponsiveColumns {
         $cardsToMove = @($col2.Children) | Where-Object { $_ -is [System.Windows.UIElement] }
         $script:TweaksCardsMovedFromCol2 = @($cardsToMove)
         $col2.Children.Clear()
-        $targetColumns = @($col0, $col1)
         foreach ($card in $cardsToMove) {
-            $target = $targetColumns |
-                Sort-Object @{Expression = { $_.Children.Count }; Ascending = $true }, @{Expression = { $targetColumns.IndexOf($_) }; Ascending = $true } |
-                Select-Object -First 1
+            # An attached card stays in the column of the card before it
+            if ($card.Tag -ne 'AttachedCategory') { $target = Get-ShortestTweakColumn -Columns @($col0, $col1) }
             $target.Children.Add($card) | Out-Null
         }
         return

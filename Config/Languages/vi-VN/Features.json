@@ -188,6 +188,13 @@
       "UndoLabel": "Bật tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm",
       "ApplyUndoText": "Đang bật tìm kiếm web Bing & tích hợp Copilot trong Tìm kiếm Windows"
     },
+    "DisableCloudSearch": {
+      "Label": "Tắt nội dung đám mây trong Tìm kiếm Windows",
+      "ToolTip": "Ngăn Tìm kiếm Windows tìm trong các nguồn đám mây được liên kết với tài khoản Microsoft hoặc tài khoản cơ quan hay trường học của bạn, chẳng hạn như OneDrive và SharePoint. Không thay đổi việc đồng bộ OneDrive. Thiết lập này áp dụng cho tất cả người dùng. Tính năng này sử dụng chính sách, nên một số cài đặt có thể bị làm mờ hoặc hiển thị \"Do tổ chức của bạn quản lý\".",
+      "ApplyText": "Đang tắt nội dung đám mây trong Tìm kiếm Windows",
+      "UndoLabel": "Cho phép nội dung đám mây trong Tìm kiếm Windows",
+      "ApplyUndoText": "Đang cho phép nội dung đám mây trong Tìm kiếm Windows"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "Tắt đề xuất ứng dụng Microsoft Store trong Tìm kiếm",
       "ToolTip": "Tắt các đề xuất ứng dụng từ Microsoft Store trong công cụ tìm kiếm của Windows.",

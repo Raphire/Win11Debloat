@@ -195,6 +195,13 @@
       "UndoLabel": "Bing en Copilot in Windows Zoeken inschakelen",
       "ApplyUndoText": "Bing en Copilot in Windows Zoeken inschakelen"
     },
+    "DisableCloudSearch": {
+      "Label": "Cloudinhoud in Windows Zoeken uitschakelen",
+      "ToolTip": "Voorkomt dat Windows Zoeken zoekt in cloudbronnen die aan je Microsoft-account of je werk- of schoolaccount zijn gekoppeld, zoals OneDrive en SharePoint. De synchronisatie van OneDrive verandert niet. Deze instelling geldt voor alle gebruikers. Deze functie gebruikt beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
+      "ApplyText": "Cloudinhoud in Windows Zoeken uitschakelen",
+      "UndoLabel": "Cloudinhoud in Windows Zoeken toestaan",
+      "ApplyUndoText": "Cloudinhoud in Windows Zoeken toestaan"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "App-aanbevelingen van de Microsoft Store in Zoeken uitschakelen",
       "ToolTip": "Schakelt app-aanbevelingen van de Microsoft Store in Windows Zoeken uit.",

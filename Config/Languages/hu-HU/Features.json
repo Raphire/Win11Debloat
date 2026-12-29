@@ -188,6 +188,13 @@
       "UndoLabel": "Bing webes keresés és Copilot-integráció engedélyezése a keresésben",
       "ApplyUndoText": "Bing webes keresés és Copilot-integráció engedélyezése a Windows keresésében"
     },
+    "DisableCloudSearch": {
+      "Label": "Felhőbeli tartalmak letiltása a Windows keresésében",
+      "ToolTip": "Megakadályozza, hogy a Windows keresése a Microsoft-fiókjához, illetve munkahelyi vagy iskolai fiókjához kapcsolódó felhőbeli forrásokban, például a OneDrive-ban és a SharePointban keressen. A OneDrive szinkronizálását nem módosítja. Ez a beállítás minden felhasználóra vonatkozik. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",
+      "ApplyText": "Felhőbeli tartalmak letiltása a Windows keresésében",
+      "UndoLabel": "Felhőbeli tartalmak engedélyezése a Windows keresésében",
+      "ApplyUndoText": "Felhőbeli tartalmak engedélyezése a Windows keresésében"
+    },
     "DisableStoreSearchSuggestions": {
       "Label": "Microsoft Store alkalmazásjavaslatok letiltása a keresésben",
       "ToolTip": "Letiltja a Microsoft Store alkalmazásjavaslatait a Windows keresésében.",

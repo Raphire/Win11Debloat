@@ -3,8 +3,9 @@
         Creates a timestamped JSON backup of registry state for selected features.
 
     .DESCRIPTION
-        Resolves selected and undo features from the provided keys, captures their
-        registry state, and saves the result under %LOCALAPPDATA%\Win11Debloat\Backups.
+        Resolves features to apply from ActionableKeys and takes the catalog
+        objects for undo directly from ExtraFeatures. Saves their registry
+        state under %LOCALAPPDATA%\Win11Debloat\Backups.
         Returns the file path on success, $null if no registry-backed features exist.
 
     .PARAMETER ActionableKeys

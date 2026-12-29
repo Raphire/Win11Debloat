@@ -1,6 +1,19 @@
 <#
     .SYNOPSIS
         Reads the decimal flags at each registry location declared by the keyboard feature.
+
+    .PARAMETER Feature
+        The catalog feature whose RegistryValues specify the locations to read.
+
+    .PARAMETER UseUserHive
+        Resolves current-user paths against the mounted target profile.
+
+    .PARAMETER RequireExisting
+        Rejects missing or non-string values. Otherwise, a missing value
+        returns zero flags with Exists set to $false.
+
+    .EXAMPLE
+        Get-KeyboardFlags -Feature $script:Features['EnableNumLock']
 #>
 function Get-KeyboardFlags {
     param(
@@ -43,6 +56,22 @@ function Get-KeyboardFlags {
 <#
     .SYNOPSIS
         Checks the requested bit in every declared value. Missing or invalid values do not match.
+
+    .PARAMETER Feature
+        The catalog feature whose RegistryValues specify the locations to check.
+
+    .PARAMETER Mask
+        The bit to check, 2 for Num Lock or 4 for the Sticky Keys shortcut.
+
+    .PARAMETER Enabled
+        Use $true to check that the bit is set or $false to check that it is clear.
+
+    .PARAMETER RequireExisting
+        Requires each value to be a registry string, even if another type
+        contains a valid number.
+
+    .EXAMPLE
+        Test-KeyboardFlags -Feature $script:Features['DisableStickyKeys'] -Mask 4 -Enabled $false -RequireExisting
 #>
 function Test-KeyboardFlags {
     param(
@@ -65,8 +94,26 @@ function Test-KeyboardFlags {
     .SYNOPSIS
         Updates a keyboard setting while preserving the other bits in each value.
 
+    .DESCRIPTION
+        In User or Sysprep mode, current-user paths target the selected user
+        or the Default profile, respectively. WhatIf previews the operation
+        without loading a hive or accessing the registry.
+
+    .PARAMETER Feature
+        The catalog feature whose RegistryValues specify the locations to update.
+
+    .PARAMETER Mask
+        The bit to change, 2 for Num Lock or 4 for the Sticky Keys shortcut.
+
+    .PARAMETER Enabled
+        Use $true to set the bit or $false to clear it.
+
     .PARAMETER RequireExisting
-        Reject missing Sticky Keys preferences. Num Lock can start from zero.
+        Requires an existing registry string for Sticky Keys. Without this
+        switch, Num Lock can initialize a missing value from zero.
+
+    .EXAMPLE
+        Set-KeyboardFlags -Feature $script:Features['EnableNumLock'] -Mask 2 -Enabled $true
 #>
 function Set-KeyboardFlags {
     param(

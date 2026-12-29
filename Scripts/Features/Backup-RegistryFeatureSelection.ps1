@@ -22,10 +22,15 @@ function Test-RegistryBackedFeature {
 
 <#
     .SYNOPSIS
-        Filters a list of features to those with a registry file or explicitly declared registry values.
+        Returns features with a RegistryKey or declared RegistryValues.
+        With -Undo, checks RegistryUndoKey and includes RegistryValues only
+        when the feature has an UndoFunction.
 
     .PARAMETER Features
         An array of feature objects to filter.
+
+    .PARAMETER Undo
+        Selects features that need a registry backup before undo.
 #>
 function Get-RegistryBackedFeatures {
     param(

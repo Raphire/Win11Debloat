@@ -523,6 +523,14 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableOfficeCopilot",
+      "Category": "AI",
+      "RegistryKey": "Disable_Office_Copilot.reg",
+      "RegistryUndoKey": "Enable_Office_Copilot.reg",
+      "MinVersion": null,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableRecall",
       "Category": "AI",
       "RegistryKey": "Disable_AI_Recall.reg",

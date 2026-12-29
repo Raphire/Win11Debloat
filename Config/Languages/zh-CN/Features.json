@@ -109,6 +109,13 @@
       "UndoLabel": "启用 Microsoft Copilot",
       "ApplyUndoText": "正在启用 Microsoft Copilot"
     },
+    "DisableOfficeCopilot": {
+      "Label": "禁用 Word、Excel 和 PowerPoint 中的 Copilot",
+      "ToolTip": "禁用 Word、Excel 和 PowerPoint 内置的 AI 助手 Copilot。你可以在每个应用的选项中重新启用 Copilot。此设置不影响 Outlook 和 OneNote。",
+      "ApplyText": "正在禁用 Word、Excel 和 PowerPoint 中的 Copilot",
+      "UndoLabel": "启用 Word、Excel 和 PowerPoint 中的 Copilot",
+      "ApplyUndoText": "正在启用 Word、Excel 和 PowerPoint 中的 Copilot"
+    },
     "DisableRecall": {
       "Label": "禁用 Windows 回顾（Recall）",
       "ToolTip": "禁用 Windows 回顾（Recall）。该AI功能会保存屏幕快照，方便你搜索过去的活动。已保存的快照将被删除。同时关闭“Click to Do”，该功能会为屏幕上的文本和图像提供操作建议。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",

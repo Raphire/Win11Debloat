@@ -154,6 +154,7 @@ Describe 'Registry file contents' {
         @{ FeatureId = 'DisableBraveBloat' }
         @{ FeatureId = 'DisableCloudSearch' }
         @{ FeatureId = 'DisableModernStandbyNetworking' }
+        @{ FeatureId = 'DisableOfficeCopilot' }
         @{ FeatureId = 'DisableStartWebView2' }
     ) {
         $feature = $script:UndoableFeatures | Where-Object { $_.FeatureId -eq $FeatureId }

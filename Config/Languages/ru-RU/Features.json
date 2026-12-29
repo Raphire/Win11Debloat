@@ -109,6 +109,13 @@
       "UndoLabel": "Включить Microsoft Copilot",
       "ApplyUndoText": "Включение Microsoft Copilot"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Отключить Copilot в Word, Excel и PowerPoint",
+      "ToolTip": "Отключает встроенного ИИ-помощника Copilot в Word, Excel и PowerPoint. Вы можете снова включить Copilot в параметрах каждого приложения. Этот параметр не влияет на Outlook и OneNote.",
+      "ApplyText": "Отключение Copilot в Word, Excel и PowerPoint",
+      "UndoLabel": "Включить Copilot в Word, Excel и PowerPoint",
+      "ApplyUndoText": "Включение Copilot в Word, Excel и PowerPoint"
+    },
     "DisableRecall": {
       "Label": "Отключить Windows Recall",
       "ToolTip": "Отключает Windows Recall, функцию на основе ИИ, которая сохраняет снимки экрана, чтобы вы могли выполнять поиск по истории своих действий. Сохраненные снимки удаляются. Также отключается функция Click to Do, которая предлагает действия для текста и изображений на экране. Эта настройка использует политики, поэтому некоторые параметры могут быть неактивны или отображаться с пометкой «Управляется вашей организацией».",

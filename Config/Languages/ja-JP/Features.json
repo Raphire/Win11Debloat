@@ -109,6 +109,13 @@
       "UndoLabel": "Microsoft Copilot を有効にする",
       "ApplyUndoText": "Microsoft Copilot を有効にしています"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Word、Excel、PowerPoint の Copilot を無効にする",
+      "ToolTip": "Word、Excel、PowerPoint に組み込まれている AI アシスタントの Copilot を無効にします。各アプリのオプションで Copilot を再び有効にできます。Outlook と OneNote は対象外です。",
+      "ApplyText": "Word、Excel、PowerPoint の Copilot を無効にしています",
+      "UndoLabel": "Word、Excel、PowerPoint の Copilot を有効にする",
+      "ApplyUndoText": "Word、Excel、PowerPoint の Copilot を有効にしています"
+    },
     "DisableRecall": {
       "Label": "Windows Recall を無効にする",
       "ToolTip": "画面のスナップショットを保存し、過去のアクティビティを検索できるようにする AI 機能である Windows Recall を無効にします。保存済みのスナップショットは削除されます。また、画面上のテキストや画像に対する操作を提案する「クリックで実行 (Click to Do)」もオフにします。この機能はポリシーを使用するため、一部の設定が灰色で表示されたり、「組織によって管理されています」と表示されたりする場合があります。",

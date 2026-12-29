@@ -109,6 +109,13 @@
       "UndoLabel": "Microsoft Copilot aktivieren",
       "ApplyUndoText": "Microsoft Copilot wird aktiviert"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Copilot in Word, Excel und PowerPoint deaktivieren",
+      "ToolTip": "Hiermit wird der integrierte KI-Assistent Copilot in Word, Excel und PowerPoint deaktiviert. Sie können Copilot in den Optionen jeder App wieder aktivieren. Outlook und OneNote sind davon ausgenommen.",
+      "ApplyText": "Copilot in Word, Excel und PowerPoint wird deaktiviert",
+      "UndoLabel": "Copilot in Word, Excel und PowerPoint aktivieren",
+      "ApplyUndoText": "Copilot in Word, Excel und PowerPoint wird aktiviert"
+    },
     "DisableRecall": {
       "Label": "Windows Recall deaktivieren",
       "ToolTip": "Hiermit wird Windows Recall deaktiviert, eine KI-gestützte Funktion, die Momentaufnahmen Ihres Bildschirms speichert, damit Sie Ihre bisherigen Aktivitäten durchsuchen können. Bereits gespeicherte Momentaufnahmen werden gelöscht. Außerdem wird Click to Do deaktiviert, das Aktionen für Texte und Bilder auf dem Bildschirm vorschlägt. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",

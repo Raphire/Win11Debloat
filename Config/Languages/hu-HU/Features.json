@@ -109,6 +109,13 @@
       "UndoLabel": "Microsoft Copilot engedélyezése",
       "ApplyUndoText": "Microsoft Copilot engedélyezése"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Copilot letiltása a Wordben, az Excelben és a PowerPointban",
+      "ToolTip": "Letiltja a Wordbe, az Excelbe és a PowerPointba beépített Copilot MI-asszisztenst. A Copilot az egyes alkalmazások beállításaiban újra engedélyezhető. A beállítás nem érinti az Outlookot és a OneNote-ot.",
+      "ApplyText": "Copilot letiltása a Wordben, az Excelben és a PowerPointban",
+      "UndoLabel": "Copilot engedélyezése a Wordben, az Excelben és a PowerPointban",
+      "ApplyUndoText": "Copilot engedélyezése a Wordben, az Excelben és a PowerPointban"
+    },
     "DisableRecall": {
       "Label": "Windows Recall letiltása",
       "ToolTip": "Letiltja a Windows Recall funkciót, egy MI-alapú funkciót, amely pillanatképeket ment a képernyőről, hogy kereshessen a korábbi tevékenységeiben. A mentett pillanatképek törlődnek. A Click to Do funkciót is kikapcsolja, amely műveleteket javasol a képernyőn látható szövegekhez és képekhez. Ez a funkció házirendeket használ, ezért egyes beállítások szürkén jelenhetnek meg, vagy „A szervezete kezeli” üzenet jelenhet meg mellettük.",

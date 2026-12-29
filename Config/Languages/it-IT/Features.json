@@ -109,6 +109,13 @@
       "UndoLabel": "Abilita Microsoft Copilot",
       "ApplyUndoText": "Abilitazione di Microsoft Copilot"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Disabilita Copilot in Word, Excel e PowerPoint",
+      "ToolTip": "Disabilita Copilot, l'assistente IA integrato in Word, Excel e PowerPoint. Puoi riattivare Copilot nelle opzioni di ciascuna app. Questa impostazione non riguarda Outlook né OneNote.",
+      "ApplyText": "Disabilitazione di Copilot in Word, Excel e PowerPoint",
+      "UndoLabel": "Abilita Copilot in Word, Excel e PowerPoint",
+      "ApplyUndoText": "Abilitazione di Copilot in Word, Excel e PowerPoint"
+    },
     "DisableRecall": {
       "Label": "Disabilita Windows Recall",
       "ToolTip": "Disabilita Windows Recall, una funzionalità basata sull'IA che salva istantanee dello schermo per consentirti di cercare nelle tue attività passate. Le istantanee salvate vengono eliminate. Disattiva anche Click to Do, che suggerisce azioni per testo e immagini sullo schermo. Questa funzionalità utilizza criteri, quindi alcune impostazioni potrebbero apparire disattivate o mostrare “Gestito dall'organizzazione”.",

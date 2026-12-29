@@ -112,9 +112,7 @@ Describe 'Registry backup from capture to restore' {
 
             $backupPath = if ($Action -eq 'apply') { New-RegistrySettingsBackup -ActionableKeys @($feature.FeatureId) }
             else {
-                New-RegistrySettingsBackup -ActionableKeys @() -ExtraFeatures @([PSCustomObject]@{
-                    FeatureId = $feature.FeatureId; RegistryKey = (Resolve-UndoRegFilePath $feature.RegistryUndoKey)
-                })
+                New-RegistrySettingsBackup -ActionableKeys @() -ExtraFeatures @($feature)
             }
             $backupPath | Should -Not -BeNullOrEmpty
             $key.SetValue('IsStoreSuggestionsEnabled', $(if ($Action -eq 'apply') { 0 } else { 1 }), 'DWord')
@@ -201,7 +199,7 @@ Describe 'Cloud search policy from backup to restore' {
         }
         else {
             $undoPath = Resolve-UndoRegFilePath $feature.RegistryUndoKey
-            $backupPath = New-RegistrySettingsBackup -ActionableKeys @() -ExtraFeatures @([PSCustomObject]@{ FeatureId = $feature.FeatureId; RegistryKey = $undoPath })
+            $backupPath = New-RegistrySettingsBackup -ActionableKeys @() -ExtraFeatures @($feature)
             Invoke-RegistryOperationsFromRegFile -RegFilePath (Join-Path $script:RegfilesPath $undoPath)
             $values.ContainsKey('AllowCloudSearch') | Should -BeFalse
         }

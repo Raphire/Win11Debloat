@@ -33,7 +33,6 @@ Describe 'Get-RegistryBackupPayload' {
     }
 
     BeforeEach {
-        Mock Get-RegistryBackedFeatures { param($Features) @($Features | Where-Object RegistryKey) }
         Mock Get-RegistryBackupCapturePlans { @([PSCustomObject]@{ Path = 'HKEY_CURRENT_USER\Software\Example' }) }
         Mock Get-RegistrySnapshotsForBackup { @([PSCustomObject]@{ Path = 'HKEY_CURRENT_USER\Software\Example'; Exists = $true }) }
         Mock Get-RegistryBackupTargetDescription { 'CurrentUser:Tester' }
@@ -55,6 +54,7 @@ Describe 'Get-RegistryBackupPayload' {
         $result.Target | Should -Be 'CurrentUser:Tester'
         $result.SelectedFeatures | Should -Be 'One'
         $result.SelectedUndoFeatures | Should -Be 'UndoOne'
+        Should -Invoke Get-RegistryBackupCapturePlans -Times 1 -Exactly -ParameterFilter { $UndoRegistryFeatures[0].RegistryUndoKey -eq 'undo.reg' }
         $result.RegistryKeys | Should -HaveCount 1
     }
 

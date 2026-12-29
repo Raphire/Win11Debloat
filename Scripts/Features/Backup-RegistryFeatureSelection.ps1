@@ -1,18 +1,23 @@
 <#
     .SYNOPSIS
-        Returns $true for a non-null feature with non-empty RegistryValues or a non-blank RegistryKey.
+        Checks whether the selected action has a registry file or declared values.
 
     .PARAMETER Feature
         The feature definition to check.
+
+    .PARAMETER Undo
+        Check the undo file or declared values handled by an undo function.
 
     .EXAMPLE
         Test-RegistryBackedFeature -Feature $script:Features['EnableNumLock']
 #>
 function Test-RegistryBackedFeature {
-    param($Feature)
+    param($Feature, [switch]$Undo)
 
-    return $Feature -and ($Feature.RegistryValues.Count -gt 0 -or
-        -not [string]::IsNullOrWhiteSpace([string]$Feature.RegistryKey))
+    if (-not $Feature) { return $false }
+    $key = if ($Undo) { $Feature.RegistryUndoKey } else { $Feature.RegistryKey }
+    return -not [string]::IsNullOrWhiteSpace([string]$key) -or
+        ($Feature.RegistryValues.Count -gt 0 -and (-not $Undo -or $Feature.UndoFunction))
 }
 
 <#
@@ -24,8 +29,9 @@ function Test-RegistryBackedFeature {
 #>
 function Get-RegistryBackedFeatures {
     param(
-        [object[]]$Features = @()
+        [object[]]$Features = @(),
+        [switch]$Undo
     )
 
-    return @($Features | Where-Object { Test-RegistryBackedFeature -Feature $_ })
+    return @($Features | Where-Object { Test-RegistryBackedFeature -Feature $_ -Undo:$Undo })
 }

@@ -117,8 +117,8 @@ Describe 'New-RestoreDialogState' {
         $problems = @(
             foreach ($feature in $registryFeatures) {
                 foreach ($undo in $false, $true) {
-                    if ($undo -and -not $feature.RegistryUndoKey) { continue }
-                    $plans = if ($undo) { Get-RegistryBackupCapturePlans -UndoRegistryFeatures @($feature) }
+                    if ($undo -and -not (Test-RegistryBackedFeature -Feature $feature -Undo)) { continue }
+                    $plans = if ($undo) { Get-RegistryBackupCapturePlans -UndoRegistryFeatures @($feature) -UseSysprepRegFiles:$UserHive }
                     else { Get-RegistryBackupCapturePlans -SelectedRegistryFeatures @($feature) -UseSysprepRegFiles:$UserHive }
                     $backup = [PSCustomObject]@{
                         Target = $Target

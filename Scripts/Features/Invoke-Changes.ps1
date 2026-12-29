@@ -271,18 +271,15 @@ function Invoke-AllChanges {
     $applyIds = @($applyIds | Where-Object { $unsupportedIds -notcontains $_ })
 
     # ---- Determine if registry backup is needed ----
-    $needsBackup = $false
+    $undoRegistryFeatures = @(foreach ($id in $undoIds) {
+        $feature = $script:Features[$id]
+        if (Test-RegistryBackedFeature -Feature $feature -Undo) { $feature }
+    })
+    $needsBackup = $undoRegistryFeatures.Count -gt 0
     foreach ($id in $applyIds) {
-        $f = $script:Features[$id]
-        if (Test-RegistryBackedFeature -Feature $f) {
+        if (Test-RegistryBackedFeature -Feature $script:Features[$id]) {
             $needsBackup = $true
             break
-        }
-    }
-    if (-not $needsBackup) {
-        foreach ($id in $undoIds) {
-            $f = if ($script:Features.ContainsKey($id)) { $script:Features[$id] } else { $null }
-            if ($f -and $f.RegistryUndoKey) { $needsBackup = $true; break }
         }
     }
 
@@ -308,13 +305,7 @@ function Invoke-AllChanges {
         else {
             Write-Host "> Creating registry backup..."
             try {
-                $undoSyntheticFeatures = @($undoIds | ForEach-Object {
-                    $f = if ($script:Features.ContainsKey($_)) { $script:Features[$_] } else { $null }
-                    if ($f -and $f.RegistryUndoKey) {
-                        [PSCustomObject]@{ FeatureId = $_; RegistryKey = (Resolve-UndoRegFilePath $f.RegistryUndoKey) }
-                    }
-                } | Where-Object { $_ })
-                New-RegistrySettingsBackup -ActionableKeys $applyIds -ExtraFeatures $undoSyntheticFeatures | Out-Null
+                New-RegistrySettingsBackup -ActionableKeys $applyIds -ExtraFeatures $undoRegistryFeatures | Out-Null
             }
             catch {
                 throw "Registry backup failed before applying changes. $($_.Exception.Message)"

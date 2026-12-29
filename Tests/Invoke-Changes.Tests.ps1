@@ -663,7 +663,21 @@ Describe 'Invoke-AllChanges' {
 
         $script:order | Should -Be @('backup', 'apply', 'undo')
         Should -Invoke New-RegistrySettingsBackup -Times 1 -Exactly -ParameterFilter {
-            $ActionableKeys -contains 'RegistryApply' -and @($ExtraFeatures).Count -eq 1 -and $ExtraFeatures[0].RegistryKey -eq 'Undo\undo.reg'
+            $ActionableKeys -contains 'RegistryApply' -and @($ExtraFeatures).Count -eq 1 -and $ExtraFeatures[0].RegistryUndoKey -eq 'undo.reg'
+        }
+    }
+
+    It 'backs up a value-only undo without an apply selection' {
+        $script:Params = @{}
+        $script:Features.RegistryUndo = [PSCustomObject]@{
+            UndoFunction = 'Enable-StickyKeysShortcut'
+            RegistryValues = @(@{ Path = 'HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys'; Name = 'Flags' })
+        }
+
+        Invoke-AllChanges
+
+        Should -Invoke New-RegistrySettingsBackup -Times 1 -Exactly -ParameterFilter {
+            $ActionableKeys.Count -eq 0 -and $ExtraFeatures[0].RegistryValues[0].Name -eq 'Flags'
         }
     }
 

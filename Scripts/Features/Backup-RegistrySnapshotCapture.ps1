@@ -11,7 +11,7 @@
         Features to apply, with declared registry values, an apply file or both.
 
     .PARAMETER UndoRegistryFeatures
-        Features whose undo files provide additional operations to capture.
+        Features to undo, with declared registry values, an undo file or both.
 
     .PARAMETER UseSysprepRegFiles
         Selects Sysprep apply files and remaps declared current-user paths to
@@ -29,14 +29,16 @@ function Get-RegistryBackupCapturePlans {
 
     $planMap = @{}
 
-    foreach ($feature in $SelectedRegistryFeatures) {
+    foreach ($feature in ($SelectedRegistryFeatures + $UndoRegistryFeatures)) {
         # Only the catalog declares backup locations. Never grant subtree or key deletion rights here.
         foreach ($value in Get-FeatureRegistryValues -Feature $feature -UseUserHive:$UseSysprepRegFiles) {
             Add-RegistryPlanOperation -PlanMap $planMap -Operation ([PSCustomObject]@{
                 OperationType = 'SetValue'; KeyPath = $value.Path; ValueName = $value.Name
             })
         }
+    }
 
+    foreach ($feature in $SelectedRegistryFeatures) {
         if ([string]::IsNullOrWhiteSpace([string]$feature.RegistryKey)) { continue }
         $regFilePath = Get-RegistryFilePathForFeature -RegistryKey $feature.RegistryKey -UseSysprepRegFiles:$UseSysprepRegFiles
         if (-not (Test-Path $regFilePath)) {

@@ -6,7 +6,7 @@
 
 Win11Debloat is a lightweight, easy-to-use PowerShell script that helps you declutter and customize Windows 10 and 11. Remove preinstalled apps, disable telemetry, get rid of ads and suggestions, and much more. No installation required!
 
-Getting started is easy. Use **Default Mode** to apply the recommended settings or **Custom Mode** to choose exactly which changes to make. Either way, you can review your selection before applying any changes.
+How much you want to change is entirely up to you. Start with the recommended settings in Default Mode or select individual changes in Custom Mode. You can always review your selection before anything is applied.
 
 For power users and system administrators, Win11Debloat offers a command-line interface, support for Windows Audit Mode and the ability to apply changes to other user accounts. You can also export and import your settings to easily apply the same configuration across multiple PCs. See our [wiki](https://github.com/Raphire/Win11Debloat/wiki) for more information.
 

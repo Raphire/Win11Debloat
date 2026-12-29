@@ -123,6 +123,13 @@
       "UndoLabel": "Habilitar Recuerdos (Recall)",
       "ApplyUndoText": "Habilitando Recuerdos (Recall)"
     },
+    "DisableWindowsAI": {
+      "Label": "Deshabilitar otras funciones de IA de Windows",
+      "ToolTip": "Desactivará el agente de IA de Configuración de Windows y los conectores de agentes, que permiten que los agentes de IA trabajen con sus aplicaciones y archivos. Es posible que algunos de estos ajustes no funcionen en todas las ediciones de Windows. No afecta a Recuerdos (Recall), Copilot ni a las funciones de IA de las aplicaciones. Esta función usa directivas, por lo que algunos ajustes pueden aparecer atenuados o mostrar «Administrado por tu organización».",
+      "ApplyText": "Deshabilitando otras funciones de IA de Windows",
+      "UndoLabel": "Habilitar otras funciones de IA de Windows",
+      "ApplyUndoText": "Habilitando otras funciones de IA de Windows"
+    },
     "DisableAISvcAutoStart": {
       "Label": "Impedir que el servicio de IA se inicie automáticamente",
       "ToolTip": "Establecerá el servicio WSAIFabricSvc en inicio manual, lo que impedirá que se inicie automáticamente junto con Windows.",

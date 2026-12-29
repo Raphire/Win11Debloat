@@ -151,6 +151,7 @@ Describe 'Registry file contents' {
     }
 
     It 'only deletes the values that apply sets in undo: <FeatureId>' -ForEach @(
+        @{ FeatureId = 'DisableWindowsAI' }
         @{ FeatureId = 'DisableBraveBloat' }
         @{ FeatureId = 'DisableCloudSearch' }
         @{ FeatureId = 'DisableModernStandbyNetworking' }

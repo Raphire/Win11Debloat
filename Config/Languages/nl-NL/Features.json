@@ -123,6 +123,13 @@
       "UndoLabel": "Windows Recall inschakelen",
       "ApplyUndoText": "Windows Recall inschakelen"
     },
+    "DisableWindowsAI": {
+      "Label": "Overige AI-functies van Windows uitschakelen",
+      "ToolTip": "Schakelt de AI-agent in Windows Instellingen uit, net als agentconnectors, waarmee AI-agents met je apps en bestanden kunnen werken. Sommige van deze instellingen werken mogelijk niet in elke editie van Windows. Recall, Copilot en AI-functies in apps blijven ongewijzigd. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
+      "ApplyText": "Overige AI-functies van Windows uitschakelen",
+      "UndoLabel": "Overige AI-functies van Windows inschakelen",
+      "ApplyUndoText": "Overige AI-functies van Windows inschakelen"
+    },
     "DisableAISvcAutoStart": {
       "Label": "Automatisch starten van de AI-service uitschakelen",
       "ToolTip": "Stelt de service WSAIFabricSvc in op handmatig starten, zodat deze niet automatisch met Windows start.",

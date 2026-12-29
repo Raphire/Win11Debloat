@@ -539,6 +539,14 @@
       "MaxVersion": null
     },
     {
+      "FeatureId": "DisableWindowsAI",
+      "Category": "AI",
+      "RegistryKey": "Disable_Windows_AI.reg",
+      "RegistryUndoKey": "Enable_Windows_AI.reg",
+      "MinVersion": 26100,
+      "MaxVersion": null
+    },
+    {
       "FeatureId": "DisableAISvcAutoStart",
       "Category": "AI",
       "RegistryKey": "Disable_AI_Service_Auto_Start.reg",

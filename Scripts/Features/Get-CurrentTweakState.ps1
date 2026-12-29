@@ -242,10 +242,10 @@ function Test-TweakOptionalFeatureEnabled {
         Tests whether a feature matches the current system state.
 
     .DESCRIPTION
-        EnableNumLock and DisableNumLock use Test-NumLockAtStartup to check the
-        live keyboard indicators. Widgets, Windows Sandbox and WSL also use
-        feature-specific checks. Store suggestions count as disabled when
-        store.db is blocked or when the registry setting matches.
+        Num Lock and the Sticky Keys shortcut use Test-KeyboardFlags.
+        Widgets, Windows Sandbox and WSL also use feature-specific checks.
+        Store suggestions count as disabled when store.db is blocked or
+        when the registry setting matches.
 
         Other features return $true only when RegistryKey points to a readable
         apply .reg file with at least one operation and all operations match.
@@ -268,7 +268,10 @@ function Test-FeatureApplied {
 
     switch ($FeatureId) {
         { $_ -in @('EnableNumLock', 'DisableNumLock') } {
-            return (Test-NumLockAtStartup -Feature $feature)
+            return (Test-KeyboardFlags -Feature $feature -Mask 2 -Enabled ($FeatureId -eq 'EnableNumLock'))
+        }
+        'DisableStickyKeys' {
+            return (Test-KeyboardFlags -Feature $feature -Mask 4 -Enabled $false -RequireExisting)
         }
         'DisableWidgets' {
             # Widgets packages cannot be reinstalled automatically, so we treat their

@@ -754,8 +754,16 @@
       "FeatureId": "DisableStickyKeys",
       "Category": "Keyboard & Mouse",
       "Priority": 2,
-      "RegistryKey": "Disable_Sticky_Keys_Shortcut.reg",
-      "RegistryUndoKey": "Enable_Sticky_Keys_Shortcut.reg",
+      "RegistryValues": [
+        {
+          "Path": "HKEY_CURRENT_USER\\Control Panel\\Accessibility\\StickyKeys",
+          "Name": "Flags"
+        }
+      ],
+      "RegistryKey": null,
+      "RegistryUndoKey": null,
+      "ApplyFunction": "Disable-StickyKeysShortcut",
+      "UndoFunction": "Enable-StickyKeysShortcut",
       "RequiresReboot": true,
       "MinVersion": 26100,
       "MaxVersion": null

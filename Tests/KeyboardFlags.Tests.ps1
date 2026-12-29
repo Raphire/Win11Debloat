@@ -1,7 +1,8 @@
 BeforeAll {
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Backup-RegistryFeatureSelection.ps1')
     . "$PSScriptRoot\..\Scripts\Helpers\Registry-PathHelpers.ps1"
-    . "$PSScriptRoot\..\Scripts\Features\NumLock.ps1"
+    . "$PSScriptRoot\..\Scripts\Features\KeyboardFlags.ps1"
+    . "$PSScriptRoot\..\Scripts\FileIO\Save-ToFile.ps1"
     . "$PSScriptRoot\..\Scripts\Features\Get-CurrentTweakState.ps1"
     . "$PSScriptRoot\..\Scripts\Features\Feature-Actions.ps1"
     . "$PSScriptRoot\..\Scripts\Features\Invoke-Changes.ps1"
@@ -28,14 +29,15 @@ BeforeAll {
         try { & $ScriptBlock $ArgumentObject }
         finally { $script:RegistryTargetHiveMountName = $null }
     }
-    function New-KeyboardKey($flags) {
-        $key = [PSCustomObject]@{ Flags = $flags }
-        $key | Add-Member ScriptMethod GetValueNames { 'InitialKeyboardIndicators', 'Unrelated' }
+    function New-KeyboardKey($flags, $valueName = 'InitialKeyboardIndicators') {
+        $key = [PSCustomObject]@{ Flags = $flags; ValueName = $valueName; Writes = 0 }
+        $key | Add-Member ScriptMethod GetValueNames { $this.ValueName, 'Unrelated' }
         $key | Add-Member ScriptMethod GetValueKind { [Microsoft.Win32.RegistryValueKind]::String }
         $key | Add-Member ScriptMethod GetValue { param($name, $fallback) if ($null -eq $this.Flags) { return $fallback }; $this.Flags }
         $key | Add-Member ScriptMethod SetValue {
             param($name, $value, $kind)
-            $name | Should -Be 'InitialKeyboardIndicators'
+            $name | Should -Be $this.ValueName
+            $this.Writes++
             $kind | Should -Be 'String'
             $this.Flags = $value
         }
@@ -48,12 +50,12 @@ Describe 'Num Lock at startup' {
     It 'combines both custom actions with a registry tweak without duplicating values' {
         $script:Params = @{}
         $script:group.Values.FeatureIds | Should -Be @('EnableNumLock', 'DisableNumLock')
-        $other = $catalog.Features | Where-Object FeatureId -eq DisableStickyKeys
+        $other = $catalog.Features | Where-Object FeatureId -eq DisableTransparency
         $selected = @($script:Features.Values) + $other
         $backedUp = @(Get-RegistryBackedFeatures -Features $selected)
         $plans = @(Get-RegistryBackupCapturePlans -SelectedRegistryFeatures $backedUp)
         $plans | Should -HaveCount 3
-        $plans.Path | Should -Contain 'HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys'
+        $plans.Path | Should -Contain 'HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
         foreach ($plan in $plans | Where-Object Path -like '*\Keyboard') {
             $plan.ValueNames | Should -Be @('InitialKeyboardIndicators')
             $plan.CaptureAllValues | Should -BeFalse
@@ -205,5 +207,117 @@ Describe 'Num Lock at startup' {
         finally { $script:RegistryTargetHiveMountName = $null }
         $userKey.Flags | Should -Be '5'
         $screenKey.Flags | Should -Be '2147483648'
+    }
+}
+
+Describe 'Sticky Keys shortcut' {
+    BeforeEach {
+        $script:Params = @{}
+        $script:sticky = $catalog.Features | Where-Object FeatureId -eq DisableStickyKeys
+        $script:Features = @{ DisableStickyKeys = $script:sticky }
+        $script:key = New-KeyboardKey '511' 'Flags'
+        $script:root = [PSCustomObject]@{ Key = $script:key; Path = 'Control Panel\Accessibility\StickyKeys' }
+        $script:root | Add-Member ScriptMethod OpenSubKey {
+            param($path)
+            if ($path -ne $this.Path) { throw "Unexpected target $path" }
+            $this.Key
+        }
+        $script:root | Add-Member ScriptMethod CreateSubKey { param($path) $this.OpenSubKey($path) }
+        Mock Get-RegistryRootKey { $script:root }
+        Mock Write-Host {}
+    }
+
+    It 'preserves other bits when changing <Before> to <After>' -ForEach @(
+        @{ Before = '510'; After = '506' }
+        @{ Before = '511'; After = '507' }
+        @{ Before = '446'; After = '442' }
+        @{ Before = '30'; After = '26' }
+        @{ Before = '4294967295'; After = '4294967291' }
+    ) {
+        $script:key.Flags = $Before
+        Test-FeatureApplied DisableStickyKeys | Should -BeFalse
+        Invoke-FeatureApply DisableStickyKeys | Should -BeTrue
+        $script:key.Flags | Should -Be $After
+        Test-FeatureApplied DisableStickyKeys | Should -BeTrue
+        Invoke-FeatureApply DisableStickyKeys | Should -BeTrue
+        $script:key.Writes | Should -Be 1
+        Invoke-FeatureUndo DisableStickyKeys | Should -BeTrue
+        $script:key.Flags | Should -Be $Before
+    }
+
+    It 'leaves missing, invalid and non-string values untouched' {
+        foreach ($value in $null, '', 'bad', '-1', '4294967296', 511) {
+            $script:key.Flags = $value
+            if ($value -is [int]) { $script:key | Add-Member ScriptMethod GetValueKind { 'DWord' } -Force }
+            Test-FeatureApplied DisableStickyKeys | Should -BeFalse
+            Invoke-FeatureApply DisableStickyKeys -WarningAction SilentlyContinue | Should -BeFalse
+            Invoke-FeatureUndo DisableStickyKeys -WarningAction SilentlyContinue | Should -BeFalse
+        }
+        $script:key.Writes | Should -Be 0
+    }
+
+    It 'does not create a missing Sticky Keys key' {
+        $script:root.Key = $null
+        $script:root | Add-Member NoteProperty CreateAttempts 0
+        $script:root | Add-Member ScriptMethod CreateSubKey { $this.CreateAttempts++ } -Force
+        Test-FeatureApplied DisableStickyKeys | Should -BeFalse
+        Invoke-FeatureApply DisableStickyKeys -WarningAction SilentlyContinue | Should -BeFalse
+        Invoke-FeatureUndo DisableStickyKeys -WarningAction SilentlyContinue | Should -BeFalse
+        $script:root.CreateAttempts | Should -Be 0
+    }
+
+    It 'rejects unrelated values in an undo backup' {
+        $snapshot = [PSCustomObject]@{
+            Path = 'HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys'; Exists = $true; SubKeys = @()
+            Values = @([PSCustomObject]@{ Name = 'Unrelated'; Exists = $true; Kind = 'String'; Data = '1' })
+        }
+        Test-RegistryBackupMatchesSelectedFeatures -SelectedFeatureIds @() -SelectedUndoFeatureIds @('DisableStickyKeys') -Target 'CurrentUser:Alice' -RegistryKeys @($snapshot) | Should -Be 'BackupUnexpectedValue'
+    }
+
+    It 'previews both directions without loading the target' {
+        $script:Params = @{ User = 'Bob'; WhatIf = $true }
+        Mock Invoke-WithTargetUserHive { throw 'Unexpected hive load' }
+        Invoke-FeatureApply DisableStickyKeys | Should -BeTrue
+        Invoke-FeatureUndo DisableStickyKeys | Should -BeTrue
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -eq '[WhatIf] Clear bit mask 4 for DisableStickyKeys' }
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -eq '[WhatIf] Set bit mask 4 for DisableStickyKeys' }
+        Should -Invoke Invoke-WithTargetUserHive -Times 0
+        Should -Invoke Get-RegistryRootKey -Times 0
+    }
+
+    It 'backs up only Flags and preserves later preferences on undo for <Target>' -ForEach @(
+        @{ Target = 'CurrentUser:Alice'; User = $null }
+        @{ Target = 'DefaultUserProfile'; User = 'Default' }
+        @{ Target = 'User:Bob'; User = 'Bob' }
+    ) {
+        $script:expectedUser = $User
+        if ($User -eq 'Default') { $script:Params.Sysprep = $true }
+        elseif ($User) { $script:Params.User = $User }
+        if ($User) { $script:root.Path = "MountedProfile\$($script:root.Path)" }
+        $apply = Get-RegistryBackupPayload -SelectedFeatures @($script:sticky) -CreatedAt (Get-Date)
+        Invoke-FeatureApply DisableStickyKeys | Should -BeTrue
+        $script:key.Flags | Should -Be '507'
+        $script:key.Flags = '443'
+        $script:RegistryBackupsPath = $TestDrive
+        $path = New-RegistrySettingsBackup -ActionableKeys @() -ExtraFeatures @($script:sticky)
+        $undo = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+        $undo.Target | Should -Be $Target
+        $undo.SelectedUndoFeatures | Should -Be 'DisableStickyKeys'
+        $undo.RegistryKeys | Should -HaveCount 1
+        $undo.RegistryKeys[0].Values.Name | Should -Be 'Flags'
+        $undo.RegistryKeys[0].Values.Data | Should -Be '443'
+        Invoke-FeatureUndo DisableStickyKeys | Should -BeTrue
+        $script:key.Flags | Should -Be '447'
+        $script:Params = @{}
+        Test-RegistryBackupMatchesSelectedFeatures -SelectedFeatureIds @() -SelectedUndoFeatureIds $undo.SelectedUndoFeatures -Target $Target -RegistryKeys $undo.RegistryKeys | Should -BeNullOrEmpty
+        (Get-RestoreBackupFeatureLists -SelectedBackup $undo -Features $script:Features).Reapplied | Should -HaveCount 1
+        if ($User) { $script:RegistryTargetHiveMountName = 'MountedProfile' }
+        try {
+            Restore-RegistryKeySnapshot -Snapshot $undo.RegistryKeys[0]
+            $script:key.Flags | Should -Be '443'
+            Restore-RegistryKeySnapshot -Snapshot $apply.RegistryKeys[0]
+            $script:key.Flags | Should -Be '511'
+        }
+        finally { $script:RegistryTargetHiveMountName = $null }
     }
 }

@@ -47,7 +47,7 @@ function Test-FeatureInRegistryBackup {
     )
 
     $useSysprepRegFiles = ($Target -eq 'DefaultUserProfile') -or ($Target -like 'User:*')
-    $plans = if ($Undo) { Get-RegistryBackupCapturePlans -UndoRegistryFeatures @($Feature) }
+    $plans = if ($Undo) { Get-RegistryBackupCapturePlans -UndoRegistryFeatures @($Feature) -UseSysprepRegFiles:$useSysprepRegFiles }
     else { Get-RegistryBackupCapturePlans -SelectedRegistryFeatures @($Feature) -UseSysprepRegFiles:$useSysprepRegFiles }
 
     foreach ($plan in $plans) {

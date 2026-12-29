@@ -18,6 +18,8 @@ function Get-FeatureFunctionNames {
         'Enable-TelemetryScheduledTasks'
         'Enable-NumLockAtStartup'
         'Disable-NumLockAtStartup'
+        'Disable-StickyKeysShortcut'
+        'Enable-StickyKeysShortcut'
         'Enable-WindowsSandbox'
         'Disable-WindowsSandbox'
         'Enable-WindowsSubsystemForLinux'
@@ -123,7 +125,7 @@ function Stop-WidgetProcesses {
 #>
 function Enable-NumLockAtStartup {
     Write-FeatureHeader -FeatureId 'EnableNumLock'
-    return (Set-NumLockAtStartup -Feature $script:Features['EnableNumLock'])
+    return (Set-KeyboardFlags -Feature $script:Features['EnableNumLock'] -Mask 2 -Enabled $true)
 }
 
 <#
@@ -132,7 +134,25 @@ function Enable-NumLockAtStartup {
 #>
 function Disable-NumLockAtStartup {
     Write-FeatureHeader -FeatureId 'DisableNumLock'
-    return (Set-NumLockAtStartup -Feature $script:Features['DisableNumLock'])
+    return (Set-KeyboardFlags -Feature $script:Features['DisableNumLock'] -Mask 2 -Enabled $false)
+}
+
+<#
+    .SYNOPSIS
+        Disables the five-Shift shortcut without changing other Sticky Keys preferences.
+#>
+function Disable-StickyKeysShortcut {
+    Write-FeatureHeader -FeatureId 'DisableStickyKeys'
+    return (Set-KeyboardFlags -Feature $script:Features['DisableStickyKeys'] -Mask 4 -Enabled $false -RequireExisting)
+}
+
+<#
+    .SYNOPSIS
+        Re-enables the five-Shift shortcut using the current Sticky Keys preferences.
+#>
+function Enable-StickyKeysShortcut {
+    Write-FeatureHeader -FeatureId 'DisableStickyKeys' -Field 'ApplyUndoText'
+    return (Set-KeyboardFlags -Feature $script:Features['DisableStickyKeys'] -Mask 4 -Enabled $true -RequireExisting)
 }
 
 <#

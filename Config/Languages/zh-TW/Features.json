@@ -22,21 +22,21 @@
     },
     "DisableTelemetry": {
       "Label": "停用遙測、追蹤與目標式廣告",
-      "ToolTip": "此設定會停用遙測、診斷資料收集、Windows 錯誤報告、活動歷程記錄、應用程式啟動追蹤、目標式廣告等。它會限制傳送給 Microsoft 的裝置與使用方式相關資料。如果您是 Windows 測試人員計畫的成員，可能會在重新開啟選擇性診斷資料收集之前被封鎖更新。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "此設定會停用遙測、診斷資料收集、Windows 錯誤報告、活動歷程記錄、應用程式啟動追蹤、目標式廣告等。它會限制傳送給 Microsoft 的裝置與使用方式相關資料。如果您是 Windows 測試人員計畫的成員，可能會在重新開啟選擇性診斷資料收集之前被封鎖更新。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用遙測與診斷資料收集",
       "UndoLabel": "啟用遙測、追蹤與目標式廣告",
       "ApplyUndoText": "正在啟用遙測與診斷資料收集"
     },
     "DisableDefenderSampleSubmission": {
       "Label": "停用 Microsoft Defender 自動傳送可疑檔案的功能",
-      "ToolTip": "停用 Windows 安全性中的「自動提交樣本」，阻止 Microsoft Defender 自動將可疑檔案傳送給 Microsoft 進行分析。警告：這會降低 Defender 的防護能力，因為「初次出現時封鎖」(Block at First Sight) 功能也會一併停用，而該功能可在數秒內封鎖新的惡意軟體。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "停用 Windows 安全性中的「自動提交樣本」，阻止 Microsoft Defender 自動將可疑檔案傳送給 Microsoft 進行分析。警告：這會降低 Defender 的防護能力，因為「初次出現時封鎖」(Block at First Sight) 功能也會一併停用，而該功能可在數秒內封鎖新的惡意軟體。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Microsoft Defender 自動傳送可疑檔案的功能（同時會停用「初次出現時封鎖」）",
       "UndoLabel": "啟用 Microsoft Defender 自動傳送可疑檔案的功能",
       "ApplyUndoText": "正在還原 Microsoft Defender 自動傳送可疑檔案的功能"
     },
     "DisableSuggestions": {
       "Label": "停用 Windows 各處的提示、技巧與建議內容",
-      "ToolTip": "此設定會移除 Windows 中許多惱人的干擾，包括通知、提醒、廣告及其他干擾，也會阻止自動安裝建議的應用程式。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "此設定會移除 Windows 中許多惱人的干擾，包括通知、提醒、廣告及其他干擾，也會阻止自動安裝建議的應用程式。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 各處的提示、技巧、建議與廣告",
       "UndoLabel": "啟用 Windows 各處的提示、技巧與建議內容",
       "ApplyUndoText": "正在啟用 Windows 各處的提示、技巧、建議與廣告"
@@ -50,14 +50,14 @@
     },
     "DisableLocationServices": {
       "Label": "停用 Windows 定位服務與應用程式定位存取權",
-      "ToolTip": "這會關閉 Windows 定位服務，並拒絕應用程式存取您的位置。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會關閉 Windows 定位服務，並拒絕應用程式存取您的位置。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 定位服務與應用程式定位存取權",
       "UndoLabel": "啟用 Windows 定位服務與應用程式定位存取權",
       "ApplyUndoText": "正在啟用 Windows 定位服務與應用程式定位存取權"
     },
     "DisableFindMyDevice": {
       "Label": "停用「尋找我的裝置」定位追蹤",
-      "ToolTip": "這會關閉「尋找我的裝置」功能，該功能會定期將裝置位置傳送給 Microsoft。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會關閉「尋找我的裝置」功能，該功能會定期將裝置位置傳送給 Microsoft。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用「尋找我的裝置」定位追蹤",
       "UndoLabel": "啟用「尋找我的裝置」定位追蹤",
       "ApplyUndoText": "正在啟用「尋找我的裝置」定位追蹤"
@@ -76,7 +76,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "停用 Windows 焦點桌面背景",
-      "ToolTip": "關閉桌面背景的 Windows 焦點，該功能會輪播影像，並可能顯示提示和趣味知識。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "關閉桌面背景的 Windows 焦點，該功能會輪播影像，並可能顯示提示和趣味知識。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 焦點桌面背景",
       "UndoLabel": "啟用 Windows 焦點桌面背景",
       "ApplyUndoText": "正在還原 Windows 焦點桌面背景與捷徑"
@@ -90,7 +90,7 @@
     },
     "DisableEdgeAds": {
       "Label": "停用 Microsoft Edge 中的廣告、建議與新聞摘要",
-      "ToolTip": "這會關閉 Microsoft Edge 中的各種干擾，例如廣告、建議和 MSN 新聞摘要。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會關閉 Microsoft Edge 中的各種干擾，例如廣告、建議和 MSN 新聞摘要。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Microsoft Edge 中的廣告、建議與 MSN 新聞摘要",
       "UndoLabel": "啟用 Microsoft Edge 中的廣告、建議與新聞摘要",
       "ApplyUndoText": "正在啟用 Microsoft Edge 中的廣告、建議與 MSN 新聞摘要"
@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "停用 Microsoft Copilot",
-      "ToolTip": "這會停用 Windows 內建的 AI 小幫手 Microsoft Copilot，並為所有使用者解除安裝該應用程式。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會停用 Windows 內建的 AI 小幫手 Microsoft Copilot，並為所有使用者解除安裝該應用程式。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Microsoft Copilot",
       "UndoLabel": "啟用 Microsoft Copilot",
       "ApplyUndoText": "正在啟用 Microsoft Copilot"
@@ -118,7 +118,7 @@
     },
     "DisableRecall": {
       "Label": "停用 Windows 回顧 (Recall)",
-      "ToolTip": "這會停用 Windows 回顧 (Recall)，這是一項 AI 功能，會儲存螢幕的快照，讓您搜尋過去的活動。已儲存的快照會被刪除。這也會關閉「按一下執行」(Click to Do)，該功能會針對螢幕上的文字和影像建議動作。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會停用 Windows 回顧 (Recall)，這是一項 AI 功能，會儲存螢幕的快照，讓您搜尋過去的活動。已儲存的快照會被刪除。這也會關閉「按一下執行」(Click to Do)，該功能會針對螢幕上的文字和影像建議動作。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 回顧",
       "UndoLabel": "啟用 Windows 回顧",
       "ApplyUndoText": "正在啟用 Windows 回顧"
@@ -132,7 +132,7 @@
     },
     "DisableDVR": {
       "Label": "停用 Xbox 遊戲/螢幕錄製",
-      "ToolTip": "這會停用 Game Bar 應用程式隨附的 Xbox 遊戲/螢幕錄製功能。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會停用 Game Bar 應用程式隨附的 Xbox 遊戲/螢幕錄製功能。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Xbox 遊戲/螢幕錄製",
       "UndoLabel": "啟用 Xbox 遊戲/螢幕錄製",
       "ApplyUndoText": "正在啟用 Xbox 遊戲/螢幕錄製"
@@ -162,14 +162,14 @@
     },
     "DisableStartRecommended": {
       "Label": "隱藏開始功能表中的建議區段",
-      "ToolTip": "這會隱藏開始功能表中的建議區段，該區段會顯示最近新增的應用程式、最近開啟的檔案和應用程式建議。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會隱藏開始功能表中的建議區段，該區段會顯示最近新增的應用程式、最近開啟的檔案和應用程式建議。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用開始功能表的建議區段",
       "UndoLabel": "顯示開始功能表中的建議區段",
       "ApplyUndoText": "正在啟用開始功能表的建議區段"
     },
     "DisableStartAllApps": {
       "Label": "隱藏開始功能表中的「所有應用程式」區段",
-      "ToolTip": "這會隱藏開始功能表中的「所有應用程式」區段，該區段會顯示所有已安裝的應用程式。警告：隱藏此區段可能使您更難在系統上找到已安裝的應用程式。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會隱藏開始功能表中的「所有應用程式」區段，該區段會顯示所有已安裝的應用程式。警告：隱藏此區段可能使您更難在系統上找到已安裝的應用程式。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用開始功能表中的「所有應用程式」區段",
       "UndoLabel": "顯示開始功能表中的「所有應用程式」區段",
       "ApplyUndoText": "正在啟用開始功能表中的「所有應用程式」區段"
@@ -197,14 +197,14 @@
     },
     "DisableBing": {
       "Label": "停用搜尋中的 Bing 網頁搜尋與 Copilot 整合",
-      "ToolTip": "這會關閉 Windows 搜尋中的 Bing 網頁搜尋結果與 Copilot 整合，並為所有使用者移除 Bing Search 應用程式。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會關閉 Windows 搜尋中的 Bing 網頁搜尋結果與 Copilot 整合，並為所有使用者移除 Bing Search 應用程式。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 搜尋中的 Bing 網頁搜尋與 Copilot 整合",
       "UndoLabel": "啟用搜尋中的 Bing 網頁搜尋與 Copilot 整合",
       "ApplyUndoText": "正在啟用 Windows 搜尋中的 Bing 網頁搜尋與 Copilot 整合"
     },
     "DisableCloudSearch": {
       "Label": "停用 Windows 搜尋中的雲端內容",
-      "ToolTip": "這會防止 Windows 搜尋在與您的 Microsoft 帳戶、公司或學校帳戶連結的雲端來源（例如 OneDrive 和 SharePoint）中進行搜尋。不會變更 OneDrive 同步。此設定適用於所有使用者。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會防止 Windows 搜尋在與您的 Microsoft 帳戶、公司或學校帳戶連結的雲端來源（例如 OneDrive 和 SharePoint）中進行搜尋。不會變更 OneDrive 同步。此設定適用於所有使用者。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Windows 搜尋中的雲端內容",
       "UndoLabel": "允許 Windows 搜尋中的雲端內容",
       "ApplyUndoText": "正在允許 Windows 搜尋中的雲端內容"
@@ -218,42 +218,42 @@
     },
     "DisableSettings365Ads": {
       "Label": "隱藏設定首頁中的 Microsoft 365 Copilot 廣告",
-      "ToolTip": "這會關閉設定首頁中顯示的 Microsoft 365 Copilot 廣告。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會關閉設定首頁中顯示的 Microsoft 365 Copilot 廣告。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用設定首頁中的 Microsoft 365 Copilot 廣告",
       "UndoLabel": "顯示設定首頁中的 Microsoft 365 Copilot 廣告",
       "ApplyUndoText": "正在啟用設定首頁中的 Microsoft 365 Copilot 廣告"
     },
     "DisableSettingsHome": {
       "Label": "隱藏設定的「首頁」頁面",
-      "ToolTip": "從設定應用程式中移除「首頁」頁面。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "從設定應用程式中移除「首頁」頁面。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用設定首頁",
       "UndoLabel": "顯示設定的「首頁」頁面",
       "ApplyUndoText": "正在啟用設定首頁"
     },
     "DisableEdgeAI": {
       "Label": "停用 Microsoft Edge 中的 AI 功能",
-      "ToolTip": "這會關閉 Microsoft Edge 中的 AI 功能，例如 AI 側邊欄和 Copilot 功能。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會關閉 Microsoft Edge 中的 AI 功能，例如 AI 側邊欄和 Copilot 功能。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Microsoft Edge 中的 AI 功能",
       "UndoLabel": "啟用 Microsoft Edge 中的 AI 功能",
       "ApplyUndoText": "正在啟用 Microsoft Edge 中的 AI 功能"
     },
     "DisableChromeAI": {
       "Label": "停用 Google Chrome 中的 AI 功能",
-      "ToolTip": "停用 Google Chrome 內建的 AI 工具與整合功能，包括 Gemini、AI 搜尋與建議、寫作輔助、自動填入等。這也會移除本機 AI 模型。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "停用 Google Chrome 內建的 AI 工具與整合功能，包括 Gemini、AI 搜尋與建議、寫作輔助、自動填入等。這也會移除本機 AI 模型。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Google Chrome 中的 AI 功能",
       "UndoLabel": "啟用 Google Chrome 中的 AI 功能",
       "ApplyUndoText": "正在啟用 Google Chrome 中的 AI 功能"
     },
     "DisablePaintAI": {
       "Label": "停用 Paint (小畫家) 中的 AI 功能",
-      "ToolTip": "這會關閉 Paint (小畫家) 中的 AI 功能，例如 AI 影像產生和編輯工具。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會關閉 Paint (小畫家) 中的 AI 功能，例如 AI 影像產生和編輯工具。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Paint (小畫家) 中的 AI 功能",
       "UndoLabel": "啟用 Paint (小畫家) 中的 AI 功能",
       "ApplyUndoText": "正在啟用 Paint (小畫家) 中的 AI 功能"
     },
     "DisableNotepadAI": {
       "Label": "停用 Notepad (記事本) 中的 AI 功能",
-      "ToolTip": "這會關閉 Notepad (記事本) 中的 AI 功能，例如 AI 寫作建議。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會關閉 Notepad (記事本) 中的 AI 功能，例如 AI 寫作建議。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Notepad (記事本) 中的 AI 功能",
       "UndoLabel": "啟用 Notepad (記事本) 中的 AI 功能",
       "ApplyUndoText": "正在啟用 Notepad (記事本) 中的 AI 功能"
@@ -374,7 +374,7 @@
     },
     "HideChat": {
       "Label": "隱藏工作列上的聊天 (立即開會) 圖示",
-      "ToolTip": "這會停用工作列上的聊天 (立即開會) 圖示。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會停用工作列上的聊天 (立即開會) 圖示。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在從工作列隱藏聊天圖示",
       "UndoLabel": "顯示工作列上的聊天 (立即開會) 圖示",
       "ApplyUndoText": "正在從工作列顯示聊天圖示"
@@ -388,7 +388,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "防止 Microsoft Edge 隨 Windows 在背景啟動",
-      "ToolTip": "為所有使用者停用啟動加速和背景模式。登入時不會預先載入 Edge，關閉瀏覽器後，應用程式和擴充功能也會停止執行。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "為所有使用者停用啟動加速和背景模式。登入時不會預先載入 Edge，關閉瀏覽器後，應用程式和擴充功能也會停止執行。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Microsoft Edge 啟動加速和背景模式",
       "UndoLabel": "允許 Microsoft Edge 隨 Windows 在背景啟動",
       "ApplyUndoText": "正在移除 Microsoft Edge 啟動加速和背景模式原則"
@@ -416,7 +416,7 @@
     },
     "DisableModernStandbyNetworking": {
       "Label": "停用新式待命網路連線",
-      "ToolTip": "根據預設，支援新式待命的裝置會在睡眠模式期間維持網路連線。在新式待命期間停用網路連線有助於節省電池電力。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "根據預設，支援新式待命的裝置會在睡眠模式期間維持網路連線。在新式待命期間停用網路連線有助於節省電池電力。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用新式待命期間的網路連線",
       "UndoLabel": "啟用新式待命網路連線",
       "ApplyUndoText": "正在啟用新式待命期間的網路連線"
@@ -563,14 +563,14 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "防止在有人登入時於更新後自動重新啟動",
-      "ToolTip": "有使用者登入時，防止 Windows 在更新後自動重新啟動。這也會將 Windows 設定為自動下載更新並依排程安裝。到了更新期限，Windows 仍可能自動重新啟動。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "有使用者登入時，防止 Windows 在更新後自動重新啟動。這也會將 Windows 設定為自動下載更新並依排程安裝。到了更新期限，Windows 仍可能自動重新啟動。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在防止登入期間更新後自動重新啟動",
       "UndoLabel": "允許登入期間更新後自動重新啟動",
       "ApplyUndoText": "正在允許登入期間更新後自動重新啟動"
     },
     "DisableDriverUpdates": {
       "Label": "停用透過 Windows Update 進行的驅動程式更新",
-      "ToolTip": "防止 Windows 透過一般 Windows 品質更新自動下載及安裝驅動程式更新。Windows 仍可自動為新裝置安裝驅動程式。安全性更新、重大更新或功能更新中包含的驅動程式仍可能被安裝。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "防止 Windows 透過一般 Windows 品質更新自動下載及安裝驅動程式更新。Windows 仍可自動為新裝置安裝驅動程式。安全性更新、重大更新或功能更新中包含的驅動程式仍可能被安裝。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用透過 Windows Update 進行的驅動程式更新",
       "UndoLabel": "啟用透過 Windows Update 進行的驅動程式更新",
       "ApplyUndoText": "正在啟用透過 Windows Update 進行的驅動程式更新"
@@ -584,7 +584,7 @@
     },
     "DisableDeviceAutoAppDownload": {
       "Label": "防止自動安裝裝置與製造商應用程式",
-      "ToolTip": "當您連接特定裝置 (例如螢幕或滑鼠) 時，阻止 Windows 無聲安裝配套應用程式，並阻止電腦製造商自動安裝其自家軟體，例如 Armoury Crate 或 Lenovo Vantage。您的裝置仍可正常運作，已安裝的應用程式不會被移除。部分較舊的裝置可能需要手動安裝其軟體，且部分筆記型電腦內建的防盜軟體將無法再運作。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "當您連接特定裝置 (例如螢幕或滑鼠) 時，阻止 Windows 無聲安裝配套應用程式，並阻止電腦製造商自動安裝其自家軟體，例如 Armoury Crate 或 Lenovo Vantage。您的裝置仍可正常運作，已安裝的應用程式不會被移除。部分較舊的裝置可能需要手動安裝其軟體，且部分筆記型電腦內建的防盜軟體將無法再運作。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在防止自動安裝裝置與製造商應用程式",
       "UndoLabel": "允許自動安裝裝置與製造商應用程式",
       "ApplyUndoText": "正在允許自動安裝裝置與製造商應用程式"
@@ -651,14 +651,14 @@
     },
     "DisableBraveBloat": {
       "Label": "停用 Brave 瀏覽器中的內建多餘元件 (AI、加密貨幣等)",
-      "ToolTip": "這會停用 Brave 內建的 AI 功能、加密貨幣錢包、新聞、獎勵、Talk 和 VPN。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "這會停用 Brave 內建的 AI 功能、加密貨幣錢包、新聞、獎勵、Talk 和 VPN。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用 Brave 瀏覽器中的 AI、加密貨幣、新聞、獎勵、Talk 和 VPN",
       "UndoLabel": "啟用 Brave 瀏覽器功能 (AI、加密貨幣等)",
       "ApplyUndoText": "正在啟用 Brave 瀏覽器中的 AI、加密貨幣、新聞、獎勵、Talk 和 VPN"
     },
     "DisableLockScreen": {
       "Label": "停用鎖定畫面",
-      "ToolTip": "啟動、喚醒或鎖定電腦時略過鎖定畫面，直接進入登入畫面。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "啟動、喚醒或鎖定電腦時略過鎖定畫面，直接進入登入畫面。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "ApplyText": "正在停用鎖定畫面",
       "UndoLabel": "啟用鎖定畫面",
       "ApplyUndoText": "正在啟用鎖定畫面"
@@ -734,7 +734,7 @@
     },
     "DesktopSpotlight": {
       "Label": "桌面上的 Windows 焦點",
-      "ToolTip": "此設定控制 Windows 焦點桌面背景選項。您可以保留輪替桌布並選擇是否顯示「深入了解此圖片」捷徑，或完全停用 Windows 焦點。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "此設定控制 Windows 焦點桌面背景選項。您可以保留輪替桌布並選擇是否顯示「深入了解此圖片」捷徑，或完全停用 Windows 焦點。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "Values": {
         "EnableDesktopSpotlight": "顯示「深入了解此圖片」捷徑 (預設)",
         "HideDesktopSpotlightIcon": "隱藏「深入了解此圖片」捷徑",
@@ -818,7 +818,7 @@
     },
     "StartAllAppsView": {
       "Label": "開始功能表「所有應用程式」檢視",
-      "ToolTip": "此設定可讓您變更開始功能表中「所有應用程式」區段的版面配置，或完全隱藏該區段。隱藏此區段可能使您更難在系統上找到已安裝的應用程式。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ToolTip": "此設定可讓您變更開始功能表中「所有應用程式」區段的版面配置，或完全隱藏該區段。隱藏此區段可能使您更難在系統上找到已安裝的應用程式。此功能會使用原則，因此某些設定可能無法手動變更，或顯示「由您的組織管理」。",
       "Values": {
         "DisableStartAllApps": "隱藏",
         "StartAllAppsCategory": "類別 (預設)",

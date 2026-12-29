@@ -22,21 +22,21 @@
     },
     "DisableTelemetry": {
       "Label": "Telemetri, izleme ve hedefli reklamları kapat",
-      "ToolTip": "Telemetriyi, tanılama verisi toplamayı, Windows Hata Bildirimi'ni, etkinlik geçmişini, uygulama başlatma izlemesini, hedefli reklamları ve benzerlerini kapatır. Cihazınız ve kullanımınız hakkında Microsoft'a giden veriyi sınırlar. Windows Insider kullanıyorsanız isteğe bağlı tanılama verisi yeniden açılana kadar güncelleştirmeler engellenebilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Telemetriyi, tanılama verisi toplamayı, Windows Hata Bildirimi'ni, etkinlik geçmişini, uygulama başlatma izlemesini, hedefli reklamları ve benzerlerini kapatır. Cihazınız ve kullanımınız hakkında Microsoft'a giden veriyi sınırlar. Windows Insider kullanıyorsanız isteğe bağlı tanılama verisi yeniden açılana kadar güncelleştirmeler engellenebilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Telemetri ve tanılama verisi toplama kapatılıyor",
       "UndoLabel": "Telemetri, izleme ve hedefli reklamları aç",
       "ApplyUndoText": "Telemetri ve tanılama verisi toplama açılıyor"
     },
     "DisableDefenderSampleSubmission": {
       "Label": "Defender'ın otomatik şüpheli dosya gönderimini kapat",
-      "ToolTip": "Windows Güvenliği'ndeki \"Otomatik örnek gönderimi\" ayarını kapatır ve Microsoft Defender'ın şüpheli dosyaları incelenmek üzere Microsoft'a otomatik olarak göndermesini engeller. Uyarı: Yeni kötü amaçlı yazılımları saniyeler içinde engelleyen \"İlk görüşte engelleme\" (Block at First Sight) özelliğini de kapattığı için Defender'ın korumasını azaltır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Windows Güvenliği'ndeki \"Otomatik örnek gönderimi\" ayarını kapatır ve Microsoft Defender'ın şüpheli dosyaları incelenmek üzere Microsoft'a otomatik olarak göndermesini engeller. Uyarı: Yeni kötü amaçlı yazılımları saniyeler içinde engelleyen \"İlk görüşte engelleme\" (Block at First Sight) özelliğini de kapattığı için Defender'ın korumasını azaltır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Defender'ın otomatik şüpheli dosya gönderimi kapatılıyor (\"İlk görüşte engelleme\" de kapatılır)",
       "UndoLabel": "Defender'ın otomatik şüpheli dosya gönderimini aç",
       "ApplyUndoText": "Defender'ın otomatik şüpheli dosya gönderimi geri yükleniyor"
     },
     "DisableSuggestions": {
       "Label": "Windows genelindeki ipuçlarını, püf noktalarını ve önerilen içeriği kapat",
-      "ToolTip": "Windows'taki birçok dikkat dağıtıcı öğeyi kaldırır. Bildirimler, anımsatıcılar, reklamlar ve diğer kesintiler buna dahildir. Önerilen uygulamaların kendiliğinden yüklenmesini de engeller. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Windows'taki birçok dikkat dağıtıcı öğeyi kaldırır. Bildirimler, anımsatıcılar, reklamlar ve diğer kesintiler buna dahildir. Önerilen uygulamaların kendiliğinden yüklenmesini de engeller. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Windows genelindeki ipuçları, öneriler ve reklamlar kapatılıyor",
       "UndoLabel": "Windows genelindeki ipuçlarını, püf noktalarını ve önerilen içeriği aç",
       "ApplyUndoText": "Windows genelindeki ipuçları, öneriler ve reklamlar açılıyor"
@@ -50,14 +50,14 @@
     },
     "DisableLocationServices": {
       "Label": "Windows konum hizmetlerini ve uygulamaların konuma erişimini kapat",
-      "ToolTip": "Windows konum hizmetlerini kapatır ve uygulamaların konumunuza erişmesini engeller. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Windows konum hizmetlerini kapatır ve uygulamaların konumunuza erişmesini engeller. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Windows konum hizmetleri ve uygulama konum erişimi kapatılıyor",
       "UndoLabel": "Windows konum hizmetlerini ve uygulamaların konuma erişimini aç",
       "ApplyUndoText": "Windows konum hizmetleri ve uygulama konum erişimi açılıyor"
     },
     "DisableFindMyDevice": {
       "Label": "Cihazımı Bul özelliğini kapat",
-      "ToolTip": "Cihazınızın konumunu belirli aralıklarla Microsoft'a gönderen Cihazımı Bul özelliğini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Cihazınızın konumunu belirli aralıklarla Microsoft'a gönderen Cihazımı Bul özelliğini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Cihazımı Bul kapatılıyor",
       "UndoLabel": "Cihazımı Bul özelliğini aç",
       "ApplyUndoText": "Cihazımı Bul açılıyor"
@@ -76,7 +76,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "Masaüstünde Windows spot ışığını (Spotlight) kapat",
-      "ToolTip": "Düzenli olarak değişen resimler, ipuçları ve bilgiler sunan Windows spot ışığının masaüstü arka planını kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Düzenli olarak değişen resimler, ipuçları ve bilgiler sunan Windows spot ışığının masaüstü arka planını kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Windows spot ışığının masaüstü arka planı kapatılıyor",
       "UndoLabel": "Masaüstünde Windows spot ışığını (Spotlight) aç",
       "ApplyUndoText": "Windows spot ışığının masaüstü arka planı ve kısayolu geri getiriliyor"
@@ -90,7 +90,7 @@
     },
     "DisableEdgeAds": {
       "Label": "Microsoft Edge'deki reklamları, önerileri ve haber akışını kapat",
-      "ToolTip": "Microsoft Edge'deki reklamlar, öneriler ve MSN haber akışı gibi dikkat dağıtıcı öğeleri kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Microsoft Edge'deki reklamlar, öneriler ve MSN haber akışı gibi dikkat dağıtıcı öğeleri kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Microsoft Edge'deki reklamlar, öneriler ve MSN haber akışı kapatılıyor",
       "UndoLabel": "Microsoft Edge'deki reklamları, önerileri ve haber akışını aç",
       "ApplyUndoText": "Microsoft Edge'deki reklamlar, öneriler ve MSN haber akışı açılıyor"
@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "Microsoft Copilot'u kapat",
-      "ToolTip": "Windows'un yerleşik yapay zeka asistanı Microsoft Copilot'u kapatır ve tüm kullanıcılardan kaldırır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Windows'un yerleşik yapay zeka asistanı Microsoft Copilot'u kapatır ve tüm kullanıcılardan kaldırır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Microsoft Copilot kapatılıyor",
       "UndoLabel": "Microsoft Copilot'u aç",
       "ApplyUndoText": "Microsoft Copilot açılıyor"
@@ -118,7 +118,7 @@
     },
     "DisableRecall": {
       "Label": "Hatırlama (Recall) özelliğini kapat",
-      "ToolTip": "Geçmiş etkinliklerinizde arama yapabilmeniz için ekranınızın anlık görüntülerini kaydeden yapay zeka özelliği Hatırlama'yı (Recall) kapatır. Kaydedilmiş anlık görüntüler silinir. Ekranınızdaki metin ve görüntüler için eylemler öneren Click to Do özelliğini de kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Geçmiş etkinliklerinizde arama yapabilmeniz için ekranınızın anlık görüntülerini kaydeden yapay zeka özelliği Hatırlama'yı (Recall) kapatır. Kaydedilmiş anlık görüntüler silinir. Ekranınızdaki metin ve görüntüler için eylemler öneren Click to Do özelliğini de kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Hatırlama (Recall) kapatılıyor",
       "UndoLabel": "Hatırlama (Recall) özelliğini aç",
       "ApplyUndoText": "Hatırlama (Recall) açılıyor"
@@ -132,7 +132,7 @@
     },
     "DisableDVR": {
       "Label": "Xbox oyun ve ekran kaydını kapat",
-      "ToolTip": "Oyun Çubuğu (Game Bar) ile gelen Xbox oyun ve ekran kaydı özelliklerini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Oyun Çubuğu (Game Bar) ile gelen Xbox oyun ve ekran kaydı özelliklerini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Xbox oyun ve ekran kaydı kapatılıyor",
       "UndoLabel": "Xbox oyun ve ekran kaydını aç",
       "ApplyUndoText": "Xbox oyun ve ekran kaydı açılıyor"
@@ -162,14 +162,14 @@
     },
     "DisableStartRecommended": {
       "Label": "Başlat menüsündeki 'Önerilen' bölümünü gizle",
-      "ToolTip": "Yeni eklenen uygulamaları, son açılan dosyaları ve uygulama önerilerini gösteren Başlat menüsündeki 'Önerilen' bölümünü gizler. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Yeni eklenen uygulamaları, son açılan dosyaları ve uygulama önerilerini gösteren Başlat menüsündeki 'Önerilen' bölümünü gizler. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Başlat menüsündeki 'Önerilen' bölümü gizleniyor",
       "UndoLabel": "Başlat menüsündeki 'Önerilen' bölümünü göster",
       "ApplyUndoText": "Başlat menüsündeki 'Önerilen' bölümü gösteriliyor"
     },
     "DisableStartAllApps": {
       "Label": "Başlat menüsündeki 'Tüm uygulamalar' bölümünü gizle",
-      "ToolTip": "Yüklü uygulamaların tümünü gösteren 'Tüm uygulamalar' bölümünü Başlat menüsünden gizler. Uyarı: Bu bölüm gizlenirse yüklü uygulamaları bulmak zorlaşabilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Yüklü uygulamaların tümünü gösteren 'Tüm uygulamalar' bölümünü Başlat menüsünden gizler. Uyarı: Bu bölüm gizlenirse yüklü uygulamaları bulmak zorlaşabilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Başlat menüsündeki 'Tüm uygulamalar' bölümü gizleniyor",
       "UndoLabel": "Başlat menüsündeki 'Tüm uygulamalar' bölümünü göster",
       "ApplyUndoText": "Başlat menüsündeki 'Tüm uygulamalar' bölümü gösteriliyor"
@@ -197,14 +197,14 @@
     },
     "DisableBing": {
       "Label": "Aramadaki Bing web aramasını ve Copilot tümleştirmesini kapat",
-      "ToolTip": "Windows aramasındaki Bing web sonuçlarını ve Copilot tümleştirmesini kapatır. Bing Search uygulamasını da tüm kullanıcılardan kaldırır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Windows aramasındaki Bing web sonuçlarını ve Copilot tümleştirmesini kapatır. Bing Search uygulamasını da tüm kullanıcılardan kaldırır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Windows aramasındaki Bing web araması ve Copilot tümleştirmesi kapatılıyor",
       "UndoLabel": "Aramadaki Bing web aramasını ve Copilot tümleştirmesini aç",
       "ApplyUndoText": "Windows aramasındaki Bing web araması ve Copilot tümleştirmesi açılıyor"
     },
     "DisableCloudSearch": {
       "Label": "Windows aramasındaki bulut içeriğini kapat",
-      "ToolTip": "Windows aramasının, Microsoft hesabınıza ya da iş veya okul hesabınıza bağlı OneDrive ve SharePoint gibi bulut kaynaklarında arama yapmasını engeller. OneDrive eşitlemesini değiştirmez. Bu ayar tüm kullanıcılar için geçerlidir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Windows aramasının, Microsoft hesabınıza ya da iş veya okul hesabınıza bağlı OneDrive ve SharePoint gibi bulut kaynaklarında arama yapmasını engeller. OneDrive eşitlemesini değiştirmez. Bu ayar tüm kullanıcılar için geçerlidir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Windows aramasındaki bulut içeriği kapatılıyor",
       "UndoLabel": "Windows aramasında bulut içeriğine izin ver",
       "ApplyUndoText": "Windows aramasında bulut içeriğine izin veriliyor"
@@ -218,42 +218,42 @@
     },
     "DisableSettings365Ads": {
       "Label": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamlarını gizle",
-      "ToolTip": "Ayarlar uygulamasının giriş sayfasında görünen Microsoft 365 Copilot reklamlarını kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Ayarlar uygulamasının giriş sayfasında görünen Microsoft 365 Copilot reklamlarını kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamları gizleniyor",
       "UndoLabel": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamlarını göster",
       "ApplyUndoText": "Ayarlar uygulamasının 'Giriş' sayfasındaki Microsoft 365 Copilot reklamları gösteriliyor"
     },
     "DisableSettingsHome": {
       "Label": "Ayarlar uygulamasının 'Giriş' sayfasını gizle",
-      "ToolTip": "Ayarlar uygulamasındaki 'Giriş' sayfasını kaldırır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Ayarlar uygulamasındaki 'Giriş' sayfasını kaldırır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Ayarlar uygulamasının 'Giriş' sayfası gizleniyor",
       "UndoLabel": "Ayarlar uygulamasının 'Giriş' sayfasını göster",
       "ApplyUndoText": "Ayarlar uygulamasının 'Giriş' sayfası gösteriliyor"
     },
     "DisableEdgeAI": {
       "Label": "Microsoft Edge'deki yapay zeka özelliklerini kapat",
-      "ToolTip": "Microsoft Edge'deki yapay zeka kenar çubuğu ve Copilot özellikleri gibi yapay zeka özelliklerini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Microsoft Edge'deki yapay zeka kenar çubuğu ve Copilot özellikleri gibi yapay zeka özelliklerini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Microsoft Edge'deki yapay zeka özellikleri kapatılıyor",
       "UndoLabel": "Microsoft Edge'deki yapay zeka özelliklerini aç",
       "ApplyUndoText": "Microsoft Edge'deki yapay zeka özellikleri açılıyor"
     },
     "DisableChromeAI": {
       "Label": "Google Chrome'daki yapay zeka özelliklerini kapat",
-      "ToolTip": "Gemini, yapay zeka araması ve önerileri, yazma yardımı, otomatik doldurma ve benzerleri dahil Google Chrome'un yerleşik yapay zeka araçlarını kapatır. Yerel yapay zeka modellerini de kaldırır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Gemini, yapay zeka araması ve önerileri, yazma yardımı, otomatik doldurma ve benzerleri dahil Google Chrome'un yerleşik yapay zeka araçlarını kapatır. Yerel yapay zeka modellerini de kaldırır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Google Chrome'daki yapay zeka özellikleri kapatılıyor",
       "UndoLabel": "Google Chrome'daki yapay zeka özelliklerini aç",
       "ApplyUndoText": "Google Chrome'daki yapay zeka özellikleri açılıyor"
     },
     "DisablePaintAI": {
       "Label": "Paint'teki yapay zeka özelliklerini kapat",
-      "ToolTip": "Paint'teki yapay zeka görüntü oluşturma ve düzenleme araçlarını kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Paint'teki yapay zeka görüntü oluşturma ve düzenleme araçlarını kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Paint'teki yapay zeka özellikleri kapatılıyor",
       "UndoLabel": "Paint'teki yapay zeka özelliklerini aç",
       "ApplyUndoText": "Paint'teki yapay zeka özellikleri açılıyor"
     },
     "DisableNotepadAI": {
       "Label": "Not Defteri'ndeki yapay zeka özelliklerini kapat",
-      "ToolTip": "Not Defteri'ndeki yapay zeka yazma önerilerini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Not Defteri'ndeki yapay zeka yazma önerilerini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Not Defteri'ndeki yapay zeka özellikleri kapatılıyor",
       "UndoLabel": "Not Defteri'ndeki yapay zeka özelliklerini aç",
       "ApplyUndoText": "Not Defteri'ndeki yapay zeka özellikleri açılıyor"
@@ -374,7 +374,7 @@
     },
     "HideChat": {
       "Label": "Görev çubuğundaki Sohbet (Meet Now) simgesini gizle",
-      "ToolTip": "Görev çubuğundaki Sohbet (Meet Now) simgesini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Görev çubuğundaki Sohbet (Meet Now) simgesini kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Görev çubuğundaki sohbet simgesi gizleniyor",
       "UndoLabel": "Görev çubuğundaki Sohbet (Meet Now) simgesini göster",
       "ApplyUndoText": "Görev çubuğundaki sohbet simgesi gösteriliyor"
@@ -388,7 +388,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "Microsoft Edge'in Windows ile birlikte arka planda başlamasını engelle",
-      "ToolTip": "Tüm kullanıcılar için başlangıç hızlandırmayı ve arka plan modunu kapatır. Edge oturum açıldığında önceden yüklenmez ve tarayıcı kapatıldığında uygulamalar ve uzantılar çalışmayı bırakır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Tüm kullanıcılar için başlangıç hızlandırmayı ve arka plan modunu kapatır. Edge oturum açıldığında önceden yüklenmez ve tarayıcı kapatıldığında uygulamalar ve uzantılar çalışmayı bırakır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Microsoft Edge başlangıç hızlandırma ve arka plan modu devre dışı bırakılıyor",
       "UndoLabel": "Microsoft Edge'in Windows ile birlikte arka planda başlamasına izin ver",
       "ApplyUndoText": "Microsoft Edge başlangıç hızlandırma ve arka plan modu ilkeleri kaldırılıyor"
@@ -416,7 +416,7 @@
     },
     "DisableModernStandbyNetworking": {
       "Label": "Modern Bekleme ağ bağlantısını kapat",
-      "ToolTip": "Modern Bekleme'yi destekleyen cihazlar, uyku modundayken varsayılan olarak ağa bağlı kalır. Bu bağlantıyı kapatmak pil ömrünü uzatabilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Modern Bekleme'yi destekleyen cihazlar, uyku modundayken varsayılan olarak ağa bağlı kalır. Bu bağlantıyı kapatmak pil ömrünü uzatabilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Modern Bekleme sırasındaki ağ bağlantısı kapatılıyor",
       "UndoLabel": "Modern Bekleme ağ bağlantısını aç",
       "ApplyUndoText": "Modern Bekleme sırasındaki ağ bağlantısı açılıyor"
@@ -563,14 +563,14 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmayı engelle",
-      "ToolTip": "Bir kullanıcı oturum açmışken Windows'un güncelleştirmelerden sonra otomatik olarak yeniden başlatılmasını engeller. Ayrıca Windows'u güncelleştirmeleri otomatik olarak indirip zamanlanmış şekilde yükleyecek biçimde yapılandırır. Bir güncelleştirme için belirlenen süre dolduğunda Windows yine de otomatik olarak yeniden başlatılabilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Bir kullanıcı oturum açmışken Windows'un güncelleştirmelerden sonra otomatik olarak yeniden başlatılmasını engeller. Ayrıca Windows'u güncelleştirmeleri otomatik olarak indirip zamanlanmış şekilde yükleyecek biçimde yapılandırır. Bir güncelleştirme için belirlenen süre dolduğunda Windows yine de otomatik olarak yeniden başlatılabilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatma engelleniyor",
       "UndoLabel": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmaya izin ver",
       "ApplyUndoText": "Oturum açıkken güncelleştirme sonrası otomatik yeniden başlatmaya izin veriliyor"
     },
     "DisableDriverUpdates": {
       "Label": "Windows Update üzerinden sürücü güncelleştirmelerini devre dışı bırak",
-      "ToolTip": "Windows'un normal Windows kalite güncelleştirmeleri aracılığıyla sürücü güncelleştirmelerini otomatik olarak indirip yüklemesini engeller. Windows, yeni cihazlar için sürücüleri otomatik olarak yüklemeye devam edebilir. Güvenlik güncelleştirmeleri, kritik güncelleştirmeler veya özellik güncelleştirmeleriyle birlikte sunulan sürücüler yine de yüklenebilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Windows'un normal Windows kalite güncelleştirmeleri aracılığıyla sürücü güncelleştirmelerini otomatik olarak indirip yüklemesini engeller. Windows, yeni cihazlar için sürücüleri otomatik olarak yüklemeye devam edebilir. Güvenlik güncelleştirmeleri, kritik güncelleştirmeler veya özellik güncelleştirmeleriyle birlikte sunulan sürücüler yine de yüklenebilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Windows Update üzerinden sürücü güncelleştirmeleri devre dışı bırakılıyor",
       "UndoLabel": "Windows Update üzerinden sürücü güncelleştirmelerini etkinleştir",
       "ApplyUndoText": "Windows Update üzerinden sürücü güncelleştirmeleri etkinleştiriliyor"
@@ -584,7 +584,7 @@
     },
     "DisableDeviceAutoAppDownload": {
       "Label": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesini engelle",
-      "ToolTip": "Monitör veya fare gibi bazı cihazları bağladığınızda Windows'un yardımcı uygulamaları sessizce yüklemesini durdurur ve bilgisayar üreticilerinin Armoury Crate veya Lenovo Vantage gibi kendi yazılımlarını otomatik olarak yüklemesini engeller. Cihazlarınız çalışmaya devam eder ve zaten yüklü olan uygulamalar kaldırılmaz. Bazı eski cihazların yazılımını elle yüklemeniz gerekebilir ve bazı dizüstü bilgisayarlara yerleşik hırsızlık önleme yazılımları artık çalışmaz. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Monitör veya fare gibi bazı cihazları bağladığınızda Windows'un yardımcı uygulamaları sessizce yüklemesini durdurur ve bilgisayar üreticilerinin Armoury Crate veya Lenovo Vantage gibi kendi yazılımlarını otomatik olarak yüklemesini engeller. Cihazlarınız çalışmaya devam eder ve zaten yüklü olan uygulamalar kaldırılmaz. Bazı eski cihazların yazılımını elle yüklemeniz gerekebilir ve bazı dizüstü bilgisayarlara yerleşik hırsızlık önleme yazılımları artık çalışmaz. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesi engelleniyor",
       "UndoLabel": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesine izin ver",
       "ApplyUndoText": "Cihaz ve üretici uygulamalarının kendiliğinden yüklenmesine izin veriliyor"
@@ -651,14 +651,14 @@
     },
     "DisableBraveBloat": {
       "Label": "Brave tarayıcısındaki gereksiz özellikleri kapat (yapay zeka, kripto vb.)",
-      "ToolTip": "Brave'in yerleşik yapay zeka özelliklerini, kripto cüzdanını, Haberler, Ödüller, Talk ve VPN'i kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Brave'in yerleşik yapay zeka özelliklerini, kripto cüzdanını, Haberler, Ödüller, Talk ve VPN'i kapatır. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Brave tarayıcısında yapay zeka, kripto, Haberler, Ödüller, Talk ve VPN kapatılıyor",
       "UndoLabel": "Brave tarayıcı özelliklerini aç (yapay zeka, kripto vb.)",
       "ApplyUndoText": "Brave tarayıcısında yapay zeka, kripto, Haberler, Ödüller, Talk ve VPN açılıyor"
     },
     "DisableLockScreen": {
       "Label": "Kilit ekranını devre dışı bırak",
-      "ToolTip": "Bilgisayarınızı başlattığınızda, uyku modundan çıkardığınızda veya kilitlediğinizde kilit ekranını atlayın ve doğrudan oturum açma ekranına geçin. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Bilgisayarınızı başlattığınızda, uyku modundan çıkardığınızda veya kilitlediğinizde kilit ekranını atlayın ve doğrudan oturum açma ekranına geçin. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "ApplyText": "Kilit ekranı devre dışı bırakılıyor",
       "UndoLabel": "Kilit ekranını etkinleştir",
       "ApplyUndoText": "Kilit ekranı etkinleştiriliyor"
@@ -734,7 +734,7 @@
     },
     "DesktopSpotlight": {
       "Label": "Masaüstünde Windows spot ışığı (Spotlight)",
-      "ToolTip": "Windows spot ışığının masaüstü arka planını yönetir. 'Bu resim hakkında bilgi edinin' kısayolunu gösterebilir veya gizleyebilir, Windows spot ışığını kapatabilirsiniz. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Windows spot ışığının masaüstü arka planını yönetir. 'Bu resim hakkında bilgi edinin' kısayolunu gösterebilir veya gizleyebilir, Windows spot ışığını kapatabilirsiniz. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "Values": {
         "EnableDesktopSpotlight": "'Bu resim hakkında bilgi edinin' kısayolunu göster (Varsayılan)",
         "HideDesktopSpotlightIcon": "'Bu resim hakkında bilgi edinin' kısayolunu gizle",
@@ -818,7 +818,7 @@
     },
     "StartAllAppsView": {
       "Label": "Başlat menüsü 'Tüm uygulamalar' görünümü",
-      "ToolTip": "Başlat menüsündeki 'Tüm uygulamalar' bölümünün düzenini değiştirir veya bölümü tamamen gizler. Gizlemek, yüklü uygulamaları bulmayı zorlaştırabilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler gri görünebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
+      "ToolTip": "Başlat menüsündeki 'Tüm uygulamalar' bölümünün düzenini değiştirir veya bölümü tamamen gizler. Gizlemek, yüklü uygulamaları bulmayı zorlaştırabilir. Bu ayar ilke aracılığıyla uygulanır; bu nedenle bazı seçenekler elle değiştirilemeyebilir veya \"Kuruluşunuz tarafından yönetiliyor\" ifadesini gösterebilir.",
       "Values": {
         "DisableStartAllApps": "Gizle",
         "StartAllAppsCategory": "Kategori (Varsayılan)",

@@ -22,21 +22,21 @@
     },
     "DisableTelemetry": {
       "Label": "禁用遥测、跟踪和个性化广告",
-      "ToolTip": "禁用遥测、诊断数据收集、Windows 错误报告、活动历史记录、应用启动跟踪、个性化广告等功能，减少发送给 Microsoft 的设备和使用数据。如果你参加了 Windows 预览体验计划，可能需要重新开启可选诊断数据收集才能继续获取更新。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "禁用遥测、诊断数据收集、Windows 错误报告、活动历史记录、应用启动跟踪、个性化广告等功能，减少发送给 Microsoft 的设备和使用数据。如果你参加了 Windows 预览体验计划，可能需要重新开启可选诊断数据收集才能继续获取更新。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用遥测和诊断数据收集",
       "UndoLabel": "启用遥测、跟踪和个性化广告",
       "ApplyUndoText": "正在启用遥测和诊断数据收集"
     },
     "DisableDefenderSampleSubmission": {
       "Label": "禁用 Microsoft Defender 自动发送可疑文件的功能",
-      "ToolTip": "禁用 Windows 安全中心中的“自动提交样本”，阻止 Microsoft Defender 自动将可疑文件发送给 Microsoft 进行分析。警告：这会降低 Defender 的防护能力，因为“首次发现时阻止”(Block at First Sight) 功能也会被禁用，该功能可在数秒内阻止新的恶意软件。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "禁用 Windows 安全中心中的“自动提交样本”，阻止 Microsoft Defender 自动将可疑文件发送给 Microsoft 进行分析。警告：这会降低 Defender 的防护能力，因为“首次发现时阻止”(Block at First Sight) 功能也会被禁用，该功能可在数秒内阻止新的恶意软件。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Microsoft Defender 自动发送可疑文件的功能（同时会禁用“首次发现时阻止”）",
       "UndoLabel": "启用 Microsoft Defender 自动发送可疑文件的功能",
       "ApplyUndoText": "正在恢复 Microsoft Defender 自动发送可疑文件的功能"
     },
     "DisableSuggestions": {
       "Label": "禁用 Windows 中的提示、技巧和推荐内容",
-      "ToolTip": "移除 Windows 中的多种干扰内容，包括通知、提醒、广告及其他干扰，同时阻止自动安装推荐应用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "移除 Windows 中的多种干扰内容，包括通知、提醒、广告及其他干扰，同时阻止自动安装推荐应用。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 中的提示、技巧、推荐内容和广告",
       "UndoLabel": "启用 Windows 中的提示、技巧和推荐内容",
       "ApplyUndoText": "正在启用 Windows 中的提示、技巧、推荐内容和广告"
@@ -50,14 +50,14 @@
     },
     "DisableLocationServices": {
       "Label": "禁用 Windows 定位服务及应用的位置访问权限",
-      "ToolTip": "关闭 Windows 定位服务，并拒绝应用访问你的位置信息。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "关闭 Windows 定位服务，并拒绝应用访问你的位置信息。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 定位服务及应用的位置访问权限",
       "UndoLabel": "启用 Windows 定位服务及应用的位置访问权限",
       "ApplyUndoText": "正在启用 Windows 定位服务及应用的位置访问权限"
     },
     "DisableFindMyDevice": {
       "Label": "禁用“查找我的设备”的位置跟踪",
-      "ToolTip": "关闭“查找我的设备”功能。该功能会定期将设备位置发送给 Microsoft。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "关闭“查找我的设备”功能。该功能会定期将设备位置发送给 Microsoft。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用“查找我的设备”的位置跟踪",
       "UndoLabel": "启用“查找我的设备”的位置跟踪",
       "ApplyUndoText": "正在启用“查找我的设备”的位置跟踪"
@@ -76,7 +76,7 @@
     },
     "DisableDesktopSpotlight": {
       "Label": "禁用 Windows 聚焦桌面背景",
-      "ToolTip": "关闭桌面背景的 Windows 聚焦功能。该功能会轮换显示图片，也可能显示提示和趣闻。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "关闭桌面背景的 Windows 聚焦功能。该功能会轮换显示图片，也可能显示提示和趣闻。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 聚焦桌面背景",
       "UndoLabel": "启用 Windows 聚焦桌面背景",
       "ApplyUndoText": "正在恢复 Windows 聚焦桌面背景和快捷方式"
@@ -90,7 +90,7 @@
     },
     "DisableEdgeAds": {
       "Label": "禁用 Microsoft Edge 中的广告、推荐内容和资讯流",
-      "ToolTip": "关闭 Microsoft Edge 中的广告、推荐内容和 MSN 资讯流等干扰内容。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "关闭 Microsoft Edge 中的广告、推荐内容和 MSN 资讯流等干扰内容。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Microsoft Edge 中的广告、推荐内容和 MSN 资讯流",
       "UndoLabel": "启用 Microsoft Edge 中的广告、推荐内容和资讯流",
       "ApplyUndoText": "正在启用 Microsoft Edge 中的广告、推荐内容和 MSN 资讯流"
@@ -104,7 +104,7 @@
     },
     "DisableCopilot": {
       "Label": "禁用 Microsoft Copilot",
-      "ToolTip": "禁用 Windows 内置的 AI 助手 Microsoft Copilot，并为所有用户卸载该应用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "禁用 Windows 内置的 AI 助手 Microsoft Copilot，并为所有用户卸载该应用。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Microsoft Copilot",
       "UndoLabel": "启用 Microsoft Copilot",
       "ApplyUndoText": "正在启用 Microsoft Copilot"
@@ -118,7 +118,7 @@
     },
     "DisableRecall": {
       "Label": "禁用 Windows 回顾（Recall）",
-      "ToolTip": "禁用 Windows 回顾（Recall）。该AI功能会保存屏幕快照，方便你搜索过去的活动。已保存的快照将被删除。同时关闭“Click to Do”，该功能会为屏幕上的文本和图像提供操作建议。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "禁用 Windows 回顾（Recall）。该AI功能会保存屏幕快照，方便你搜索过去的活动。已保存的快照将被删除。同时关闭“Click to Do”，该功能会为屏幕上的文本和图像提供操作建议。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 回顾（Recall）",
       "UndoLabel": "启用 Windows 回顾（Recall）",
       "ApplyUndoText": "正在启用 Windows 回顾（Recall）"
@@ -132,7 +132,7 @@
     },
     "DisableDVR": {
       "Label": "禁用 Xbox 游戏录制和屏幕录制",
-      "ToolTip": "禁用 Game Bar 应用提供的 Xbox 游戏录制和屏幕录制功能。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "禁用 Game Bar 应用提供的 Xbox 游戏录制和屏幕录制功能。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Xbox 游戏录制和屏幕录制",
       "UndoLabel": "启用 Xbox 游戏录制和屏幕录制",
       "ApplyUndoText": "正在启用 Xbox 游戏录制和屏幕录制"
@@ -162,14 +162,14 @@
     },
     "DisableStartRecommended": {
       "Label": "隐藏开始菜单的“推荐的项目”区域",
-      "ToolTip": "隐藏开始菜单中显示最近添加的应用、最近打开的文件和应用推荐的区域。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "隐藏开始菜单中显示最近添加的应用、最近打开的文件和应用推荐的区域。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用开始菜单的“推荐的项目”区域",
       "UndoLabel": "显示开始菜单的“推荐的项目”区域",
       "ApplyUndoText": "正在启用开始菜单的“推荐的项目”区域"
     },
     "DisableStartAllApps": {
       "Label": "隐藏开始菜单的“所有应用”区域",
-      "ToolTip": "隐藏开始菜单中列出所有已安装应用的“所有应用”区域。警告：隐藏后可能更难找到已安装的应用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "隐藏开始菜单中列出所有已安装应用的“所有应用”区域。警告：隐藏后可能更难找到已安装的应用。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用开始菜单的“所有应用”区域",
       "UndoLabel": "显示开始菜单的“所有应用”区域",
       "ApplyUndoText": "正在启用开始菜单的“所有应用”区域"
@@ -197,14 +197,14 @@
     },
     "DisableBing": {
       "Label": "禁用搜索中的必应网络搜索和 Copilot 集成",
-      "ToolTip": "关闭 Windows 搜索中的必应网络搜索结果和 Copilot 集成，并为所有用户移除必应搜索应用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "关闭 Windows 搜索中的必应网络搜索结果和 Copilot 集成，并为所有用户移除必应搜索应用。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 搜索中的必应网络搜索和 Copilot 集成",
       "UndoLabel": "启用搜索中的必应网络搜索和 Copilot 集成",
       "ApplyUndoText": "正在启用 Windows 搜索中的必应网络搜索和 Copilot 集成"
     },
     "DisableCloudSearch": {
       "Label": "禁用 Windows 搜索中的云内容",
-      "ToolTip": "阻止 Windows 搜索在与你的 Microsoft 帐户、工作或学校帐户关联的云来源（例如 OneDrive 和 SharePoint）中进行搜索。不会更改 OneDrive 同步。此设置适用于所有用户。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "阻止 Windows 搜索在与你的 Microsoft 帐户、工作或学校帐户关联的云来源（例如 OneDrive 和 SharePoint）中进行搜索。不会更改 OneDrive 同步。此设置适用于所有用户。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Windows 搜索中的云内容",
       "UndoLabel": "允许 Windows 搜索中的云内容",
       "ApplyUndoText": "正在允许 Windows 搜索中的云内容"
@@ -218,42 +218,42 @@
     },
     "DisableSettings365Ads": {
       "Label": "隐藏“设置”主页的 Microsoft 365 Copilot 广告",
-      "ToolTip": "关闭“设置”主页中的 Microsoft 365 Copilot 广告。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "关闭“设置”主页中的 Microsoft 365 Copilot 广告。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用“设置”主页的 Microsoft 365 Copilot 广告",
       "UndoLabel": "显示“设置”主页的 Microsoft 365 Copilot 广告",
       "ApplyUndoText": "正在启用“设置”主页的 Microsoft 365 Copilot 广告"
     },
     "DisableSettingsHome": {
       "Label": "隐藏“设置”的“主页”页面",
-      "ToolTip": "移除“设置”应用中的“主页”页面。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "移除“设置”应用中的“主页”页面。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用“设置”主页",
       "UndoLabel": "显示“设置”的“主页”页面",
       "ApplyUndoText": "正在启用“设置”主页"
     },
     "DisableChromeAI": {
       "Label": "禁用 Google Chrome 中的AI功能",
-      "ToolTip": "禁用 Google Chrome 内置的AI工具及集成功能，包括 Gemini、AI搜索与建议、写作辅助、自动填充等，同时移除本地AI模型。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "禁用 Google Chrome 内置的AI工具及集成功能，包括 Gemini、AI搜索与建议、写作辅助、自动填充等，同时移除本地AI模型。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Google Chrome 中的AI功能",
       "UndoLabel": "启用 Google Chrome 中的AI功能",
       "ApplyUndoText": "正在启用 Google Chrome 中的AI功能"
     },
     "DisableEdgeAI": {
       "Label": "禁用 Microsoft Edge 中的AI功能",
-      "ToolTip": "关闭 Microsoft Edge 中的AI功能，例如AI侧边栏和 Copilot。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "关闭 Microsoft Edge 中的AI功能，例如AI侧边栏和 Copilot。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Microsoft Edge 中的AI功能",
       "UndoLabel": "启用 Microsoft Edge 中的AI功能",
       "ApplyUndoText": "正在启用 Microsoft Edge 中的AI功能"
     },
     "DisablePaintAI": {
       "Label": "禁用画图中的AI功能",
-      "ToolTip": "关闭画图中的AI功能，例如AI图像生成和编辑工具。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "关闭画图中的AI功能，例如AI图像生成和编辑工具。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用画图中的AI功能",
       "UndoLabel": "启用画图中的AI功能",
       "ApplyUndoText": "正在启用画图中的AI功能"
     },
     "DisableNotepadAI": {
       "Label": "禁用记事本中的AI功能",
-      "ToolTip": "关闭记事本中的AI功能，例如AI写作建议。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "关闭记事本中的AI功能，例如AI写作建议。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用记事本中的AI功能",
       "UndoLabel": "启用记事本中的AI功能",
       "ApplyUndoText": "正在启用记事本中的AI功能"
@@ -374,7 +374,7 @@
     },
     "HideChat": {
       "Label": "隐藏任务栏上的聊天（立即开会）图标",
-      "ToolTip": "禁用任务栏上的聊天（立即开会）图标。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "禁用任务栏上的聊天（立即开会）图标。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在隐藏任务栏上的聊天图标",
       "UndoLabel": "显示任务栏上的聊天（立即开会）图标",
       "ApplyUndoText": "正在显示任务栏上的聊天图标"
@@ -388,7 +388,7 @@
     },
     "DisableEdgeStartup": {
       "Label": "阻止 Microsoft Edge 随 Windows 在后台启动",
-      "ToolTip": "为所有用户禁用启动增强和后台模式。登录时不会预加载 Edge，关闭浏览器后应用和扩展也会停止运行。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "为所有用户禁用启动增强和后台模式。登录时不会预加载 Edge，关闭浏览器后应用和扩展也会停止运行。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Microsoft Edge 启动增强和后台模式",
       "UndoLabel": "允许 Microsoft Edge 随 Windows 在后台启动",
       "ApplyUndoText": "正在删除 Microsoft Edge 启动增强和后台模式策略"
@@ -416,7 +416,7 @@
     },
     "DisableModernStandbyNetworking": {
       "Label": "禁用现代待机期间的网络连接",
-      "ToolTip": "支持现代待机的设备默认在睡眠期间保持网络连接。禁用现代待机期间的网络连接有助于节省电量。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "支持现代待机的设备默认在睡眠期间保持网络连接。禁用现代待机期间的网络连接有助于节省电量。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用现代待机期间的网络连接",
       "UndoLabel": "启用现代待机期间的网络连接",
       "ApplyUndoText": "正在启用现代待机期间的网络连接"
@@ -563,14 +563,14 @@
     },
     "PreventUpdateAutoReboot": {
       "Label": "用户已登录时阻止更新后自动重启",
-      "ToolTip": "当有用户登录时，阻止 Windows 在更新后自动重启。此设置还会将 Windows 配置为自动下载更新并按计划安装。到达更新截止时间时，Windows 仍可能自动重启。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "当有用户登录时，阻止 Windows 在更新后自动重启。此设置还会将 Windows 配置为自动下载更新并按计划安装。到达更新截止时间时，Windows 仍可能自动重启。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在阻止用户已登录时更新后自动重启",
       "UndoLabel": "用户已登录时允许更新后自动重启",
       "ApplyUndoText": "正在允许用户已登录时更新后自动重启"
     },
     "DisableDriverUpdates": {
       "Label": "禁用通过 Windows 更新进行的驱动程序更新",
-      "ToolTip": "阻止 Windows 通过常规 Windows 质量更新自动下载和安装驱动程序更新。Windows 仍可自动为新设备安装驱动程序。安全更新、关键更新或功能更新中包含的驱动程序仍可能被安装。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "阻止 Windows 通过常规 Windows 质量更新自动下载和安装驱动程序更新。Windows 仍可自动为新设备安装驱动程序。安全更新、关键更新或功能更新中包含的驱动程序仍可能被安装。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用通过 Windows 更新进行的驱动程序更新",
       "UndoLabel": "启用通过 Windows 更新进行的驱动程序更新",
       "ApplyUndoText": "正在启用通过 Windows 更新进行的驱动程序更新"
@@ -584,7 +584,7 @@
     },
     "DisableDeviceAutoAppDownload": {
       "Label": "阻止自动安装设备和制造商应用",
-      "ToolTip": "连接显示器或鼠标等某些设备时，阻止 Windows 静默安装配套应用，并阻止电脑制造商自动安装其自有软件，例如 Armoury Crate 或 Lenovo Vantage。设备仍可正常工作，已安装的应用不会被删除。部分较旧的设备可能需要手动安装其软件，并且某些笔记本电脑内置的防盗软件将无法再使用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "连接显示器或鼠标等某些设备时，阻止 Windows 静默安装配套应用，并阻止电脑制造商自动安装其自有软件，例如 Armoury Crate 或 Lenovo Vantage。设备仍可正常工作，已安装的应用不会被删除。部分较旧的设备可能需要手动安装其软件，并且某些笔记本电脑内置的防盗软件将无法再使用。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在阻止自动安装设备和制造商应用",
       "UndoLabel": "允许自动安装设备和制造商应用",
       "ApplyUndoText": "正在允许自动安装设备和制造商应用"
@@ -651,14 +651,14 @@
     },
     "DisableBraveBloat": {
       "Label": "禁用 Brave 浏览器中的附加功能（AI、加密货币等）",
-      "ToolTip": "禁用 Brave 内置的AI、加密货币钱包、新闻、Rewards、Talk 和 VPN 功能。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "禁用 Brave 内置的AI、加密货币钱包、新闻、Rewards、Talk 和 VPN 功能。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用 Brave 浏览器中的AI、加密货币、新闻、Rewards、Talk 和 VPN",
       "UndoLabel": "启用 Brave 浏览器功能（AI、加密货币等）",
       "ApplyUndoText": "正在启用 Brave 浏览器中的AI、加密货币、新闻、Rewards、Talk 和 VPN"
     },
     "DisableLockScreen": {
       "Label": "禁用锁屏界面",
-      "ToolTip": "启动、唤醒或锁定电脑时跳过锁屏界面，直接进入登录界面。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "启动、唤醒或锁定电脑时跳过锁屏界面，直接进入登录界面。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "ApplyText": "正在禁用锁屏界面",
       "UndoLabel": "启用锁屏界面",
       "ApplyUndoText": "正在启用锁屏界面"
@@ -734,7 +734,7 @@
     },
     "DesktopSpotlight": {
       "Label": "Windows 聚焦桌面背景",
-      "ToolTip": "设置 Windows 聚焦桌面背景。可以保留轮换壁纸并选择是否显示“了解此图片”快捷方式，也可以完全禁用 Windows 聚焦。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "设置 Windows 聚焦桌面背景。可以保留轮换壁纸并选择是否显示“了解此图片”快捷方式，也可以完全禁用 Windows 聚焦。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "Values": {
         "EnableDesktopSpotlight": "显示“了解此图片”快捷方式（默认）",
         "HideDesktopSpotlightIcon": "隐藏“了解此图片”快捷方式",
@@ -818,7 +818,7 @@
     },
     "StartAllAppsView": {
       "Label": "开始菜单的“所有应用”视图",
-      "ToolTip": "更改开始菜单中“所有应用”区域的布局，或将其完全隐藏。隐藏后可能更难找到已安装的应用。此功能通过策略实现，因此部分设置可能显示为灰色或显示“由你的组织管理”。",
+      "ToolTip": "更改开始菜单中“所有应用”区域的布局，或将其完全隐藏。隐藏后可能更难找到已安装的应用。此功能通过策略实现，因此部分设置可能无法手动更改，或显示“由你的组织管理”。",
       "Values": {
         "DisableStartAllApps": "隐藏",
         "StartAllAppsCategory": "类别（默认）",

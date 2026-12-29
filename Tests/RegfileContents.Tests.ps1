@@ -150,6 +150,16 @@ Describe 'Registry file contents' {
         $problems | Should -HaveCount 0 -Because ($problems -join "`n")
     }
 
+    It 'turns off the Settings agent and forces agent connectors off' {
+        $feature = $script:UndoableFeatures | Where-Object { $_.FeatureId -eq 'DisableWindowsAI' }
+        $policyKey = '[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI]'
+
+        @($feature.Apply | ForEach-Object { Format-Operation $_ }) | Should -Be @(
+            "SetValue $policyKey 'DisableSettingsAgent' DWord:1"
+            "SetValue $policyKey 'ConfigureAgentConnectors' DWord:2"
+        )
+    }
+
     It 'only deletes the values that apply sets in undo: <FeatureId>' -ForEach @(
         @{ FeatureId = 'DisableWindowsAI' }
         @{ FeatureId = 'DisableBraveBloat' }

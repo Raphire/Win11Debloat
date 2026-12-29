@@ -125,7 +125,7 @@
     },
     "DisableWindowsAI": {
       "Label": "Overige AI-functies van Windows uitschakelen",
-      "ToolTip": "Schakelt de AI-agent in Windows Instellingen uit, net als agentconnectors, waarmee AI-agents met je apps en bestanden kunnen werken. Sommige van deze instellingen werken mogelijk niet in elke editie van Windows. Recall, Copilot en AI-functies in apps blijven ongewijzigd. Dit gebeurt via beleidsinstellingen, waardoor sommige instellingen grijs kunnen worden weergegeven of de melding 'Beheerd door je organisatie' kunnen tonen.",
+      "ToolTip": "Schakelt de AI-agent in Windows Instellingen uit, net als agentconnectors, waarmee AI-agents met je apps en bestanden kunnen werken. Sommige van deze instellingen werken mogelijk niet in elke editie van Windows. Recall, Copilot en AI-functies in apps blijven ongewijzigd. Dit gebeurt via beleidsinstellingen. Daardoor kun je sommige instellingen mogelijk niet handmatig wijzigen of zie je de melding 'Beheerd door je organisatie'.",
       "ApplyText": "Overige AI-functies van Windows uitschakelen",
       "UndoLabel": "Overige AI-functies van Windows inschakelen",
       "ApplyUndoText": "Overige AI-functies van Windows inschakelen"

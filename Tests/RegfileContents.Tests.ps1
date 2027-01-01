@@ -106,6 +106,30 @@ Describe 'Registry file contents' {
         $empty | Should -HaveCount 0 -Because ($empty -join ', ')
     }
 
+    It 'stores text with environment variables as an expandable string' {
+        # Windows leaves %SystemRoot% in a plain string as it is, so a command with it is not found.
+        # Expandable strings are written as hex(2) in registry files.
+        $problems = @(
+            foreach ($file in Get-ChildItem -LiteralPath $script:RegfilesPath -Filter '*.reg' -File -Recurse) {
+                Get-RegFileOperations -regFilePath $file.FullName |
+                    Where-Object { $_.ValueType -eq 'String' -and $_.ValueData -match '%[^%]+%' } |
+                    ForEach-Object { "$($file.Directory.Name)\$($file.Name): $(Format-Operation $_)" }
+            }
+        )
+
+        $problems | Should -HaveCount 0 -Because ($problems -join "`n")
+    }
+
+    It 'opens both Game Bar links with the systray.exe placeholder' {
+        $feature = $script:UndoableFeatures | Where-Object { $_.FeatureId -eq 'DisableGameBarIntegration' }
+        $commands = @($feature.Apply | Where-Object { $_.KeyPath -like '*\shell\open\command' } | ForEach-Object { Format-Operation $_ })
+
+        $commands | Should -Be @(
+            "SetValue [HKEY_CLASSES_ROOT\ms-gamebar\shell\open\command] '' Hex2:%SystemRoot%\System32\systray.exe"
+            "SetValue [HKEY_CLASSES_ROOT\ms-gamebarservices\shell\open\command] '' Hex2:%SystemRoot%\System32\systray.exe"
+        )
+    }
+
     It 'only sets two empty default values when undo brings back a folder: <FeatureId>' -ForEach @(
         @{ FeatureId = 'Hide3dObjects' }
         @{ FeatureId = 'HideMusic' }

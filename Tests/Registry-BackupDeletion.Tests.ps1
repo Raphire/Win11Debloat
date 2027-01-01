@@ -318,8 +318,8 @@ Describe 'Executable registry backup values' {
         @{ Case = 'DLL path'; FeatureId = 'RevertContextMenu'; Undo = $false; Path = 'HKEY_USERS\Default\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'; Name = ''; Kind = 'String'; Data = 'C:\Temp\doctored.dll' }
         @{ Case = 'DLL path'; FeatureId = 'RevertContextMenu'; Undo = $false; Path = 'HKEY_USERS\Default\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32'; Name = ''; Kind = 'String'; Data = 'C:\Temp\doctored.dll' }
         @{ Case = 'COM indirection'; FeatureId = 'RevertContextMenu'; Undo = $true; Path = 'HKEY_CURRENT_USER\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\TreatAs'; Name = ''; Kind = 'String'; Data = '{00000000-0000-0000-0000-000000000001}' }
-        @{ Case = 'appended command arguments'; FeatureId = 'DisableGameBarIntegration'; Undo = $false; Path = 'HKEY_CLASSES_ROOT\ms-gamebar\shell\open\command'; Name = ''; Kind = 'String'; Data = '%SystemRoot%/System32/systray.exe /doctored' }
-        @{ Case = 'changed command kind'; FeatureId = 'DisableGameBarIntegration'; Undo = $false; Path = 'HKEY_CLASSES_ROOT\ms-gamebar\shell\open\command'; Name = ''; Kind = 'ExpandString'; Data = '%SystemRoot%/System32/systray.exe' }
+        @{ Case = 'appended command arguments'; FeatureId = 'DisableGameBarIntegration'; Undo = $false; Path = 'HKEY_CLASSES_ROOT\ms-gamebar\shell\open\command'; Name = ''; Kind = 'ExpandString'; Data = '%SystemRoot%\System32\systray.exe /doctored' }
+        @{ Case = 'changed command kind'; FeatureId = 'DisableGameBarIntegration'; Undo = $false; Path = 'HKEY_CLASSES_ROOT\ms-gamebar\shell\open\command'; Name = ''; Kind = 'String'; Data = '%SystemRoot%\System32\systray.exe' }
         @{ Case = 'undefined value kind'; FeatureId = 'DisableGameBarIntegration'; Undo = $false; Path = 'HKEY_CLASSES_ROOT\ms-gamebar\shell\open\command'; Name = ''; Kind = '99'; Data = 'data' }
     ) {
         $filePath = Join-Path $TestDrive 'doctored.json'
@@ -348,10 +348,10 @@ Describe 'Executable registry backup values' {
     }
 
     It 'accepts <Case> without broadening the operation scope' -ForEach @(
-        @{ Case = 'a trusted command'; Undo = $false; Exists = $true; Data = '%SystemRoot%/System32/systray.exe' }
-        @{ Case = 'the trusted apply command when restoring undo'; Undo = $true; Exists = $true; Data = '%SystemRoot%/System32/systray.exe' }
-        @{ Case = 'an empty executable value'; Undo = $false; Exists = $true; Data = '' }
-        @{ Case = 'a missing executable value'; Undo = $false; Exists = $false; Data = $null }
+        @{ Case = 'a trusted command'; Undo = $false; Exists = $true; Kind = 'ExpandString'; Data = '%SystemRoot%\System32\systray.exe' }
+        @{ Case = 'the trusted apply command when restoring undo'; Undo = $true; Exists = $true; Kind = 'ExpandString'; Data = '%SystemRoot%\System32\systray.exe' }
+        @{ Case = 'an empty executable value'; Undo = $false; Exists = $true; Kind = 'String'; Data = '' }
+        @{ Case = 'a missing executable value'; Undo = $false; Exists = $false; Kind = $null; Data = $null }
     ) {
         $backup = [PSCustomObject]@{
             Version = '1.0'; BackupType = 'RegistryState'; Target = 'DefaultUserProfile'
@@ -359,7 +359,7 @@ Describe 'Executable registry backup values' {
             SelectedUndoFeatures = @(if ($Undo) { 'DisableGameBarIntegration' })
             RegistryKeys = @([PSCustomObject]@{
                 Path = 'HKEY_CLASSES_ROOT\ms-gamebar\shell\open\command'; Exists = $true
-                Values = @([PSCustomObject]@{ Name = ''; Exists = $Exists; Kind = if ($Exists) { 'String' } else { $null }; Data = $Data }); SubKeys = @()
+                Values = @([PSCustomObject]@{ Name = ''; Exists = $Exists; Kind = $Kind; Data = $Data }); SubKeys = @()
             })
         }
 
@@ -367,6 +367,7 @@ Describe 'Executable registry backup values' {
 
         $normalized.RegistryKeys[0].Values[0].Data | Should -Be $Data
         $normalized.RegistryKeys[0].Values[0].Exists | Should -Be $Exists
+        $normalized.ExecutableValueWarnings | Should -HaveCount 0
     }
 
     It 'accepts the actual trusted RunOnce command' {

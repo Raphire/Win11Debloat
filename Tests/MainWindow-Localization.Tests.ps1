@@ -390,19 +390,41 @@ Describe 'Font language' {
         $script:SharedStylesSchema = Join-Path $script:RepoRoot 'Schemas/SharedStyles.xaml'
         $xaml = (Get-Content -LiteralPath (Join-Path $script:RepoRoot 'Schemas/MainWindow.xaml') -Raw) -replace '%LANG:\w+%', 'text'
         $window = [System.Windows.Markup.XamlReader]::Parse($xaml)
+        $appIdText = [System.Windows.Controls.TextBlock]::new()
+        $appIdText.Style = $window.FindResource('AppIdTextStyle')
+        [void]$window.FindName('AppSelectionPanel').Children.Add($appIdText)
 
-        foreach ($language in @('zh-CN', 'zh-TW', 'en-US')) {
+        foreach ($language in @('zh-CN', 'zh-TW', 'fa-IR', 'en-US')) {
             $script:Lang = [PSCustomObject]@{ LanguageCode = $language }
             Set-WindowThemeResources -window $window -usesDarkMode $false
+            $expectedFlow = if ($language -eq 'fa-IR') { [System.Windows.FlowDirection]::RightToLeft } else { [System.Windows.FlowDirection]::LeftToRight }
+            # WPF misorders mixed Latin+digit runs under RTL when XmlLanguage uses DigitSubstitution.Context (fa-IR).
+            $expectedLanguage = if ($language -eq 'fa-IR') { 'en-US' } else { $language }
+            $expectedTextAlignment = if ($language -eq 'fa-IR') { [System.Windows.TextAlignment]::Right } else { [System.Windows.TextAlignment]::Left }
+            $expectedUsernameMargin = if ($language -eq 'fa-IR') { [System.Windows.Thickness]::new(0, 0, 1, 1) } else { [System.Windows.Thickness]::new(1, 0, 0, 1) }
 
-            $window.FindName('UserSelectionDescription').Language.IetfLanguageTag | Should -Be $language
-            $window.FindName('MenuAbout').Language.IetfLanguageTag | Should -Be $language
+            $window.FindName('UserSelectionDescription').Language.IetfLanguageTag | Should -Be $expectedLanguage
+            $window.FindName('MenuAbout').Language.IetfLanguageTag | Should -Be $expectedLanguage
+            $window.FlowDirection | Should -Be $expectedFlow
+            $window.FindName('MainMenu').FlowDirection | Should -Be $expectedFlow
+            $otherUsernameTextBox = $window.FindName('OtherUsernameTextBox')
+            $otherUsernameTextBox.FlowDirection | Should -Be ([System.Windows.FlowDirection]::LeftToRight)
+            $otherUsernameTextBox.TextAlignment | Should -Be $expectedTextAlignment
+            $otherUsernameTextBox.Margin | Should -Be $expectedUsernameMargin
+            $appIdText.FlowDirection | Should -Be ([System.Windows.FlowDirection]::LeftToRight)
+            $appIdText.TextAlignment | Should -Be $expectedTextAlignment
+            $expectedScaleX = if ($language -eq 'fa-IR') { -1 } else { 1 }
+            foreach ($arrow in @($window.FindName('PreviousBtn').Content.Children[0], $window.FindName('NextBtn').Content.Children[1])) {
+                $scaleX = if ($arrow.RenderTransform -is [System.Windows.Media.ScaleTransform]) { $arrow.RenderTransform.ScaleX } else { 1 }
+                $scaleX | Should -Be $expectedScaleX
+            }
             # An open tooltip finds its style in the window, here it gets the resources directly
             $tooltip = [System.Windows.Controls.ToolTip]::new()
             $tooltip.Content = [System.Windows.Controls.TextBlock]::new()
             $tooltip.Resources = $window.Resources
             $tooltip.Style = $window.FindResource([System.Windows.Controls.ToolTip])
-            $tooltip.Content.Language.IetfLanguageTag | Should -Be $language
+            $tooltip.Content.Language.IetfLanguageTag | Should -Be $expectedLanguage
+            $tooltip.FlowDirection | Should -Be $expectedFlow
         }
     }
 }

@@ -1,9 +1,10 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Tooltips do not inherit the language of the window, which WPF uses to pick fallback fonts. -->
+    <!-- Tooltips do not inherit the language or flow direction of the window, which WPF uses for fallback fonts and RTL layout. -->
     <Style TargetType="ToolTip">
         <Setter Property="Language" Value="{DynamicResource AppLanguage}"/>
+        <Setter Property="FlowDirection" Value="{DynamicResource AppFlowDirection}"/>
     </Style>
 
     <!-- Loading spinner for app inventory. -->

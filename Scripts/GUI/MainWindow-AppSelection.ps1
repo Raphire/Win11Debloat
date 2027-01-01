@@ -507,7 +507,10 @@ function Add-AppsToMainWindow {
         $tbId = New-Object System.Windows.Controls.TextBlock
         $tbId.Text = $app.AppIdDisplay
         $tbId.Style = $Window.Resources["AppIdTextStyle"]
-        $tbId.ToolTip = $app.AppIdDisplay
+        $tbIdToolTip = New-Object System.Windows.Controls.ToolTip
+        $tbIdToolTip.Content = $app.AppIdDisplay
+        $tbIdToolTip.FlowDirection = [System.Windows.FlowDirection]::LeftToRight
+        $tbId.ToolTip = $tbIdToolTip
         [System.Windows.Controls.Grid]::SetColumn($tbId, 3)
 
         $row.Children.Add($indicator) | Out-Null

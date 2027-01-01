@@ -53,6 +53,8 @@
                     <TextBlock x:Name="VersionText"
                             Grid.Row="0" Grid.Column="1"
                             Text="0.0.0"
+                            FlowDirection="LeftToRight"
+                            TextAlignment="{DynamicResource AppLtrTextAlignment}"
                             Style="{DynamicResource ModalInfoValueTextStyle}"/>
                     
                     <!-- Author -->
@@ -71,6 +73,8 @@
                     <TextBlock
                             Grid.Row="2" Grid.Column="1"
                             FontSize="13"
+                            FlowDirection="LeftToRight"
+                            TextAlignment="{DynamicResource AppLtrTextAlignment}"
                             Margin="0,0,0,0">
                         <Hyperlink x:Name="ProjectLink"
                                    Style="{DynamicResource InlineHyperlinkStyle}"

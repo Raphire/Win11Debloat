@@ -398,11 +398,13 @@ Describe 'Font language' {
             $script:Lang = [PSCustomObject]@{ LanguageCode = $language }
             Set-WindowThemeResources -window $window -usesDarkMode $false
             $expectedFlow = if ($language -eq 'fa-IR') { [System.Windows.FlowDirection]::RightToLeft } else { [System.Windows.FlowDirection]::LeftToRight }
+            # WPF misorders mixed Latin+digit runs under RTL when XmlLanguage uses DigitSubstitution.Context (fa-IR).
+            $expectedLanguage = if ($language -eq 'fa-IR') { 'en-US' } else { $language }
             $expectedTextAlignment = if ($language -eq 'fa-IR') { [System.Windows.TextAlignment]::Right } else { [System.Windows.TextAlignment]::Left }
             $expectedUsernameMargin = if ($language -eq 'fa-IR') { [System.Windows.Thickness]::new(0, 0, 1, 1) } else { [System.Windows.Thickness]::new(1, 0, 0, 1) }
 
-            $window.FindName('UserSelectionDescription').Language.IetfLanguageTag | Should -Be $language
-            $window.FindName('MenuAbout').Language.IetfLanguageTag | Should -Be $language
+            $window.FindName('UserSelectionDescription').Language.IetfLanguageTag | Should -Be $expectedLanguage
+            $window.FindName('MenuAbout').Language.IetfLanguageTag | Should -Be $expectedLanguage
             $window.FlowDirection | Should -Be $expectedFlow
             $window.FindName('MainMenu').FlowDirection | Should -Be $expectedFlow
             $otherUsernameTextBox = $window.FindName('OtherUsernameTextBox')
@@ -421,7 +423,7 @@ Describe 'Font language' {
             $tooltip.Content = [System.Windows.Controls.TextBlock]::new()
             $tooltip.Resources = $window.Resources
             $tooltip.Style = $window.FindResource([System.Windows.Controls.ToolTip])
-            $tooltip.Content.Language.IetfLanguageTag | Should -Be $language
+            $tooltip.Content.Language.IetfLanguageTag | Should -Be $expectedLanguage
             $tooltip.FlowDirection | Should -Be $expectedFlow
         }
     }

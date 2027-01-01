@@ -9,7 +9,14 @@
     merges shared XAML styles from the script's SharedStylesSchema path if
     available. Also resolves the icon font: Segoe Fluent Icons on Windows 11
     and Segoe MDL2 Assets on Windows 10. When a language is loaded, sets it on the
-    window, its MainMenu and tooltips, so WPF picks fallback fonts for that language.
+    window, its MainMenu and tooltips, so WPF picks fallback fonts for that
+    language (using en-US for RTL cultures whose DigitSubstitution is Context,
+    such as fa-IR, to avoid WPF bidi reordering of mixed Latin+digit runs).
+    Also sets FlowDirection on the window, MainMenu, and AppFlowDirection
+    resource to RightToLeft when the language culture is right-to-left (falling
+    back to LeftToRight for unknown culture codes), publishes
+    AppLtrTextAlignment, and aligns OtherUsernameTextBox text and margin to the
+    resolved direction.
 
     .PARAMETER window
     The WPF Window whose resource dictionary will be populated.
@@ -134,16 +141,23 @@ function Set-WindowThemeResources {
     # WPF picks fallback fonts by language, without it Chinese text is drawn in a mix of Japanese and Chinese fonts.
     # Menus and tooltips do not inherit it from the window, the shared tooltip style uses the AppLanguage resource.
     if ($script:Lang) {
-        $window.Language = [System.Windows.Markup.XmlLanguage]::GetLanguage($script:Lang.LanguageCode)
-        $window.Resources['AppLanguage'] = $window.Language
         $isRtl = $false
+        $usesContextDigits = $false
         try {
-            $isRtl = [System.Globalization.CultureInfo]::GetCultureInfo($script:Lang.LanguageCode).TextInfo.IsRightToLeft
+            $culture = [System.Globalization.CultureInfo]::GetCultureInfo($script:Lang.LanguageCode)
+            $isRtl = $culture.TextInfo.IsRightToLeft
+            $usesContextDigits = $culture.NumberFormat.DigitSubstitution -eq [System.Globalization.DigitShapes]::Context
         }
         catch [System.Globalization.CultureNotFoundException] {
             # Fall back to LTR for custom or unrecognized language codes.
             $isRtl = $false
         }
+        # WPF (.NET Framework 4.8) misorders mixed Latin+digit runs (e.g. "Microsoft 365 Copilot",
+        # "DOMAIN\user", "2026.12.28-r2") under RTL when XmlLanguage uses DigitSubstitution.Context
+        # (such as fa-IR); en-US keeps the same Persian glyphs and digits while fixing bidi order.
+        $wpfLanguageCode = if ($isRtl -and $usesContextDigits) { 'en-US' } else { $script:Lang.LanguageCode }
+        $window.Language = [System.Windows.Markup.XmlLanguage]::GetLanguage($wpfLanguageCode)
+        $window.Resources['AppLanguage'] = $window.Language
         $flowDirection = if ($isRtl) { [System.Windows.FlowDirection]::RightToLeft } else { [System.Windows.FlowDirection]::LeftToRight }
         # Elements forced to LTR (such as App IDs) still need physical right alignment in RTL columns.
         $ltrTextAlignment = if ($isRtl) { [System.Windows.TextAlignment]::Right } else { [System.Windows.TextAlignment]::Left }

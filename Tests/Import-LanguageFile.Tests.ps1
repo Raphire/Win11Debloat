@@ -200,6 +200,16 @@ Describe 'Get-PluralCategory' {
         Get-PluralCategory -LanguageCode 'fr-FR' -Count $Count | Should -Be $Expected
     }
 
+    It 'returns <Expected> for a Persian count of <Count>' -ForEach @(
+        @{ Count = 0; Expected = 'one' }
+        @{ Count = 1; Expected = 'one' }
+        @{ Count = 2; Expected = 'other' }
+        @{ Count = 5; Expected = 'other' }
+        @{ Count = 100; Expected = 'other' }
+    ) {
+        Get-PluralCategory -LanguageCode 'fa-IR' -Count $Count | Should -Be $Expected
+    }
+
     It 'returns <Expected> for a Russian count of <Count>' -ForEach @(
         @{ Count = 0; Expected = 'many' }
         @{ Count = 1; Expected = 'one' }

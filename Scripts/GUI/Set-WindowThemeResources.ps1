@@ -136,8 +136,30 @@ function Set-WindowThemeResources {
     if ($script:Lang) {
         $window.Language = [System.Windows.Markup.XmlLanguage]::GetLanguage($script:Lang.LanguageCode)
         $window.Resources['AppLanguage'] = $window.Language
+        $isRtl = $false
+        try {
+            $isRtl = [System.Globalization.CultureInfo]::GetCultureInfo($script:Lang.LanguageCode).TextInfo.IsRightToLeft
+        }
+        catch [System.Globalization.CultureNotFoundException] {
+            # Fall back to LTR for custom or unrecognized language codes.
+            $isRtl = $false
+        }
+        $flowDirection = if ($isRtl) { [System.Windows.FlowDirection]::RightToLeft } else { [System.Windows.FlowDirection]::LeftToRight }
+        # Elements forced to LTR (such as App IDs) still need physical right alignment in RTL columns.
+        $ltrTextAlignment = if ($isRtl) { [System.Windows.TextAlignment]::Right } else { [System.Windows.TextAlignment]::Left }
+        $window.FlowDirection = $flowDirection
+        $window.Resources['AppFlowDirection'] = $flowDirection
+        $window.Resources['AppLtrTextAlignment'] = $ltrTextAlignment
         $mainMenu = $window.FindName('MainMenu')
-        if ($mainMenu) { $mainMenu.Language = $window.Language }
+        if ($mainMenu) {
+            $mainMenu.Language = $window.Language
+            $mainMenu.FlowDirection = $flowDirection
+        }
+        $otherUsernameTextBox = $window.FindName('OtherUsernameTextBox')
+        if ($otherUsernameTextBox) {
+            $otherUsernameTextBox.TextAlignment = $ltrTextAlignment
+            $otherUsernameTextBox.Margin = if ($isRtl) { [System.Windows.Thickness]::new(0, 0, 1, 1) } else { [System.Windows.Thickness]::new(1, 0, 0, 1) }
+        }
     }
 
     # Load and merge shared styles

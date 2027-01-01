@@ -1,0 +1,658 @@
+{
+  "Clipchamp.Clipchamp": {
+    "FriendlyName": "Microsoft Clipchamp",
+    "Description": "ساخت و ویرایش ویدیو با امکان برش، زیرنویس و صدا"
+  },
+  "Microsoft.3DBuilder": {
+    "FriendlyName": "3D Builder",
+    "Description": "نرم‌افزار ساده مدل‌سازی سه‌بعدی (متوقف‌شده)"
+  },
+  "Microsoft.549981C3F5F10": {
+    "FriendlyName": "Cortana",
+    "Description": "دستیار صوتی مایکروسافت کورتانا (متوقف‌شده)"
+  },
+  "Microsoft.BingFinance": {
+    "FriendlyName": "مالی",
+    "Description": "برنامه اخبار و پیگیری مالی مایکروسافت"
+  },
+  "Microsoft.BingFoodAndDrink": {
+    "FriendlyName": "MSN Food & Drink",
+    "Description": "دستورهای غذایی و اخبار آشپزی (متوقف‌شده)"
+  },
+  "Microsoft.BingHealthAndFitness": {
+    "FriendlyName": "MSN Health & Fitness",
+    "Description": "پیگیری و اخبار سلامت و تناسب اندام (متوقف‌شده)"
+  },
+  "Microsoft.BingNews": {
+    "FriendlyName": "اخبار",
+    "Description": "فید خبری شخصی‌سازی‌شده و هشدارهای اخبار فوری"
+  },
+  "Microsoft.BingSports": {
+    "FriendlyName": "MSN Sports",
+    "Description": "اخبار و نتایج ورزشی (متوقف‌شده)"
+  },
+  "Microsoft.BingTranslator": {
+    "FriendlyName": "Microsoft Translator",
+    "Description": "برنامه مترجم مایکروسافت (متوقف‌شده)"
+  },
+  "Microsoft.BingTravel": {
+    "FriendlyName": "MSN Travel",
+    "Description": "برنامه‌ریزی سفر و اخبار گردشگری (متوقف‌شده)"
+  },
+  "Microsoft.BingWeather": {
+    "FriendlyName": "آب‌وهوا",
+    "Description": "برنامه پیش‌بینی آب‌وهوای مایکروسافت"
+  },
+  "XP9CXNGPPJ97XX": {
+    "FriendlyName": "Microsoft Copilot",
+    "Description": "دستیار هوش مصنوعی برای پاسخ به پرسش‌ها، نگارش متن و تولید تصویر"
+  },
+  "Microsoft.Windows.AIHub": {
+    "FriendlyName": "Copilot+ AI Hub",
+    "Description": "مرور قابلیت‌ها و برنامه‌های هوش مصنوعی برای رایانه‌های Copilot+"
+  },
+  "Microsoft.PCManager": {
+    "FriendlyName": "PC Manager",
+    "Description": "ابزار پاک‌سازی و بهینه‌سازی سیستم مایکروسافت (اغلب از پیش نصب شده)"
+  },
+  "Microsoft.Getstarted": {
+    "FriendlyName": "نکته‌ها",
+    "Description": "نکات و راهنماهای استفاده از قابلیت‌های ویندوز (منسوخ‌شده)"
+  },
+  "Microsoft.Messaging": {
+    "FriendlyName": "پیام‌های اپراتور",
+    "Description": "دریافت پیامک‌های بسته داده و صورت‌حساب در رایانه‌های دارای سیم‌کارت؛ امکان ارسال پیام ندارد"
+  },
+  "Microsoft.Microsoft3DViewer": {
+    "FriendlyName": "3D Viewer",
+    "Description": "نمایشگر مدل‌های سه‌بعدی (متوقف‌شده)"
+  },
+  "Microsoft.MicrosoftJournal": {
+    "FriendlyName": "Journal",
+    "Description": "یادداشت‌برداری دست‌نویس و طراحی با قلم دیجیتال"
+  },
+  "Microsoft.MicrosoftOfficeHub": {
+    "FriendlyName": "Microsoft 365 Copilot",
+    "Description": "گفت‌وگوی هوش مصنوعی، تولید محتوا، جستجوی فایل و دسترسی به برنامه‌های Microsoft 365"
+  },
+  "Microsoft.MicrosoftPowerBIForWindows": {
+    "FriendlyName": "Power BI",
+    "Description": "کلاینت سرویس تحلیل تجاری (متوقف‌شده)"
+  },
+  "Microsoft.MicrosoftSolitaireCollection": {
+    "FriendlyName": "Solitaire & Casual Games",
+    "Description": "مجموعه بازی‌های پاسور سالیتیر"
+  },
+  "Microsoft.MicrosoftStickyNotes": {
+    "FriendlyName": "Sticky Notes",
+    "Description": "ساخت یادداشت‌های دسکتاپ و همگام‌سازی بین دستگاه‌ها"
+  },
+  "Microsoft.MixedReality.Portal": {
+    "FriendlyName": "Mixed Reality Portal",
+    "Description": "پورتال هدست‌های واقعیت ترکیبی ویندوز (منسوخ‌شده)"
+  },
+  "Microsoft.NetworkSpeedTest": {
+    "FriendlyName": "Network Speed Test",
+    "Description": "اندازه‌گیری سرعت دانلود و آپلود و تأخیر شبکه"
+  },
+  "Microsoft.Office.OneNote": {
+    "FriendlyName": "OneNote for Windows 10",
+    "Description": "برنامه یادداشت‌برداری دیجیتال (نسخه UWP؛ متوقف‌شده)"
+  },
+  "Microsoft.Office.Sway": {
+    "FriendlyName": "Sway",
+    "Description": "ساخت و اشتراک‌گذاری ارائه‌ها، گزارش‌ها و داستان‌های تعاملی"
+  },
+  "Microsoft.OneConnect": {
+    "FriendlyName": "Mobile Plans",
+    "Description": "انتخاب طرح داده موبایل برای رایانه‌های سازگار دارای سیم‌کارت پشتیبانی‌شده"
+  },
+  "Microsoft.Print3D": {
+    "FriendlyName": "Print 3D",
+    "Description": "آماده‌سازی مدل‌های سه‌بعدی برای چاپ (منسوخ‌شده)"
+  },
+  "Microsoft.PowerAutomateDesktop": {
+    "FriendlyName": "Power Automate",
+    "Description": "خودکارسازی کارهای تکراری رایانه با گردش‌کارهای دسکتاپ"
+  },
+  "Microsoft.SkypeApp": {
+    "FriendlyName": "Skype",
+    "Description": "برنامه ارتباطی اسکایپ، نسخه UWP (متوقف‌شده)"
+  },
+  "Microsoft.Todos": {
+    "FriendlyName": "Microsoft To Do",
+    "Description": "برنامه مدیریت کارها و فهرست وظایف"
+  },
+  "Microsoft.Windows.DevHome": {
+    "FriendlyName": "Dev Home",
+    "Description": "داشبورد توسعه‌دهندگان و ابزار پیکربندی (متوقف‌شده)"
+  },
+  "Microsoft.WindowsAlarms": {
+    "FriendlyName": "ساعت",
+    "Description": "برنامه زنگ هشدار، تایمر، کرنومتر و جلسات تمرکز"
+  },
+  "Microsoft.WindowsFeedbackHub": {
+    "FriendlyName": "Feedback Hub",
+    "Description": "برنامه ارسال بازخورد درباره ویندوز به مایکروسافت"
+  },
+  "Microsoft.WindowsMaps": {
+    "FriendlyName": "نقشه‌ها",
+    "Description": "برنامه نقشه و مسیریابی (متوقف‌شده)"
+  },
+  "Microsoft.WindowsSoundRecorder": {
+    "FriendlyName": "ضبط صدا",
+    "Description": "ضبط و پخش صدا از طریق میکروفون"
+  },
+  "Microsoft.XboxApp": {
+    "FriendlyName": "Xbox Console Companion",
+    "Description": "برنامه قدیمی Xbox Console Companion (متوقف‌شده)"
+  },
+  "Microsoft.ZuneVideo": {
+    "FriendlyName": "فیلم و تلویزیون",
+    "Description": "پخش ویدیوهای خریداری‌شده (اجاره و خرید جدید متوقف شده است)"
+  },
+  "MicrosoftCorporationII.MicrosoftFamily": {
+    "FriendlyName": "Family",
+    "Description": "مدیریت زمان استفاده خانواده، فیلتر محتوا و گزارش فعالیت"
+  },
+  "MicrosoftCorporationII.QuickAssist": {
+    "FriendlyName": "Quick Assist",
+    "Description": "اشتراک‌گذاری صفحه و کنترل از راه دور برای عیب‌یابی رایانه"
+  },
+  "MicrosoftTeams": {
+    "FriendlyName": "Microsoft Teams (قدیمی)",
+    "Description": "نسخه قدیمی Teams برای گفت‌وگوها و تماس‌های شخصی"
+  },
+  "MSTeams": {
+    "FriendlyName": "Microsoft Teams (جدید)",
+    "Description": "گفت‌وگو، تماس و جلسه برای حساب‌های کاری، تحصیلی و شخصی"
+  },
+  "ACGMediaPlayer": {
+    "FriendlyName": "ACG Player",
+    "Description": "پخش صدا و ویدیوی محلی با زیرنویس و پخش DLNA"
+  },
+  "ActiproSoftwareLLC": {
+    "FriendlyName": "برنامه‌های Actipro (Code Writer)",
+    "Description": "برنامه‌های Actipro شامل ویرایشگر متن و کد Code Writer"
+  },
+  "AdobeSystemsIncorporated.AdobeCreativeCloudExpress": {
+    "FriendlyName": "Adobe Express",
+    "Description": "برنامه طراحی Adobe برای ساخت پست‌های شبکه‌های اجتماعی، پوستر و ویدیو"
+  },
+  "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
+    "FriendlyName": "Adobe Express Photos",
+    "Description": "ویرایش عکس، حذف اشیا و پس‌زمینه و حاشیه‌نویسی روی اسکرین‌شات"
+  },
+  "Amazon.com.Amazon": {
+    "FriendlyName": "Amazon",
+    "Description": "برنامه خرید آمازون"
+  },
+  "AmazonVideo.PrimeVideo": {
+    "FriendlyName": "Prime Video",
+    "Description": "برنامه سرویس پخش ویدیوی Amazon Prime Video"
+  },
+  "Asphalt8Airborne": {
+    "FriendlyName": "Asphalt 8: Airborne",
+    "Description": "بازی مسابقه‌ای آرکید با خودرو، موتورسیکلت و رقابت چندنفره"
+  },
+  "AutodeskSketchBook": {
+    "FriendlyName": "Autodesk SketchBook",
+    "Description": "برنامه قدیمی طراحی و اسکچ Autodesk (متوقف‌شده)"
+  },
+  "CaesarsSlotsFreeCasino": {
+    "FriendlyName": "Caesars Casino - Casino Slots Game",
+    "Description": "بازی ماشین اسلات کازینو"
+  },
+  "COOKINGFEVER": {
+    "FriendlyName": "Cooking Fever",
+    "Description": "بازی آشپزی و مدیریت زمان رستوران"
+  },
+  "CyberLinkMediaSuiteEssentials": {
+    "FriendlyName": "CyberLink Media Suite",
+    "Description": "مجموعه نرم‌افزار چندرسانه‌ای (اغلب پیش‌نصب‌شده توسط سازنده)"
+  },
+  "DisneyMagicKingdoms": {
+    "FriendlyName": "Disney Magic Kingdoms",
+    "Description": "بازی ساخت شهربازی دیزنی"
+  },
+  "Disney.37853FC22B2CE": {
+    "FriendlyName": "Disney+",
+    "Description": "برنامه سرویس پخش Disney+"
+  },
+  "DrawboardPDF": {
+    "FriendlyName": "Drawboard PDF",
+    "Description": "مشاهده، ویرایش و حاشیه‌نویسی اسناد PDF با قلم، لمس یا ماوس"
+  },
+  "Duolingo-LearnLanguagesforFree": {
+    "FriendlyName": "Duolingo",
+    "Description": "برنامه آموزش زبان"
+  },
+  "FACEBOOK.FACEBOOK": {
+    "FriendlyName": "Facebook",
+    "Description": "برنامه شبکه اجتماعی فیسبوک"
+  },
+  "FarmVille2CountryEscape": {
+    "FriendlyName": "FarmVille 2: Country Escape",
+    "Description": "بازی شبیه‌سازی مزرعه‌داری"
+  },
+  "Flipboard": {
+    "FriendlyName": "Flipboard",
+    "Description": "گردآورنده اخبار و شبکه‌های اجتماعی با ظاهر مجله"
+  },
+  "HiddenCity": {
+    "FriendlyName": "Hidden City: Hidden Object Adventure",
+    "Description": "بازی ماجراجویی و معمایی یافتن اشیای پنهان"
+  },
+  "HULULLC.HULUPLUS": {
+    "FriendlyName": "Hulu",
+    "Description": "برنامه سرویس پخش Hulu"
+  },
+  "iHeartRadio": {
+    "FriendlyName": "iHeart: Radio, Music, Podcasts",
+    "Description": "پخش آنلاین رادیو، موسیقی و پادکست"
+  },
+  "Facebook.Instagram": {
+    "FriendlyName": "Instagram",
+    "Description": "برنامه شبکه اجتماعی اینستاگرام"
+  },
+  "king.com.BubbleWitch3Saga": {
+    "FriendlyName": "Bubble Witch 3 Saga",
+    "Description": "بازی معمایی شلیک حباب با چالش‌های جادویی"
+  },
+  "king.com.CandyCrushSaga": {
+    "FriendlyName": "Candy Crush Saga",
+    "Description": "بازی معمایی سه‌تایی آب‌نباتی"
+  },
+  "king.com.CandyCrushSodaSaga": {
+    "FriendlyName": "Candy Crush Soda Saga",
+    "Description": "بازی معمایی سه‌تایی آب‌نباتی با مراحل و حالت‌های نوشابه"
+  },
+  "LinkedInforWindows": {
+    "FriendlyName": "LinkedIn",
+    "Description": "برنامه شبکه حرفه‌ای لینکدین"
+  },
+  "MarchofEmpires": {
+    "FriendlyName": "March of Empires",
+    "Description": "بازی استراتژیک"
+  },
+  "4DF9E0F8.Netflix": {
+    "FriendlyName": "Netflix",
+    "Description": "برنامه سرویس پخش نتفلیکس"
+  },
+  "NYTCrossword": {
+    "FriendlyName": "NYT Crossword",
+    "Description": "برنامه جدول کلمات متقاطع نیویورک تایمز"
+  },
+  "OneCalendar": {
+    "FriendlyName": "One Calendar",
+    "Description": "مشاهده و مدیریت تقویم‌های چند حساب در یکجا"
+  },
+  "PandoraMediaInc": {
+    "FriendlyName": "Pandora",
+    "Description": "برنامه پخش موسیقی Pandora"
+  },
+  "PhototasticCollage": {
+    "FriendlyName": "Phototastic Collage",
+    "Description": "برنامه ساخت کلاژ عکس"
+  },
+  "PicsArt-PhotoStudio": {
+    "FriendlyName": "Picsart - Photo Studio",
+    "Description": "برنامه ویرایش عکس و طراحی خلاقانه"
+  },
+  "PolarrPhotoEditorAcademicEdition": {
+    "FriendlyName": "Polarr Pro Photo Editor",
+    "Description": "ویرایش عکس با فیلترها، تنظیم رنگ و ماسک‌های انتخابی"
+  },
+  "flaregamesGmbH.RoyalRevolt": {
+    "FriendlyName": "Royal Revolt! / Royal Revolt 2",
+    "Description": "فرماندهی نیروها و جادو برای فتح قلعه‌ها در نبردهای اکشن استراتژیک"
+  },
+  "Sidia.LiveWallpaper": {
+    "FriendlyName": "Samsung Live Wallpaper",
+    "Description": "تصاویر زمینه ثابت و متحرک برای لپ‌تاپ‌های Samsung Galaxy Book"
+  },
+  "SlingTV": {
+    "FriendlyName": "Sling TV",
+    "Description": "برنامه پخش زنده تلویزیونی Sling TV"
+  },
+  "SpotifyAB.SpotifyMusic": {
+    "FriendlyName": "Spotify",
+    "Description": "پخش موسیقی و پادکست و مدیریت فهرست‌های پخش"
+  },
+  "BytedancePte.Ltd.TikTok": {
+    "FriendlyName": "TikTok",
+    "Description": "برنامه ویدیوهای کوتاه تیک‌تاک"
+  },
+  "TuneInRadio": {
+    "FriendlyName": "TuneIn Radio",
+    "Description": "پخش زنده رادیو، ورزش، اخبار و پادکست"
+  },
+  "5319275A.WhatsAppDesktop": {
+    "FriendlyName": "WhatsApp",
+    "Description": "برنامه پیام‌رسان متا با تماس صوتی و تصویری"
+  },
+  "WinZipUniversal": {
+    "FriendlyName": "WinZip Universal",
+    "Description": "ابزار فشرده‌سازی و استخراج فایل (نسخه UWP)"
+  },
+  "Microsoft.BingSearch": {
+    "FriendlyName": "Microsoft Bing",
+    "Description": "این برنامه جستجوی وب Microsoft Bing را با جستجوی ویندوز یکپارچه می‌کند"
+  },
+  "Microsoft.Edge": {
+    "FriendlyName": "Microsoft Edge",
+    "Description": "مرورگر پیش‌فرض ویندوز. هشدار: حذف این برنامه تنها مرورگر Windows Sandbox را نیز حذف می‌کند و ممکن است سایر برنامه‌ها را تحت تأثیر قرار دهد"
+  },
+  "Microsoft.GamingApp": {
+    "FriendlyName": "XBOX",
+    "Description": "برنامه بازی Xbox برای ویندوز؛ برای نصب برخی بازی‌های رایانه ضروری است"
+  },
+  "Microsoft.GetHelp": {
+    "FriendlyName": "دریافت راهنما",
+    "Description": "برای برخی عیب‌یاب‌های ویندوز ۱۱ و تعاملات پشتیبانی ضروری است"
+  },
+  "Microsoft.M365Companions": {
+    "FriendlyName": "Microsoft 365 Companions",
+    "Description": "همراهان نوار وظیفه برای تقویم، مخاطبان و فایل‌های Microsoft 365 (در حال بازنشستگی)"
+  },
+  "Microsoft.MSPaint": {
+    "FriendlyName": "Paint 3D",
+    "Description": "برنامه طراحی سه‌بعدی (متوقف‌شده)"
+  },
+  "Microsoft.OneDrive": {
+    "FriendlyName": "OneDrive",
+    "Description": "همگام‌سازی و پشتیبان‌گیری از فایل‌ها با فضای ابری OneDrive"
+  },
+  "Microsoft.OutlookForWindows": {
+    "FriendlyName": "Outlook",
+    "Description": "برنامه ایمیل و تقویم برای مایکروسافت و سایر حساب‌های پشتیبانی‌شده"
+  },
+  "Microsoft.Paint": {
+    "FriendlyName": "نقاشی",
+    "Description": "نقاشی، برش، تغییر اندازه و ویرایش تصاویر"
+  },
+  "Microsoft.People": {
+    "FriendlyName": "People",
+    "Description": "ذخیره و سازمان‌دهی مخاطبان برای Mail و Calendar (متوقف‌شده)"
+  },
+  "MicrosoftCorporationII.Windows365": {
+    "FriendlyName": "Windows App",
+    "Description": "کلاینت دسکتاپ از راه دور و رایانه ابری (جایگزین Remote Desktop)"
+  },
+  "Microsoft.RemoteDesktop": {
+    "FriendlyName": "Remote Desktop",
+    "Description": "برنامه کلاینت دسکتاپ از راه دور (نسخه Microsoft Store؛ متوقف‌شده)"
+  },
+  "Microsoft.ScreenSketch": {
+    "FriendlyName": "ابزار برش",
+    "Description": "گرفتن، حاشیه‌نویسی، ذخیره و اشتراک‌گذاری اسکرین‌شات"
+  },
+  "Microsoft.StartExperiencesApp": {
+    "FriendlyName": "Start Experiences App",
+    "Description": "این برنامه ویجت‌های ویندوز (My Feed) را راه‌اندازی می‌کند"
+  },
+  "Microsoft.SurfaceHub": {
+    "FriendlyName": "Surface",
+    "Description": "تنظیمات و پشتیبانی دستگاه‌های Surface شامل کنترل شارژ هوشمند در مدل‌های پشتیبانی‌شده"
+  },
+  "Microsoft.Whiteboard": {
+    "FriendlyName": "Microsoft Whiteboard",
+    "Description": "تخته سفید دیجیتال برای همکاری گروهی"
+  },
+  "Microsoft.Windows.Photos": {
+    "FriendlyName": "عکس‌ها",
+    "Description": "مشاهده و سازمان‌دهی عکس‌ها و ویدیوها و ویرایش تصاویر"
+  },
+  "Microsoft.WindowsCalculator": {
+    "FriendlyName": "ماشین‌حساب",
+    "Description": "محاسبات ساده، مهندسی و نموداری به‌همراه تبدیل واحد"
+  },
+  "Microsoft.WindowsCamera": {
+    "FriendlyName": "دوربین",
+    "Description": "گرفتن عکس و ضبط ویدیو با دوربین داخلی یا متصل"
+  },
+  "Microsoft.windowscommunicationsapps": {
+    "FriendlyName": "ایمیل و تقویم",
+    "Description": "مجموعه برنامه ایمیل و تقویم (متوقف‌شده)"
+  },
+  "Microsoft.WindowsNotepad": {
+    "FriendlyName": "دفترچه یادداشت",
+    "Description": "ساخت و ویرایش فایل‌های متنی ساده، یادداشت‌ها و اسکریپت‌ها"
+  },
+  "Microsoft.WindowsStore": {
+    "FriendlyName": "Microsoft Store",
+    "Description": "نصب و به‌روزرسانی برنامه‌ها و بازی‌های ویندوز. هشدار: حذف Store می‌تواند نصب و بازیابی برنامه‌ها را دشوارتر کند"
+  },
+  "Microsoft.WindowsTerminal": {
+    "FriendlyName": "Terminal",
+    "Description": "برنامه ترمینال پیش‌فرض ویندوز ۱۱ (Command Prompt، PowerShell، WSL). هشدار: اگر Win11Debloat را از داخل Windows Terminal اجرا کرده‌اید آن را حذف نکنید، زیرا باعث خطا در اسکریپت می‌شود."
+  },
+  "Microsoft.Xbox.TCUI": {
+    "FriendlyName": "Xbox Live (TCUI)",
+    "Description": "کارت‌های پروفایل Xbox، دعوت‌نامه‌ها و سایر رابط‌های درون‌بازی Xbox را فراهم می‌کند"
+  },
+  "Microsoft.XboxGameOverlay": {
+    "FriendlyName": "Xbox Game Overlay",
+    "Description": "پوشش درون‌بازی که بخشی از Xbox Game Bar است و برای برخی بازی‌ها ضروری است. هشدار: حذف آن ممکن است عملکرد بازی‌ها را در برخی پردازنده‌های جدیدتر کاهش دهد."
+  },
+  "Microsoft.XboxGamingOverlay": {
+    "FriendlyName": "Game Bar",
+    "Description": "پوشش درون‌بازی و یکپارچگی با سرویس‌های Xbox را فراهم می‌کند و برای برخی بازی‌ها ضروری است. هشدار: حذف آن ممکن است عملکرد بازی‌ها را در برخی پردازنده‌های جدیدتر کاهش دهد."
+  },
+  "Microsoft.XboxIdentityProvider": {
+    "FriendlyName": "Xbox Identity Provider",
+    "Description": "چارچوب ورود به Xbox؛ برای برخی بازی‌ها و سرویس‌های Xbox ضروری است"
+  },
+  "Microsoft.XboxSpeechToTextOverlay": {
+    "FriendlyName": "Game Speech Window",
+    "Description": "تبدیل گفتار به متن و متن به گفتار برای گفت‌وگو در بازی‌های پشتیبانی‌شده. هشدار: نصب مجدد این جزء ویندوز پس از حذف ممکن است دشوار باشد"
+  },
+  "Microsoft.YourPhone": {
+    "FriendlyName": "Phone Link",
+    "Description": "اتصال گوشی اندروید یا آیفون برای دریافت اعلان‌ها، مشاهده پیام‌ها و برقراری تماس روی رایانه"
+  },
+  "Microsoft.ZuneMusic": {
+    "FriendlyName": "پخش‌کننده رسانه",
+    "Description": "پخش فایل‌های صوتی و ویدیویی محلی و سازمان‌دهی کتابخانه موسیقی"
+  },
+  "MicrosoftWindows.CrossDevice": {
+    "FriendlyName": "دستگاه‌های موبایل",
+    "Description": "یکپارچگی دستگاه موبایل با فایل اکسپلورر و قابلیت‌های دوربین"
+  },
+  "MicrosoftWindows.Client.WebExperience": {
+    "FriendlyName": "ویجت‌های ویندوز",
+    "Description": "به ارائه و به‌روزرسانی برخی قابلیت‌ها مانند ویجت‌ها از طریق Microsoft Store کمک می‌کند"
+  },
+  "Microsoft.WidgetsPlatformRuntime": {
+    "FriendlyName": "Widgets Platform Runtime",
+    "Description": "محیط اجرایی مورد نیاز برای عملکرد ویجت‌های ویندوز"
+  },
+  "AD2F1837.OMENCommandCenter": {
+    "FriendlyName": "HP OMEN Gaming Hub",
+    "Description": "مرکز بازی HP برای پایش عملکرد و تنظیمات دستگاه"
+  },
+  "AcerIncorporated.AcerCareCenterS": {
+    "FriendlyName": "Acer Care Center",
+    "Description": "اطلاعات دستگاه، عیب‌یابی و ابزارهای نگهداری Acer"
+  },
+  "B9ECED6F.ASUSPCAssistant": {
+    "FriendlyName": "MyASUS",
+    "Description": "تنظیمات، عیب‌یابی و پشتیبانی دستگاه‌های ASUS شامل کنترل باتری و فن در مدل‌های پشتیبانی‌شده"
+  },
+  "B9ECED6F.Glidex": {
+    "FriendlyName": "ASUS GlideX",
+    "Description": "برنامه ASUS برای اشتراک‌گذاری صفحه و انتقال فایل بین دستگاه‌ها"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungQuickShare": {
+    "FriendlyName": "Samsung Quick Share",
+    "Description": "برنامه سامسونگ برای اشتراک‌گذاری فایل بین دستگاه‌های نزدیک"
+  },
+  "9426MICRO-STARINTERNATION.MSICenter": {
+    "FriendlyName": "MSI Center",
+    "Description": "تنظیمات دستگاه و پایش عملکرد MSI"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.PCGallery": {
+    "FriendlyName": "Samsung Gallery",
+    "Description": "گالری عکس و ویدیوی سامسونگ"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungFlux": {
+    "FriendlyName": "Samsung Flow",
+    "Description": "اتصال گوشی به رایانه، اشتراک فایل و همگام‌سازی اعلان‌های سامسونگ"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SamsungNotes": {
+    "FriendlyName": "Samsung Notes",
+    "Description": "یادداشت‌برداری، دست‌خط و حاشیه‌نویسی PDF در Galaxy Bookهای پشتیبانی‌شده"
+  },
+  "B9ECED6F.ScreenPadMaster": {
+    "FriendlyName": "ASUS ScreenXpert",
+    "Description": "مدیریت پنجره‌ها و کنترل‌های ScreenPad در مدل‌های پشتیبانی‌شده ASUS"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungStudio": {
+    "FriendlyName": "Samsung Studio",
+    "Description": "برنامه ویرایش ویدیوی سامسونگ"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungScreenRecording": {
+    "FriendlyName": "Samsung Screen recorder",
+    "Description": "ضبط صفحه و وب‌کم در Galaxy Bookهای پشتیبانی‌شده"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.Bixby": {
+    "FriendlyName": "Samsung Bixby",
+    "Description": "فرمان‌های صوتی برای برنامه‌ها، فایل‌ها و تنظیمات در Galaxy Bookهای پشتیبانی‌شده"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SamsungWelcome": {
+    "FriendlyName": "Samsung Galaxy Book Experience",
+    "Description": "اجراکننده برنامه و راهنماهای امکانات سامسونگ برای Galaxy Book"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.SmartThingsWindows": {
+    "FriendlyName": "Samsung SmartThings",
+    "Description": "اتصال، پایش و کنترل دستگاه‌های خانه هوشمند سامسونگ"
+  },
+  "SAMSUNGELECTRONICSCoLtd.MultiControl": {
+    "FriendlyName": "Samsung Multi control",
+    "Description": "اشتراک‌گذاری صفحه‌کلید و ماوس بین دستگاه‌های سازگار Galaxy"
+  },
+  "SAMSUNGELECTRONICSCoLtd.SecondScreen": {
+    "FriendlyName": "Samsung Second screen",
+    "Description": "استفاده از تبلت سازگار Galaxy به عنوان نمایشگر دوم رایانه"
+  },
+  "SAMSUNGELECTRONICSCO.LTD.PENUP": {
+    "FriendlyName": "Samsung PENUP",
+    "Description": "برنامه نقاشی و رنگ‌آمیزی سامسونگ"
+  },
+  "9426MICRO-STARINTERNATION.BusinessCenter": {
+    "FriendlyName": "MSI Center Pro",
+    "Description": "تنظیمات دستگاه، عیب‌یابی و بهینه‌سازی عملکرد MSI"
+  },
+  "AcerIncorporated.AcerRegistration": {
+    "FriendlyName": "Acer Product Registration",
+    "Description": "برنامه ثبت محصول ایسر"
+  },
+  "E0469640.SmartAppearance": {
+    "FriendlyName": "Lenovo Smart Appearance",
+    "Description": "جلوه‌های دوربین و بهبود تماس‌های ویدیویی لنوو"
+  },
+  "LGElectronics.LGMonitorApp": {
+    "FriendlyName": "LG Monitor App Installer",
+    "Description": "ابزارهای سازگار مانیتور LG را نصب می‌کند. Windows Update ممکن است هنگام اتصال مانیتور LG دوباره آن را نصب کند"
+  },
+  "AD2F1837.HPAIExperienceCenter": {
+    "FriendlyName": "HP AI Experience Center",
+    "Description": "برنامه پیش‌نصب‌شده HP در برخی رایانه‌های هوش مصنوعی HP"
+  },
+  "AD2F1837.HPConnectedMusic": {
+    "FriendlyName": "HP Connected Music",
+    "Description": "برنامه قدیمی HP برای موسیقی محلی، کتابخانه iTunes و سرویس‌های پخش"
+  },
+  "AD2F1837.HPConnectedPhotopoweredbySnapfish": {
+    "FriendlyName": "HP Connected Photo",
+    "Description": "برنامه قدیمی HP برای همگام‌سازی عکس، اشتراک در Snapfish و سفارش چاپ"
+  },
+  "AD2F1837.HPDesktopSupportUtilities": {
+    "FriendlyName": "HP Desktop Support Utilities",
+    "Description": "نمایش مدل رایانه HP، شماره سریال و اطلاعات BIOS"
+  },
+  "AD2F1837.HPEasyClean": {
+    "FriendlyName": "HP Easy Clean",
+    "Description": "غیرفعال کردن موقت دستگاه‌های ورودی برای تمیز کردن"
+  },
+  "AD2F1837.HPFileViewer": {
+    "FriendlyName": "HP File Viewer",
+    "Description": "نمایشگر فایل HP؛ قالب‌های پشتیبانی‌شده تأیید نشده‌اند"
+  },
+  "AD2F1837.HPJumpStarts": {
+    "FriendlyName": "HP JumpStarts",
+    "Description": "راه‌اندازی اولیه رایانه HP، ثبت محصول و پیشنهاد برنامه‌ها"
+  },
+  "AD2F1837.HPPCHardwareDiagnosticsWindows": {
+    "FriendlyName": "HP PC Hardware Diagnostics Windows",
+    "Description": "آزمایش سخت‌افزار رایانه مانند حافظه و فضای ذخیره‌سازی برای عیب‌یابی"
+  },
+  "AD2F1837.HPPowerManager": {
+    "FriendlyName": "HP Power Manager",
+    "Description": "پایش سلامت باتری و مدیریت تنظیمات شارژ در لپ‌تاپ‌های پشتیبانی‌شده HP"
+  },
+  "AD2F1837.HPPrinterControl": {
+    "FriendlyName": "HP Smart",
+    "Description": "چاپ، اسکن و مدیریت چاپگرهای پشتیبانی‌شده HP"
+  },
+  "AD2F1837.HPPrivacySettings": {
+    "FriendlyName": "HP PC Privacy Settings",
+    "Description": "مدیریت تنظیمات حریم خصوصی و اشتراک‌گذاری داده برای برنامه‌های HP"
+  },
+  "AD2F1837.HPQuickDrop": {
+    "FriendlyName": "HP QuickDrop",
+    "Description": "نرم‌افزار HP برای انتقال سریع فایل بین دستگاه‌ها (متوقف‌شده)"
+  },
+  "AD2F1837.HPQuickTouch": {
+    "FriendlyName": "HP QuickTouch",
+    "Description": "جزء نرم‌افزاری HP QuickTouch؛ عملکرد دقیق آن تأیید نشده است"
+  },
+  "AD2F1837.HPRegistration": {
+    "FriendlyName": "HP Registration",
+    "Description": "نرم‌افزار HP برای ثبت محصول"
+  },
+  "AD2F1837.HPSupportAssistant": {
+    "FriendlyName": "HP Support Assistant",
+    "Description": "نرم‌افزار HP برای پشتیبانی، به‌روزرسانی و عیب‌یابی"
+  },
+  "AD2F1837.HPSureShieldAI": {
+    "FriendlyName": "HP Sure Shield AI",
+    "Description": "ابزار HP؛ عملکرد دقیق آن تأیید نشده است"
+  },
+  "AD2F1837.HPSystemInformation": {
+    "FriendlyName": "HP System Information",
+    "Description": "نمایش مدل رایانه HP، شماره سریال و اطلاعات BIOS"
+  },
+  "AD2F1837.HPWelcome": {
+    "FriendlyName": "HP Welcome",
+    "Description": "برنامه خوش‌آمدگویی و پشتیبانی HP"
+  },
+  "AD2F1837.HPWorkWell": {
+    "FriendlyName": "HP WorkWell",
+    "Description": "یادآوری استراحت، تمرین‌های کششی و نکات کار سالم‌تر با رایانه (متوقف‌شده)"
+  },
+  "AD2F1837.myHP": {
+    "FriendlyName": "HP",
+    "Description": "تنظیمات دستگاه، پشتیبانی و قابلیت‌های چاپگر HP در دستگاه‌های پشتیبانی‌شده"
+  },
+  "E046963F.LenovoCompanion": {
+    "FriendlyName": "Lenovo Vantage",
+    "Description": "مرکز برنامه لنوو برای تنظیمات دستگاه، به‌روزرسانی‌ها و پشتیبانی"
+  },
+  "LenovoCompanyLimited.LenovoVantageService": {
+    "FriendlyName": "Lenovo Vantage Service",
+    "Description": "سرویس پس‌زمینه برای Lenovo Vantage"
+  },
+  "DellInc.DellSupportAssistforPCs": {
+    "FriendlyName": "Dell SupportAssist",
+    "Description": "ابزار پشتیبانی، عیب‌یابی و به‌روزرسانی دل"
+  },
+  "DellInc.DellDigitalDelivery": {
+    "FriendlyName": "Dell Digital Delivery",
+    "Description": "نرم‌افزار دل برای دریافت نرم‌افزارهای پیش‌خریدشده (متوقف‌شده)"
+  },
+  "DellInc.DellMobileConnect": {
+    "FriendlyName": "Dell Mobile Connect",
+    "Description": "اتصال گوشی‌های اندروید و آیفون به رایانه دل (متوقف‌شده)"
+  }
+}

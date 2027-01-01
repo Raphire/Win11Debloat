@@ -219,6 +219,14 @@ function Get-PluralCategory {
 
             return 'many'
         }
+        # Persian CLDR rule: 'one' covers 0 and 1, 'other' every remaining count.
+        'fa' {
+            if ($Count -le 1) {
+                return 'one'
+            }
+
+            return 'other'
+        }
         # English CLDR rule: singular only for exactly 1, plural otherwise. Also correct for Dutch/German.
         default {
             if ($Count -eq 1) {

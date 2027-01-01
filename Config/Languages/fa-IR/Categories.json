@@ -1,0 +1,47 @@
+{
+  "PrivacyAds": {
+    "Label": "حریم خصوصی و تبلیغات"
+  },
+  "System": {
+    "Label": "سیستم"
+  },
+  "StartMenu": {
+    "Label": "منوی استارت"
+  },
+  "Search": {
+    "Label": "جستجو"
+  },
+  "AI": {
+    "Label": "هوش مصنوعی"
+  },
+  "WindowsUpdate": {
+    "Label": "به‌روزرسانی ویندوز"
+  },
+  "Taskbar": {
+    "Label": "نوار وظیفه"
+  },
+  "Browsers": {
+    "Label": "مرورگرها"
+  },
+  "FileExplorer": {
+    "Label": "فایل اکسپلورر"
+  },
+  "KeyboardMouse": {
+    "Label": "صفحه‌کلید و ماوس"
+  },
+  "Appearance": {
+    "Label": "ظاهر"
+  },
+  "Gaming": {
+    "Label": "بازی"
+  },
+  "WindowsFeatures": {
+    "Label": "قابلیت‌های ویندوز"
+  },
+  "Multitasking": {
+    "Label": "چندوظیفگی"
+  },
+  "Other": {
+    "Label": "سایر"
+  }
+}

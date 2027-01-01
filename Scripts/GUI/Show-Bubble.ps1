@@ -66,7 +66,7 @@ function Hide-Bubble {
     control. The bubble fades in with a animation, displays for a configurable 
     duration, then fades out. Any previously shown bubble is dismissed 
     immediately before showing the new one. The bubble uses the WPF language
-    of the target control.
+    and flow direction of the target control.
 
 .PARAMETER TargetControl
     The WPF Control above which the bubble popup will be placed. This
@@ -119,8 +119,9 @@ function Show-Bubble {
         $bubbleText.Text = $Message
     }
 
-    # A popup created in code does not inherit the language of the window
+    # A popup created in code does not inherit the language or flow direction of the window
     $bubblePanel.Language = $TargetControl.Language
+    $bubblePanel.FlowDirection = $TargetControl.FlowDirection
 
     $bubblePanel.BeginAnimation([System.Windows.UIElement]::OpacityProperty, $null)
     $bubblePanel.Opacity = 0
@@ -132,6 +133,7 @@ function Show-Bubble {
     $popup.PlacementTarget = $TargetControl
     $popup.Placement = [System.Windows.Controls.Primitives.PlacementMode]::Top
     $popup.VerticalOffset = -1
+    $popup.FlowDirection = $TargetControl.FlowDirection
     $popup.Child = $bubblePanel
 
     $popup.Add_Opened({
